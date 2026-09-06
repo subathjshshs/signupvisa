@@ -77,6 +77,13 @@ const webpageSchema = {
     <meta name="twitter:title" content={`${title} | ${companyName}`} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-56510ZN484"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-56510ZN484');
+    </script>
     <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)}></script>
     <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)}></script>
     <script type="application/ld+json" set:html={JSON.stringify(webpageSchema)}></script>
