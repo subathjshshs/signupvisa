@@ -128,6 +128,9 @@ const settings = getSiteSettings();
       try {
         const response = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
         if (!response.ok) throw new Error('Request failed');
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'generate_lead');
+        }
         status.textContent = 'Thanks — your consultation request has been received.';
         status.className = 'mt-3 min-h-5 text-sm font-semibold text-brand-success-text';
         if (help) help.textContent = '✓ Your enquiry has been submitted successfully. SIGNUP can now review your details and follow up using the contact information you provided.';
