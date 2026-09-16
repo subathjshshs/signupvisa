@@ -49,6 +49,7 @@ const serviceDetails: Record<string, { eyebrow: string; intro: string; points: s
 };
 
 const detail = serviceDetails[service.slug];
+const isStudentVisa = service.slug === 'student-visa';
 ---
 <SiteLayout title={`${service.name} Services`} description={`${service.tagline} ${service.description}`} settings={settings}>
   <main>
@@ -59,7 +60,8 @@ const detail = serviceDetails[service.slug];
         <div class="mt-8 grid items-center gap-10 lg:grid-cols-[.95fr_1.05fr] lg:gap-16">
           <div>
             <span class="inline-flex items-center gap-2 rounded-full border border-brand-accent-text/15 bg-brand-accent-bg px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-brand-accent-text"><span aria-hidden="true">{service.icon}</span>{detail?.eyebrow ?? 'Service'}</span>
-            <h1 class="mt-5 text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">{service.name}</h1>
+            {isStudentVisa && <p class="mt-5 text-xs font-bold uppercase tracking-[.17em] text-brand-accent-text">Student-focused international education consultancy</p>}
+            <h1 class="mt-3 text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">{service.name}</h1>
             <p class="mt-4 text-lg font-semibold text-brand-accent-text">{service.tagline}</p>
             <p class="mt-5 max-w-xl text-base leading-7 text-brand-muted">{detail?.intro ?? service.description}</p>
             <div class="mt-8 flex flex-wrap gap-3">
@@ -83,11 +85,11 @@ const detail = serviceDetails[service.slug];
         <div class="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">What we help with</span>
-            <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">A structured approach to your application.</h2>
+            <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">{isStudentVisa ? 'A student-centred approach to your study application.' : 'A structured approach to your application.'}</h2>
             <p class="mt-4 text-sm leading-7 text-brand-muted">{service.description}</p>
             <div class="mt-7 rounded-2xl bg-brand-surface p-5">
-              <p class="text-sm font-bold">Good preparation starts with the right questions.</p>
-              <p class="mt-2 text-sm leading-6 text-brand-muted">Before preparing documents, we look at the purpose of your application and the pathway you are considering.</p>
+              <p class="text-sm font-bold">{isStudentVisa ? 'Good study planning starts with the right questions.' : 'Good preparation starts with the right questions.'}</p>
+              <p class="mt-2 text-sm leading-6 text-brand-muted">{isStudentVisa ? 'Before preparing an application, we look at your study goal, academic background, destination and the pathway you are considering.' : 'Before preparing documents, we look at the purpose of your application and the pathway you are considering.'}</p>
             </div>
           </div>
           <div class="grid gap-4 sm:grid-cols-2">
