@@ -12,23 +12,23 @@ if (!destination) {
 }
 
 const pathways = [
-  { icon: '🎓', title: 'Study', eyebrow: 'Education pathway', text: 'Explore courses, institutions, application preparation and the student visa requirements relevant to your plans.' },
+  { icon: '🎓', title: 'Study abroad', eyebrow: 'Primary pathway', text: 'Explore courses, institutions, application preparation and the student visa requirements relevant to your study plans.' },
   { icon: '💼', title: 'Work', eyebrow: 'Employment pathway', text: 'Understand work permit options, eligibility considerations and the documents you may need to prepare.' },
   { icon: '🌍', title: 'Skilled migration', eyebrow: 'Long-term pathway', text: 'Review migration routes that may relate to your occupation, qualifications and professional experience.' },
   { icon: '✈️', title: 'Visit', eyebrow: 'Short-stay pathway', text: 'Prepare an eligible visitor application with a clear view of supporting documents and next steps.' },
 ];
 
 const journey = [
-  ['01', 'Tell us your goal', 'Share your destination, purpose and current situation.'],
-  ['02', 'Review your options', 'Understand the pathways and requirements that may apply.'],
-  ['03', 'Prepare the application', 'Organise the relevant documents and application details.'],
-  ['04', 'Move to the next stage', 'Follow the process with clearer expectations and communication.'],
+  ['01', 'Start with your study goal', 'Share what you want to study, your academic background and the destination you are considering.'],
+  ['02', 'Understand your options', 'Review the relevant course, admissions and student visa pathway before preparing an application.'],
+  ['03', 'Prepare the application', 'Organise the relevant documents and application details with structured guidance.'],
+  ['04', 'Move to the next stage', 'Continue with clearer expectations and communication as your application progresses.'],
 ];
 ---
 
 <SiteLayout
-  title={`${destination.name} Visa & Migration`}
-  description={`${destination.summary} Explore study, work, skilled migration and visit pathways for ${destination.name} with SIGNUP Visa & Migration.`}
+  title={`${destination.name} Study Abroad & Visa Guidance`}
+  description={`${destination.summary} Explore study-abroad, admissions and student visa guidance for ${destination.name}, with supporting work, skilled migration and visit pathways from SIGNUP.`}
   settings={settings}
 >
   <main>
@@ -39,12 +39,12 @@ const journey = [
         <a href="/destinations" class="inline-flex items-center gap-2 text-sm font-semibold text-white/60 transition hover:text-white">← All destinations</a>
         <div class="grid items-end gap-10 pt-12 lg:grid-cols-[1fr_.72fr] lg:pt-16">
           <div>
-            <div class="flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-[.18em] text-white/55"><span class="text-2xl" aria-hidden="true">{destination.flag}</span><span>{destination.name}</span><span class="h-px w-8 bg-white/20"></span><span>Visa & Migration pathways</span></div>
-            <h1 class="mt-5 max-w-4xl text-4xl font-extrabold leading-[1.03] tracking-[-.035em] sm:text-6xl lg:text-7xl">Explore your <span class="text-white/55">{destination.name}</span> pathway.</h1>
-            <p class="mt-6 max-w-2xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">{destination.summary} Start with your goal, then explore the pathway that makes sense for your situation.</p>
-            <div class="mt-8 flex flex-col gap-3 sm:flex-row"><a href="/contact#enquiry" class="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Discuss my options <span class="ml-2">→</span></a><a href="/services" class="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/5 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-white/10">View services</a></div>
+            <div class="flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-[.18em] text-white/55"><span class="text-2xl" aria-hidden="true">{destination.flag}</span><span>{destination.name}</span><span class="h-px w-8 bg-white/20"></span><span>Study abroad first</span></div>
+            <h1 class="mt-5 max-w-4xl text-4xl font-extrabold leading-[1.03] tracking-[-.035em] sm:text-6xl lg:text-7xl">Study in <span class="text-white/55">{destination.name}</span> with a clearer pathway.</h1>
+            <p class="mt-6 max-w-2xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">{destination.summary} Start with your study goal, then understand the admissions and student visa journey relevant to your situation.</p>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row"><a href="/contact#enquiry" class="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Discuss my study options <span class="ml-2">→</span></a><a href="/services/student-visa" class="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/5 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-white/10">Student visa guidance</a></div>
           </div>
-          <div class="hidden rounded-3xl border border-white/10 bg-white/10 p-6 backdrop-blur-sm lg:block"><p class="text-xs font-bold uppercase tracking-[.16em] text-white/45">What we can help you explore</p><div class="mt-5 grid grid-cols-2 gap-3">{pathways.map((pathway) => (<span class="rounded-xl bg-white/[.07] px-4 py-3 text-sm font-semibold text-white/80">{pathway.icon} {pathway.title}</span>))}</div></div>
+          <div class="hidden rounded-3xl border border-white/10 bg-white/10 p-6 backdrop-blur-sm lg:block"><p class="text-xs font-bold uppercase tracking-[.16em] text-white/45">Start with study</p><div class="mt-5 grid gap-3"><span class="rounded-xl bg-white/[.07] px-4 py-3 text-sm font-semibold text-white/80">🎓 Course & destination planning</span><span class="rounded-xl bg-white/[.07] px-4 py-3 text-sm font-semibold text-white/80">📄 Admissions preparation</span><span class="rounded-xl bg-white/[.07] px-4 py-3 text-sm font-semibold text-white/80">🛂 Student visa readiness</span></div></div>
         </div>
       </div>
     </section>
@@ -57,15 +57,15 @@ const journey = [
 
     <section class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
       <div class="grid gap-12 lg:grid-cols-[.7fr_1.3fr]">
-        <div><p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">About the destination</p><h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Start with the facts that matter to your pathway.</h2><p class="mt-5 text-sm leading-7 text-brand-muted sm:text-base">{destination.description}</p><a href="/contact#enquiry" class="mt-7 inline-flex rounded-full bg-brand-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">Talk through my situation →</a></div>
-        <div class="rounded-[2rem] border border-brand-line bg-brand-surface p-7 sm:p-9"><p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">A clear process</p><div class="mt-4 divide-y divide-brand-line">{journey.map(([number, title, text]) => (<div class="grid gap-4 py-6 first:pt-2 sm:grid-cols-[60px_1fr]"><span class="font-mono text-xs font-semibold text-brand-accent-text">{number}</span><div><h3 class="text-lg font-extrabold">{title}</h3><p class="mt-1.5 text-sm leading-6 text-brand-muted">{text}</p></div></div>))}</div></div>
+        <div><p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Study abroad in {destination.name}</p><h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Understand the destination before you apply.</h2><p class="mt-5 text-sm leading-7 text-brand-muted sm:text-base">{destination.description}</p><a href="/contact#enquiry" class="mt-7 inline-flex rounded-full bg-brand-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">Talk through my study plans →</a></div>
+        <div class="rounded-[2rem] border border-brand-line bg-brand-surface p-7 sm:p-9"><p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Study pathway</p><div class="mt-4 divide-y divide-brand-line">{journey.map(([number, title, text]) => (<div class="grid gap-4 py-6 first:pt-2 sm:grid-cols-[60px_1fr]"><span class="font-mono text-xs font-semibold text-brand-accent-text">{number}</span><div><h3 class="text-lg font-extrabold">{title}</h3><p class="mt-1.5 text-sm leading-6 text-brand-muted">{text}</p></div></div>))}</div></div>
       </div>
     </section>
 
     <section class="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10">
       <div class="mx-auto grid max-w-7xl overflow-hidden rounded-[2rem] border border-brand-line bg-white lg:grid-cols-[.9fr_1.1fr]">
         <div class="relative min-h-[330px] bg-brand-surface"><img src={destination.imageUrl} alt={`${destination.name} travel destination`} class="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" /><div class="absolute inset-0 bg-gradient-to-t from-brand-ink/60 to-transparent"></div><div class="absolute bottom-6 left-6 text-white"><span class="text-2xl" aria-hidden="true">{destination.flag}</span><p class="mt-1 text-sm font-bold">{destination.name}</p></div></div>
-        <div class="flex flex-col justify-center p-8 sm:p-12"><p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Ready to explore?</p><h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Your destination is only the beginning.</h2><p class="mt-4 max-w-xl text-sm leading-7 text-brand-muted">Tell us what you want to achieve in {destination.name}. We’ll help you understand the relevant service and the practical next step.</p><a href="/contact#enquiry" class="mt-7 inline-flex w-fit rounded-full bg-gradient-brand px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Start my consultation →</a></div>
+        <div class="flex flex-col justify-center p-8 sm:p-12"><p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Other pathways</p><h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Study is the starting point. Other routes remain available.</h2><p class="mt-4 max-w-xl text-sm leading-7 text-brand-muted">If your goal is work, skilled migration or a short visit rather than study, we can help you understand the relevant service and practical next step for {destination.name}.</p><a href="/services" class="mt-7 inline-flex w-fit rounded-full bg-gradient-brand px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Explore all services →</a></div>
       </div>
     </section>
   </main>
