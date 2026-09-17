@@ -1,0 +1,18 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { getSiteSettings } from '../data/site-config';
+const settings = getSiteSettings();
+---
+<SiteLayout title="Privacy Policy | SIGNUP Visa & Migration" description="How SIGNUP Visa & Migration handles information submitted through its website." settings={settings}>
+  <main class="mx-auto max-w-4xl px-5 py-14 sm:py-20">
+    <span class="text-xs font-bold uppercase tracking-[.16em] text-brand-accent-text">Privacy</span>
+    <h1 class="mt-3 text-3xl font-black tracking-tight sm:text-5xl">Privacy Policy</h1>
+    <p class="mt-4 text-sm leading-7 text-brand-muted">SIGNUP Visa & Migration respects the information you choose to provide through this website.</p>
+    <div class="mt-10 space-y-8 text-sm leading-7 text-brand-muted">
+      <section><h2 class="text-xl font-black text-brand-ink">Information you submit</h2><p class="mt-2">When you send an enquiry, the website may collect the details you enter, such as your name, phone number, email address, service or destination interest, and message. This information is used to review and respond to your enquiry.</p></section>
+      <section><h2 class="text-xl font-black text-brand-ink">Website analytics</h2><p class="mt-2">The website uses Google Analytics to understand general website usage and improve the site. Analytics information is used for website measurement rather than as a promise of any particular service outcome.</p></section>
+      <section><h2 class="text-xl font-black text-brand-ink">Third-party services</h2><p class="mt-2">Some website features may rely on third-party services, including the website's blog platform and analytics provider. Those services may process information under their own terms and privacy practices.</p></section>
+      <section><h2 class="text-xl font-black text-brand-ink">Contact</h2><p class="mt-2">For a privacy-related question about information submitted through this website, contact <a class="font-semibold text-brand-blue hover:underline" href="mailto:info@signupvisa.com">info@signupvisa.com</a>.</p></section>
+    </div>
+  </main>
+</SiteLayout>
