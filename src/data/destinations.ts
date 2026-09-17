@@ -23,9 +23,9 @@ export const destinations: Destination[] = [
     slug: 'uk',
     name: 'United Kingdom',
     flag: '🇬🇧',
-    summary: 'International study and visa pathways across the UK.',
+    summary: 'A major study-abroad destination with degree-level and other eligible study routes across the UK.',
     description:
-      'Explore education and visa pathways in the United Kingdom with clear guidance on applications, documentation and next steps.',
+      'Plan your UK study journey around your academic background, chosen course and licensed student sponsor, then prepare for admission, your CAS and the Student visa application with clear, organised guidance.',
     imageUrl: DESTINATION_IMAGES.uk,
   },
   {
