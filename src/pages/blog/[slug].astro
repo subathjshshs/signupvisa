@@ -5,8 +5,9 @@ import { getSiteSettings } from '../../data/site-config';
 const settings = getSiteSettings();
 const { slug } = Astro.params;
 
-// Blog content is managed on Blogger. Keep legacy /blog/:slug URLs from
-// rendering stale D1 content; send visitors to the live Blogger archive.
+// Blog content is managed on Blogger. Individual article URLs are already
+// exposed by the Blogger feed, so this route is kept as a safe fallback for
+// legacy/internal /blog/:slug links that do not have a mapped article URL.
 if (slug) return Astro.redirect(`https://blog.signupvisa.com/`);
 return Astro.redirect('/blog');
 ---
