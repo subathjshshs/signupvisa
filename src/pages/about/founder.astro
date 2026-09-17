@@ -3,6 +3,22 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import { getSiteSettings } from '../../data/site-config';
 
 const settings = getSiteSettings();
+
+const socialLinks = [
+  { name: 'LinkedIn', short: 'in', href: 'https://www.linkedin.com/in/mdafjalhossan/', label: 'Professional profile', icon: 'linkedin' },
+  { name: 'X', short: '𝕏', href: 'https://x.com/md_afjal_hossan', label: 'Updates on X', icon: 'x' },
+  { name: 'Instagram', short: '◎', href: 'https://www.instagram.com/mdafjal_hossan', label: 'Instagram profile', icon: 'instagram' },
+  { name: 'YouTube', short: '▶', href: 'https://www.youtube.com/@afjalinsights', label: 'Videos & insights', icon: 'youtube' },
+  { name: 'Facebook', short: 'f', href: 'https://www.facebook.com/afjal196', label: 'Facebook profile', icon: 'facebook' },
+];
+
+const focusAreas = [
+  { number: '01', title: 'International education', text: 'Study-abroad planning, course and destination guidance, admissions and student-focused application preparation.' },
+  { number: '02', title: 'PTE & English preparation', text: 'Part-time PTE training since June 2025, supporting students preparing for English-language requirements.' },
+  { number: '03', title: 'Professional training', text: 'UK Knowledge Agent and Counsellor Training issued by the British Council.' },
+];
+
+const languages = ['English', 'বাংলা', 'हिन्दी'];
 ---
 <SiteLayout
   title="Founder | MD Afjal Hossan | SIGNUP Visa & Migration"
@@ -14,81 +30,147 @@ const settings = getSiteSettings();
     <section class="relative overflow-hidden bg-brand-ink text-white">
       <div class="absolute -right-40 -top-40 h-[32rem] w-[32rem] rounded-full bg-brand-blue/20 blur-3xl"></div>
       <div class="absolute -bottom-48 -left-40 h-[28rem] w-[28rem] rounded-full bg-brand-blue/10 blur-3xl"></div>
-      <div class="relative mx-auto max-w-7xl px-5 py-20 sm:py-28">
-        <div class="grid items-center gap-12 lg:grid-cols-[1fr_360px] lg:gap-16">
+      <div class="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24 lg:px-10 lg:py-28">
+        <div class="grid items-center gap-12 lg:grid-cols-[1fr_390px] lg:gap-20">
           <div class="max-w-4xl">
             <span class="inline-flex rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[.16em] text-white/80">Founder</span>
-            <h1 class="mt-6 text-4xl font-black leading-tight tracking-[-.035em] sm:text-6xl">MD Afjal Hossan</h1>
-            <p class="mt-3 text-lg font-semibold text-white/75">Founder & Educational Consultant</p>
+            <h1 class="mt-6 text-4xl font-black leading-tight tracking-[-.04em] sm:text-6xl lg:text-7xl">MD Afjal Hossan</h1>
+            <p class="mt-3 text-lg font-semibold text-white/75 sm:text-xl">Founder &amp; Educational Consultant</p>
             <p class="mt-6 max-w-3xl text-base leading-8 text-white/70 sm:text-lg">Focused on helping students understand international education opportunities, study-abroad pathways, admissions and student guidance with clearer, practical information.</p>
+
             <div class="mt-8 flex flex-wrap gap-3">
-              <a href="https://www.linkedin.com/in/mdafjalhossan/" target="_blank" rel="noreferrer" class="rounded-full bg-white px-6 py-3 text-sm font-extrabold text-brand-ink transition hover:-translate-y-0.5">View LinkedIn →</a>
-              <a href="/contact#enquiry" class="rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-bold text-white transition hover:bg-white/10">Contact SIGNUP</a>
+              <a href="/contact#enquiry" class="rounded-full bg-white px-6 py-3 text-sm font-extrabold text-brand-ink transition hover:-translate-y-0.5 hover:bg-white/90">Contact SIGNUP <span class="ml-1">→</span></a>
+              <a href="#social" class="rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-bold text-white transition hover:bg-white/10">Follow Afjal</a>
+            </div>
+
+            <div class="mt-9 flex flex-wrap items-center gap-2" aria-label="Social media profiles">
+              {socialLinks.map((social) => (
+                <a href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`${social.name} — ${social.label}`} title={social.label} class="group inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[.07] text-sm font-black text-white/75 backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-white/35 hover:bg-white/15 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                  <span aria-hidden="true">{social.short}</span>
+                </a>
+              ))}
             </div>
           </div>
-          <div class="mx-auto w-full max-w-[360px] overflow-hidden rounded-[2rem] border border-white/15 bg-white/10 p-2 shadow-2xl">
-            <img src="/images/team/Founder Afjal.webp" alt="MD Afjal Hossan, Founder & Educational Consultant at SIGNUP Visa & Migration" width="720" height="900" loading="eager" decoding="async" class="aspect-[4/5] w-full rounded-[1.5rem] object-cover" />
+
+          <div class="group mx-auto w-full max-w-[390px]">
+            <div class="relative overflow-hidden rounded-[2rem] border border-white/15 bg-white/10 p-2 shadow-2xl transition duration-500 group-hover:-translate-y-1 group-hover:border-white/25 group-hover:shadow-brand-blue/20">
+              <img src="/images/team/Founder Afjal.webp" alt="MD Afjal Hossan, Founder & Educational Consultant at SIGNUP Visa & Migration" width="720" height="900" loading="eager" decoding="async" class="aspect-[4/5] w-full rounded-[1.5rem] object-cover transition duration-700 group-hover:scale-[1.015]" />
+              <div class="pointer-events-none absolute inset-x-5 bottom-5 rounded-2xl border border-white/10 bg-brand-ink/70 px-4 py-3 backdrop-blur-md">
+                <p class="text-[10px] font-bold uppercase tracking-[.18em] text-white/50">SIGNUP Visa &amp; Migration</p>
+                <p class="mt-1 text-sm font-bold text-white">Student-Focused International Education</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- PROFILE -->
-    <section class="mx-auto max-w-7xl px-5 py-16 sm:py-20">
+    <section class="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24 lg:px-10">
       <div class="grid gap-10 lg:grid-cols-[.75fr_1.25fr] lg:gap-16">
         <div>
           <span class="text-xs font-bold uppercase tracking-[.16em] text-brand-accent-text">About the founder</span>
           <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">A professional background centred on education.</h2>
         </div>
         <div class="space-y-5 text-sm leading-7 text-brand-muted sm:text-base">
-          <p>MD Afjal Hossan is the founder of SIGNUP Visa & Migration and works as an Educational Consultant with a focus on international education, student recruitment, admissions, study abroad and student guidance.</p>
+          <p>MD Afjal Hossan is the founder of SIGNUP Visa &amp; Migration and works as an Educational Consultant with a focus on international education, student recruitment, admissions, study abroad and student guidance.</p>
           <p>His work also includes PTE and English preparation. He has worked as a part-time PTE Trainer since June 2025, supporting students with English-language preparation alongside his education-focused work.</p>
           <p>Based in Moulvibazar, Sylhet, Bangladesh, he is building SIGNUP around practical guidance, organised preparation and clearer information rather than exaggerated promises.</p>
         </div>
       </div>
     </section>
 
-    <!-- EXPERIENCE & TRAINING -->
-    <section class="border-y border-brand-line bg-brand-surface py-16 sm:py-20">
-      <div class="mx-auto max-w-7xl px-5">
-        <div class="grid gap-5 md:grid-cols-3">
-          <article class="rounded-3xl border border-brand-line bg-white p-7 shadow-sm">
-            <span class="font-mono text-xs font-black text-brand-accent-text">01</span>
-            <h2 class="mt-5 text-xl font-extrabold tracking-tight">International education</h2>
-            <p class="mt-3 text-sm leading-6 text-brand-muted">Study-abroad planning, course and destination guidance, admissions and student-focused application preparation.</p>
-          </article>
-          <article class="rounded-3xl border border-brand-line bg-white p-7 shadow-sm">
-            <span class="font-mono text-xs font-black text-brand-accent-text">02</span>
-            <h2 class="mt-5 text-xl font-extrabold tracking-tight">PTE & English preparation</h2>
-            <p class="mt-3 text-sm leading-6 text-brand-muted">Part-time PTE training since June 2025, supporting students preparing for English-language requirements.</p>
-          </article>
-          <article class="rounded-3xl border border-brand-line bg-white p-7 shadow-sm">
-            <span class="font-mono text-xs font-black text-brand-accent-text">03</span>
-            <h2 class="mt-5 text-xl font-extrabold tracking-tight">Professional training</h2>
-            <p class="mt-3 text-sm leading-6 text-brand-muted">UK Knowledge Agent and Counsellor Training issued by the British Council.</p>
-          </article>
+    <!-- FOCUS AREAS -->
+    <section class="border-y border-brand-line bg-brand-surface py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-[.16em] text-brand-accent-text">Focus &amp; training</span>
+          <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">The work behind the guidance.</h2>
+          <p class="mt-4 text-sm leading-7 text-brand-muted sm:text-base">A practical mix of international education, English-language preparation and relevant professional training.</p>
+        </div>
+
+        <div class="mt-10 grid gap-4 md:grid-cols-3">
+          {focusAreas.map((area) => (
+            <article class="group relative overflow-hidden rounded-3xl border border-brand-line bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-brand-blue hover:shadow-xl hover:shadow-brand-blue/10 focus-within:-translate-y-1 focus-within:border-brand-blue focus-within:shadow-xl focus-within:shadow-brand-blue/10 sm:p-8">
+              <div class="flex items-start justify-between">
+                <span class="font-mono text-xs font-black text-brand-accent-text transition duration-300 group-hover:-translate-y-0.5">{area.number}</span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-surface text-sm font-bold text-brand-blue transition duration-300 group-hover:translate-x-1 group-hover:bg-brand-accent-bg" aria-hidden="true">→</span>
+              </div>
+              <h3 class="mt-8 text-xl font-extrabold tracking-tight">{area.title}</h3>
+              <p class="mt-3 text-sm leading-6 text-brand-muted">{area.text}</p>
+              <div class="mt-7 h-px w-10 bg-brand-blue transition-all duration-300 group-hover:w-16" aria-hidden="true"></div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGUAGES -->
+    <section class="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+      <div class="grid items-center gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[.16em] text-brand-accent-text">Languages</span>
+          <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Guidance across three languages.</h2>
+        </div>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {languages.map((language, index) => (
+            <div class="group rounded-2xl border border-brand-line bg-white px-5 py-5 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:border-brand-blue hover:shadow-lg hover:shadow-brand-blue/10">
+              <span class="font-mono text-[10px] font-bold text-brand-accent-text">0{index + 1}</span>
+              <p class="mt-2 text-lg font-extrabold tracking-tight">{language}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
 
     <!-- EDUCATION -->
-    <section class="mx-auto max-w-7xl px-5 py-16 sm:py-20">
-      <div class="grid gap-8 lg:grid-cols-[.7fr_1.3fr] lg:gap-16">
+    <section class="border-y border-brand-line bg-brand-surface py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div class="grid gap-8 lg:grid-cols-[.7fr_1.3fr] lg:gap-16">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[.16em] text-brand-accent-text">Education</span>
+            <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Academic foundation.</h2>
+          </div>
+          <div class="group rounded-3xl border border-brand-line bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-brand-blue hover:shadow-lg hover:shadow-brand-blue/10 sm:p-8">
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+              <div>
+                <p class="text-lg font-extrabold">Bachelor of Business Administration</p>
+                <p class="mt-1 text-sm font-semibold text-brand-muted">National University, Bangladesh</p>
+              </div>
+              <span class="inline-flex w-fit rounded-full bg-brand-surface px-3 py-1.5 font-mono text-xs font-bold text-brand-accent-text">2021–2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOCIAL PRESENCE -->
+    <section id="social" class="mx-auto max-w-7xl scroll-mt-24 px-5 py-16 sm:px-8 sm:py-24 lg:px-10">
+      <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
         <div>
-          <span class="text-xs font-bold uppercase tracking-[.16em] text-brand-accent-text">Education</span>
-          <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Academic foundation.</h2>
+          <span class="text-xs font-bold uppercase tracking-[.16em] text-brand-accent-text">Social presence</span>
+          <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Follow MD Afjal Hossan.</h2>
+          <p class="mt-4 max-w-2xl text-sm leading-7 text-brand-muted sm:text-base">Connect through professional updates, educational content and insights.</p>
         </div>
-        <div class="rounded-3xl border border-brand-line bg-white p-7 shadow-sm">
-          <p class="text-lg font-extrabold">Bachelor of Business Administration</p>
-          <p class="mt-1 text-sm font-semibold text-brand-muted">National University, Bangladesh</p>
-          <p class="mt-3 text-sm leading-6 text-brand-muted">2021–2026</p>
-        </div>
+      </div>
+
+      <div class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        {socialLinks.map((social) => (
+          <a href={social.href} target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-brand-line bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-brand-blue hover:shadow-xl hover:shadow-brand-blue/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">
+            <div class="flex items-center justify-between">
+              <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-surface text-base font-black text-brand-ink transition duration-300 group-hover:bg-brand-accent-bg group-hover:text-brand-blue">{social.short}</span>
+              <span class="text-brand-muted transition duration-300 group-hover:translate-x-1 group-hover:text-brand-blue" aria-hidden="true">↗</span>
+            </div>
+            <p class="mt-6 text-sm font-extrabold">{social.name}</p>
+            <p class="mt-1 text-xs text-brand-muted">{social.label}</p>
+          </a>
+        ))}
       </div>
     </section>
 
     <!-- ROLE & BOUNDARIES -->
     <section class="border-y border-brand-line bg-brand-surface py-16 sm:py-20">
-      <div class="mx-auto max-w-5xl px-5 text-center">
+      <div class="mx-auto max-w-5xl px-5 text-center sm:px-8">
         <span class="text-xs font-bold uppercase tracking-[.16em] text-brand-accent-text">Professional scope</span>
         <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Clear about the role of an educational consultant.</h2>
         <p class="mx-auto mt-5 max-w-3xl text-sm leading-7 text-brand-muted sm:text-base">SIGNUP provides international education, admissions and student guidance. Visa and immigration decisions are made by the relevant authorities. Where a matter requires regulated immigration or legal advice or representation, the applicable regulatory requirements and appropriately authorised professionals must be followed.</p>
@@ -97,7 +179,7 @@ const settings = getSiteSettings();
 
     <!-- CTA -->
     <section class="bg-brand-ink py-16 text-white sm:py-20">
-      <div class="mx-auto max-w-5xl px-5 text-center">
+      <div class="mx-auto max-w-5xl px-5 text-center sm:px-8">
         <span class="text-xs font-bold uppercase tracking-[.16em] text-white/60">Start with SIGNUP</span>
         <h2 class="mt-4 text-3xl font-black tracking-tight sm:text-4xl">Have a study-abroad goal?</h2>
         <p class="mx-auto mt-4 max-w-2xl text-sm leading-7 text-white/65">Tell us what you want to achieve and discuss the relevant education or application pathway with SIGNUP.</p>
