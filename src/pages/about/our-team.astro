@@ -10,64 +10,101 @@ const team = [
     role: 'Founder & Educational Consultant',
     image: '/images/team/Founder Afjal.webp',
     alt: 'MD Afjal Hossan, Founder & Educational Consultant at SIGNUP Visa & Migration',
-    intro: 'Founder of SIGNUP, focused on international education, study-abroad pathways, admissions and student guidance.',
-    href: '/about/founder',
-    linkLabel: 'View founder profile →',
+    intro: 'Leads SIGNUP with a focus on international education, study-abroad pathways, admissions and practical student guidance.',
+    email: 'afjal@signupvisa.com',
   },
   {
     name: 'Anisur Rahman Ratul',
-    role: 'Educational Counsellor',
+    role: 'CEO & Educational Counsellor',
     image: '/images/team/Ratul educational consultant.webp',
-    alt: 'Anisur Rahman Ratul, Educational Counsellor at SIGNUP Visa & Migration',
-    intro: 'Supports students with education-focused guidance and helps them understand their study-abroad options and next steps.',
+    alt: 'Anisur Rahman Ratul, CEO & Educational Counsellor at SIGNUP Visa & Migration',
+    intro: 'Supports students with education-focused guidance and helps them understand study-abroad options, applications and next steps.',
     email: 'anisur.ratul@signupvisa.com',
-    facebook: 'https://www.facebook.com/anisur.rahaman.ratul.2024',
+  },
+  {
+    name: 'Durjoy Das Joy',
+    role: 'Operations Manager',
+    image: '/images/team/durjoy.webp',
+    alt: 'Durjoy Das Joy, Operations Manager at SIGNUP Visa & Migration',
+    intro: 'Supports the organisation’s day-to-day operations and helps keep student service activities organised and coordinated.',
+    email: 'info@signupvisa.com',
+  },
+  {
+    name: 'Sultan Ahmed Fahim',
+    role: 'Admissions Officer',
+    image: '/images/team/fahim.webp',
+    alt: 'Sultan Ahmed Fahim, Admissions Officer at SIGNUP Visa & Migration',
+    intro: 'Supports admissions-related preparation and helps students move through application requirements in an organised way.',
+    email: 'info@signupvisa.com',
+  },
+  {
+    name: 'Leon Bhuiyan',
+    role: 'Student Advisor',
+    image: '/images/team/leon.webp',
+    alt: 'Leon Bhuiyan, Student Advisor at SIGNUP Visa & Migration',
+    intro: 'Provides student-focused support and helps students understand their options and practical next steps.',
+    email: 'info@signupvisa.com',
+  },
+  {
+    name: 'Azmina Rahman Ruhe',
+    role: 'Office Assistant',
+    image: '/images/team/ruhe.webp',
+    alt: 'Azmina Rahman Ruhe, Office Assistant at SIGNUP Visa & Migration',
+    intro: 'Supports office coordination and helps maintain an organised experience for students and visitors.',
+    email: 'info@signupvisa.com',
   },
 ];
 ---
 <SiteLayout
   title="Our Team | SIGNUP Visa & Migration"
-  description="Meet the team behind SIGNUP Visa & Migration and learn who supports students with international education and study-abroad guidance."
+  description="Meet the people behind SIGNUP Visa & Migration and learn who supports students with international education and study-abroad guidance."
   settings={settings}
 >
   <main>
     <!-- HERO -->
-    <section class="relative overflow-hidden bg-brand-ink text-white">
-      <div class="absolute -right-40 -top-40 h-[32rem] w-[32rem] rounded-full bg-brand-blue/20 blur-3xl"></div>
-      <div class="absolute -bottom-48 -left-40 h-[28rem] w-[28rem] rounded-full bg-brand-blue/10 blur-3xl"></div>
-      <div class="relative mx-auto max-w-7xl px-5 py-20 sm:py-28">
+    <section class="relative isolate overflow-hidden bg-brand-ink text-white">
+      <div class="absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-brand-blue/20 blur-3xl"></div>
+      <div class="absolute -bottom-52 -left-40 h-[30rem] w-[30rem] rounded-full bg-brand-blue/10 blur-3xl"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,.08),transparent_34%)]"></div>
+      <div class="relative mx-auto max-w-7xl px-5 py-20 sm:py-28 lg:py-32">
         <div class="max-w-4xl">
           <span class="inline-flex rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[.16em] text-white/80">Our team</span>
-          <h1 class="mt-6 text-4xl font-black leading-tight tracking-[-.035em] sm:text-6xl">Meet the people behind SIGNUP.</h1>
-          <p class="mt-6 max-w-3xl text-base leading-8 text-white/70 sm:text-lg">A student-focused team helping students understand international education opportunities, study-abroad pathways, admissions and the next practical step.</p>
+          <h1 class="mt-6 max-w-4xl text-4xl font-black leading-[1.05] tracking-[-.04em] sm:text-6xl lg:text-7xl">The people who help turn plans into clearer next steps.</h1>
+          <p class="mt-7 max-w-3xl text-base leading-8 text-white/70 sm:text-lg">Meet the people behind SIGNUP Visa & Migration — supporting students with international education guidance, admissions preparation and practical next-step support.</p>
         </div>
       </div>
     </section>
 
     <!-- TEAM -->
-    <section class="mx-auto max-w-7xl px-5 py-16 sm:py-20">
-      <div class="max-w-3xl">
-        <span class="text-xs font-bold uppercase tracking-[.16em] text-brand-accent-text">People at SIGNUP</span>
-        <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Real people. Clear responsibilities.</h2>
-        <p class="mt-5 text-sm leading-7 text-brand-muted sm:text-base">Our team supports students through education-focused guidance and organised preparation. As the team grows, genuine team members and their relevant professional information can be added here.</p>
+    <section class="mx-auto max-w-7xl px-5 py-16 sm:py-20 lg:py-24">
+      <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl">
+          <span class="text-xs font-bold uppercase tracking-[.16em] text-brand-accent-text">People at SIGNUP</span>
+          <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">A team with clear roles and a shared focus.</h2>
+        </div>
+        <p class="max-w-xl text-sm leading-7 text-brand-muted sm:text-base">Our team works across education guidance, admissions support and day-to-day coordination to help create a more organised student experience.</p>
       </div>
 
-      <div class="mt-10 grid gap-6 md:grid-cols-2">
-        {team.map((member) => (
-          <article class="overflow-hidden rounded-[2rem] border border-brand-line bg-white shadow-sm">
-            <div class="grid sm:grid-cols-[220px_1fr]">
-              <div class="bg-brand-surface p-4 sm:p-5">
-                <img src={member.image} alt={member.alt} width="720" height="900" loading="lazy" decoding="async" class="aspect-[4/5] w-full rounded-[1.5rem] object-cover" />
-              </div>
-              <div class="flex flex-col p-6 sm:p-7">
-                <span class="text-xs font-bold uppercase tracking-[.14em] text-brand-accent-text">{member.role}</span>
-                <h2 class="mt-3 text-2xl font-black tracking-tight">{member.name}</h2>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {team.map((member, index) => (
+          <article class="group flex h-full flex-col overflow-hidden rounded-[2rem] border border-brand-line bg-white shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-brand-blue/30 hover:shadow-xl focus-within:-translate-y-1.5 focus-within:border-brand-blue/30 focus-within:shadow-xl">
+            <div class="relative overflow-hidden bg-brand-surface p-3 sm:p-4">
+              <img src={member.image} alt={member.alt} width="720" height="900" loading={index < 3 ? 'eager' : 'lazy'} decoding="async" class="aspect-[4/5] w-full rounded-[1.5rem] object-cover transition duration-500 group-hover:scale-[1.02]" />
+              <span class="absolute left-7 top-7 rounded-full border border-white/60 bg-white/90 px-2.5 py-1 text-[10px] font-black tracking-[.14em] text-brand-ink backdrop-blur-sm">{String(index + 1).padStart(2, '0')}</span>
+            </div>
+            <div class="flex flex-1 flex-col p-6 sm:p-7">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-[.15em] text-brand-accent-text">{member.role}</span>
+                <h2 class="mt-2 text-2xl font-black tracking-tight text-brand-ink">{member.name}</h2>
                 <p class="mt-4 text-sm leading-7 text-brand-muted">{member.intro}</p>
-                <div class="mt-auto flex flex-wrap gap-3 pt-6">
-                  {member.href && <a href={member.href} class="rounded-full bg-brand-ink px-5 py-2.5 text-sm font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-brand-blue">{member.linkLabel}</a>}
-                  {member.email && <a href={`mailto:${member.email}`} class="rounded-full border border-brand-line px-5 py-2.5 text-sm font-bold text-brand-ink transition hover:border-brand-blue hover:text-brand-blue">Email</a>}
-                  {member.facebook && <a href={member.facebook} target="_blank" rel="noreferrer" class="rounded-full border border-brand-line px-5 py-2.5 text-sm font-bold text-brand-ink transition hover:border-brand-blue hover:text-brand-blue">Facebook</a>}
-                </div>
+              </div>
+              <div class="mt-auto grid grid-cols-2 gap-3 pt-7">
+                <a href={`mailto:${member.email}`} aria-label={`E-mail ${member.name}`} class="inline-flex items-center justify-center rounded-full border border-brand-line px-4 py-3 text-sm font-extrabold text-brand-ink transition duration-200 hover:-translate-y-0.5 hover:border-brand-blue hover:text-brand-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2">
+                  E-mail
+                </a>
+                <a href="/contact#enquiry" aria-label={`Contact ${member.name}`} class="inline-flex items-center justify-center rounded-full bg-brand-ink px-4 py-3 text-sm font-extrabold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-brand-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2">
+                  Contact
+                </a>
               </div>
             </div>
           </article>
@@ -76,22 +113,41 @@ const team = [
     </section>
 
     <!-- APPROACH -->
-    <section class="border-y border-brand-line bg-brand-surface py-16 sm:py-20">
-      <div class="mx-auto max-w-5xl px-5 text-center">
-        <span class="text-xs font-bold uppercase tracking-[.16em] text-brand-accent-text">How we support students</span>
-        <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Guidance starts with understanding your situation.</h2>
-        <p class="mx-auto mt-5 max-w-3xl text-sm leading-7 text-brand-muted sm:text-base">We aim to understand each student's goals, explain relevant information clearly, organise the preparation process and help identify a practical next step.</p>
+    <section class="border-y border-brand-line bg-brand-surface py-16 sm:py-20 lg:py-24">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="max-w-3xl">
+          <span class="text-xs font-bold uppercase tracking-[.16em] text-brand-accent-text">How we work together</span>
+          <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Different roles. One student-focused approach.</h2>
+          <p class="mt-5 text-sm leading-7 text-brand-muted sm:text-base">Good guidance depends on more than one conversation. Our team contributes across planning, admissions, student support and operations so each step can be handled with greater clarity and organisation.</p>
+        </div>
+        <div class="mt-10 grid gap-4 md:grid-cols-3">
+          <div class="rounded-2xl border border-brand-line bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+            <span class="text-xs font-black text-brand-accent-text">01</span>
+            <h3 class="mt-4 text-lg font-black">Understand</h3>
+            <p class="mt-2 text-sm leading-6 text-brand-muted">Start with the student's goals, background and intended pathway.</p>
+          </div>
+          <div class="rounded-2xl border border-brand-line bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+            <span class="text-xs font-black text-brand-accent-text">02</span>
+            <h3 class="mt-4 text-lg font-black">Prepare</h3>
+            <p class="mt-2 text-sm leading-6 text-brand-muted">Organise relevant information, applications and supporting preparation.</p>
+          </div>
+          <div class="rounded-2xl border border-brand-line bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+            <span class="text-xs font-black text-brand-accent-text">03</span>
+            <h3 class="mt-4 text-lg font-black">Move forward</h3>
+            <p class="mt-2 text-sm leading-6 text-brand-muted">Help identify the next practical step while keeping responsibilities clear.</p>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- CTA -->
-    <section class="bg-brand-ink py-16 text-white sm:py-20">
+    <section class="bg-brand-ink py-16 text-white sm:py-20 lg:py-24">
       <div class="mx-auto max-w-5xl px-5 text-center">
         <span class="text-xs font-bold uppercase tracking-[.16em] text-white/60">Start with SIGNUP</span>
         <h2 class="mt-4 text-3xl font-black tracking-tight sm:text-4xl">Ready to discuss your study-abroad goal?</h2>
         <p class="mx-auto mt-4 max-w-2xl text-sm leading-7 text-white/65">Tell us about your plans and take the next step with SIGNUP.</p>
         <div class="mt-8 flex justify-center">
-          <a href="/contact#enquiry" class="rounded-full bg-white px-7 py-3.5 text-sm font-extrabold text-brand-ink transition hover:-translate-y-0.5">Start an enquiry →</a>
+          <a href="/contact#enquiry" class="rounded-full bg-white px-7 py-3.5 text-sm font-extrabold text-brand-ink transition duration-200 hover:-translate-y-0.5 hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-ink">Start an enquiry →</a>
         </div>
       </div>
     </section>
