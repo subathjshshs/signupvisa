@@ -41,9 +41,9 @@ export const destinations: Destination[] = [
     slug: 'canada',
     name: 'Canada',
     flag: '🇨🇦',
-    summary: 'Study, work and long-term pathway options in Canada.',
+    summary: 'A study-abroad destination with universities, colleges and other designated learning institutions for international students.',
     description:
-      'Explore Canadian study, work and migration pathways with practical guidance from profile assessment through application preparation.',
+      'Plan your Canadian study journey around your academic background, chosen program and designated learning institution, then prepare for admission and the study permit process, including the applicable attestation and financial requirements.',
     imageUrl: DESTINATION_IMAGES.canada,
   },
   {
