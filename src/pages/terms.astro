@@ -1,0 +1,18 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { getSiteSettings } from '../data/site-config';
+const settings = getSiteSettings();
+---
+<SiteLayout title="Terms & Conditions | SIGNUP Visa & Migration" description="Website terms for using SIGNUP Visa & Migration's website and enquiry service." settings={settings}>
+  <main class="mx-auto max-w-4xl px-5 py-14 sm:py-20">
+    <span class="text-xs font-bold uppercase tracking-[.16em] text-brand-accent-text">Website terms</span>
+    <h1 class="mt-3 text-3xl font-black tracking-tight sm:text-5xl">Terms &amp; Conditions</h1>
+    <p class="mt-4 text-sm leading-7 text-brand-muted">These terms describe the basic conditions for using the SIGNUP Visa &amp; Migration website and submitting an enquiry.</p>
+    <div class="mt-10 space-y-8 text-sm leading-7 text-brand-muted">
+      <section><h2 class="text-xl font-black text-brand-ink">Website information</h2><p class="mt-2">Website content is provided for general information and guidance. Requirements, policies, fees, timelines and eligibility can change. You should verify applicable requirements with the relevant institution or government authority before making decisions or submitting an application.</p></section>
+      <section><h2 class="text-xl font-black text-brand-ink">Our role</h2><p class="mt-2">SIGNUP provides guidance and application-preparation support within the scope described on this website. Submitting an enquiry or receiving guidance does not guarantee admission, a visa, a permit, migration outcome, scholarship, or any other decision made by a third party or authority.</p></section>
+      <section><h2 class="text-xl font-black text-brand-ink">Your information</h2><p class="mt-2">When submitting an enquiry, you are responsible for providing information that is accurate to the best of your knowledge. Do not submit passwords, payment-card details, or other highly sensitive information through the general website enquiry form.</p></section>
+      <section><h2 class="text-xl font-black text-brand-ink">Questions</h2><p class="mt-2">If you have a question about these website terms, contact <a class="font-semibold text-brand-blue hover:underline" href="mailto:info@signupvisa.com">info@signupvisa.com</a>.</p></section>
+    </div>
+  </main>
+</SiteLayout>
