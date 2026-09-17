@@ -12,10 +12,14 @@ const footerLinks = [
   { label: 'Home', href: '/' }, { label: 'Services', href: '/services' }, { label: 'Destinations', href: '/destinations' },
   { label: 'Blog', href: '/blog' }, { label: 'About Us', href: '/about' }, { label: 'Contact', href: '/contact' },
 ];
+const trustLinks = [
+  { label: 'Privacy Policy', href: '/privacy' }, { label: 'Terms & Conditions', href: '/terms' },
+  { label: 'Professional Scope', href: '/professional-scope' }, { label: 'Complaints & Feedback', href: '/complaints' },
+];
 ---
 <footer class="border-t border-brand-line bg-brand-ink text-white/70">
   <div class="mx-auto max-w-7xl px-5 py-14 lg:px-6 lg:py-16">
-    <div class="grid gap-12 lg:grid-cols-[1.35fr_1fr_1fr]">
+    <div class="grid gap-12 lg:grid-cols-[1.35fr_1fr_1fr_1fr]">
       <div>
         <a href="/" class="inline-flex items-center gap-3" aria-label={`${companyName} home`}>
           <span class="grid h-14 w-60 place-items-center overflow-hidden rounded-lg bg-white px-3 py-2">
@@ -27,6 +31,7 @@ const footerLinks = [
       </div>
       <div><h2 class="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-white/40">Explore</h2><nav class="grid grid-cols-2 gap-x-5 gap-y-3 text-sm" aria-label="Footer navigation">{footerLinks.map((link) => <a href={link.href} class="transition-colors hover:text-white">{link.label}</a>)}</nav></div>
       <div><h2 class="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-white/40">Contact</h2><div class="space-y-4 text-sm"><div><p class="mb-1 text-xs text-white/35">General enquiries</p><a href="mailto:info@signupvisa.com" class="text-white/80 hover:text-white">info@signupvisa.com</a></div><div><p class="mb-1 text-xs text-white/35">Support</p><a href="mailto:support@signupvisa.com" class="text-white/80 hover:text-white">support@signupvisa.com</a></div><a href="/contact" class="inline-flex items-center gap-2 pt-1 font-semibold text-white hover:text-brand-accent">Contact our team <span aria-hidden="true">→</span></a></div></div>
+      <div><h2 class="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-white/40">Information</h2><nav class="grid gap-y-3 text-sm" aria-label="Legal and professional information">{trustLinks.map((link) => <a href={link.href} class="transition-colors hover:text-white">{link.label}</a>)}</nav></div>
     </div>
     <div class="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between"><span>© {year} {companyName}. All rights reserved.</span><span>Professional visa &amp; migration guidance.</span></div>
   </div>
