@@ -50,9 +50,9 @@ export const destinations: Destination[] = [
     slug: 'europe',
     name: 'Europe',
     flag: '🇪🇺',
-    summary: 'Discover opportunities across selected European destinations.',
+    summary: 'A broad study-abroad region with different higher-education systems and study routes across European countries.',
     description:
-      'Explore international education, work and visit opportunities across Europe, with pathway selection based on your individual goals.',
+      'Plan your European study journey by first choosing the country, programme and institution that fit your goals, then prepare for admission and the applicable national student visa or residence-permit process. Requirements vary by country, so official national guidance should be checked for your chosen destination.',
     imageUrl: DESTINATION_IMAGES.europe,
   },
 ];
