@@ -32,9 +32,9 @@ export const destinations: Destination[] = [
     slug: 'united-states',
     name: 'United States',
     flag: '🇺🇸',
-    summary: 'Explore opportunities to study and visit the United States.',
+    summary: 'A study-abroad destination with academic and vocational study options for international students.',
     description:
-      'Explore eligible study and visit pathways for the United States with structured application and documentation guidance.',
+      'Plan your U.S. study journey around your academic background and chosen program, then prepare for admission to a SEVP-approved school, SEVIS and Form I-20 requirements, and the F or M student visa application with clear, organised guidance.',
     imageUrl: DESTINATION_IMAGES['united-states'],
   },
   {
