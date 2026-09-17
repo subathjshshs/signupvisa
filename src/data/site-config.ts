@@ -1,9 +1,9 @@
 export const siteConfig = {
   companyName: 'SIGNUP Visa & Migration',
   shortName: 'SIGNUP',
-  tagline: 'Clear guidance for visas, migration and international opportunities.',
+  tagline: 'Student-Focused International Education',
   description:
-    'SIGNUP Visa & Migration provides guidance for student visas, work permits, skilled migration and visit visas for international destinations.',
+    'SIGNUP Visa & Migration is a student-focused international education consultancy helping students explore study-abroad opportunities, understand admissions and student visa pathways, and prepare their applications with clear, practical guidance.',
   emailSupport: 'support@signupvisa.com',
   emailInfo: 'info@signupvisa.com',
   emailAdmissions: 'admissions@signupvisa.com',
