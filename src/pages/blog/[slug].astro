@@ -5,9 +5,9 @@ import { getSiteSettings } from '../../data/site-config';
 const settings = getSiteSettings();
 const { slug } = Astro.params;
 
-// Blog content is managed on Blogger. Individual article URLs are already
-// exposed by the Blogger feed, so this route is kept as a safe fallback for
-// legacy/internal /blog/:slug links that do not have a mapped article URL.
+// Blog content is managed on Blogger. The homepage and blog hub already link
+// directly to each article's canonical Blogger URL. Keep /blog/:slug as a
+// safe fallback for legacy/internal links that do not carry a mapped URL.
 if (slug) return Astro.redirect(`https://blog.signupvisa.com/`);
 return Astro.redirect('/blog');
 ---
