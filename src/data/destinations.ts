@@ -14,9 +14,9 @@ export const destinations: Destination[] = [
     slug: 'australia',
     name: 'Australia',
     flag: '🇦🇺',
-    summary: 'Study, work and migration pathways in Australia.',
+    summary: 'A study-abroad destination with university, vocational and English-language study options.',
     description:
-      'Explore study, work and migration options in Australia with guidance tailored to your profile, goals and chosen pathway.',
+      'Plan your Australian study journey around your academic background, preferred course and institution, then prepare for admission and the Student visa pathway with clear, organised guidance.',
     imageUrl: DESTINATION_IMAGES.australia,
   },
   {
