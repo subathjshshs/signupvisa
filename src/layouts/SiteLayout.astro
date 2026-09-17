@@ -9,7 +9,7 @@ interface Props {
   settings?: Record<string, string>;
   noindex?: boolean;
 }
-const { title, description = 'Clear guidance for visas and migration pathways abroad.', settings = {}, noindex = false } = Astro.props;
+const { title, description = 'Student-Focused International Education', settings = {}, noindex = false } = Astro.props;
 const companyName = settings.company_name || 'SIGNUP Visa & Migration';
 const siteUrl = 'https://signupvisa.com';
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
@@ -25,7 +25,7 @@ const organizationSchema = {
   url: siteUrl,
   logo: logoUrl,
   email: settings.email_info || 'info@signupvisa.com',
-  description: 'Visa and migration guidance for study, work, visits and long-term pathways abroad.',
+  description: 'SIGNUP Visa & Migration is a student-focused international education consultancy helping students explore study-abroad opportunities, understand admissions and student visa pathways, and prepare their applications with clear, practical guidance.',
   sameAs,
 };
 const websiteSchema = {
@@ -34,7 +34,7 @@ const websiteSchema = {
   '@id': `${siteUrl}/#website`,
   name: companyName,
   url: siteUrl,
-  description: 'Visa and migration guidance for study, work, visits and long-term pathways abroad.',
+  description: 'Student-Focused International Education',
   publisher: { '@id': `${siteUrl}/#organization` },
 };
 const webpageSchema = {
