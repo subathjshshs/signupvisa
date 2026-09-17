@@ -1,0 +1,105 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { getSiteSettings } from '../../data/site-config';
+
+const settings = getSiteSettings();
+---
+<SiteLayout
+  title="Founder | MD Afjal Hossan | SIGNUP Visa & Migration"
+  description="Meet MD Afjal Hossan, Founder & Educational Consultant at SIGNUP Visa & Migration, with a focus on international education, study abroad, admissions and student guidance."
+  settings={settings}
+>
+  <main>
+    <!-- HERO -->
+    <section class="relative overflow-hidden bg-brand-ink text-white">
+      <div class="absolute -right-40 -top-40 h-[32rem] w-[32rem] rounded-full bg-brand-blue/20 blur-3xl"></div>
+      <div class="absolute -bottom-48 -left-40 h-[28rem] w-[28rem] rounded-full bg-brand-blue/10 blur-3xl"></div>
+      <div class="relative mx-auto max-w-7xl px-5 py-20 sm:py-28">
+        <div class="max-w-4xl">
+          <span class="inline-flex rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[.16em] text-white/80">Founder</span>
+          <h1 class="mt-6 text-4xl font-black leading-tight tracking-[-.035em] sm:text-6xl">MD Afjal Hossan</h1>
+          <p class="mt-3 text-lg font-semibold text-white/75">Founder & Educational Consultant</p>
+          <p class="mt-6 max-w-3xl text-base leading-8 text-white/70 sm:text-lg">Focused on helping students understand international education opportunities, study-abroad pathways, admissions and student guidance with clearer, practical information.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="https://www.linkedin.com/in/mdafjalhossan/" target="_blank" rel="noreferrer" class="rounded-full bg-white px-6 py-3 text-sm font-extrabold text-brand-ink transition hover:-translate-y-0.5">View LinkedIn →</a>
+            <a href="/contact#enquiry" class="rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-bold text-white transition hover:bg-white/10">Contact SIGNUP</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="mx-auto max-w-7xl px-5 py-16 sm:py-20">
+      <div class="grid gap-10 lg:grid-cols-[.75fr_1.25fr] lg:gap-16">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[.16em] text-brand-accent-text">About the founder</span>
+          <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">A professional background centred on education.</h2>
+        </div>
+        <div class="space-y-5 text-sm leading-7 text-brand-muted sm:text-base">
+          <p>MD Afjal Hossan is the founder of SIGNUP Visa & Migration and works as an Educational Consultant with a focus on international education, student recruitment, admissions, study abroad and student guidance.</p>
+          <p>His work also includes PTE and English preparation. He has worked as a part-time PTE Trainer since June 2025, supporting students with English-language preparation alongside his education-focused work.</p>
+          <p>Based in Moulvibazar, Sylhet, Bangladesh, he is building SIGNUP around practical guidance, organised preparation and clearer information rather than exaggerated promises.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & TRAINING -->
+    <section class="border-y border-brand-line bg-brand-surface py-16 sm:py-20">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="grid gap-5 md:grid-cols-3">
+          <article class="rounded-3xl border border-brand-line bg-white p-7 shadow-sm">
+            <span class="font-mono text-xs font-black text-brand-accent-text">01</span>
+            <h2 class="mt-5 text-xl font-extrabold tracking-tight">International education</h2>
+            <p class="mt-3 text-sm leading-6 text-brand-muted">Study-abroad planning, course and destination guidance, admissions and student-focused application preparation.</p>
+          </article>
+          <article class="rounded-3xl border border-brand-line bg-white p-7 shadow-sm">
+            <span class="font-mono text-xs font-black text-brand-accent-text">02</span>
+            <h2 class="mt-5 text-xl font-extrabold tracking-tight">PTE & English preparation</h2>
+            <p class="mt-3 text-sm leading-6 text-brand-muted">Part-time PTE training since June 2025, supporting students preparing for English-language requirements.</p>
+          </article>
+          <article class="rounded-3xl border border-brand-line bg-white p-7 shadow-sm">
+            <span class="font-mono text-xs font-black text-brand-accent-text">03</span>
+            <h2 class="mt-5 text-xl font-extrabold tracking-tight">Professional training</h2>
+            <p class="mt-3 text-sm leading-6 text-brand-muted">UK Knowledge Agent and Counsellor Training issued by the British Council.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="mx-auto max-w-7xl px-5 py-16 sm:py-20">
+      <div class="grid gap-8 lg:grid-cols-[.7fr_1.3fr] lg:gap-16">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[.16em] text-brand-accent-text">Education</span>
+          <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Academic foundation.</h2>
+        </div>
+        <div class="rounded-3xl border border-brand-line bg-white p-7 shadow-sm">
+          <p class="text-lg font-extrabold">Bachelor of Business Administration</p>
+          <p class="mt-1 text-sm font-semibold text-brand-muted">National University, Bangladesh</p>
+          <p class="mt-3 text-sm leading-6 text-brand-muted">2021–2026</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROLE & BOUNDARIES -->
+    <section class="border-y border-brand-line bg-brand-surface py-16 sm:py-20">
+      <div class="mx-auto max-w-5xl px-5 text-center">
+        <span class="text-xs font-bold uppercase tracking-[.16em] text-brand-accent-text">Professional scope</span>
+        <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Clear about the role of an educational consultant.</h2>
+        <p class="mx-auto mt-5 max-w-3xl text-sm leading-7 text-brand-muted sm:text-base">SIGNUP provides international education, admissions and student guidance. Visa and immigration decisions are made by the relevant authorities. Where a matter requires regulated immigration or legal advice or representation, the applicable regulatory requirements and appropriately authorised professionals must be followed.</p>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="bg-brand-ink py-16 text-white sm:py-20">
+      <div class="mx-auto max-w-5xl px-5 text-center">
+        <span class="text-xs font-bold uppercase tracking-[.16em] text-white/60">Start with SIGNUP</span>
+        <h2 class="mt-4 text-3xl font-black tracking-tight sm:text-4xl">Have a study-abroad goal?</h2>
+        <p class="mx-auto mt-4 max-w-2xl text-sm leading-7 text-white/65">Tell us what you want to achieve and discuss the relevant education or application pathway with SIGNUP.</p>
+        <div class="mt-8 flex justify-center">
+          <a href="/contact#enquiry" class="rounded-full bg-white px-7 py-3.5 text-sm font-extrabold text-brand-ink transition hover:-translate-y-0.5">Start an enquiry →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</SiteLayout>
