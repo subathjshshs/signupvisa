@@ -63,46 +63,46 @@ const team = [
   <main>
     <!-- HERO -->
     <section class="relative isolate overflow-hidden bg-brand-ink text-white">
-      <div class="absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-brand-blue/20 blur-3xl"></div>
-      <div class="absolute -bottom-52 -left-40 h-[30rem] w-[30rem] rounded-full bg-brand-blue/10 blur-3xl"></div>
+      <div class="absolute -right-40 -top-40 h-[30rem] w-[30rem] rounded-full bg-brand-blue/20 blur-3xl"></div>
+      <div class="absolute -bottom-52 -left-40 h-[26rem] w-[26rem] rounded-full bg-brand-blue/10 blur-3xl"></div>
       <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,.08),transparent_34%)]"></div>
-      <div class="relative mx-auto max-w-7xl px-5 py-20 sm:py-28 lg:py-32">
-        <div class="max-w-4xl">
+      <div class="relative mx-auto max-w-7xl px-5 py-14 sm:py-20 lg:py-24">
+        <div class="max-w-3xl">
           <span class="inline-flex rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[.16em] text-white/80">Our team</span>
-          <h1 class="mt-6 max-w-4xl text-4xl font-black leading-[1.05] tracking-[-.04em] sm:text-6xl lg:text-7xl">The people who help turn plans into clearer next steps.</h1>
-          <p class="mt-7 max-w-3xl text-base leading-8 text-white/70 sm:text-lg">Meet the people behind SIGNUP Visa & Migration — supporting students with international education guidance, admissions preparation and practical next-step support.</p>
+          <h1 class="mt-5 max-w-2xl text-3xl font-black leading-[1.08] tracking-[-.035em] sm:text-5xl lg:text-6xl">Meet the SIGNUP Team</h1>
+          <p class="mt-5 max-w-2xl text-base leading-7 text-white/70 sm:text-lg">The people behind our student-focused international education guidance.</p>
         </div>
       </div>
     </section>
 
     <!-- TEAM -->
-    <section class="mx-auto max-w-7xl px-5 py-16 sm:py-20 lg:py-24">
-      <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-        <div class="max-w-3xl">
+    <section class="mx-auto max-w-6xl px-5 py-14 sm:py-18 lg:py-20">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-2xl">
           <span class="text-xs font-bold uppercase tracking-[.16em] text-brand-accent-text">People at SIGNUP</span>
-          <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">A team with clear roles and a shared focus.</h2>
+          <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Clear roles, shared focus.</h2>
         </div>
         <p class="max-w-xl text-sm leading-7 text-brand-muted sm:text-base">Our team works across education guidance, admissions support and day-to-day coordination to help create a more organised student experience.</p>
       </div>
 
-      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="mx-auto mt-9 grid max-w-5xl gap-5 sm:grid-cols-2">
         {team.map((member, index) => (
-          <article class="group flex h-full flex-col overflow-hidden rounded-[2rem] border border-brand-line bg-white shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-brand-blue/30 hover:shadow-xl focus-within:-translate-y-1.5 focus-within:border-brand-blue/30 focus-within:shadow-xl">
-            <div class="relative overflow-hidden bg-brand-surface p-3 sm:p-4">
-              <img src={member.image} alt={member.alt} width="720" height="900" loading={index < 3 ? 'eager' : 'lazy'} decoding="async" class="aspect-[4/5] w-full rounded-[1.5rem] object-cover transition duration-500 group-hover:scale-[1.02]" />
-              <span class="absolute left-7 top-7 rounded-full border border-white/60 bg-white/90 px-2.5 py-1 text-[10px] font-black tracking-[.14em] text-brand-ink backdrop-blur-sm">{String(index + 1).padStart(2, '0')}</span>
+          <article class="group flex h-full overflow-hidden rounded-[1.5rem] border border-brand-line bg-white shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-brand-blue/30 hover:shadow-xl focus-within:-translate-y-1.5 focus-within:border-brand-blue/30 focus-within:shadow-xl">
+            <div class="relative w-[38%] shrink-0 overflow-hidden bg-brand-surface p-2.5 sm:p-3">
+              <img src={member.image} alt={member.alt} width="720" height="900" loading={index < 3 ? 'eager' : 'lazy'} decoding="async" class="h-full min-h-[190px] w-full rounded-[1.15rem] object-cover transition duration-500 group-hover:scale-[1.02]" />
+              <span class="absolute left-5 top-5 rounded-full border border-white/60 bg-white/90 px-2 py-1 text-[10px] font-black tracking-[.14em] text-brand-ink backdrop-blur-sm">{String(index + 1).padStart(2, '0')}</span>
             </div>
-            <div class="flex flex-1 flex-col p-6 sm:p-7">
+            <div class="flex min-w-0 flex-1 flex-col p-5 sm:p-6">
               <div>
-                <span class="text-[11px] font-bold uppercase tracking-[.15em] text-brand-accent-text">{member.role}</span>
-                <h2 class="mt-2 text-2xl font-black tracking-tight text-brand-ink">{member.name}</h2>
-                <p class="mt-4 text-sm leading-7 text-brand-muted">{member.intro}</p>
+                <span class="text-[10px] font-bold uppercase tracking-[.15em] text-brand-accent-text">{member.role}</span>
+                <h2 class="mt-1.5 text-xl font-black tracking-tight text-brand-ink sm:text-2xl">{member.name}</h2>
+                <p class="mt-3 text-sm leading-6 text-brand-muted">{member.intro}</p>
               </div>
-              <div class="mt-auto grid grid-cols-2 gap-3 pt-7">
-                <a href={`mailto:${member.email}`} aria-label={`E-mail ${member.name}`} class="inline-flex items-center justify-center rounded-full border border-brand-line px-4 py-3 text-sm font-extrabold text-brand-ink transition duration-200 hover:-translate-y-0.5 hover:border-brand-blue hover:text-brand-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2">
+              <div class="mt-auto grid grid-cols-2 gap-2.5 pt-5">
+                <a href={`mailto:${member.email}`} aria-label={`E-mail ${member.name}`} class="inline-flex items-center justify-center rounded-full border border-brand-line px-3 py-2.5 text-sm font-extrabold text-brand-ink transition duration-200 hover:-translate-y-0.5 hover:border-brand-blue hover:text-brand-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2">
                   E-mail
                 </a>
-                <a href="/contact#enquiry" aria-label={`Contact ${member.name}`} class="inline-flex items-center justify-center rounded-full bg-brand-ink px-4 py-3 text-sm font-extrabold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-brand-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2">
+                <a href="/contact#enquiry" aria-label={`Contact ${member.name}`} class="inline-flex items-center justify-center rounded-full bg-brand-ink px-3 py-2.5 text-sm font-extrabold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-brand-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2">
                   Contact
                 </a>
               </div>
@@ -112,43 +112,48 @@ const team = [
       </div>
     </section>
 
-    <!-- APPROACH -->
-    <section class="border-y border-brand-line bg-brand-surface py-16 sm:py-20 lg:py-24">
-      <div class="mx-auto max-w-6xl px-5">
-        <div class="max-w-3xl">
-          <span class="text-xs font-bold uppercase tracking-[.16em] text-brand-accent-text">How we work together</span>
-          <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Different roles. One student-focused approach.</h2>
-          <p class="mt-5 text-sm leading-7 text-brand-muted sm:text-base">Good guidance depends on more than one conversation. Our team contributes across planning, admissions, student support and operations so each step can be handled with greater clarity and organisation.</p>
-        </div>
-        <div class="mt-10 grid gap-4 md:grid-cols-3">
-          <div class="rounded-2xl border border-brand-line bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-            <span class="text-xs font-black text-brand-accent-text">01</span>
-            <h3 class="mt-4 text-lg font-black">Understand</h3>
-            <p class="mt-2 text-sm leading-6 text-brand-muted">Start with the student's goals, background and intended pathway.</p>
+    <!-- TEAM BONDING -->
+    <section class="border-y border-brand-line bg-brand-surface py-14 sm:py-18 lg:py-20">
+      <div class="mx-auto max-w-5xl px-5">
+        <div class="grid gap-8 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[.16em] text-brand-accent-text">One team, one purpose</span>
+            <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Different responsibilities, shared purpose.</h2>
+            <p class="mt-5 max-w-2xl text-sm leading-7 text-brand-muted sm:text-base">Every student journey involves more than one step. We work together across guidance, admissions, student support and operations, sharing information and helping one another keep each part of the experience clear and coordinated.</p>
           </div>
-          <div class="rounded-2xl border border-brand-line bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-            <span class="text-xs font-black text-brand-accent-text">02</span>
-            <h3 class="mt-4 text-lg font-black">Prepare</h3>
-            <p class="mt-2 text-sm leading-6 text-brand-muted">Organise relevant information, applications and supporting preparation.</p>
-          </div>
-          <div class="rounded-2xl border border-brand-line bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-            <span class="text-xs font-black text-brand-accent-text">03</span>
-            <h3 class="mt-4 text-lg font-black">Move forward</h3>
-            <p class="mt-2 text-sm leading-6 text-brand-muted">Help identify the next practical step while keeping responsibilities clear.</p>
+          <div class="rounded-[1.5rem] border border-brand-line bg-white p-5 shadow-sm sm:p-6">
+            <div class="grid grid-cols-2 gap-3">
+              <div class="rounded-xl bg-brand-surface p-4"><span class="text-xs font-black text-brand-accent-text">01</span><p class="mt-2 text-sm font-extrabold text-brand-ink">Understand</p></div>
+              <div class="rounded-xl bg-brand-surface p-4"><span class="text-xs font-black text-brand-accent-text">02</span><p class="mt-2 text-sm font-extrabold text-brand-ink">Coordinate</p></div>
+              <div class="rounded-xl bg-brand-surface p-4"><span class="text-xs font-black text-brand-accent-text">03</span><p class="mt-2 text-sm font-extrabold text-brand-ink">Support</p></div>
+              <div class="rounded-xl bg-brand-surface p-4"><span class="text-xs font-black text-brand-accent-text">04</span><p class="mt-2 text-sm font-extrabold text-brand-ink">Move forward</p></div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- HOW WE SUPPORT -->
+    <section class="mx-auto max-w-6xl px-5 py-14 sm:py-18 lg:py-20">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-[.16em] text-brand-accent-text">How we support students</span>
+        <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">A simple way of working together.</h2>
+        <p class="mt-5 text-sm leading-7 text-brand-muted sm:text-base">We keep responsibilities clear while staying connected throughout the process.</p>
+      </div>
+      <div class="mt-8 grid gap-4 md:grid-cols-3">
+        <div class="rounded-2xl border border-brand-line bg-white p-5 transition duration-300 hover:-translate-y-1 hover:shadow-lg"><span class="text-xs font-black text-brand-accent-text">01</span><h3 class="mt-3 text-lg font-black">Understand</h3><p class="mt-2 text-sm leading-6 text-brand-muted">Start with the student's goals, background and intended pathway.</p></div>
+        <div class="rounded-2xl border border-brand-line bg-white p-5 transition duration-300 hover:-translate-y-1 hover:shadow-lg"><span class="text-xs font-black text-brand-accent-text">02</span><h3 class="mt-3 text-lg font-black">Prepare</h3><p class="mt-2 text-sm leading-6 text-brand-muted">Organise relevant information, applications and supporting preparation.</p></div>
+        <div class="rounded-2xl border border-brand-line bg-white p-5 transition duration-300 hover:-translate-y-1 hover:shadow-lg"><span class="text-xs font-black text-brand-accent-text">03</span><h3 class="mt-3 text-lg font-black">Move forward</h3><p class="mt-2 text-sm leading-6 text-brand-muted">Help identify the next practical step while keeping responsibilities clear.</p></div>
+      </div>
+    </section>
+
     <!-- CTA -->
-    <section class="bg-brand-ink py-16 text-white sm:py-20 lg:py-24">
+    <section class="bg-brand-ink py-14 text-white sm:py-18 lg:py-20">
       <div class="mx-auto max-w-5xl px-5 text-center">
         <span class="text-xs font-bold uppercase tracking-[.16em] text-white/60">Start with SIGNUP</span>
         <h2 class="mt-4 text-3xl font-black tracking-tight sm:text-4xl">Ready to discuss your study-abroad goal?</h2>
         <p class="mx-auto mt-4 max-w-2xl text-sm leading-7 text-white/65">Tell us about your plans and take the next step with SIGNUP.</p>
-        <div class="mt-8 flex justify-center">
-          <a href="/contact#enquiry" class="rounded-full bg-white px-7 py-3.5 text-sm font-extrabold text-brand-ink transition duration-200 hover:-translate-y-0.5 hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-ink">Start an enquiry →</a>
-        </div>
+        <div class="mt-7 flex justify-center"><a href="/contact#enquiry" class="rounded-full bg-white px-7 py-3.5 text-sm font-extrabold text-brand-ink transition duration-200 hover:-translate-y-0.5 hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-ink">Start an enquiry →</a></div>
       </div>
     </section>
   </main>
