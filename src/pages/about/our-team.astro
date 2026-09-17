@@ -1,0 +1,99 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { getSiteSettings } from '../../data/site-config';
+
+const settings = getSiteSettings();
+
+const team = [
+  {
+    name: 'MD Afjal Hossan',
+    role: 'Founder & Educational Consultant',
+    image: '/images/team/Founder Afjal.webp',
+    alt: 'MD Afjal Hossan, Founder & Educational Consultant at SIGNUP Visa & Migration',
+    intro: 'Founder of SIGNUP, focused on international education, study-abroad pathways, admissions and student guidance.',
+    href: '/about/founder',
+    linkLabel: 'View founder profile →',
+  },
+  {
+    name: 'Anisur Rahman Ratul',
+    role: 'Educational Counsellor',
+    image: '/images/team/Ratul educational consultant.webp',
+    alt: 'Anisur Rahman Ratul, Educational Counsellor at SIGNUP Visa & Migration',
+    intro: 'Supports students with education-focused guidance and helps them understand their study-abroad options and next steps.',
+    email: 'anisur.ratul@signupvisa.com',
+    facebook: 'https://www.facebook.com/anisur.rahaman.ratul.2024',
+  },
+];
+---
+<SiteLayout
+  title="Our Team | SIGNUP Visa & Migration"
+  description="Meet the team behind SIGNUP Visa & Migration and learn who supports students with international education and study-abroad guidance."
+  settings={settings}
+>
+  <main>
+    <!-- HERO -->
+    <section class="relative overflow-hidden bg-brand-ink text-white">
+      <div class="absolute -right-40 -top-40 h-[32rem] w-[32rem] rounded-full bg-brand-blue/20 blur-3xl"></div>
+      <div class="absolute -bottom-48 -left-40 h-[28rem] w-[28rem] rounded-full bg-brand-blue/10 blur-3xl"></div>
+      <div class="relative mx-auto max-w-7xl px-5 py-20 sm:py-28">
+        <div class="max-w-4xl">
+          <span class="inline-flex rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[.16em] text-white/80">Our team</span>
+          <h1 class="mt-6 text-4xl font-black leading-tight tracking-[-.035em] sm:text-6xl">Meet the people behind SIGNUP.</h1>
+          <p class="mt-6 max-w-3xl text-base leading-8 text-white/70 sm:text-lg">A student-focused team helping students understand international education opportunities, study-abroad pathways, admissions and the next practical step.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="mx-auto max-w-7xl px-5 py-16 sm:py-20">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-[.16em] text-brand-accent-text">People at SIGNUP</span>
+        <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Real people. Clear responsibilities.</h2>
+        <p class="mt-5 text-sm leading-7 text-brand-muted sm:text-base">Our team supports students through education-focused guidance and organised preparation. As the team grows, genuine team members and their relevant professional information can be added here.</p>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        {team.map((member) => (
+          <article class="overflow-hidden rounded-[2rem] border border-brand-line bg-white shadow-sm">
+            <div class="grid sm:grid-cols-[220px_1fr]">
+              <div class="bg-brand-surface p-4 sm:p-5">
+                <img src={member.image} alt={member.alt} width="720" height="900" loading="lazy" decoding="async" class="aspect-[4/5] w-full rounded-[1.5rem] object-cover" />
+              </div>
+              <div class="flex flex-col p-6 sm:p-7">
+                <span class="text-xs font-bold uppercase tracking-[.14em] text-brand-accent-text">{member.role}</span>
+                <h2 class="mt-3 text-2xl font-black tracking-tight">{member.name}</h2>
+                <p class="mt-4 text-sm leading-7 text-brand-muted">{member.intro}</p>
+                <div class="mt-auto flex flex-wrap gap-3 pt-6">
+                  {member.href && <a href={member.href} class="rounded-full bg-brand-ink px-5 py-2.5 text-sm font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-brand-blue">{member.linkLabel}</a>}
+                  {member.email && <a href={`mailto:${member.email}`} class="rounded-full border border-brand-line px-5 py-2.5 text-sm font-bold text-brand-ink transition hover:border-brand-blue hover:text-brand-blue">Email</a>}
+                  {member.facebook && <a href={member.facebook} target="_blank" rel="noreferrer" class="rounded-full border border-brand-line px-5 py-2.5 text-sm font-bold text-brand-ink transition hover:border-brand-blue hover:text-brand-blue">Facebook</a>}
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- APPROACH -->
+    <section class="border-y border-brand-line bg-brand-surface py-16 sm:py-20">
+      <div class="mx-auto max-w-5xl px-5 text-center">
+        <span class="text-xs font-bold uppercase tracking-[.16em] text-brand-accent-text">How we support students</span>
+        <h2 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Guidance starts with understanding your situation.</h2>
+        <p class="mx-auto mt-5 max-w-3xl text-sm leading-7 text-brand-muted sm:text-base">We aim to understand each student's goals, explain relevant information clearly, organise the preparation process and help identify a practical next step.</p>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="bg-brand-ink py-16 text-white sm:py-20">
+      <div class="mx-auto max-w-5xl px-5 text-center">
+        <span class="text-xs font-bold uppercase tracking-[.16em] text-white/60">Start with SIGNUP</span>
+        <h2 class="mt-4 text-3xl font-black tracking-tight sm:text-4xl">Ready to discuss your study-abroad goal?</h2>
+        <p class="mx-auto mt-4 max-w-2xl text-sm leading-7 text-white/65">Tell us about your plans and take the next step with SIGNUP.</p>
+        <div class="mt-8 flex justify-center">
+          <a href="/contact#enquiry" class="rounded-full bg-white px-7 py-3.5 text-sm font-extrabold text-brand-ink transition hover:-translate-y-0.5">Start an enquiry →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</SiteLayout>
