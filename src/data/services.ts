@@ -20,12 +20,12 @@ export const services: Service[] = [
     icon: '🎓',
   },
   {
-    slug: 'work-visa',
+    slug: 'work-permit',
     name: 'Work Permit',
     tagline: 'Explore international work opportunities.',
     description:
       'Guidance for applicants exploring work permit pathways, eligibility requirements and application documentation.',
-    imageUrl: SERVICE_IMAGES['work-visa'],
+    imageUrl: SERVICE_IMAGES['work-permit'],
     icon: '💼',
   },
   {
