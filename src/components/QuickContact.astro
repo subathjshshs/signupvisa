@@ -12,7 +12,7 @@ const contactOptions = [
   {
     name: 'WhatsApp',
     detail: 'Chat with us',
-    href: `https://wa.me/${phoneDigits}`,
+    href: 'https://wa.me/message/SUPRXS2NWXQGF1',
     icon: 'whatsapp',
   },
   {
@@ -27,12 +27,7 @@ const contactOptions = [
 <div class="fixed bottom-5 right-5 z-50 sm:bottom-7 sm:right-7">
   <div id="quick-contact-panel" class="pointer-events-none absolute bottom-[calc(100%+12px)] right-0 w-[min(19rem,calc(100vw-2rem))] origin-bottom-right scale-95 translate-y-2 opacity-0 transition-all duration-300 ease-out" aria-hidden="true">
     <div class="overflow-hidden rounded-[1.5rem] border border-brand-line bg-white/95 p-3 shadow-2xl shadow-brand-ink/15 backdrop-blur-xl">
-      <div class="flex items-start justify-between px-3 pb-3 pt-2">
-        <div>
-          <p class="text-[10px] font-bold uppercase tracking-[.16em] text-brand-accent-text">Quick contact</p>
-          <h2 class="mt-1 text-lg font-extrabold text-brand-ink">Talk to SIGNUP</h2>
-          <p class="mt-0.5 text-xs text-brand-muted">Choose how you'd like to reach us.</p>
-        </div>
+      <div class="flex justify-end px-1 pb-2 pt-1">
         <button id="quick-contact-close" type="button" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-surface text-brand-muted transition hover:bg-brand-accent-bg hover:text-brand-ink focus:outline-none focus:ring-2 focus:ring-brand-blue/30" aria-label="Close quick contact">
           <span class="text-lg leading-none" aria-hidden="true">×</span>
         </button>
@@ -102,6 +97,11 @@ const contactOptions = [
 
   toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
   close?.addEventListener('click', () => setOpen(false));
+  document.addEventListener('click', (event) => {
+    if (!toggle?.getAttribute('aria-expanded') || toggle.getAttribute('aria-expanded') === 'false') return;
+    const target = event.target as Node;
+    if (!toggle.contains(target) && !panel?.contains(target)) setOpen(false);
+  });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') setOpen(false);
   });
