@@ -15,7 +15,7 @@ const companyName = settings.company_name || 'SIGNUP Visa & Migration';
 const siteUrl = 'https://signupvisa.com';
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
 const isHome = Astro.url.pathname === '/';
-const showQuickContact = isHome || Astro.url.pathname === '/contact' || Astro.url.pathname.startsWith('/services') || Astro.url.pathname.startsWith('/destinations');
+const showQuickContact = isHome || Astro.url.pathname === '/contact';
 const ogImage = new URL('/images/hero/homebanner.webp', siteUrl).toString();
 const logoUrl = new URL('/images/logo/signupvisaweb%20logo.svg', siteUrl).toString();
 const sameAs = [settings.facebook_url, settings.instagram_url, settings.linkedin_url].filter(Boolean);
