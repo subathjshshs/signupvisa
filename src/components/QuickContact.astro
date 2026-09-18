@@ -1,6 +1,7 @@
 ---
 const phone = '+8801604194186';
 const phoneDigits = '8801604194186';
+const telegramUsername = 'signupvisa';
 
 const contactOptions = [
   {
@@ -18,16 +19,20 @@ const contactOptions = [
   {
     name: 'Telegram',
     detail: 'Message us',
-    href: `https://t.me/+${phoneDigits}`,
+    href: `https://t.me/${telegramUsername}`,
     icon: 'telegram',
   },
 ];
 ---
 
-<div class="fixed bottom-5 right-5 z-50 sm:bottom-7 sm:right-7">
+<div id="quick-contact-widget" class="fixed bottom-5 right-5 z-50 hidden sm:bottom-7 sm:right-7">
   <div id="quick-contact-panel" class="pointer-events-none absolute bottom-[calc(100%+12px)] right-0 w-[min(19rem,calc(100vw-2rem))] origin-bottom-right scale-95 translate-y-2 opacity-0 transition-all duration-300 ease-out" aria-hidden="true">
     <div class="overflow-hidden rounded-[1.5rem] border border-brand-line bg-white/95 p-3 shadow-2xl shadow-brand-ink/15 backdrop-blur-xl">
-      <div class="flex justify-end px-1 pb-2 pt-1">
+      <div class="flex items-start justify-between px-3 pb-2 pt-2">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-[.16em] text-brand-accent-text">Quick contact</p>
+          <h2 class="mt-1 text-base font-extrabold text-brand-ink">Reach SIGNUP directly</h2>
+        </div>
         <button id="quick-contact-close" type="button" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-surface text-brand-muted transition hover:bg-brand-accent-bg hover:text-brand-ink focus:outline-none focus:ring-2 focus:ring-brand-blue/30" aria-label="Close quick contact">
           <span class="text-lg leading-none" aria-hidden="true">×</span>
         </button>
@@ -63,25 +68,23 @@ const contactOptions = [
     </div>
   </div>
 
-  <button id="quick-contact-toggle" type="button" class="group relative flex items-center gap-2.5 rounded-full bg-brand-ink px-4 py-3 text-sm font-extrabold text-white shadow-xl shadow-brand-ink/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-2xl focus:outline-none focus:ring-2 focus:ring-brand-blue/40 focus:ring-offset-2" aria-expanded="false" aria-controls="quick-contact-panel">
-    <span class="absolute inset-0 -z-10 rounded-full bg-brand-blue/25 opacity-0 blur-md transition duration-500 group-hover:opacity-100" aria-hidden="true"></span>
-    <span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 transition duration-300 group-hover:rotate-[-8deg] group-hover:bg-white/15" aria-hidden="true">
+  <button id="quick-contact-toggle" type="button" class="group relative flex h-14 w-14 items-center justify-center rounded-full bg-brand-ink text-white shadow-xl shadow-brand-ink/25 transition duration-300 hover:-translate-y-1 hover:shadow-2xl focus:outline-none focus:ring-2 focus:ring-brand-blue/40 focus:ring-offset-2" aria-expanded="false" aria-controls="quick-contact-panel" aria-label="Open quick contact" title="Quick contact">
+    <span class="absolute inset-[-4px] -z-10 rounded-full bg-brand-blue/20 opacity-70 blur-md transition duration-500 group-hover:opacity-100" aria-hidden="true"></span>
+    <span class="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 transition duration-300 group-hover:rotate-[-8deg] group-hover:bg-white/15" aria-hidden="true">
       <svg viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current stroke-2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 3v-3.2A2.5 2.5 0 0 1 4 12.3v-6.8Z"/></svg>
     </span>
-    <span class="hidden sm:inline">Talk to SIGNUP</span>
-    <span class="sm:hidden">Contact</span>
-    <span id="quick-contact-chevron" class="text-white/60 transition duration-300" aria-hidden="true">↑</span>
   </button>
 </div>
 
 <script>
+  const widget = document.getElementById('quick-contact-widget');
   const toggle = document.getElementById('quick-contact-toggle');
   const panel = document.getElementById('quick-contact-panel');
   const close = document.getElementById('quick-contact-close');
   const chevron = document.getElementById('quick-contact-chevron');
 
   const setOpen = (open: boolean) => {
-    if (!toggle || !panel || !chevron) return;
+    if (!widget || !toggle || !panel || !chevron) return;
     toggle.setAttribute('aria-expanded', String(open));
     panel.setAttribute('aria-hidden', String(!open));
     panel.classList.toggle('pointer-events-none', !open);
@@ -96,6 +99,15 @@ const contactOptions = [
   };
 
   toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+
+  const footer = document.querySelector('footer');
+  if (footer && widget) {
+    const footerObserver = new IntersectionObserver(([entry]) => {
+      widget.classList.toggle('hidden', !entry.isIntersecting);
+      if (!entry.isIntersecting) setOpen(false);
+    }, { threshold: 0.15 });
+    footerObserver.observe(footer);
+  }
   close?.addEventListener('click', () => setOpen(false));
   document.addEventListener('click', (event) => {
     if (!toggle?.getAttribute('aria-expanded') || toggle.getAttribute('aria-expanded') === 'false') return;
