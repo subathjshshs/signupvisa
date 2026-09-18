@@ -8,8 +8,6 @@ const socialLinks = [
   { name: 'LinkedIn', short: 'in', href: 'https://www.linkedin.com/in/mdafjalhossan/', label: 'Professional profile', icon: 'linkedin' },
   { name: 'X', short: '𝕏', href: 'https://x.com/md_afjal_hossan', label: 'Updates on X', icon: 'x' },
   { name: 'Instagram', short: '◎', href: 'https://www.instagram.com/mdafjal_hossan', label: 'Instagram profile', icon: 'instagram' },
-  { name: 'YouTube', short: '▶', href: 'https://www.youtube.com/@afjalinsights', label: 'Videos & insights', icon: 'youtube' },
-  { name: 'Facebook', short: 'f', href: 'https://www.facebook.com/afjal196', label: 'Facebook profile', icon: 'facebook' },
 ];
 
 const focusAreas = [
@@ -154,7 +152,7 @@ const languages = ['English', 'বাংলা', 'हिन्दी'];
         </div>
       </div>
 
-      <div class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      <div class="mt-10 grid gap-3 sm:grid-cols-3">
         {socialLinks.map((social) => (
           <a href={social.href} target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-brand-line bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-brand-blue hover:shadow-xl hover:shadow-brand-blue/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">
             <div class="flex items-center justify-between">
