@@ -23,7 +23,7 @@ export const DESTINATION_IMAGES: Record<string, string> = {
 export const SERVICE_IMAGES: Record<string, string> = {
   'student-visa': '/images/services/student/student.webp',
   student: '/images/services/student/student.webp',
-  'work-visa': '/images/services/work/work.webp',
+  'work-permit': '/images/services/work/work.webp',
   work: '/images/services/work/work.webp',
   'skilled-migration': '/images/services/skilled/skilled.webp',
   skilled: '/images/services/skilled/skilled.webp',
