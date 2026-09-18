@@ -98,13 +98,24 @@ const contactOptions = [
 
   toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
 
-  const latestArticles = document.querySelector('[data-latest-articles]');
-  if (latestArticles && widget && window.location.pathname === '/') {
-    const articlesObserver = new IntersectionObserver(([entry]) => {
-      widget.classList.toggle('hidden', !entry.isIntersecting && !widget.dataset.homeActivated);
-      if (entry.isIntersecting) widget.dataset.homeActivated = 'true';
-    }, { threshold: 0.2 });
-    articlesObserver.observe(latestArticles);
+  const activateHomeContact = () => {
+    if (!widget || window.location.pathname !== '/') return;
+    const latestArticles = document.querySelector('[data-latest-articles]');
+    if (!latestArticles) return;
+    const triggerPoint = window.innerHeight * 0.8;
+    if (latestArticles.getBoundingClientRect().top <= triggerPoint) {
+      widget.classList.remove('hidden');
+      widget.dataset.homeActivated = 'true';
+    }
+  };
+
+  if (window.location.pathname === '/') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', activateHomeContact, { once: true });
+    } else {
+      activateHomeContact();
+    }
+    window.addEventListener('scroll', activateHomeContact, { passive: true });
   }
   close?.addEventListener('click', () => setOpen(false));
   document.addEventListener('click', (event) => {
