@@ -98,13 +98,13 @@ const contactOptions = [
 
   toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
 
-  const footer = document.querySelector('footer');
-  if (footer && widget && window.location.pathname === '/') {
-    const footerObserver = new IntersectionObserver(([entry]) => {
-      widget.classList.toggle('hidden', !entry.isIntersecting);
-      if (!entry.isIntersecting) setOpen(false);
-    }, { threshold: 0.15 });
-    footerObserver.observe(footer);
+  const latestArticles = document.querySelector('[data-latest-articles]');
+  if (latestArticles && widget && window.location.pathname === '/') {
+    const articlesObserver = new IntersectionObserver(([entry]) => {
+      widget.classList.toggle('hidden', !entry.isIntersecting && !widget.dataset.homeActivated);
+      if (entry.isIntersecting) widget.dataset.homeActivated = 'true';
+    }, { threshold: 0.2 });
+    articlesObserver.observe(latestArticles);
   }
   close?.addEventListener('click', () => setOpen(false));
   document.addEventListener('click', (event) => {
