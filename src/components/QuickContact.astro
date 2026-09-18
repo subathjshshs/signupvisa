@@ -99,7 +99,7 @@ const contactOptions = [
   toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
 
   const footer = document.querySelector('footer');
-  if (footer && widget) {
+  if (footer && widget && window.location.pathname === '/') {
     const footerObserver = new IntersectionObserver(([entry]) => {
       widget.classList.toggle('hidden', !entry.isIntersecting);
       if (!entry.isIntersecting) setOpen(false);
