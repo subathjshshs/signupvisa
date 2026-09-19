@@ -116,6 +116,55 @@ const admissionAfterSubmission = [
   ['Next stage', 'Move forward to the relevant student visa and pre-departure preparation.'],
 ];
 const admissionChecklist = ['I know what I want to study.', 'I understand the course entry requirements.', 'I have identified the required documents.', 'I know the relevant intake and deadline.', 'My application information is accurate.', 'I have prepared any required supporting material.'];
+
+const isPreDeparture = service.slug === 'pre-departure-student-support';
+
+const preDepartureBeforeLeave = [
+  ['Documents ready', 'Keep your passport, visa, offer or enrolment documents, accommodation details, travel information and important contacts organised and accessible.'],
+  ['Accommodation confirmed', 'Know where you will stay, how to check in and how you will reach the accommodation after landing.'],
+  ['Health & insurance', 'Check the health, insurance, vaccination or medical requirements that apply to your destination and institution.'],
+  ['Money & essentials', 'Prepare access to funds, payment methods, emergency contacts and the practical essentials you may need during your first days.'],
+  ['Packing with purpose', 'Pack the documents, medication, devices, adapters, clothing and study essentials that matter for your destination and programme.'],
+  ['Travel plan', 'Confirm your flight, arrival time, airport route and any required airport transfer or arrival arrangements.'],
+];
+
+const preDepartureArrival = [
+  ['Airport arrival', 'Know what happens after landing, where to go and how you will travel from the airport to your accommodation.'],
+  ['Accommodation check-in', 'Have the address, booking information, contact details and check-in instructions ready before you leave.'],
+  ['University check-in', 'Find out what your university requires after arrival, including orientation, enrolment or international-student check-in.'],
+  ['Orientation', 'Attend the required orientation or welcome programme and learn where to find academic and student support.'],
+  ['Local essentials', 'Set up the practical services you need, such as mobile connectivity, banking and local transport where applicable.'],
+  ['First academic steps', 'Know when classes, induction, registration or programme-specific activities begin and what you need to complete first.'],
+];
+
+const preDepartureStudentSituations = [
+  ['First-time international student', 'You may need more help understanding travel, accommodation, arrival and your first university steps.'],
+  ['Master’s student', 'You may have a shorter preparation window and need to balance academic preparation with accommodation, travel and university onboarding.'],
+  ['PhD / Research student', 'You may need to think about supervisor or department contact, research onboarding and programme-specific arrival requirements.'],
+  ['Travelling alone', 'Plan your arrival route, emergency contacts, accommodation check-in and essential documents so your first hours are predictable.'],
+];
+
+const preDepartureJourney = [
+  ['Study & visa stage ready', 'Confirm that the key study and travel documents you need are available and that you understand the remaining requirements.'],
+  ['Prepare your essentials', 'Organise documents, accommodation, health/insurance information, finances, packing and travel details.'],
+  ['Complete your final check', 'Review your departure checklist and make sure you know what happens from airport arrival to accommodation check-in.'],
+  ['Travel with a plan', 'Keep critical documents and contacts accessible and follow your confirmed travel and arrival arrangements.'],
+  ['Complete arrival tasks', 'Follow university-specific check-in, orientation, registration and other required arrival steps.'],
+  ['Settle into study', 'Complete practical local setup and focus on the first academic responsibilities of your programme.'],
+];
+
+const preDepartureChecklist = [
+  'Passport and required travel documents are ready.',
+  'Visa / immigration documents are accessible.',
+  'Offer, enrolment and university information is saved.',
+  'Accommodation and check-in details are confirmed.',
+  'Flight and airport-to-accommodation plans are clear.',
+  'Health, insurance and medication preparation is complete where applicable.',
+  'Money, cards and emergency contacts are ready.',
+  'Essential devices, adapters and study items are packed.',
+  'I know the university orientation / check-in requirements.',
+  'I know what I need to do during my first few days.',
+];
 ---
 <SiteLayout title={`${service.name} Services`} description={`${service.tagline} ${service.description}`} settings={settings}>
   <main>
@@ -180,6 +229,141 @@ const admissionChecklist = ['I know what I want to study.', 'I understand the co
         <section class="bg-white"><div class="mx-auto max-w-7xl px-5 py-14 sm:py-20"><div class="grid gap-8 lg:grid-cols-2"><div class="rounded-[2rem] bg-brand-surface p-7 sm:p-9"><span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">Our role</span><h2 class="mt-3 text-2xl font-extrabold">We help you understand, organise and prepare.</h2><ul class="mt-6 space-y-3">{['Understand applicable requirements', 'Organise supporting documents', 'Prepare application information', 'Review the pathway and next steps', 'Help you respond to requests for information'].map((item) => (<li class="flex gap-3 text-sm leading-6 text-brand-muted"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-blue"></span>{item}</li>))}</ul></div><div class="rounded-[2rem] bg-brand-ink p-7 text-white sm:p-9"><span class="text-xs font-bold uppercase tracking-wider text-white/60">University role</span><h2 class="mt-3 text-2xl font-extrabold">The institution makes the admission decision.</h2><p class="mt-5 text-sm leading-7 text-white/70">The university decides eligibility, admission, offers, conditions and institution-specific outcomes. Our role is to help you understand the process and prepare your application information.</p></div></div></div></section>
         <section class="bg-brand-surface"><div class="mx-auto max-w-7xl px-5 py-14 sm:py-20"><div class="max-w-3xl"><span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">Application readiness</span><h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Before you submit, can you answer these?</h2></div><div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{admissionChecklist.map((item, index) => (<div class="rounded-2xl border border-brand-line bg-white p-5"><span class="text-xs font-bold text-brand-accent-text">0{index + 1}</span><p class="mt-3 text-sm font-bold leading-6">{item}</p></div>))}</div></div></section>
         <section class="px-5 pb-16 sm:pb-24"><div class="mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-brand-ink px-7 py-10 text-white sm:px-12 sm:py-14"><div class="grid gap-8 lg:grid-cols-[1fr_.7fr] lg:items-center"><div><span class="text-xs font-bold uppercase tracking-wider text-white/60">Ready to prepare your application?</span><h2 class="mt-3 text-2xl font-extrabold sm:text-3xl">Start with the course, the requirements and your actual profile.</h2><p class="mt-4 max-w-2xl text-sm leading-7 text-white/70">If you know what you want to study, we can help you organise the next application steps. If you are still deciding, we can start there too.</p></div><div><a href="/contact#enquiry" class="inline-flex rounded-full bg-white px-6 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Start Your Study Enquiry →</a></div></div></div></section>
+      </>
+    ) : isPreDeparture ? (
+      <>
+        <section id="process" class="border-y border-brand-line bg-white">
+          <div class="mx-auto max-w-7xl px-5 py-14 sm:py-20">
+            <div class="grid gap-10 lg:grid-cols-[.85fr_1.15fr] lg:items-end lg:gap-16">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">Before you fly</span>
+                <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">The goal is simple: arrive prepared, not overwhelmed.</h2>
+              </div>
+              <p class="max-w-2xl text-sm leading-7 text-brand-muted">Once admission and visa preparation are underway, the next questions become practical. What should you carry? Where will you stay? How will you get from the airport? What happens when you reach the university? We help you turn those questions into a clear preparation plan.</p>
+            </div>
+            <div class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {preDepartureBeforeLeave.map(([title, text], index) => (
+                <article class="group rounded-2xl border border-brand-line bg-brand-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-blue/30 hover:bg-white hover:shadow-xl hover:shadow-brand-blue/10">
+                  <div class="flex items-center justify-between">
+                    <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-accent-bg text-xs font-extrabold text-brand-accent-text transition-transform duration-300 group-hover:scale-110">0{index + 1}</span>
+                    <span class="text-brand-blue transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true">↗</span>
+                  </div>
+                  <h3 class="mt-5 text-lg font-extrabold transition-transform duration-300 group-hover:translate-x-0.5">{title}</h3>
+                  <p class="mt-2 text-sm leading-6 text-brand-muted">{text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-brand-surface">
+          <div class="mx-auto max-w-7xl px-5 py-14 sm:py-20">
+            <div class="max-w-3xl">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">Arrival plan</span>
+              <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Know what happens after you land.</h2>
+              <p class="mt-4 text-sm leading-7 text-brand-muted">International universities commonly separate pre-arrival tasks from arrival and onboarding tasks. The exact requirements vary by institution and destination, so students should confirm the university-specific steps before travelling. citeturn0search0turn0search1turn0search2</p>
+            </div>
+            <div class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {preDepartureArrival.map(([title, text], index) => (
+                <article class="group rounded-2xl border border-brand-line bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-blue/30 hover:shadow-xl hover:shadow-brand-blue/10">
+                  <span class="text-xs font-bold text-brand-accent-text">0{index + 1}</span>
+                  <h3 class="mt-4 text-lg font-extrabold transition-transform duration-300 group-hover:translate-x-0.5">{title}</h3>
+                  <p class="mt-2 text-sm leading-6 text-brand-muted">{text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-white">
+          <div class="mx-auto max-w-7xl px-5 py-14 sm:py-20">
+            <div class="max-w-3xl">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">Different students, different preparation</span>
+              <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Your preparation should match your situation.</h2>
+              <p class="mt-4 text-sm leading-7 text-brand-muted">The practical journey is not identical for every student. Graduate and research students can have different onboarding needs from a first-time undergraduate student.</p>
+            </div>
+            <div class="mt-9 grid gap-4 lg:grid-cols-4">
+              {preDepartureStudentSituations.map(([title, text], index) => (
+                <article class="group rounded-2xl border border-brand-line bg-brand-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-blue/30 hover:bg-white hover:shadow-xl hover:shadow-brand-blue/10">
+                  <span class="text-xs font-bold text-brand-accent-text">0{index + 1}</span>
+                  <h3 class="mt-4 text-lg font-extrabold transition-transform duration-300 group-hover:translate-x-0.5">{title}</h3>
+                  <p class="mt-2 text-sm leading-6 text-brand-muted">{text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-brand-surface">
+          <div class="mx-auto max-w-7xl px-5 py-14 sm:py-20">
+            <div class="grid gap-10 lg:grid-cols-[.75fr_1.25fr] lg:gap-16">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">Step by step</span>
+                <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">From “my visa is ready” to “I am ready to start.”</h2>
+                <p class="mt-4 text-sm leading-7 text-brand-muted">Use this as your practical roadmap. The exact order and requirements can change by destination and university.</p>
+              </div>
+              <div class="space-y-3">
+                {preDepartureJourney.map(([title, text], index) => (
+                  <article class="group flex gap-4 rounded-2xl border border-brand-line bg-white p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-blue/30 hover:shadow-lg hover:shadow-brand-blue/10">
+                    <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-accent-bg text-xs font-extrabold text-brand-accent-text transition-transform duration-300 group-hover:scale-110">0{index + 1}</span>
+                    <div><h3 class="text-sm font-extrabold">{title}</h3><p class="mt-1 text-sm leading-6 text-brand-muted">{text}</p></div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-white">
+          <div class="mx-auto max-w-7xl px-5 py-14 sm:py-20">
+            <div class="grid gap-8 lg:grid-cols-2">
+              <div class="rounded-[2rem] bg-brand-surface p-7 sm:p-9">
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">Our role</span>
+                <h2 class="mt-3 text-2xl font-extrabold">We help you organise the journey.</h2>
+                <ul class="mt-6 space-y-3">
+                  {['Build a practical pre-departure checklist', 'Help you understand destination-specific preparation', 'Discuss accommodation and travel readiness', 'Help organise the information you need before departure', 'Prepare you to ask the university the right arrival questions', 'Help you understand what should happen next'].map((item) => (
+                    <li class="flex gap-3 text-sm leading-6 text-brand-muted"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-blue"></span>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div class="rounded-[2rem] bg-brand-ink p-7 text-white sm:p-9">
+                <span class="text-xs font-bold uppercase tracking-wider text-white/60">University / student role</span>
+                <h2 class="mt-3 text-2xl font-extrabold">Some steps must come directly from you or your university.</h2>
+                <p class="mt-5 text-sm leading-7 text-white/70">Your university remains responsible for institution-specific enrolment, orientation, check-in and student-system requirements. You remain responsible for completing required forms, following official instructions and making your travel and personal arrangements.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-brand-surface">
+          <div class="mx-auto max-w-7xl px-5 py-14 sm:py-20">
+            <div class="max-w-3xl">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">Final readiness check</span>
+              <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Before you leave, can you say yes to these?</h2>
+            </div>
+            <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+              {preDepartureChecklist.map((item, index) => (
+                <div class="group rounded-2xl border border-brand-line bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-blue/30 hover:shadow-lg hover:shadow-brand-blue/10">
+                  <span class="grid h-8 w-8 place-items-center rounded-lg bg-brand-accent-bg text-xs font-extrabold text-brand-accent-text transition-transform duration-300 group-hover:scale-110">✓</span>
+                  <p class="mt-4 text-sm font-bold leading-6">{item}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section class="px-5 pb-16 sm:pb-24">
+          <div class="mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-brand-ink px-7 py-10 text-white sm:px-12 sm:py-14">
+            <div class="grid gap-8 lg:grid-cols-[1fr_.7fr] lg:items-center">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-white/60">Ready for the move?</span>
+                <h2 class="mt-3 text-2xl font-extrabold sm:text-3xl">Let’s turn the last part of your study journey into a clear plan.</h2>
+                <p class="mt-4 max-w-2xl text-sm leading-7 text-white/70">Tell us your destination, intake and what you have already arranged. We can help you identify the practical preparation still ahead.</p>
+              </div>
+              <div><a href="/contact#enquiry" class="inline-flex rounded-full bg-white px-6 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Start Your Study Enquiry →</a></div>
+            </div>
+          </div>
+        </section>
       </>
     ) : (
       <>
