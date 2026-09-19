@@ -12,10 +12,10 @@ if (!destination) {
 }
 
 const pathways = [
-  { icon: '🎓', title: 'Study abroad', eyebrow: 'Primary pathway', text: 'Explore courses, institutions, application preparation and the student visa requirements relevant to your study plans.' },
-  { icon: '💼', title: 'Work', eyebrow: 'Employment pathway', text: 'Understand work permit options, eligibility considerations and the documents you may need to prepare.' },
-  { icon: '🌍', title: 'Skilled migration', eyebrow: 'Long-term pathway', text: 'Review migration routes that may relate to your occupation, qualifications and professional experience.' },
-  { icon: '✈️', title: 'Visit', eyebrow: 'Short-stay pathway', text: 'Prepare an eligible visitor application with a clear view of supporting documents and next steps.' },
+  { icon: '🎯', title: 'Academic & profile guidance', eyebrow: 'Start here', text: 'Clarify your study goal, academic profile, course direction and destination options.' },
+  { icon: '🎓', title: 'University admission', eyebrow: 'Application stage', text: 'Prepare your course and institution choices, application and supporting documents.' },
+  { icon: '🛂', title: 'Student visa', eyebrow: 'Visa stage', text: 'Understand and prepare the student visa requirements relevant to your study plans.' },
+  { icon: '✈️', title: 'Pre-departure support', eyebrow: 'Before you travel', text: 'Organise practical preparations for your move to your new study destination.' },
 ];
 
 const journey = [
@@ -28,7 +28,7 @@ const journey = [
 
 <SiteLayout
   title={`${destination.name} Study Abroad & Visa Guidance`}
-  description={`${destination.summary} Explore study-abroad, admissions and student visa guidance for ${destination.name}, with supporting work, skilled migration and visit pathways from SIGNUP.`}
+  description={`${destination.summary} Explore study-abroad, admissions and student visa guidance for ${destination.name}, with pre-departure support from SIGNUP.`}
   settings={settings}
 >
   <main>
@@ -64,8 +64,8 @@ const journey = [
 
     <section class="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10">
       <div class="mx-auto grid max-w-7xl overflow-hidden rounded-[2rem] border border-brand-line bg-white lg:grid-cols-[.9fr_1.1fr]">
-        <div class="relative min-h-[330px] bg-brand-surface"><img src={destination.imageUrl} alt={`${destination.name} travel destination`} class="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" /><div class="absolute inset-0 bg-gradient-to-t from-brand-ink/60 to-transparent"></div><div class="absolute bottom-6 left-6 text-white"><span class="text-2xl" aria-hidden="true">{destination.flag}</span><p class="mt-1 text-sm font-bold">{destination.name}</p></div></div>
-        <div class="flex flex-col justify-center p-8 sm:p-12"><p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Other pathways</p><h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Study is the starting point. Other routes remain available.</h2><p class="mt-4 max-w-xl text-sm leading-7 text-brand-muted">If your goal is work, skilled migration or a short visit rather than study, we can help you understand the relevant service and practical next step for {destination.name}.</p><a href="/services" class="mt-7 inline-flex w-fit rounded-full bg-gradient-brand px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Explore all services →</a></div>
+        <div class="relative min-h-[330px] bg-brand-surface"><img src={destination.imageUrl} alt={`${destination.name} study destination`} class="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" /><div class="absolute inset-0 bg-gradient-to-t from-brand-ink/60 to-transparent"></div><div class="absolute bottom-6 left-6 text-white"><span class="text-2xl" aria-hidden="true">{destination.flag}</span><p class="mt-1 text-sm font-bold">{destination.name}</p></div></div>
+        <div class="flex flex-col justify-center p-8 sm:p-12"><p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Next step</p><h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Ready to plan your study pathway?</h2><p class="mt-4 max-w-xl text-sm leading-7 text-brand-muted">Tell us your study goal, academic background and preferred destination. We can help you understand the relevant options and practical next step for {destination.name}.</p><a href="/services" class="mt-7 inline-flex w-fit rounded-full bg-gradient-brand px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Explore student services →</a></div>
       </div>
     </section>
   </main>
