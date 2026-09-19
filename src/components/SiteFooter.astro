@@ -26,7 +26,7 @@ const trustLinks = [
             <img src="/images/logo/logo-footer.svg" alt={companyName} width="240" height="60" class="h-auto w-full object-contain" loading="lazy" decoding="async" />
           </span>
         </a>
-        <p class="mt-5 max-w-sm text-sm leading-7 text-white/60">{settings.tagline || 'Visa and migration guidance for study, work, visits and long-term pathways abroad.'}</p>
+        <p class="mt-5 max-w-sm text-sm leading-7 text-white/60">{settings.tagline || 'Student-focused international education guidance for study abroad, admissions and student visa pathways.'}</p>
         <div class="mt-6 flex items-center gap-2.5">{socials.map((social) => <a href={social.url} target="_blank" rel="noopener noreferrer" class="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-white/70 transition-all duration-200 hover:-translate-y-1 hover:border-white/25 hover:bg-white/10 hover:text-white" aria-label={social.name}><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={social.icon}></svg></a>)}</div>
       </div>
       <div><h2 class="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-white/40">Explore</h2><nav class="grid grid-cols-2 gap-x-5 gap-y-3 text-sm" aria-label="Footer navigation">{footerLinks.map((link) => <a href={link.href} class="transition-colors hover:text-white">{link.label}</a>)}</nav></div>
