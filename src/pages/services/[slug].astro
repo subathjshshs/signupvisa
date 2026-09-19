@@ -50,6 +50,80 @@ const serviceDetails: Record<string, { eyebrow: string; intro: string; points: s
 
 const detail = serviceDetails[service.slug];
 const isStudentVisa = service.slug === 'student-visa';
+const isAcademicProfile = service.slug === 'academic-profile-guidance';
+
+const academicStartingPoints = [
+  {
+    title: 'Starting after school',
+    text: 'For students planning undergraduate study and trying to understand subjects, courses and destinations.',
+  },
+  {
+    title: 'Bachelor’s graduate',
+    text: 'For students exploring Master’s programmes based on their previous degree and academic background.',
+  },
+  {
+    title: 'Master’s / PhD pathway',
+    text: 'For postgraduate students who need deeper consideration of academic fit, research direction and programme requirements.',
+  },
+  {
+    title: 'Changing direction',
+    text: 'For students whose previous studies, interests or career plans point toward a different field.',
+  },
+];
+
+const academicReviewAreas = [
+  ['Academic background', 'Previous qualifications, subjects, grades and academic progression.'],
+  ['Study direction', 'What you want to study and why that field interests you.'],
+  ['Degree level', 'Whether you are planning undergraduate, Master’s, PhD or another academic pathway.'],
+  ['Course fit', 'Whether your previous education and intended direction align with programme requirements.'],
+  ['Destination', 'Which countries and education systems fit your academic and personal goals.'],
+  ['Timing', 'Your intended intake, preparation time and relevant application deadlines.'],
+];
+
+const academicLevels = [
+  {
+    title: 'Undergraduate',
+    items: ['Previous academic subjects', 'Grades and qualifications', 'Intended field of study', 'Course prerequisites', 'English requirements', 'Destination and intake'],
+  },
+  {
+    title: 'Master’s',
+    items: ['Previous degree', 'Subject or discipline alignment', 'Relevant academic background', 'Professional experience where relevant', 'Course-specific requirements', 'Academic and career direction'],
+  },
+  {
+    title: 'PhD / Research',
+    items: ['Academic background', 'Research direction', 'Previous research experience', 'Proposed area of study', 'Programme requirements', 'Supervisor or research fit where applicable'],
+  },
+];
+
+const academicPreparation = [
+  'Academic certificates',
+  'Academic transcripts',
+  'Passport',
+  'English test result, if available',
+  'CV, where relevant',
+  'Previous study details',
+  'Intended course or subject',
+  'Preferred destination and target intake',
+];
+
+const academicJourney = [
+  ['Understand your profile', 'Academic background, goals and current position.'],
+  ['Identify your study direction', 'Possible fields, degree levels and pathways.'],
+  ['Check realistic options', 'Courses, institutions, destinations and requirements.'],
+  ['Build your application plan', 'Documents, timing and the next steps.'],
+  ['Move to university admission', 'Once the direction is clear, begin the application stage.'],
+];
+
+const academicQuestions = [
+  'What do I actually want to study?',
+  'Why does this subject make sense for my background?',
+  'What qualification do I want to earn?',
+  'Which countries fit my academic and personal goals?',
+  'What are my strongest academic areas?',
+  'Do I have any gaps I need to address?',
+  'When do I want to start?',
+  'What am I still unsure about?',
+];
 ---
 <SiteLayout title={`${service.name} Services`} description={`${service.tagline} ${service.description}`} settings={settings}>
   <main>
@@ -65,71 +139,225 @@ const isStudentVisa = service.slug === 'student-visa';
             <p class="mt-4 text-lg font-semibold text-brand-accent-text">{service.tagline}</p>
             <p class="mt-5 max-w-xl text-base leading-7 text-brand-muted">{detail?.intro ?? service.description}</p>
             <div class="mt-8 flex flex-wrap gap-3">
-              <a href="/contact#enquiry" class="rounded-full bg-gradient-brand px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-blue/20 transition hover:-translate-y-0.5">Book a Consultation →</a>
-              <a href="#process" class="rounded-full border border-brand-line bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:border-brand-blue">How it works</a>
+              <a href="/contact#enquiry" class="rounded-full bg-gradient-brand px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-blue/20 transition hover:-translate-y-0.5">{isAcademicProfile ? 'Start Your Study Enquiry →' : 'Book a Consultation →'}</a>
+              <a href={isAcademicProfile ? '#starting-point' : '#process'} class="rounded-full border border-brand-line bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:border-brand-blue">{isAcademicProfile ? 'What we review' : 'How it works'} ↓</a>
             </div>
           </div>
           <div class="relative overflow-hidden rounded-[2rem] border border-white bg-white shadow-xl shadow-brand-blue/10">
             <img src={service.imageUrl} alt={service.name} class="aspect-[16/10] w-full object-cover" loading="eager" decoding="async" />
             <div class="absolute bottom-4 left-4 right-4 rounded-2xl border border-white/20 bg-black/35 p-4 text-white backdrop-blur-sm">
-              <p class="text-xs font-bold uppercase tracking-wider text-white/70">Your pathway starts here</p>
-              <p class="mt-1 text-sm font-semibold">Understand the route. Prepare with clarity. Take the next step.</p>
+              <p class="text-xs font-bold uppercase tracking-wider text-white/70">{isAcademicProfile ? 'Start with your profile' : 'Your pathway starts here'}</p>
+              <p class="mt-1 text-sm font-semibold">{isAcademicProfile ? 'Understand where you are. Then decide what comes next.' : 'Understand the route. Prepare with clarity. Take the next step.'}</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="process" class="border-y border-brand-line bg-white">
-      <div class="mx-auto max-w-7xl px-5 py-14 sm:py-20">
-        <div class="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">What we help with</span>
-            <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">{isStudentVisa ? 'A student-centred approach to your study application.' : 'A structured approach to your study journey.'}</h2>
-            <p class="mt-4 text-sm leading-7 text-brand-muted">{service.description}</p>
-            <div class="mt-7 rounded-2xl bg-brand-surface p-5">
-              <p class="text-sm font-bold">Good study planning starts with the right questions.</p>
-              <p class="mt-2 text-sm leading-6 text-brand-muted">Before preparing an application, we look at your study goal, academic background, destination and the stage you are currently at.</p>
+    {isAcademicProfile ? (
+      <>
+        <section id="starting-point" class="border-y border-brand-line bg-white">
+          <div class="mx-auto max-w-7xl px-5 py-14 sm:py-20">
+            <div class="max-w-3xl">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">Your starting point</span>
+              <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Where are you in your study journey?</h2>
+              <p class="mt-4 text-sm leading-7 text-brand-muted">Your academic stage changes the questions that need to be answered. We start by understanding your current position rather than putting every student through the same checklist.</p>
+            </div>
+            <div class="mt-9 grid gap-4 md:grid-cols-2">
+              {academicStartingPoints.map((item, index) => (
+                <article class="rounded-2xl border border-brand-line bg-brand-surface p-6 transition hover:-translate-y-0.5 hover:shadow-md">
+                  <span class="text-xs font-bold text-brand-accent-text">0{index + 1}</span>
+                  <h3 class="mt-4 text-lg font-extrabold">{item.title}</h3>
+                  <p class="mt-2 text-sm leading-6 text-brand-muted">{item.text}</p>
+                </article>
+              ))}
             </div>
           </div>
-          <div class="grid gap-4 sm:grid-cols-2">
-            {detail?.points.map((point, index) => (
-              <article class="rounded-2xl border border-brand-line bg-brand-surface p-5 transition hover:-translate-y-0.5 hover:shadow-md">
-                <div class="flex items-center justify-between"><span class="grid h-9 w-9 place-items-center rounded-xl bg-brand-accent-bg text-sm font-extrabold text-brand-accent-text">0{index + 1}</span><span class="text-brand-blue" aria-hidden="true">↗</span></div>
-                <h3 class="mt-5 text-sm font-extrabold leading-5">{point}</h3>
-              </article>
+        </section>
+
+        <section class="bg-brand-surface">
+          <div class="mx-auto max-w-7xl px-5 py-14 sm:py-20">
+            <div class="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">What we review</span>
+                <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">We start with your profile — not a generic course list.</h2>
+                <p class="mt-4 text-sm leading-7 text-brand-muted">Before discussing possible study options, we look at the information that can affect your academic pathway.</p>
+              </div>
+              <div class="grid gap-4 sm:grid-cols-2">
+                {academicReviewAreas.map(([title, text], index) => (
+                  <article class="rounded-2xl border border-brand-line bg-white p-5">
+                    <span class="text-xs font-bold text-brand-accent-text">0{index + 1}</span>
+                    <h3 class="mt-3 text-sm font-extrabold">{title}</h3>
+                    <p class="mt-2 text-sm leading-6 text-brand-muted">{text}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-white">
+          <div class="mx-auto max-w-7xl px-5 py-14 sm:py-20">
+            <div class="max-w-3xl">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">Different levels, different questions</span>
+              <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">The right questions depend on what you want to study.</h2>
+              <p class="mt-4 text-sm leading-7 text-brand-muted">An undergraduate plan, a Master’s application and a PhD pathway can require very different academic considerations.</p>
+            </div>
+            <div class="mt-9 grid gap-4 lg:grid-cols-3">
+              {academicLevels.map((level, index) => (
+                <article class="rounded-2xl border border-brand-line bg-brand-surface p-6">
+                  <span class="text-xs font-bold text-brand-accent-text">0{index + 1}</span>
+                  <h3 class="mt-3 text-xl font-extrabold">{level.title}</h3>
+                  <ul class="mt-5 space-y-3">
+                    {level.items.map((item) => (
+                      <li class="flex gap-3 text-sm leading-6 text-brand-muted"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-blue"></span>{item}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-brand-surface">
+          <div class="mx-auto max-w-7xl px-5 py-14 sm:py-20">
+            <div class="grid gap-10 lg:grid-cols-[.75fr_1.25fr] lg:items-start lg:gap-16">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">Prepare before we talk</span>
+                <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Bring the information that helps us understand you.</h2>
+                <p class="mt-4 text-sm leading-7 text-brand-muted">You do not need to have everything figured out before speaking with us. If you are still unsure about the course, destination or next step, that is part of the initial discussion.</p>
+              </div>
+              <div class="grid gap-3 sm:grid-cols-2">
+                {academicPreparation.map((item, index) => (
+                  <div class="flex items-start gap-3 rounded-2xl border border-brand-line bg-white p-4"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-brand-accent-bg text-xs font-extrabold text-brand-accent-text">0{index + 1}</span><span class="text-sm font-bold leading-6">{item}</span></div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-white">
+          <div class="mx-auto max-w-7xl px-5 py-14 sm:py-20">
+            <div class="max-w-3xl">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">Your next steps</span>
+              <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">From profile review to a clear study direction.</h2>
+            </div>
+            <div class="mt-9 grid gap-3 md:grid-cols-5">
+              {academicJourney.map(([title, text], index) => (
+                <article class="rounded-2xl border border-brand-line bg-brand-surface p-5">
+                  <span class="text-xs font-bold text-brand-accent-text">0{index + 1}</span>
+                  <h3 class="mt-4 text-sm font-extrabold leading-5">{title}</h3>
+                  <p class="mt-2 text-sm leading-6 text-brand-muted">{text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-brand-surface">
+          <div class="mx-auto max-w-7xl px-5 py-14 sm:py-20">
+            <div class="grid gap-8 lg:grid-cols-2">
+              <div class="rounded-[2rem] bg-white p-7 shadow-sm sm:p-9">
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">Our role</span>
+                <h2 class="mt-3 text-2xl font-extrabold">We help you understand and prepare.</h2>
+                <ul class="mt-6 space-y-3">
+                  {['Understand your academic position', 'Organise your study goals', 'Identify relevant requirements', 'Compare possible pathways', 'Prepare for the next stage', 'Understand what information and documents are needed'].map((item) => (
+                    <li class="flex gap-3 text-sm leading-6 text-brand-muted"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-blue"></span>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div class="rounded-[2rem] bg-brand-ink p-7 text-white sm:p-9">
+                <span class="text-xs font-bold uppercase tracking-wider text-white/60">University role</span>
+                <h2 class="mt-3 text-2xl font-extrabold">The university makes the academic decision.</h2>
+                <p class="mt-5 text-sm leading-7 text-white/70">Universities decide programme eligibility, admission, offers and institution-specific academic outcomes. Our role is to help you understand the pathway and prepare the information needed for the next stage.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-white">
+          <div class="mx-auto max-w-7xl px-5 py-14 sm:py-20">
+            <div class="max-w-3xl">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">Think about your next step</span>
+              <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">The questions we want you to think about.</h2>
+            </div>
+            <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {academicQuestions.map((question, index) => (
+                <div class="rounded-2xl border border-brand-line bg-brand-surface p-5"><span class="text-xs font-bold text-brand-accent-text">0{index + 1}</span><p class="mt-3 text-sm font-bold leading-6">{question}</p></div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section class="px-5 pb-16 sm:pb-24">
+          <div class="mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-brand-ink px-7 py-10 text-white sm:px-12 sm:py-14">
+            <div class="grid gap-8 lg:grid-cols-[1fr_.7fr] lg:items-center">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-white/60">Start with your actual profile</span>
+                <h2 class="mt-3 text-2xl font-extrabold sm:text-3xl">Not sure what your next study step should be?</h2>
+                <p class="mt-4 max-w-2xl text-sm leading-7 text-white/70">Start with your current academic position, your goals and the questions you already have. We can help you understand what needs to be considered before you move into the university application stage.</p>
+              </div>
+              <div>
+                <a href="/contact#enquiry" class="inline-flex rounded-full bg-white px-6 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Start Your Study Enquiry →</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </>
+    ) : (
+      <>
+        <section id="process" class="border-y border-brand-line bg-white">
+          <div class="mx-auto max-w-7xl px-5 py-14 sm:py-20">
+            <div class="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">What we help with</span>
+                <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">{isStudentVisa ? 'A student-centred approach to your study application.' : 'A structured approach to your study journey.'}</h2>
+                <p class="mt-4 text-sm leading-7 text-brand-muted">{service.description}</p>
+                <div class="mt-7 rounded-2xl bg-brand-surface p-5">
+                  <p class="text-sm font-bold">Good study planning starts with the right questions.</p>
+                  <p class="mt-2 text-sm leading-6 text-brand-muted">Before preparing an application, we look at your study goal, academic background, destination and the stage you are currently at.</p>
+                </div>
+              </div>
+              <div class="grid gap-4 sm:grid-cols-2">
+                {detail?.points.map((point, index) => (
+                  <article class="rounded-2xl border border-brand-line bg-brand-surface p-5 transition hover:-translate-y-0.5 hover:shadow-md">
+                    <div class="flex items-center justify-between"><span class="grid h-9 w-9 place-items-center rounded-xl bg-brand-accent-bg text-sm font-extrabold text-brand-accent-text">0{index + 1}</span><span class="text-brand-blue" aria-hidden="true">↗</span></div>
+                    <h3 class="mt-5 text-sm font-extrabold leading-5">{point}</h3>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="mx-auto max-w-7xl px-5 py-14 sm:py-20">
+          <div class="max-w-2xl">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">Prepare for your consultation</span>
+            <h2 class="mt-3 text-2xl font-extrabold sm:text-3xl">The details that help us understand your situation.</h2>
+          </div>
+          <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {detail?.questions.map((question, index) => (
+              <div class="rounded-2xl border border-brand-line bg-white p-5 shadow-sm"><span class="text-xs font-bold text-brand-accent-text">0{index + 1}</span><p class="mt-3 text-sm font-bold leading-6">{question}</p></div>
             ))}
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <section class="mx-auto max-w-7xl px-5 py-14 sm:py-20">
-      <div class="max-w-2xl">
-        <span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">Prepare for your consultation</span>
-        <h2 class="mt-3 text-2xl font-extrabold sm:text-3xl">The details that help us understand your situation.</h2>
-      </div>
-      <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {detail?.questions.map((question, index) => (
-          <div class="rounded-2xl border border-brand-line bg-white p-5 shadow-sm"><span class="text-xs font-bold text-brand-accent-text">0{index + 1}</span><p class="mt-3 text-sm font-bold leading-6">{question}</p></div>
-        ))}
-      </div>
-    </section>
-
-    <section class="px-5 pb-16 sm:pb-24">
-      <div class="mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-brand-ink px-7 py-10 text-white sm:px-12 sm:py-14">
-        <div class="grid gap-8 lg:grid-cols-[1fr_.75fr] lg:items-center">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-white/60">Before you apply</span>
-            <h2 class="mt-3 text-2xl font-extrabold sm:text-3xl">Start with your actual profile, not a generic checklist.</h2>
-            <p class="mt-4 max-w-2xl text-sm leading-7 text-white/70">{detail?.note}</p>
+        <section class="px-5 pb-16 sm:pb-24">
+          <div class="mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-brand-ink px-7 py-10 text-white sm:px-12 sm:py-14">
+            <div class="grid gap-8 lg:grid-cols-[1fr_.75fr] lg:items-center">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-white/60">Before you apply</span>
+                <h2 class="mt-3 text-2xl font-extrabold sm:text-3xl">Start with your actual profile, not a generic checklist.</h2>
+                <p class="mt-4 max-w-2xl text-sm leading-7 text-white/70">{detail?.note}</p>
+              </div>
+              <div class="rounded-2xl bg-white/10 p-5 ring-1 ring-white/10">
+                <p class="text-sm font-bold">Ready to discuss {service.name.toLowerCase()}?</p>
+                <a href="/contact#enquiry" class="mt-4 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Start Your Enquiry →</a>
+              </div>
+            </div>
           </div>
-          <div class="rounded-2xl bg-white/10 p-5 ring-1 ring-white/10">
-            <p class="text-sm font-bold">Ready to discuss {service.name.toLowerCase()}?</p>
-            <a href="/contact#enquiry" class="mt-4 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Start Your Enquiry →</a>
-          </div>
-        </div>
-      </div>
-    </section>
+        </section>
+      </>
+    )}
   </main>
 </SiteLayout>
