@@ -5,7 +5,7 @@ import { getSiteSettings } from '../../data/site-config';
 
 const settings = getSiteSettings();
 ---
-<SiteLayout title="International Education & Visa Services" description="SIGNUP Visa & Migration is a student-focused international education consultancy providing study-abroad, admissions and student visa guidance, with broader visa and migration services." settings={settings}>
+<SiteLayout title="International Education & Student Visa Services" description="Student-focused international education guidance covering academic and profile planning, university admission, student visa preparation, and pre-departure support." settings={settings}>
   <main>
     <section class="relative overflow-hidden bg-brand-surface">
       <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_85%_15%,rgba(26,86,219,0.14),transparent_34%),radial-gradient(circle_at_5%_85%,rgba(124,58,237,0.10),transparent_32%)]"></div>
@@ -14,7 +14,7 @@ const settings = getSiteSettings();
           <a href="/" class="inline-flex items-center text-sm font-semibold text-brand-muted transition hover:text-brand-blue">← Back to home</a>
           <span class="mt-6 inline-flex rounded-full border border-brand-accent-text/15 bg-brand-accent-bg px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-brand-accent-text">Student-Focused International Education</span>
           <h1 class="mt-5 max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">Clear guidance for your <span class="text-gradient">study-abroad pathway.</span></h1>
-          <p class="mt-5 max-w-2xl text-base leading-7 text-brand-muted sm:text-lg">Start with the right study goal, course and destination, then understand the admissions and student visa requirements that apply to your situation. We also provide guidance for work, visit and skilled migration pathways.</p>
+          <p class="mt-5 max-w-2xl text-base leading-7 text-brand-muted sm:text-lg">Start with your academic profile and study goal, choose a suitable course and destination, then prepare for university admission, student visa requirements and your move abroad with clearer next steps.</p>
           <div class="mt-8 flex flex-wrap gap-3">
             <a href="/contact#enquiry" class="rounded-full bg-gradient-brand px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-blue/20 transition hover:-translate-y-0.5">Book a Consultation →</a>
             <a href="/destinations" class="rounded-full border border-brand-line bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:border-brand-blue">Explore Destinations</a>
@@ -40,12 +40,12 @@ const settings = getSiteSettings();
     <section class="border-y border-brand-line bg-white">
       <div class="mx-auto grid max-w-7xl gap-4 px-5 py-5 sm:py-6 md:grid-cols-3">
         <div class="rounded-2xl border border-brand-line bg-brand-surface p-5 sm:p-6 md:p-7">
-          <p class="text-sm font-extrabold">Understand your pathway</p>
-          <p class="mt-2 text-sm leading-6 text-brand-muted">Start with the route that matches your goal.</p>
+          <p class="text-sm font-extrabold">Understand your study pathway</p>
+          <p class="mt-2 text-sm leading-6 text-brand-muted">Start with your goals, profile and destination choices.</p>
         </div>
         <div class="rounded-2xl border border-brand-line bg-brand-surface p-5 sm:p-6 md:p-7">
           <p class="text-sm font-extrabold">Prepare with structure</p>
-          <p class="mt-2 text-sm leading-6 text-brand-muted">Organise requirements and supporting documents.</p>
+          <p class="mt-2 text-sm leading-6 text-brand-muted">Organise admission and student visa requirements.</p>
         </div>
         <div class="rounded-2xl border border-brand-line bg-brand-surface p-5 sm:p-6 md:p-7">
           <p class="text-sm font-extrabold">Move forward clearly</p>
@@ -57,11 +57,11 @@ const settings = getSiteSettings();
     <section class="mx-auto max-w-7xl px-5 py-16 sm:py-24">
       <div class="max-w-2xl">
         <span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">Student-focused services</span>
-        <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Choose the service that matches your goal.</h2>
-        <p class="mt-4 text-sm leading-7 text-brand-muted sm:text-base">Our core focus is international education, study-abroad planning, admissions and student visa guidance. Other visa and migration pathways are also available for clients whose goals fall outside study.</p>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Choose the service that matches your study journey.</h2>
+        <p class="mt-4 text-sm leading-7 text-brand-muted sm:text-base">Our services follow the practical stages of planning to study abroad: understand your profile, prepare an admission application, get ready for the student visa process, and prepare for departure.</p>
       </div>
       <div class="mt-10 grid gap-5 md:grid-cols-2">
-        {services.map((service, index) => (
+        {services.map((service) => (
           <a href={`/services/${service.slug}`} class="group grid gap-5 rounded-3xl border border-brand-line bg-white p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:grid-cols-[190px_1fr] sm:p-5">
             <div class="overflow-hidden rounded-2xl bg-brand-surface">
               <img src={service.imageUrl} alt="" loading="lazy" decoding="async" class="aspect-[4/3] h-full w-full object-cover transition duration-500 group-hover:scale-105" />
@@ -83,8 +83,8 @@ const settings = getSiteSettings();
         <div class="grid items-center gap-8 lg:grid-cols-[1fr_auto]">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-white/60">Need help choosing?</span>
-            <h2 class="mt-3 max-w-2xl text-2xl font-extrabold sm:text-3xl">Tell us where you want to study and what you want to achieve.</h2>
-            <p class="mt-3 max-w-2xl text-sm leading-6 text-white/70">We can help you understand which study, admissions and student visa options are relevant before you begin preparing an application.</p>
+            <h2 class="mt-3 max-w-2xl text-2xl font-extrabold sm:text-3xl">Tell us what you want to study and where you want to go.</h2>
+            <p class="mt-3 max-w-2xl text-sm leading-6 text-white/70">We can help you understand the study, admission and student visa steps that are relevant to your profile before you begin preparing an application.</p>
           </div>
           <a href="/contact#enquiry" class="inline-flex justify-center rounded-full bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Start Your Enquiry →</a>
         </div>
