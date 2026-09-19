@@ -18,33 +18,33 @@ if (!service) {
 }
 
 const serviceDetails: Record<string, { eyebrow: string; intro: string; points: string[]; questions: string[]; note: string }> = {
+  'academic-profile-guidance': {
+    eyebrow: 'Study Planning',
+    intro: 'Start with your academic background, study goals and preferred destination before choosing a pathway.',
+    points: ['Academic and profile review', 'Study-goal and course direction', 'Destination and pathway discussion', 'Initial application planning'],
+    questions: ['What do you want to study?', 'What is your academic background?', 'Which destinations interest you?', 'When do you want to start?'],
+    note: 'The right study pathway depends on your individual profile, goals and the current requirements of institutions and destinations. We help you understand the options before you proceed.',
+  },
+  'university-admission': {
+    eyebrow: 'University Admission',
+    intro: 'Prepare a university application around your chosen course, institution and study destination.',
+    points: ['Course and institution selection', 'Application preparation', 'Supporting-document guidance', 'Offer, scholarship and SOP guidance'],
+    questions: ['Which course are you considering?', 'Which universities interest you?', 'What qualifications do you have?', 'When do you want to start?'],
+    note: 'Admission criteria vary by institution, course and destination. We help you understand the applicable requirements and organise your application accordingly.',
+  },
   'student-visa': {
-    eyebrow: 'Study Abroad',
+    eyebrow: 'Student Visa',
     intro: 'Build a study pathway around your academic background, preferred destination and long-term goals.',
     points: ['Profile and study-goal assessment', 'Course and institution guidance', 'Application and supporting-document preparation', 'Student visa application readiness'],
     questions: ['What do you want to study?', 'Which destination are you considering?', 'What is your academic background?', 'When do you want to start?'],
     note: 'Admission and visa requirements vary by institution, destination and applicant. We help you understand the applicable process and prepare accordingly.',
   },
-  'work-permit': {
-    eyebrow: 'Work Abroad',
-    intro: 'Explore work permit pathways and understand the requirements before preparing an application.',
-    points: ['Initial profile and pathway review', 'Eligibility and document guidance', 'Application preparation support', 'Clear next-step guidance'],
-    questions: ['What is your occupation?', 'How much relevant experience do you have?', 'Which destination interests you?', 'Do you already have an employment offer?'],
-    note: 'Work authorization rules differ between countries, employers and visa categories. Eligibility must be assessed against the applicable rules.',
-  },
-  'skilled-migration': {
-    eyebrow: 'Migration',
-    intro: 'Understand skilled migration options based on your occupation, qualifications and professional experience.',
-    points: ['Profile and pathway assessment', 'Occupation and eligibility review', 'Documentation planning', 'Application preparation guidance'],
-    questions: ['What is your occupation?', 'What qualifications do you hold?', 'How much skilled experience do you have?', 'Which migration destination are you considering?'],
-    note: 'Migration programs can involve points, nomination, occupation and other eligibility criteria, and program settings can change. We help you identify the requirements relevant to your profile.',
-  },
-  'visit-visa': {
-    eyebrow: 'Short Stay',
-    intro: 'Prepare a clear, well-organised visit visa application for your intended destination and purpose of travel.',
-    points: ['Travel-purpose assessment', 'Document checklist guidance', 'Application preparation', 'Pre-submission readiness review'],
-    questions: ['What is the purpose of your visit?', 'Which destination do you plan to visit?', 'How long do you intend to stay?', 'Who will support the trip financially?'],
-    note: 'A visa outcome is never guaranteed. Applications are assessed by the relevant immigration authority under its current rules.',
+  'pre-departure-student-support': {
+    eyebrow: 'Student Support',
+    intro: 'Prepare for the practical side of moving abroad after your study and visa preparation is underway.',
+    points: ['Pre-departure preparation', 'Accommodation guidance', 'Insurance and travel preparation', 'Arrival and first-step guidance'],
+    questions: ['When are you planning to travel?', 'Have you arranged accommodation?', 'What travel preparation is still pending?', 'What do you need help organising before departure?'],
+    note: 'Pre-departure needs vary by destination and student circumstances. We help you organise practical preparations so you can move forward with greater clarity.',
   },
 };
 
@@ -85,11 +85,11 @@ const isStudentVisa = service.slug === 'student-visa';
         <div class="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">What we help with</span>
-            <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">{isStudentVisa ? 'A student-centred approach to your study application.' : 'A structured approach to your application.'}</h2>
+            <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">{isStudentVisa ? 'A student-centred approach to your study application.' : 'A structured approach to your study journey.'}</h2>
             <p class="mt-4 text-sm leading-7 text-brand-muted">{service.description}</p>
             <div class="mt-7 rounded-2xl bg-brand-surface p-5">
-              <p class="text-sm font-bold">{isStudentVisa ? 'Good study planning starts with the right questions.' : 'Good preparation starts with the right questions.'}</p>
-              <p class="mt-2 text-sm leading-6 text-brand-muted">{isStudentVisa ? 'Before preparing an application, we look at your study goal, academic background, destination and the pathway you are considering.' : 'Before preparing documents, we look at the purpose of your application and the pathway you are considering.'}</p>
+              <p class="text-sm font-bold">Good study planning starts with the right questions.</p>
+              <p class="mt-2 text-sm leading-6 text-brand-muted">Before preparing an application, we look at your study goal, academic background, destination and the stage you are currently at.</p>
             </div>
           </div>
           <div class="grid gap-4 sm:grid-cols-2">
