@@ -43,7 +43,7 @@ export const services: Service[] = [
     tagline: 'Prepare for the move beyond your application.',
     description:
       'Practical guidance for pre-departure preparation, accommodation, insurance, flight planning and getting ready for your new study destination.',
-    imageUrl: SERVICE_IMAGES['student-visa'],
+    imageUrl: '/images/services/pre-departure-student-support/pre-departure-student-support.webp',
     icon: '✈️',
   },
 ];
