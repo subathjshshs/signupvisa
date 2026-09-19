@@ -11,39 +11,39 @@ export interface Service {
 
 export const services: Service[] = [
   {
+    slug: 'academic-profile-guidance',
+    name: 'Academic & Profile Guidance',
+    tagline: 'Start with a study plan that fits your profile.',
+    description:
+      'Guidance to understand your academic background, study goals, course direction and destination options before you begin an application.',
+    imageUrl: SERVICE_IMAGES['student-visa'],
+    icon: '🎯',
+  },
+  {
+    slug: 'university-admission',
+    name: 'University Admission',
+    tagline: 'Prepare your application with a clearer direction.',
+    description:
+      'Support with course and institution selection, application preparation, supporting documents, offer-letter steps and scholarship or SOP guidance.',
+    imageUrl: SERVICE_IMAGES['student-visa'],
+    icon: '🎓',
+  },
+  {
     slug: 'student-visa',
     name: 'Student Visa',
     tagline: 'Plan your study journey with structured guidance.',
     description:
       'Guidance across course and institution selection, application preparation, documentation and student visa processing.',
     imageUrl: SERVICE_IMAGES['student-visa'],
-    icon: '🎓',
+    icon: '🛂',
   },
   {
-    slug: 'work-permit',
-    name: 'Work Permit',
-    tagline: 'Explore international work opportunities.',
+    slug: 'pre-departure-student-support',
+    name: 'Pre-Departure & Student Support',
+    tagline: 'Prepare for the move beyond your application.',
     description:
-      'Guidance for applicants exploring work permit pathways, eligibility requirements and application documentation.',
-    imageUrl: SERVICE_IMAGES['work-permit'],
-    icon: '💼',
-  },
-  {
-    slug: 'skilled-migration',
-    name: 'Skilled Migration',
-    tagline: 'Build a pathway around your skills and experience.',
-    description:
-      'Structured guidance for skilled migration pathways, from initial profile assessment through documentation and application preparation.',
-    imageUrl: SERVICE_IMAGES['skilled-migration'],
-    icon: '🌍',
-  },
-  {
-    slug: 'visit-visa',
-    name: 'Visit Visa',
-    tagline: 'Prepare your short-stay application with clarity.',
-    description:
-      'Guidance for visit visa applications, including document preparation and application readiness for eligible destinations.',
-    imageUrl: SERVICE_IMAGES['visit-visa'],
+      'Practical guidance for pre-departure preparation, accommodation, insurance, flight planning and getting ready for your new study destination.',
+    imageUrl: SERVICE_IMAGES['student-visa'],
     icon: '✈️',
   },
 ];
