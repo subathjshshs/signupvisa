@@ -165,12 +165,6 @@ const preDepartureChecklist = [
   'I know the university orientation / check-in requirements.',
   'I know what I need to do during my first few days.',
 ];
-const serviceJourney = [
-  ['academic-profile-guidance', 'Academic & Profile Guidance', 'Understand your academic profile, study direction and realistic options.'],
-  ['university-admission', 'University Admission', 'Choose a suitable course and institution and prepare your application.'],
-  ['student-visa', 'Student Visa', 'Prepare the student visa stage with accurate information and supporting evidence.'],
-  ['pre-departure-student-support', 'Pre-Departure & Student Support', 'Prepare for travel, arrival and your first steps as an international student.'],
-];
 
 ---
 <SiteLayout title={`${service.name} Services`} description={`${service.tagline} ${service.description}`} settings={settings}>
@@ -211,7 +205,12 @@ const serviceJourney = [
           <p class="mt-4 text-sm leading-7 text-brand-muted">Each service supports a different stage of your journey. Start where you are, then move to the next stage when you are ready.</p>
         </div>
         <div class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {serviceJourney.map(([slug, title, summary], index) => {
+          {[
+            ['academic-profile-guidance', 'Academic & Profile Guidance', 'Understand your academic profile, study direction and realistic options.'],
+            ['university-admission', 'University Admission', 'Choose a suitable course and institution and prepare your application.'],
+            ['student-visa', 'Student Visa', 'Prepare the student visa stage with accurate information and supporting evidence.'],
+            ['pre-departure-student-support', 'Pre-Departure & Student Support', 'Prepare for travel, arrival and your first steps as an international student.'],
+          ].map(([slug, title, summary], index) => {
             const isCurrent = slug === service.slug;
             return (
               <a href={`/services/${slug}`} aria-current={isCurrent ? 'page' : undefined} class={`group relative rounded-2xl border p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${isCurrent ? 'border-brand-blue bg-white shadow-lg shadow-brand-blue/10' : 'border-brand-line bg-white/70 hover:border-brand-blue/30 hover:bg-white'}`}>
