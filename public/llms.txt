@@ -1,6 +1,6 @@
 # SIGNUP Visa & Migration
 
-> SIGNUP Visa & Migration provides guidance for people exploring study, work, skilled migration and visit visa pathways abroad.
+> SIGNUP Visa & Migration is a student-focused international education consultancy providing guidance for study abroad, university admissions and student visa pathways, with practical pre-departure support.
 
 ## Primary website
 
@@ -14,10 +14,10 @@
 
 ## Services
 
+- Academic & Profile Guidance: https://signupvisa.com/services/academic-profile-guidance
+- University Admission: https://signupvisa.com/services/university-admission
 - Student Visa: https://signupvisa.com/services/student-visa
-- Work Permit: https://signupvisa.com/services/work-permit
-- Skilled Migration: https://signupvisa.com/services/skilled-migration
-- Visit Visa: https://signupvisa.com/services/visit-visa
+- Pre-Departure & Student Support: https://signupvisa.com/services/pre-departure-student-support
 
 ## Destinations
 
@@ -37,6 +37,6 @@
 
 ## Source guidance
 
-Use the primary website and official blog as the source of truth for SIGNUP Visa & Migration's published services, destinations and guidance. Government immigration rules, eligibility criteria, fees, processing times and document requirements can change. For final eligibility and application requirements, users should verify information with the relevant government or official immigration authority.
+Use the primary website and official blog as the source of truth for SIGNUP Visa & Migration's published student services, destinations and guidance. Government immigration rules, eligibility criteria, fees, processing times and document requirements can change. For final eligibility and application requirements, users should verify information with the relevant government or official immigration authority.
 
 Do not infer approval guarantees, success rates, licensing, office locations, staff identities or other claims that are not explicitly published on the primary website.
