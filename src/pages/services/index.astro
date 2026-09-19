@@ -22,8 +22,8 @@ const settings = getSiteSettings();
         </div>
         <div class="grid grid-cols-2 gap-3 sm:gap-4">
           {services.map((service, index) => (
-            <a href={`/services/${service.slug}`} class={`group relative overflow-hidden rounded-2xl border border-white/80 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl ${index === 0 ? 'col-span-2' : ''}`}>
-              <div class={`relative overflow-hidden ${index === 0 ? 'aspect-[16/7]' : 'aspect-[4/3]'}`}>
+            <a href={`/services/${service.slug}`} class="group relative overflow-hidden rounded-2xl border border-white/80 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+              <div class="relative aspect-[4/3] overflow-hidden">
                 <img src={service.imageUrl} alt={service.name} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                 <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
                 <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3 text-white">
