@@ -16,16 +16,16 @@ const valuePoints = [
 ];
 
 const process = [
-  { number: '01', title: 'Tell us your goal', text: 'Share whether you want to study, work, migrate or visit abroad.' },
-  { number: '02', title: 'Assess your pathway', text: 'We help you understand suitable destinations, visa routes and requirements.' },
+  { number: '01', title: 'Tell us your goal', text: 'Share what you want to study, your academic background and the destination you are considering.' },
+  { number: '02', title: 'Assess your pathway', text: 'We help you understand suitable destinations, admission options, student visa requirements and the next practical steps.' },
   { number: '03', title: 'Prepare your application', text: 'Organise the relevant documents and application steps with structured support.' },
-  { number: '04', title: 'Move to the next stage', text: 'Stay informed as you progress toward your planned international journey.' },
+  { number: '04', title: 'Move to the next stage', text: 'Stay informed as you progress from study planning through admission, student visa preparation and pre-departure.' },
 ];
 ---
 
 <SiteLayout
   title="International Education & Visa Consultancy"
-  description="SIGNUP Visa & Migration is a student-focused international education consultancy providing study-abroad, admissions and student visa guidance, with broader visa and migration services."
+  description="SIGNUP Visa & Migration is a student-focused international education consultancy providing study-abroad, university admission and student visa guidance, with practical pre-departure support."
   settings={settings}
 >
   <!-- HERO -->
@@ -40,8 +40,8 @@ const process = [
           <span class="h-1.5 w-1.5 rounded-full bg-white"></span>
           Student-Focused International Education
         </div>
-        <h1 class="mt-7 max-w-4xl text-4xl font-extrabold leading-[1.02] tracking-[-.045em] sm:text-6xl lg:text-[5.2rem]">Plan your journey.<br /><span class="text-white/65">Choose your pathway.</span></h1>
-        <p class="mt-7 max-w-2xl text-base leading-7 text-white/75 sm:text-lg sm:leading-8">Student-focused guidance for study abroad, admissions and student visa pathways — with practical support for working, visiting and building a future abroad.</p>
+        <h1 class="mt-7 max-w-4xl text-4xl font-extrabold leading-[1.02] tracking-[-.045em] sm:text-6xl lg:text-[5.2rem]">Plan your study journey.<br /><span class="text-white/65">Choose your destination.</span></h1>
+        <p class="mt-7 max-w-2xl text-base leading-7 text-white/75 sm:text-lg sm:leading-8">Student-focused guidance for study abroad, university admissions and student visa preparation — from choosing a suitable pathway to getting ready for your next stage.</p>
         <div class="mt-9 flex flex-col gap-3 sm:flex-row">
           <a href="/contact#enquiry" class="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-sm font-bold text-brand-ink shadow-xl transition hover:-translate-y-0.5 hover:bg-white/90">Book a consultation <span class="ml-2">→</span></a>
           <a href="/destinations" class="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/5 px-7 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/10">Explore destinations</a>
@@ -122,7 +122,7 @@ const process = [
     <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
       <div>
         <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Global pathways</p>
-        <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Where could your journey take you?</h2>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Where could your study journey take you?</h2>
       </div>
       <a href="/destinations" class="text-sm font-bold text-brand-blue hover:underline">Explore all destinations →</a>
     </div>
@@ -136,7 +136,7 @@ const process = [
             <span class="text-2xl" aria-hidden="true">{destination.flag}</span>
             <h3 class="mt-2 text-lg font-extrabold">{destination.name}</h3>
             <p class="mt-1 text-xs leading-5 text-white/65">{destination.summary}</p>
-            <span class="mt-4 text-xs font-bold uppercase tracking-wider text-white/90">Explore pathway →</span>
+            <span class="mt-4 text-xs font-bold uppercase tracking-wider text-white/90">Explore study pathway →</span>
           </div>
         </a>
       ))}
@@ -194,7 +194,7 @@ const process = [
     <div class="mx-auto max-w-5xl px-5 py-20 text-center sm:px-8 sm:py-24">
       <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Your next step</p>
       <h2 class="mx-auto mt-3 max-w-3xl text-3xl font-extrabold tracking-[-.025em] sm:text-5xl">Have a destination in mind?</h2>
-      <p class="mx-auto mt-5 max-w-2xl text-sm leading-7 text-brand-muted sm:text-base">Tell us what you want to achieve abroad. We’ll help you understand the available pathway, requirements and practical next step.</p>
+      <p class="mx-auto mt-5 max-w-2xl text-sm leading-7 text-brand-muted sm:text-base">Tell us what you want to study and where you are considering. We’ll help you understand the relevant study pathway, requirements and practical next step.</p>
       <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
         <a href="/contact#enquiry" class="inline-flex items-center justify-center rounded-full bg-gradient-brand px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-blue/20 transition hover:-translate-y-0.5">Book a consultation →</a>
         <a href="mailto:info@signupvisa.com" class="inline-flex items-center justify-center rounded-full border border-brand-line bg-white px-8 py-3.5 text-sm font-bold text-brand-ink transition hover:border-brand-blue">Email our team</a>
