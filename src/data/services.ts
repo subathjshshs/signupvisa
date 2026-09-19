@@ -16,7 +16,7 @@ export const services: Service[] = [
     tagline: 'Start with a study plan that fits your profile.',
     description:
       'Guidance to understand your academic background, study goals, course direction and destination options before you begin an application.',
-    imageUrl: SERVICE_IMAGES['student-visa'],
+    imageUrl: '/images/services/academic-profile-guidance/academic-profile-guidance.webp',
     icon: '🎯',
   },
   {
@@ -25,7 +25,7 @@ export const services: Service[] = [
     tagline: 'Prepare your application with a clearer direction.',
     description:
       'Support with course and institution selection, application preparation, supporting documents, offer-letter steps and scholarship or SOP guidance.',
-    imageUrl: SERVICE_IMAGES['student-visa'],
+    imageUrl: '/images/services/university-admission/university-admission.webp',
     icon: '🎓',
   },
   {
