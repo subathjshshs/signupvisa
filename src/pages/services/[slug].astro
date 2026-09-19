@@ -32,11 +32,11 @@ const serviceDetails: Record<string, { eyebrow: string; intro: string; points: s
     note: 'Admission criteria vary by institution, course and destination. We help you understand the applicable requirements and organise your application accordingly.',
   },
   'student-visa': {
-    eyebrow: 'Student Visa',
-    intro: 'Build a study pathway around your academic background, preferred destination and long-term goals.',
-    points: ['Profile and study-goal assessment', 'Course and institution guidance', 'Application and supporting-document preparation', 'Student visa application readiness'],
-    questions: ['What do you want to study?', 'Which destination are you considering?', 'What is your academic background?', 'When do you want to start?'],
-    note: 'Admission and visa requirements vary by institution, destination and applicant. We help you understand the applicable process and prepare accordingly.',
+    eyebrow: 'Student Visa Guidance',
+    intro: 'A student visa application starts long before the visa form. We help you understand the study pathway, prepare the right information and move through the process step by step.',
+    points: ['Understand your study pathway', 'Check destination-specific requirements', 'Prepare accurate supporting evidence', 'Review before submission'],
+    questions: ['Why does this course make sense for you?', 'What are the current requirements for your destination?', 'Do your documents and application information tell a consistent story?', 'What still needs to be prepared before submission?'],
+    note: 'We help students understand and prepare for the applicable process. Admission and visa decisions remain with the university and relevant government or immigration authority.',
   },
   'pre-departure-student-support': {
     eyebrow: 'Student Support',
@@ -180,7 +180,7 @@ const preDepartureChecklist = [
             <p class="mt-4 text-lg font-semibold text-brand-accent-text">{service.tagline}</p>
             <p class="mt-5 max-w-xl text-base leading-7 text-brand-muted">{detail?.intro ?? service.description}</p>
             <div class="mt-8 flex flex-wrap gap-3">
-              <a href="/contact#enquiry" class="rounded-full bg-gradient-brand px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-blue/20 transition hover:-translate-y-0.5">{isAcademicProfile || isUniversityAdmission ? 'Start Your Study Enquiry →' : 'Book a Consultation →'}</a>
+              <a href="/contact#enquiry" class="rounded-full bg-gradient-brand px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-blue/20 transition hover:-translate-y-0.5">{isAcademicProfile || isUniversityAdmission || isStudentVisa ? 'Start Your Study Enquiry →' : 'Book a Consultation →'}</a>
               <a href={isAcademicProfile ? '#starting-point' : isUniversityAdmission ? '#before-apply' : '#process'} class="rounded-full border border-brand-line bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:border-brand-blue">{isAcademicProfile ? 'What we review' : isUniversityAdmission ? 'Before you apply' : 'How it works'} ↓</a>
             </div>
           </div>
@@ -367,10 +367,256 @@ const preDepartureChecklist = [
       </>
     ) : (
       <>
-        <section id="process" class="border-y border-brand-line bg-white"><div class="mx-auto max-w-7xl px-5 py-14 sm:py-20"><div class="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-16"><div><span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">What we help with</span><h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">{isStudentVisa ? 'A student-centred approach to your study application.' : 'A structured approach to your study journey.'}</h2><p class="mt-4 text-sm leading-7 text-brand-muted">{service.description}</p><div class="mt-7 rounded-2xl bg-brand-surface p-5"><p class="text-sm font-bold">Good study planning starts with the right questions.</p><p class="mt-2 text-sm leading-6 text-brand-muted">Before preparing an application, we look at your study goal, academic background, destination and the stage you are currently at.</p></div></div><div class="grid gap-4 sm:grid-cols-2">{detail?.points.map((point, index) => (<article class="rounded-2xl border border-brand-line bg-brand-surface p-5 transition hover:-translate-y-0.5 hover:shadow-md"><div class="flex items-center justify-between"><span class="grid h-9 w-9 place-items-center rounded-xl bg-brand-accent-bg text-sm font-extrabold text-brand-accent-text">0{index + 1}</span><span class="text-brand-blue" aria-hidden="true">↗</span></div><h3 class="mt-5 text-sm font-extrabold leading-5">{point}</h3></article>))}</div></div></div></section>
-        <section class="mx-auto max-w-7xl px-5 py-14 sm:py-20"><div class="max-w-2xl"><span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">Prepare for your consultation</span><h2 class="mt-3 text-2xl font-extrabold sm:text-3xl">The details that help us understand your situation.</h2></div><div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{detail?.questions.map((question, index) => (<div class="rounded-2xl border border-brand-line bg-white p-5 shadow-sm"><span class="text-xs font-bold text-brand-accent-text">0{index + 1}</span><p class="mt-3 text-sm font-bold leading-6">{question}</p></div>))}</div></section>
-        <section class="px-5 pb-16 sm:pb-24"><div class="mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-brand-ink px-7 py-10 text-white sm:px-12 sm:py-14"><div class="grid gap-8 lg:grid-cols-[1fr_.75fr] lg:items-center"><div><span class="text-xs font-bold uppercase tracking-wider text-white/60">Before you apply</span><h2 class="mt-3 text-2xl font-extrabold sm:text-3xl">Start with your actual profile, not a generic checklist.</h2><p class="mt-4 max-w-2xl text-sm leading-7 text-white/70">{detail?.note}</p></div><div class="rounded-2xl bg-white/10 p-5 ring-1 ring-white/10"><p class="text-sm font-bold">Ready to discuss {service.name.toLowerCase()}?</p><a href="/contact#enquiry" class="mt-4 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Start Your Enquiry →</a></div></div></div></section>
+        <section id="visa-journey" class="border-y border-brand-line bg-white">
+          <div class="mx-auto max-w-7xl px-5 py-14 sm:py-20">
+            <div class="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-end lg:gap-16">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">The bigger picture</span>
+                <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">A student visa application starts long before the visa form.</h2>
+              </div>
+              <p class="max-w-2xl text-sm leading-7 text-brand-muted">A strong student journey connects the study goal, course, institution, admission, visa preparation and departure. We help you understand how those stages fit together instead of treating the visa as a separate document exercise.</p>
+            </div>
+            <div class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                ['01', 'Understand your profile', 'Start with your academic background, study direction and destination.'],
+                ['02', 'Choose the study pathway', 'Understand the course and institution before moving into visa preparation.'],
+                ['03', 'Complete admission', 'Prepare the university application and respond to institution-specific requirements.'],
+                ['04', 'Prepare for the visa stage', 'Check the current requirements that apply to your destination and circumstances.'],
+                ['05', 'Build the application', 'Organise accurate forms, documents and supporting evidence.'],
+                ['06', 'Review before submission', 'Check completeness, accuracy and consistency before the application moves forward.'],
+              ].map(([number, title, text]) => (
+                <article class="group rounded-2xl border border-brand-line bg-brand-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-blue/30 hover:bg-white hover:shadow-xl hover:shadow-brand-blue/10">
+                  <div class="flex items-center justify-between">
+                    <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-accent-bg text-xs font-extrabold text-brand-accent-text transition-transform duration-300 group-hover:scale-110">{number}</span>
+                    <span class="text-brand-blue transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true">↗</span>
+                  </div>
+                  <h3 class="mt-5 text-lg font-extrabold transition-transform duration-300 group-hover:translate-x-0.5">{title}</h3>
+                  <p class="mt-2 text-sm leading-6 text-brand-muted">{text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-brand-surface">
+          <div class="mx-auto max-w-7xl px-5 py-14 sm:py-20">
+            <div class="max-w-3xl">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">What we actually look at</span>
+              <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">We start with the student, not the visa form.</h2>
+              <p class="mt-4 text-sm leading-7 text-brand-muted">The questions below help us understand what needs attention before an application is prepared. The exact requirements vary by destination, institution and applicant.</p>
+            </div>
+            <div class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                ['Academic background', 'Previous qualifications, subjects, grades and progression.'],
+                ['Study direction', 'What you want to study and why the proposed field fits your plans.'],
+                ['Course & institution', 'Whether the proposed study pathway is realistic and appropriate for you.'],
+                ['Destination requirements', 'The current requirements that apply to your chosen destination.'],
+                ['Financial readiness', 'Understanding the financial evidence and practical readiness relevant to the application.'],
+                ['Supporting evidence', 'Whether the documents and information support the application accurately.'],
+                ['Application consistency', 'Whether the information provided across the application is complete and consistent.'],
+                ['Timing', 'Intake, admission and visa preparation timelines that affect your next steps.'],
+              ].map(([title, text], index) => (
+                <article class="group rounded-2xl border border-brand-line bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-blue/30 hover:shadow-lg hover:shadow-brand-blue/10">
+                  <span class="text-xs font-bold text-brand-accent-text">0{index + 1}</span>
+                  <h3 class="mt-3 text-sm font-extrabold">{title}</h3>
+                  <p class="mt-2 text-sm leading-6 text-brand-muted">{text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-white">
+          <div class="mx-auto max-w-7xl px-5 py-14 sm:py-20">
+            <div class="grid gap-10 lg:grid-cols-[.75fr_1.25fr] lg:items-start lg:gap-16">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">Different students</span>
+                <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">The questions change with your study level.</h2>
+                <p class="mt-4 text-sm leading-7 text-brand-muted">A first-time undergraduate applicant, a Master’s student and a research applicant can have very different preparation needs.</p>
+              </div>
+              <div class="grid gap-4">
+                {[
+                  ['Undergraduate', 'Academic progression, course prerequisites, study direction and the evidence required for the chosen destination.'],
+                  ['Master’s', 'Previous degree, subject alignment, academic direction, relevant experience where applicable and programme-specific requirements.'],
+                  ['PhD / Research', 'Research direction, academic background, proposal or supervisor requirements where applicable and programme-specific preparation.'],
+                  ['Changing direction', 'A clear explanation of the new study direction and careful checking of the relationship between previous study and the proposed course.'],
+                ].map(([title, text], index) => (
+                  <article class="group rounded-2xl border border-brand-line bg-brand-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-blue/30 hover:bg-white hover:shadow-lg hover:shadow-brand-blue/10">
+                    <div class="flex gap-4">
+                      <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-accent-bg text-xs font-extrabold text-brand-accent-text transition-transform duration-300 group-hover:scale-110">0{index + 1}</span>
+                      <div><h3 class="text-lg font-extrabold">{title}</h3><p class="mt-2 text-sm leading-6 text-brand-muted">{text}</p></div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-brand-surface">
+          <div class="mx-auto max-w-7xl px-5 py-14 sm:py-20">
+            <div class="max-w-3xl">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">Before you submit</span>
+              <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Can you answer these honestly?</h2>
+              <p class="mt-4 text-sm leading-7 text-brand-muted">Use this as a practical self-check. It is not a substitute for the official requirements of your destination or institution.</p>
+            </div>
+            <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                'I understand why I chose this course.',
+                'The proposed study direction makes sense with my academic background.',
+                'I understand the institution’s applicable requirements.',
+                'I have checked the current visa requirements for my destination.',
+                'I understand the financial evidence relevant to my application.',
+                'My documents are complete and accurate.',
+                'The information in my application is consistent.',
+                'I understand what I am submitting.',
+                'I know what may happen after submission.',
+              ].map((item, index) => (
+                <div class="group rounded-2xl border border-brand-line bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-blue/30 hover:shadow-lg hover:shadow-brand-blue/10">
+                  <span class="grid h-8 w-8 place-items-center rounded-lg bg-brand-accent-bg text-xs font-extrabold text-brand-accent-text transition-transform duration-300 group-hover:scale-110">✓</span>
+                  <p class="mt-4 text-sm font-bold leading-6">{item}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-white">
+          <div class="mx-auto max-w-7xl px-5 py-14 sm:py-20">
+            <div class="max-w-3xl">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">Common avoidable mistakes</span>
+              <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Small gaps can become bigger problems.</h2>
+              <p class="mt-4 text-sm leading-7 text-brand-muted">Good preparation is not about making promises. It is about reducing avoidable mistakes and helping you understand what you are submitting.</p>
+            </div>
+            <div class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              {[
+                ['Choosing a course without checking the fit', 'The course, background and study direction should make sense together.'],
+                ['Preparing at the last minute', 'Important documents and requirements can take time to organise.'],
+                ['Using outdated information', 'Visa and institutional requirements can change, so current official information matters.'],
+                ['Inconsistent information', 'Dates, education history, finances and other details should be accurate and consistent.'],
+                ['Assuming an agent controls the decision', 'The relevant university or immigration authority makes its own decision.'],
+              ].map(([title, text]) => (
+                <article class="group rounded-2xl border border-brand-line bg-brand-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-blue/30 hover:bg-white hover:shadow-lg hover:shadow-brand-blue/10">
+                  <h3 class="text-sm font-extrabold">{title}</h3>
+                  <p class="mt-2 text-sm leading-6 text-brand-muted">{text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-brand-surface">
+          <div class="mx-auto max-w-7xl px-5 py-14 sm:py-20">
+            <div class="grid gap-8 lg:grid-cols-3">
+              <div class="rounded-[2rem] bg-white p-7 sm:p-9">
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">Our role</span>
+                <h2 class="mt-3 text-2xl font-extrabold">We help you understand, organise and prepare.</h2>
+                <ul class="mt-6 space-y-3">
+                  {['Understand the applicable process', 'Help organise supporting information', 'Prepare and review application materials', 'Explain what needs attention before submission', 'Help you understand the next step'].map((item) => (
+                    <li class="flex gap-3 text-sm leading-6 text-brand-muted"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-blue"></span>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div class="rounded-[2rem] bg-brand-ink p-7 text-white sm:p-9">
+                <span class="text-xs font-bold uppercase tracking-wider text-white/60">University role</span>
+                <h2 class="mt-3 text-2xl font-extrabold">The university decides admission.</h2>
+                <p class="mt-5 text-sm leading-7 text-white/70">The institution decides academic eligibility, admission, offers, conditions and institution-specific enrolment requirements.</p>
+              </div>
+              <div class="rounded-[2rem] bg-brand-blue p-7 text-white sm:p-9">
+                <span class="text-xs font-bold uppercase tracking-wider text-white/70">Immigration authority</span>
+                <h2 class="mt-3 text-2xl font-extrabold">The relevant authority decides the visa.</h2>
+                <p class="mt-5 text-sm leading-7 text-white/80">Visa eligibility and decisions remain with the relevant government or immigration authority under the rules that apply to your destination and circumstances.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-white">
+          <div class="mx-auto max-w-7xl px-5 py-14 sm:py-20">
+            <div class="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-center lg:gap-16">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">After submission</span>
+                <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Submission is not the end of the journey.</h2>
+                <p class="mt-4 text-sm leading-7 text-brand-muted">Depending on the destination and application, the next stage may involve review, additional information, requests from the relevant authority, a decision and then preparation for travel.</p>
+              </div>
+              <div class="grid gap-3 sm:grid-cols-2">
+                {[
+                  ['Application received', 'The application enters the relevant review process.'],
+                  ['Additional information', 'A student may be asked to provide clarification or further evidence.'],
+                  ['Decision', 'The relevant authority makes the decision under the applicable rules.'],
+                  ['Next preparation', 'If the journey continues, move into final travel and pre-departure preparation.'],
+                ].map(([title, text], index) => (
+                  <article class="rounded-2xl border border-brand-line bg-brand-surface p-5">
+                    <span class="text-xs font-bold text-brand-accent-text">0{index + 1}</span>
+                    <h3 class="mt-3 text-sm font-extrabold">{title}</h3>
+                    <p class="mt-2 text-sm leading-6 text-brand-muted">{text}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-brand-surface">
+          <div class="mx-auto max-w-7xl px-5 py-14 sm:py-20">
+            <div class="grid gap-8 lg:grid-cols-2">
+              <div class="rounded-[2rem] border border-brand-line bg-white p-7 sm:p-9">
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">Responsible guidance</span>
+                <h2 class="mt-3 text-2xl font-extrabold">We believe a good application starts with an informed student.</h2>
+                <div class="mt-6 space-y-4">
+                  {[
+                    ['Clarity', 'You should understand what you are doing before you submit.'],
+                    ['Accuracy', 'Your application should reflect your real circumstances and information.'],
+                    ['Preparation', 'We try to identify the next requirement before it becomes a problem.'],
+                    ['Transparency', 'We do not promise decisions that belong to universities or authorities.'],
+                  ].map(([title, text]) => (
+                    <div class="border-l-2 border-brand-blue pl-4"><h3 class="text-sm font-extrabold">{title}</h3><p class="mt-1 text-sm leading-6 text-brand-muted">{text}</p></div>
+                  ))}
+                </div>
+              </div>
+              <div class="rounded-[2rem] bg-brand-ink p-7 text-white sm:p-9">
+                <span class="text-xs font-bold uppercase tracking-wider text-white/60">Destination-specific</span>
+                <h2 class="mt-3 text-2xl font-extrabold">Your requirements depend on where you plan to study.</h2>
+                <p class="mt-5 text-sm leading-7 text-white/70">Australia, Cyprus and other destinations can have different admission, visa and evidence requirements. We help you identify the applicable pathway before you proceed.</p>
+                <div class="mt-6 flex flex-wrap gap-3">
+                  <a href="/destinations/australia" class="rounded-full bg-white px-5 py-2.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Australia pathway →</a>
+                  <a href="/destinations/cyprus" class="rounded-full bg-white/10 px-5 py-2.5 text-sm font-bold text-white ring-1 ring-white/20 transition hover:bg-white/15">Cyprus pathway →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-white">
+          <div class="mx-auto max-w-7xl px-5 py-14 sm:py-20">
+            <div class="max-w-3xl">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-accent-text">A useful self-check</span>
+              <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Before you move forward, know your next step.</h2>
+              <p class="mt-4 text-sm leading-7 text-brand-muted">If you are still deciding, that is okay. A good first step is understanding what you know, what you do not know and what needs to be checked.</p>
+            </div>
+            <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {['What do I want to study?', 'Why this course and institution?', 'What requirements apply to me?', 'Which documents do I need?', 'What still needs to be checked?', 'What happens after submission?'].map((item, index) => (
+                <div class="group rounded-2xl border border-brand-line bg-brand-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-blue/30 hover:bg-white hover:shadow-lg hover:shadow-brand-blue/10">
+                  <span class="text-xs font-bold text-brand-accent-text">0{index + 1}</span>
+                  <p class="mt-3 text-sm font-bold leading-6">{item}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section class="px-5 pb-16 sm:pb-24">
+          <div class="mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-brand-ink px-7 py-10 text-white sm:px-12 sm:py-14">
+            <div class="grid gap-8 lg:grid-cols-[1fr_.7fr] lg:items-center">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-white/60">Start with clarity</span>
+                <h2 class="mt-3 text-2xl font-extrabold sm:text-3xl">You do not need to have every answer before you contact us.</h2>
+                <p class="mt-4 max-w-2xl text-sm leading-7 text-white/70">Tell us your study goal, academic background, preferred destination and intake. We can start by identifying what needs to be understood and prepared next.</p>
+              </div>
+              <div><a href="/contact#enquiry" class="inline-flex rounded-full bg-white px-6 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Start Your Study Enquiry →</a></div>
+            </div>
+          </div>
+        </section>
       </>
     )}
   </main>
-</SiteLayout>
