@@ -50,9 +50,9 @@ const process = [
 
       <div class="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {valuePoints.map((point) => (
-          <div class="rounded-2xl border border-white/15 bg-white/[.08] p-5 backdrop-blur-md">
-            <div class="flex items-center justify-between"><span class="font-mono text-[11px] font-bold text-white/45">{point.number}</span><span class="h-1.5 w-1.5 rounded-full bg-white/60"></span></div>
-            <h2 class="mt-5 text-base font-bold">{point.title}</h2>
+          <div class="group rounded-2xl border border-white/15 bg-white/[.08] p-5 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-white/30 hover:bg-white/[.1] hover:shadow-xl hover:shadow-black/20">
+            <div class="flex items-center justify-between"><span class="font-mono text-[11px] font-bold text-white/45 transition duration-300 group-hover:text-white/70">{point.number}</span><span class="h-1.5 w-1.5 rounded-full bg-white/60 transition duration-300 group-hover:scale-125 group-hover:bg-white"></span></div>
+            <h2 class="mt-5 text-base font-bold transition duration-300 group-hover:translate-x-0.5">{point.title}</h2>
             <p class="mt-1.5 text-xs leading-5 text-white/60">{point.text}</p>
           </div>
         ))}
