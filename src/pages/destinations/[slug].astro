@@ -187,6 +187,30 @@ const usaChecks = [
   'Your accommodation, travel and arrival preparations are planned.',
 ];
 
+const canadaStudyOptions = [
+  { title: 'Universities', text: 'Canadian universities offer undergraduate, master’s and doctoral programmes, with admission requirements set by each institution and programme.' },
+  { title: 'Colleges & career programmes', text: 'Colleges and other post-secondary institutions offer applied and career-focused programmes, with eligibility and international-student options varying by institution.' },
+  { title: 'Graduate & research study', text: 'Public designated learning institutions offer eligible master’s and doctoral programmes, including programmes that can have different study-permit attestation requirements.' },
+];
+
+const canadaPlanning = [
+  ['01', 'Clarify your study direction', 'Match your academic background, intended level, programme interests, budget and preferred province or territory.'],
+  ['02', 'Choose a designated institution', 'Check the current DLI list, programme details, admission requirements and whether the specific programme is eligible for the pathway you need.'],
+  ['03', 'Complete admission', 'Prepare the institution-specific academic, identity, language and supporting documents and obtain your Letter of Acceptance (LOA).'],
+  ['04', 'Prepare the study permit', 'Check the current PAL/TAL or exemption rules, financial evidence and other documents that apply to your programme and province.'],
+  ['05', 'Prepare for arrival', 'Plan accommodation, health coverage, travel and the practical steps needed before starting your studies in Canada.'],
+];
+
+const canadaChecks = [
+  'Your programme matches your academic background and study objective.',
+  'The institution is currently listed as a designated learning institution (DLI).',
+  'You have checked the institution’s current admission and language requirements.',
+  'You have a valid Letter of Acceptance before preparing the study permit application.',
+  'You have checked whether a PAL/TAL is required or whether your programme is exempt.',
+  'Your financial evidence covers tuition, living expenses and transportation as required.',
+  'Your accommodation, health coverage, travel and arrival preparations are planned.',
+];
+
 const journey = [
   ['01', 'Start with your study goal', 'Share what you want to study, your academic background and the destination you are considering.'],
   ['02', 'Understand your options', 'Review the relevant course, admissions and student visa pathway before preparing an application.'],
@@ -966,6 +990,107 @@ const journey = [
         <section class="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10">
           <div class="mx-auto max-w-7xl rounded-[2rem] bg-brand-surface p-8 text-center sm:p-12">
             <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Ready for the USA?</p>
+            <h2 class="mx-auto mt-3 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">Start with your study goal. We can help you understand the next step.</h2>
+            <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+              <a href="/contact#enquiry" class="inline-flex items-center justify-center rounded-full bg-brand-ink px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Start Your Study Enquiry →</a>
+              <a href="/destinations" class="inline-flex items-center justify-center rounded-full border border-brand-line bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Compare destinations</a>
+            </div>
+          </div>
+        </section>
+      </>
+    ) : destination.slug === 'canada' ? (
+      <>
+        <section class="border-b border-brand-line bg-white">
+          <div class="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12 lg:px-10">
+            <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {pathways.map((pathway, index) => (
+                <a href="/contact#enquiry" class="group rounded-2xl border border-brand-line bg-brand-surface p-6 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl">
+                  <span class="text-xs font-bold uppercase tracking-[.15em] text-brand-accent-text">0{index + 1} · {pathway.eyebrow}</span>
+                  <h2 class="mt-3 text-xl font-extrabold">{pathway.icon} {pathway.title}</h2>
+                  <p class="mt-2 text-sm leading-6 text-brand-muted">{pathway.text}</p>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
+          <div class="grid gap-12 lg:grid-cols-[.72fr_1.28fr]">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Why Canada needs a clear plan</p>
+              <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Your institution, programme and study-permit route all need to line up.</h2>
+              <p class="mt-5 text-sm leading-7 text-brand-muted sm:text-base">Canada has universities, colleges, CEGEPs, vocational schools and other designated institutions. The admission process is institution-specific, while study-permit requirements depend on your programme, province or territory and personal circumstances.</p>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-3">
+              {canadaStudyOptions.map((item) => (
+                <article class="group rounded-3xl border border-brand-line bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+                  <div class="grid h-11 w-11 place-items-center rounded-xl bg-brand-surface text-brand-blue">🎓</div>
+                  <h3 class="mt-5 text-lg font-extrabold">{item.title}</h3>
+                  <p class="mt-2 text-sm leading-6 text-brand-muted">{item.text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section class="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10">
+          <div class="mx-auto max-w-7xl rounded-[2rem] bg-brand-surface p-7 sm:p-10 lg:p-12">
+            <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Your Canada study pathway</p>
+            <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Five stages. One organised direction.</h2>
+            <div class="mt-8 grid gap-3">
+              {canadaPlanning.map(([number, title, text]) => (
+                <div class="grid gap-4 rounded-2xl border border-brand-line bg-white p-5 sm:grid-cols-[60px_1fr]">
+                  <span class="font-mono text-xs font-semibold text-brand-accent-text">{number}</span>
+                  <div><h3 class="text-lg font-extrabold">{title}</h3><p class="mt-1.5 text-sm leading-6 text-brand-muted">{text}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section class="mx-auto max-w-7xl px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10">
+          <div class="grid gap-8 lg:grid-cols-[1fr_.9fr]">
+            <div class="rounded-[2rem] border border-brand-line bg-white p-7 sm:p-9">
+              <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Admission preparation</p>
+              <h2 class="mt-3 text-2xl font-extrabold sm:text-3xl">Every Canadian institution sets its own admission requirements.</h2>
+              <p class="mt-4 text-sm leading-7 text-brand-muted">The Government of Canada advises students to contact their chosen school for its application process, documents, tuition, health insurance, housing and language-test requirements. Start with the institution, then build the study-permit plan around the actual offer you receive.</p>
+              <a href="/services/university-admission" class="mt-7 inline-flex rounded-full bg-brand-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">Plan your admission →</a>
+            </div>
+            <div class="rounded-[2rem] border border-brand-line bg-white p-7 sm:p-9">
+              <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Before you apply</p>
+              <div class="mt-6 divide-y divide-brand-line">
+                {canadaChecks.map((check) => (
+                  <div class="flex gap-3 py-4 first:pt-0 last:pb-0"><span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-surface text-xs font-bold text-brand-blue">✓</span><p class="text-sm leading-6 text-brand-muted">{check}</p></div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10">
+          <div class="mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-brand-ink text-white lg:grid lg:grid-cols-[1fr_.8fr]">
+            <div class="p-8 sm:p-12">
+              <p class="text-xs font-bold uppercase tracking-[.18em] text-white/45">Canada study permit</p>
+              <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">The study-permit stage begins with the right admission documents.</h2>
+              <p class="mt-4 max-w-2xl text-sm leading-7 text-white/65">Most international students need a study permit to study in Canada. The application generally requires a Letter of Acceptance from a designated learning institution. Depending on the applicant and programme, a Provincial or Territorial Attestation Letter (PAL/TAL) may also be required. Public-DLI master’s and doctoral degree students are exempt from the PAL/TAL requirement starting January 1, 2026, subject to the current rules and Quebec requirements.</p>
+              <a href="/services/student-visa" class="mt-7 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Student visa guidance →</a>
+            </div>
+            <div class="border-t border-white/10 bg-white/[.04] p-8 sm:p-12 lg:border-l lg:border-t-0">
+              <p class="text-xs font-bold uppercase tracking-[.18em] text-white/45">Core documents</p>
+              <div class="mt-5 grid gap-3">
+                <span class="rounded-xl bg-white/[.07] px-4 py-3 text-sm font-semibold text-white/80">Letter of Acceptance (LOA)</span>
+                <span class="rounded-xl bg-white/[.07] px-4 py-3 text-sm font-semibold text-white/80">PAL / TAL when required</span>
+                <span class="rounded-xl bg-white/[.07] px-4 py-3 text-sm font-semibold text-white/80">Proof of financial support</span>
+                <span class="rounded-xl bg-white/[.07] px-4 py-3 text-sm font-semibold text-white/80">Passport & supporting documents</span>
+              </div>
+              <p class="mt-5 text-xs leading-5 text-white/45">Requirements can change by programme, province or territory and personal circumstances. Always verify the current IRCC and provincial requirements before submission.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10">
+          <div class="mx-auto max-w-7xl rounded-[2rem] bg-brand-surface p-8 text-center sm:p-12">
+            <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Ready for Canada?</p>
             <h2 class="mx-auto mt-3 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">Start with your study goal. We can help you understand the next step.</h2>
             <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
               <a href="/contact#enquiry" class="inline-flex items-center justify-center rounded-full bg-brand-ink px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Start Your Study Enquiry →</a>
