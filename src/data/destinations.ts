@@ -20,6 +20,15 @@ export const destinations: Destination[] = [
     imageUrl: DESTINATION_IMAGES.australia,
   },
   {
+    slug: 'cyprus',
+    name: 'Cyprus',
+    flag: '🇨🇾',
+    summary: 'A Mediterranean study destination with public and private universities and other higher-education pathways.',
+    description:
+      'Plan your Cyprus study journey around your academic background, chosen programme and institution, then prepare for the applicable entry permit and residence process for third-country students.',
+    imageUrl: DESTINATION_IMAGES.cyprus,
+  },
+  {
     slug: 'uk',
     name: 'United Kingdom',
     flag: '🇬🇧',
