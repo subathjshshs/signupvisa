@@ -219,18 +219,19 @@ const process = [
       const renderDots = () => {
         dots.forEach((container) => {
           container.innerHTML = '';
-          cards.forEach((_, dotIndex) => {
+          const positions = maxIndex() + 1;
+          for (let dotIndex = 0; dotIndex < positions; dotIndex += 1) {
             const button = document.createElement('button');
             button.type = 'button';
-            button.setAttribute('aria-label', 'Show destination ' + (dotIndex + 1));
+            button.setAttribute('aria-label', 'Show destination position ' + (dotIndex + 1));
             button.className = 'h-1.5 rounded-full transition-all duration-300 ' + (dotIndex === index ? 'w-6 bg-brand-blue' : 'w-1.5 bg-brand-line');
             button.addEventListener('click', () => {
-              index = dotIndex > maxIndex() ? 0 : dotIndex;
+              index = dotIndex;
               move(false);
               restart();
             });
             container.appendChild(button);
-          });
+          };
         });
       };
 
