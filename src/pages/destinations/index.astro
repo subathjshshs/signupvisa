@@ -4,7 +4,8 @@ import { destinations } from '../../data/destinations';
 import { getSiteSettings } from '../../data/site-config';
 
 const settings = getSiteSettings();
-const [featuredDestination, ...otherDestinations] = destinations;
+const featuredDestinations = destinations.filter((destination) => destination.slug !== 'europe');
+const europeDestination = destinations.find((destination) => destination.slug === 'europe');
 
 const pathwayCards = [
   { icon: '🎯', title: 'Academic & profile guidance', text: 'Start with your academic goals, study interests and profile before choosing a pathway.' },
@@ -65,24 +66,40 @@ const pathwayCards = [
         <p class="mt-4 text-sm leading-7 text-brand-muted sm:text-base">Each destination page gives you a simple overview of the student pathway, from study planning and admission through student visa preparation and pre-departure support.</p>
       </div>
 
-      {featuredDestination && (
-        <a href={`/destinations/${featuredDestination.slug}`} class="group mt-10 grid overflow-hidden rounded-[2rem] bg-brand-ink text-white shadow-sm lg:grid-cols-[1.15fr_.85fr]">
+      {featuredDestinations.length > 0 && (
+        <a href={`/destinations/${featuredDestinations[0].slug}`} class="group mt-10 grid overflow-hidden rounded-[2rem] bg-brand-ink text-white shadow-sm lg:grid-cols-[1.15fr_.85fr]">
           <div class="relative min-h-[330px] overflow-hidden sm:min-h-[420px]">
-            <img src={featuredDestination.imageUrl} alt={`${featuredDestination.name} destination`} class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="eager" decoding="async" />
+            <img src={featuredDestinations[0].imageUrl} alt={`${featuredDestinations[0].name} destination`} class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="eager" decoding="async" />
             <div class="absolute inset-0 bg-gradient-to-t from-brand-ink/80 via-transparent to-transparent"></div>
-            <div class="absolute bottom-6 left-6 flex items-center gap-3 sm:bottom-8 sm:left-8"><span class="text-3xl" aria-hidden="true">{featuredDestination.flag}</span><span class="text-sm font-bold text-white/75">Featured destination</span></div>
+            <div class="absolute bottom-6 left-6 flex items-center gap-3 sm:bottom-8 sm:left-8"><span class="text-3xl" aria-hidden="true">{featuredDestinations[0].flag}</span><span class="text-sm font-bold text-white/75">Featured destination</span></div>
           </div>
           <div class="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
-            <span class="text-xs font-bold uppercase tracking-[.18em] text-white/45">{featuredDestination.flag} Featured pathway</span>
-            <h3 class="mt-3 text-3xl font-extrabold sm:text-4xl">{featuredDestination.name}</h3>
-            <p class="mt-4 text-sm leading-7 text-white/65">{featuredDestination.description}</p>
-            <span class="mt-7 inline-flex items-center text-sm font-bold">Explore {featuredDestination.name} <span class="ml-2 transition-transform group-hover:translate-x-1">→</span></span>
+            <span class="text-xs font-bold uppercase tracking-[.18em] text-white/45">{featuredDestinations[0].flag} Featured pathway</span>
+            <h3 class="mt-3 text-3xl font-extrabold sm:text-4xl">{featuredDestinations[0].name}</h3>
+            <p class="mt-4 text-sm leading-7 text-white/65">{featuredDestinations[0].description}</p>
+            <span class="mt-7 inline-flex items-center text-sm font-bold">Explore {featuredDestinations[0].name} <span class="ml-2 transition-transform group-hover:translate-x-1">→</span></span>
+          </div>
+        </a>
+      )}
+
+      {europeDestination && (
+        <a href={`/destinations/${europeDestination.slug}`} class="group mt-10 grid overflow-hidden rounded-[2rem] border border-brand-line bg-brand-surface transition duration-300 hover:-translate-y-1 hover:shadow-xl lg:grid-cols-[.9fr_1.1fr]">
+          <div class="relative min-h-[280px] overflow-hidden">
+            <img src={europeDestination.imageUrl} alt="Europe study destination" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" decoding="async" />
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-ink/75 via-transparent to-transparent"></div>
+            <div class="absolute bottom-5 left-5 flex items-center gap-2 text-white"><span class="text-2xl" aria-hidden="true">{europeDestination.flag}</span><span class="text-sm font-bold">Regional study hub</span></div>
+          </div>
+          <div class="flex flex-col justify-center p-7 sm:p-9">
+            <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Explore Europe</p>
+            <h3 class="mt-3 text-3xl font-extrabold tracking-tight">A wider European study pathway.</h3>
+            <p class="mt-4 text-sm leading-7 text-brand-muted">{europeDestination.description}</p>
+            <span class="mt-6 inline-flex items-center text-sm font-bold text-brand-blue">Explore Europe <span class="ml-2 transition-transform group-hover:translate-x-1">→</span></span>
           </div>
         </a>
       )}
 
       <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {otherDestinations.map((destination) => (
+        {featuredDestinations.slice(1).map((destination) => (
           <a href={`/destinations/${destination.slug}`} class="group overflow-hidden rounded-3xl border border-brand-line bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl">
             <div class="relative aspect-[16/10] overflow-hidden bg-brand-surface">
               <img src={destination.imageUrl} alt={`${destination.name} destination`} class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" decoding="async" />
