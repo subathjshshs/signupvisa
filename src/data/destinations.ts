@@ -20,6 +20,15 @@ export const destinations: Destination[] = [
     imageUrl: DESTINATION_IMAGES.australia,
   },
   {
+    slug: 'malaysia',
+    name: 'Malaysia',
+    flag: '🇲🇾',
+    summary: 'A Southeast Asian study destination with public and private higher-education institutions and a structured international student process.',
+    description:
+      'Plan your Malaysia study journey around your academic background, chosen programme and institution, then prepare the Student Pass process through the institution and Education Malaysia Global Services (EMGS).',
+    imageUrl: DESTINATION_IMAGES.malaysia,
+  },
+  {
     slug: 'cyprus',
     name: 'Cyprus',
     flag: '🇨🇾',
