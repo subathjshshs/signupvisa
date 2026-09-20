@@ -47,6 +47,15 @@ export const destinations: Destination[] = [
     imageUrl: DESTINATION_IMAGES.cyprus,
   },
   {
+    slug: 'south-korea',
+    name: 'South Korea',
+    flag: '🇰🇷',
+    summary: 'A study destination with universities, graduate schools, Korean-language routes and English-taught programmes for international students.',
+    description:
+      'Plan your South Korea study journey around your academic background, programme language and institution, then prepare for admission and the applicable D-2 or D-4 visa pathway.',
+    imageUrl: DESTINATION_IMAGES['south-korea'],
+  },
+  {
     slug: 'uk',
     name: 'United Kingdom',
     flag: '🇬🇧',
