@@ -163,6 +163,30 @@ const ukChecks = [
   'Your accommodation, travel and arrival preparations are planned.',
 ];
 
+const usaStudyOptions = [
+  { title: 'Undergraduate study', text: 'U.S. colleges and universities offer bachelor’s programmes across a wide range of academic fields, with institution-specific application requirements.' },
+  { title: 'Graduate & research study', text: 'Master’s and doctoral routes can include programme-specific academic prerequisites, recommendations, statements and test requirements.' },
+  { title: 'Community college & pathway study', text: 'Community colleges and pathway options can provide alternative routes into U.S. higher education where the institution and programme are a good fit.' },
+];
+
+const usaPlanning = [
+  ['01', 'Clarify your study direction', 'Match your academic background, subject interests, intended level, budget and longer-term goals before building a school list.'],
+  ['02', 'Research institutions and programmes', 'Compare course content, location, total cost, admission requirements and international-student support.'],
+  ['03', 'Complete the application', 'Prepare transcripts, recommendations, essays, language evidence and any institution-specific tests or materials.'],
+  ['04', 'Prepare the F-1 visa stage', 'After acceptance by an SEVP-certified school, receive Form I-20, register in SEVIS, pay the I-901 SEVIS fee and prepare the visa application.'],
+  ['05', 'Prepare for departure', 'Plan accommodation, travel, finances and the practical steps required before arriving at your institution.'],
+];
+
+const usaChecks = [
+  'Your programme and institution match your academic profile and study objective.',
+  'You have checked the institution’s current international admission requirements.',
+  'You understand tuition and realistic living costs for your chosen location.',
+  'Your academic, identity and English-language documents are ready where required.',
+  'You have checked any required standardized tests or programme-specific materials.',
+  'You understand the I-20, SEVIS and F-1 visa sequence after admission.',
+  'Your accommodation, travel and arrival preparations are planned.',
+];
+
 const journey = [
   ['01', 'Start with your study goal', 'Share what you want to study, your academic background and the destination you are considering.'],
   ['02', 'Understand your options', 'Review the relevant course, admissions and student visa pathway before preparing an application.'],
@@ -846,6 +870,102 @@ const journey = [
         <section class="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10">
           <div class="mx-auto max-w-7xl rounded-[2rem] bg-brand-surface p-8 text-center sm:p-12">
             <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Ready for the UK?</p>
+            <h2 class="mx-auto mt-3 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">Start with your study goal. We can help you understand the next step.</h2>
+            <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+              <a href="/contact#enquiry" class="inline-flex items-center justify-center rounded-full bg-brand-ink px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Start Your Study Enquiry →</a>
+              <a href="/destinations" class="inline-flex items-center justify-center rounded-full border border-brand-line bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Compare destinations</a>
+            </div>
+          </div>
+        </section>
+      </>
+    ) : destination.slug === 'united-states' ? (
+      <>
+        <section class="border-b border-brand-line bg-white">
+          <div class="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12 lg:px-10">
+            <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {pathways.map((pathway, index) => (
+                <a href="/contact#enquiry" class="group rounded-2xl border border-brand-line bg-brand-surface p-6 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl">
+                  <span class="text-xs font-bold uppercase tracking-[.15em] text-brand-accent-text">0{index + 1} · {pathway.eyebrow}</span>
+                  <h2 class="mt-3 text-xl font-extrabold">{pathway.icon} {pathway.title}</h2>
+                  <p class="mt-2 text-sm leading-6 text-brand-muted">{pathway.text}</p>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
+          <div class="grid gap-12 lg:grid-cols-[.72fr_1.28fr]">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Why the USA needs a clear plan</p>
+              <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">The institution, programme and visa sequence all matter.</h2>
+              <p class="mt-5 text-sm leading-7 text-brand-muted sm:text-base">U.S. education includes universities, colleges, community colleges and English-language programmes. Requirements vary widely by institution and level, so the strongest starting point is a realistic study plan rather than a generic school list.</p>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-3">
+              {usaStudyOptions.map((item) => (
+                <article class="group rounded-3xl border border-brand-line bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+                  <div class="grid h-11 w-11 place-items-center rounded-xl bg-brand-surface text-brand-blue">🎓</div>
+                  <h3 class="mt-5 text-lg font-extrabold">{item.title}</h3>
+                  <p class="mt-2 text-sm leading-6 text-brand-muted">{item.text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section class="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10">
+          <div class="mx-auto max-w-7xl rounded-[2rem] bg-brand-surface p-7 sm:p-10 lg:p-12">
+            <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Your USA study pathway</p>
+            <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Five stages. One organised direction.</h2>
+            <div class="mt-8 grid gap-3">
+              {usaPlanning.map(([number, title, text]) => (
+                <div class="grid gap-4 rounded-2xl border border-brand-line bg-white p-5 sm:grid-cols-[60px_1fr]">
+                  <span class="font-mono text-xs font-semibold text-brand-accent-text">{number}</span>
+                  <div><h3 class="text-lg font-extrabold">{title}</h3><p class="mt-1.5 text-sm leading-6 text-brand-muted">{text}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section class="mx-auto max-w-7xl px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10">
+          <div class="grid gap-8 lg:grid-cols-[1fr_.9fr]">
+            <div class="rounded-[2rem] border border-brand-line bg-white p-7 sm:p-9">
+              <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Application preparation</p>
+              <h2 class="mt-3 text-2xl font-extrabold sm:text-3xl">U.S. applications are institution-specific.</h2>
+              <p class="mt-4 text-sm leading-7 text-brand-muted">EducationUSA notes that U.S. applications can involve transcripts, recommendations, essays and required examinations, and that requirements differ by level and institution. Build the application around the actual institution list.</p>
+              <a href="/services/university-admission" class="mt-7 inline-flex rounded-full bg-brand-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">Plan your admission →</a>
+            </div>
+            <div class="rounded-[2rem] border border-brand-line bg-white p-7 sm:p-9">
+              <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Before you apply</p>
+              <div class="mt-6 divide-y divide-brand-line">
+                {usaChecks.map((check) => (
+                  <div class="flex gap-3 py-4 first:pt-0 last:pb-0"><span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-surface text-xs font-bold text-brand-blue">✓</span><p class="text-sm leading-6 text-brand-muted">{check}</p></div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10">
+          <div class="mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-brand-ink text-white lg:grid lg:grid-cols-[1fr_.8fr]">
+            <div class="p-8 sm:p-12">
+              <p class="text-xs font-bold uppercase tracking-[.18em] text-white/45">USA student visa</p>
+              <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">The F-1 stage starts after a school accepts you.</h2>
+              <p class="mt-4 max-w-2xl text-sm leading-7 text-white/65">The U.S. Department of State says students must first be accepted by a SEVP-approved school. The school then registers the student in SEVIS and issues Form I-20. The student pays the I-901 SEVIS fee and uses the I-20 to apply for the F-1 visa. Applicants may also need evidence of academic preparation, intent to depart after study and how educational, living and travel costs will be paid.</p>
+              <a href="/services/student-visa" class="mt-7 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Student visa guidance →</a>
+            </div>
+            <div class="border-t border-white/10 bg-white/[.04] p-8 sm:p-12 lg:border-l lg:border-t-0">
+              <p class="text-xs font-bold uppercase tracking-[.18em] text-white/45">F-1 sequence</p>
+              <div class="mt-5 grid gap-3">
+                <span class="rounded-xl bg-white/[.07] px-4 py-3 text-sm font-semibold text-white/80">SEVP-certified school acceptance</span>
+                <span class="rounded-xl bg-white/[.07] px-4 py-3 text-sm font-semibold text-white/80">Form I-20</span>
+                <span class="rounded-xl bg-white/[.07] px-4 py-3 text-sm font-semibold text-white/80">SEVIS & I-901 fee</span>
+                <span class="rounded-xl bg-white/[.07] px-4 py-3 text-sm font-semibold text-white/80">DS-160 & visa interview</span>
+              </div>
+              <p class="mt-5 text-xs leading-5 text-white/45">Admission decisions are made by education providers. Visa decisions are made by U.S. consular authorities, and a visa does not guarantee admission at the U.S. port of entry.</p>
+            </div>
+          </div>
+        </section>
+        <section class="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10">
+          <div class="mx-auto max-w-7xl rounded-[2rem] bg-brand-surface p-8 text-center sm:p-12">
+            <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Ready for the USA?</p>
             <h2 class="mx-auto mt-3 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">Start with your study goal. We can help you understand the next step.</h2>
             <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
               <a href="/contact#enquiry" class="inline-flex items-center justify-center rounded-full bg-brand-ink px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Start Your Study Enquiry →</a>
