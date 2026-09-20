@@ -29,6 +29,15 @@ export const destinations: Destination[] = [
     imageUrl: DESTINATION_IMAGES.malaysia,
   },
   {
+    slug: 'japan',
+    name: 'Japan',
+    flag: '🇯🇵',
+    summary: 'A structured study destination with universities, graduate schools, Japanese-language institutes and English-taught degree options.',
+    description:
+      'Plan your Japan study journey around your academic background, programme language, institution and intake, then prepare the applicable admission, Certificate of Eligibility and student visa steps.',
+    imageUrl: DESTINATION_IMAGES.japan,
+  },
+  {
     slug: 'cyprus',
     name: 'Cyprus',
     flag: '🇨🇾',
