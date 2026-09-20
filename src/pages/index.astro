@@ -7,6 +7,7 @@ import { HERO_IMAGE, SERVICE_IMAGES } from '../lib/images';
 
 const settings = getSiteSettings();
 const destinationHighlights = destinations.filter((destination) => destination.slug !== 'europe');
+const europeDestination = destinations.find((destination) => destination.slug === 'europe');
 
 const valuePoints = [
   { number: '01', title: 'Clear guidance', text: 'Understand your options before you commit to a pathway.' },
@@ -72,6 +73,13 @@ const process = [
             <span class="ml-auto text-brand-muted transition group-hover:translate-x-0.5">→</span>
           </a>
         ))}
+        {europeDestination && (
+          <a href="/destinations/europe" class="group flex items-center gap-2 rounded-xl border border-brand-blue/20 bg-brand-accent-bg px-3 py-3 transition hover:border-brand-blue hover:bg-white">
+            <span class="text-lg" aria-hidden="true">{europeDestination.flag}</span>
+            <span class="min-w-0 truncate text-xs font-bold text-brand-ink">Europe hub</span>
+            <span class="ml-auto text-brand-blue transition group-hover:translate-x-0.5">→</span>
+          </a>
+        )}
       </div>
     </div>
   </section>
@@ -140,6 +148,19 @@ const process = [
           </div>
         </a>
       ))}
+      {europeDestination && (
+        <a href="/destinations/europe" class="group relative min-h-[310px] overflow-hidden rounded-2xl bg-brand-ink text-white shadow-sm sm:col-span-2 lg:col-span-5">
+          <img src={europeDestination.imageUrl} alt="Europe study destination hub" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" decoding="async" />
+          <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,12,25,.88),rgba(5,12,25,.3))]"></div>
+          <div class="relative flex h-full min-h-[310px] flex-col justify-end p-6 sm:max-w-2xl">
+            <span class="text-2xl" aria-hidden="true">{europeDestination.flag}</span>
+            <p class="mt-2 text-[11px] font-bold uppercase tracking-[.17em] text-white/55">Regional study hub</p>
+            <h3 class="mt-2 text-2xl font-extrabold">Explore Europe</h3>
+            <p class="mt-1 max-w-xl text-sm leading-6 text-white/70">Compare European study pathways and explore country-specific options from one regional hub.</p>
+            <span class="mt-4 text-xs font-bold uppercase tracking-wider text-white/90">Explore Europe →</span>
+          </div>
+        </a>
+      )}
     </div>
   </section>
 
