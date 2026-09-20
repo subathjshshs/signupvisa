@@ -126,43 +126,183 @@ const process = [
   </section>
 
   <!-- DESTINATIONS -->
-  <section class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
+  <section class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-10" data-destination-carousel>
     <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
       <div>
         <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Global pathways</p>
         <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Where could your study journey take you?</h2>
       </div>
-      <a href="/destinations" class="text-sm font-bold text-brand-blue hover:underline">Explore all destinations →</a>
+      <div class="flex items-center gap-3">
+        <a href="/destinations" class="text-sm font-bold text-brand-blue hover:underline">Explore all destinations →</a>
+        <div class="hidden items-center gap-2 sm:flex">
+          <button type="button" data-destination-prev aria-label="Previous destination" class="grid h-9 w-9 place-items-center rounded-full border border-brand-line bg-white text-brand-ink transition hover:border-brand-blue hover:bg-brand-accent-bg disabled:cursor-not-allowed disabled:opacity-40">←</button>
+          <button type="button" data-destination-next aria-label="Next destination" class="grid h-9 w-9 place-items-center rounded-full border border-brand-line bg-white text-brand-ink transition hover:border-brand-blue hover:bg-brand-accent-bg disabled:cursor-not-allowed disabled:opacity-40">→</button>
+        </div>
+      </div>
     </div>
 
-    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-      {destinationHighlights.map((destination) => (
-        <a href={`/destinations/${destination.slug}`} class="group relative min-h-[310px] overflow-hidden rounded-2xl bg-brand-ink text-white shadow-sm">
-          <img src={destination.imageUrl} alt={`${destination.name} destination`} class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" decoding="async" />
-          <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,12,25,.04),rgba(5,12,25,.9))]"></div>
-          <div class="relative flex h-full min-h-[310px] flex-col justify-end p-5">
-            <span class="text-2xl" aria-hidden="true">{destination.flag}</span>
-            <h3 class="mt-2 text-lg font-extrabold">{destination.name}</h3>
-            <p class="mt-1 text-xs leading-5 text-white/65">{destination.summary}</p>
-            <span class="mt-4 text-xs font-bold uppercase tracking-wider text-white/90">Explore study pathway →</span>
-          </div>
-        </a>
-      ))}
-      {europeDestination && (
-        <a href="/destinations/europe" class="group relative min-h-[310px] overflow-hidden rounded-2xl bg-brand-ink text-white shadow-sm sm:col-span-2 lg:col-span-5">
-          <img src={europeDestination.imageUrl} alt="Europe study destination hub" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" decoding="async" />
-          <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,12,25,.88),rgba(5,12,25,.3))]"></div>
-          <div class="relative flex h-full min-h-[310px] flex-col justify-end p-6 sm:max-w-2xl">
-            <span class="text-2xl" aria-hidden="true">{europeDestination.flag}</span>
-            <p class="mt-2 text-[11px] font-bold uppercase tracking-[.17em] text-white/55">Regional study hub</p>
-            <h3 class="mt-2 text-2xl font-extrabold">Explore Europe</h3>
-            <p class="mt-1 max-w-xl text-sm leading-6 text-white/70">Compare European study pathways and explore country-specific options from one regional hub.</p>
-            <span class="mt-4 text-xs font-bold uppercase tracking-wider text-white/90">Explore Europe →</span>
-          </div>
-        </a>
-      )}
+    <div class="relative mt-10">
+      <div data-destination-viewport class="overflow-hidden">
+        <div data-destination-track class="flex gap-4">
+          {destinationHighlights.map((destination) => (
+            <a href={`/destinations/${destination.slug}`} class="group relative min-w-0 shrink-0 basis-full overflow-hidden rounded-2xl bg-brand-ink text-white shadow-sm sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2rem)/3)]">
+              <div class="relative aspect-[4/5] overflow-hidden">
+                <img src={destination.imageUrl} alt={`${destination.name} destination`} class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" decoding="async" />
+                <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,12,25,.04),rgba(5,12,25,.92))]"></div>
+                <div class="absolute inset-x-0 bottom-0 p-5">
+                  <span class="text-2xl" aria-hidden="true">{destination.flag}</span>
+                  <h3 class="mt-2 text-lg font-extrabold">{destination.name}</h3>
+                  <p class="mt-1 text-xs leading-5 text-white/65">{destination.summary}</p>
+                  <span class="mt-4 block text-xs font-bold uppercase tracking-wider text-white/90">Explore study pathway →</span>
+                </div>
+              </div>
+            </a>
+          ))}
+          {europeDestination && (
+            <a href="/destinations/europe" class="group relative min-w-0 shrink-0 basis-full overflow-hidden rounded-2xl bg-brand-ink text-white shadow-sm sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2rem)/3)]">
+              <div class="relative aspect-[4/5] overflow-hidden">
+                <img src={europeDestination.imageUrl} alt="Europe study destination hub" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" decoding="async" />
+                <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,12,25,.05),rgba(5,12,25,.92))]"></div>
+                <div class="absolute inset-x-0 bottom-0 p-5">
+                  <span class="text-2xl" aria-hidden="true">{europeDestination.flag}</span>
+                  <p class="mt-2 text-[11px] font-bold uppercase tracking-[.17em] text-white/55">Regional study hub</p>
+                  <h3 class="mt-2 text-lg font-extrabold">Explore Europe</h3>
+                  <p class="mt-1 text-xs leading-5 text-white/65">Compare European study pathways and explore country-specific options from one regional hub.</p>
+                  <span class="mt-4 block text-xs font-bold uppercase tracking-wider text-white/90">Explore Europe →</span>
+                </div>
+              </div>
+            </a>
+          )}
+        </div>
+      </div>
+      <div class="mt-5 flex items-center justify-between sm:hidden">
+        <div class="flex items-center gap-1.5" data-destination-dots aria-label="Destination carousel position"></div>
+        <div class="flex items-center gap-2">
+          <button type="button" data-destination-prev aria-label="Previous destination" class="grid h-9 w-9 place-items-center rounded-full border border-brand-line bg-white text-brand-ink transition hover:border-brand-blue hover:bg-brand-accent-bg">←</button>
+          <button type="button" data-destination-next aria-label="Next destination" class="grid h-9 w-9 place-items-center rounded-full border border-brand-line bg-white text-brand-ink transition hover:border-brand-blue hover:bg-brand-accent-bg">→</button>
+        </div>
+      </div>
+      <div class="mt-5 hidden items-center justify-center gap-1.5 sm:flex" data-destination-dots aria-label="Destination carousel position"></div>
     </div>
   </section>
+
+
+  <script>
+    const destinationCarousel = document.querySelector('[data-destination-carousel]');
+    if (destinationCarousel) {
+      const viewport = destinationCarousel.querySelector('[data-destination-viewport]');
+      const track = destinationCarousel.querySelector('[data-destination-track]');
+      const cards = track ? Array.from(track.children) : [];
+      const prevButtons = destinationCarousel.querySelectorAll('[data-destination-prev]');
+      const nextButtons = destinationCarousel.querySelectorAll('[data-destination-next]');
+      const dots = destinationCarousel.querySelectorAll('[data-destination-dots]');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let index = 0;
+      let timer = null;
+      let active = false;
+
+      const getStep = () => {
+        const card = cards[0];
+        if (!card) return 0;
+        const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || '0');
+        return card.getBoundingClientRect().width + gap;
+      };
+
+      const visibleCount = () => {
+        if (window.innerWidth >= 1024) return 3;
+        if (window.innerWidth >= 640) return 2;
+        return 1;
+      };
+
+      const maxIndex = () => Math.max(0, cards.length - visibleCount());
+
+      const renderDots = () => {
+        dots.forEach((container) => {
+          container.innerHTML = '';
+          cards.forEach((_, dotIndex) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.setAttribute('aria-label', 'Show destination ' + (dotIndex + 1));
+            button.className = 'h-1.5 rounded-full transition-all duration-300 ' + (dotIndex === index ? 'w-6 bg-brand-blue' : 'w-1.5 bg-brand-line');
+            button.addEventListener('click', () => {
+              index = dotIndex > maxIndex() ? 0 : dotIndex;
+              move(false);
+              restart();
+            });
+            container.appendChild(button);
+          });
+        });
+      };
+
+      const updateControls = () => {
+        prevButtons.forEach((button) => { button.disabled = index === 0; });
+        nextButtons.forEach((button) => { button.disabled = false; });
+        dots.forEach((container) => {
+          Array.from(container.children).forEach((dot, dotIndex) => {
+            dot.className = 'h-1.5 rounded-full transition-all duration-300 ' + (dotIndex === index ? 'w-6 bg-brand-blue' : 'w-1.5 bg-brand-line');
+          });
+        });
+      };
+
+      const move = (smooth = true) => {
+        if (!viewport || !track || !cards.length) return;
+        index = Math.min(index, maxIndex());
+        viewport.scrollTo({ left: index * getStep(), behavior: smooth && !reducedMotion ? 'smooth' : 'auto' });
+        updateControls();
+      };
+
+      const restart = () => {
+        if (timer) window.clearInterval(timer);
+        if (!active || reducedMotion) return;
+        timer = window.setInterval(() => {
+          if (!active) return;
+          index = index >= maxIndex() ? 0 : index + 1;
+          move(true);
+        }, 4500);
+      };
+
+      prevButtons.forEach((button) => button.addEventListener('click', () => {
+        index = index <= 0 ? maxIndex() : index - 1;
+        move(true);
+        restart();
+      }));
+
+      nextButtons.forEach((button) => button.addEventListener('click', () => {
+        index = index >= maxIndex() ? 0 : index + 1;
+        move(true);
+        restart();
+      }));
+
+      const pause = () => { active = false; if (timer) window.clearInterval(timer); };
+      const resume = () => { active = true; restart(); };
+
+      destinationCarousel.addEventListener('mouseenter', pause);
+      destinationCarousel.addEventListener('mouseleave', resume);
+      destinationCarousel.addEventListener('focusin', pause);
+      destinationCarousel.addEventListener('focusout', (event) => {
+        if (!destinationCarousel.contains(event.relatedTarget)) resume();
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        const entry = entries[0];
+        if (entry.isIntersecting) {
+          active = true;
+          restart();
+        } else {
+          pause();
+        }
+      }, { threshold: 0.35 });
+
+      observer.observe(destinationCarousel);
+      window.addEventListener('resize', () => {
+        renderDots();
+        move(false);
+      });
+
+      renderDots();
+      updateControls();
+    }
+  </script>
 
   <!-- PROCESS -->
   <section class="bg-brand-surface">
