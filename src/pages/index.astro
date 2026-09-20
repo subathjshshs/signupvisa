@@ -6,7 +6,7 @@ import { getSiteSettings } from '../data/site-config';
 import { HERO_IMAGE, SERVICE_IMAGES } from '../lib/images';
 
 const settings = getSiteSettings();
-const destinationHighlights = destinations.slice(0, 5);
+const destinationHighlights = destinations.filter((destination) => destination.slug !== 'europe');
 
 const valuePoints = [
   { number: '01', title: 'Clear guidance', text: 'Understand your options before you commit to a pathway.' },
