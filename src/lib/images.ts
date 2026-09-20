@@ -16,6 +16,8 @@ export const DESTINATION_IMAGES: Record<string, string> = {
   malaysia: '/images/destinations/europe/europe.webp',
   // Temporary shared regional visual; replace when a dedicated Japan destination asset is added.
   japan: '/images/destinations/europe/europe.webp',
+  // Temporary shared regional visual; replace when a dedicated South Korea destination asset is added.
+  'south-korea': '/images/destinations/europe/europe.webp',
   cyprus: '/images/destinations/europe/europe.webp',
   uk: '/images/destinations/uk/uk.webp',
   'united-kingdom': '/images/destinations/uk/uk.webp',
