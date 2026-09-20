@@ -12,7 +12,8 @@ export const DESTINATION_IMAGES: Record<string, string> = {
   aus: '/images/destinations/aus/aus.webp',
   canada: '/images/destinations/canada/canada.webp',
   europe: '/images/destinations/europe/europe.webp',
-  // Temporary shared European visual; replace this single mapping when the dedicated Cyprus asset is added.
+  // Temporary shared regional visual; replace each mapping when a dedicated destination asset is added.
+  malaysia: '/images/destinations/europe/europe.webp',
   cyprus: '/images/destinations/europe/europe.webp',
   uk: '/images/destinations/uk/uk.webp',
   'united-kingdom': '/images/destinations/uk/uk.webp',
