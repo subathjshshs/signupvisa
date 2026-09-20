@@ -18,6 +18,31 @@ const pathways = [
   { icon: '✈️', title: 'Pre-departure support', eyebrow: 'Before you travel', text: 'Organise practical preparations for your move to your new study destination.' },
 ];
 
+
+const australiaStudyOptions = [
+  { title: 'Higher education', text: 'Explore undergraduate, postgraduate and research pathways across Australian higher-education providers.' },
+  { title: 'VET & practical pathways', text: 'Consider vocational education and training options where they fit your academic and career direction.' },
+  { title: 'English & pathway study', text: 'Foundation and English-language pathways can help eligible students prepare for further study.' },
+];
+
+const australiaPlanning = [
+  ['01', 'Choose your study direction', 'Start with your academic background, interests, target qualification and longer-term study goal.'],
+  ['02', 'Compare courses and providers', 'Check course content, entry requirements, location, duration, fees and the provider’s international-student arrangements.'],
+  ['03', 'Prepare for admission', 'Organise the academic records, identity documents, English evidence and other materials required by your chosen provider.'],
+  ['04', 'Prepare the Student visa stage', 'Once the study pathway is ready, review the applicable visa evidence and requirements before submitting.'],
+  ['05', 'Get ready to travel', 'Plan accommodation, insurance, documents, money, travel and your first university or college steps.'],
+];
+
+const australiaChecks = [
+  'Your chosen course matches your academic background and study goal.',
+  'You have checked the provider’s current entry requirements.',
+  'You understand the expected tuition and living costs.',
+  'Your application documents are complete and consistent.',
+  'You understand the current Student visa requirements that apply to you.',
+  'Your supporting evidence is ready before submission.',
+  'Your travel and arrival arrangements are planned.',
+];
+
 const journey = [
   ['01', 'Start with your study goal', 'Share what you want to study, your academic background and the destination you are considering.'],
   ['02', 'Understand your options', 'Review the relevant course, admissions and student visa pathway before preparing an application.'],
@@ -49,7 +74,128 @@ const journey = [
       </div>
     </section>
 
+
+    {destination.slug === 'australia' ? (
+      <>
+        <section class="border-b border-brand-line bg-white">
+          <div class="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12 lg:px-10">
+            <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {pathways.map((pathway, index) => (
+                <a href="/contact#enquiry" class="group rounded-2xl border border-brand-line bg-brand-surface p-6 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl">
+                  <span class="text-xs font-bold uppercase tracking-[.15em] text-brand-accent-text">0{index + 1} · {pathway.eyebrow}</span>
+                  <h2 class="mt-3 text-xl font-extrabold">{pathway.icon} {pathway.title}</h2>
+                  <p class="mt-2 text-sm leading-6 text-brand-muted">{pathway.text}</p>
+                  <span class="mt-5 inline-flex text-xs font-bold uppercase tracking-wider text-brand-blue">Discuss this route <span class="ml-1 transition-transform group-hover:translate-x-1">→</span></span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
+          <div class="grid gap-12 lg:grid-cols-[.72fr_1.28fr]">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Why Australia needs a clear plan</p>
+              <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Choose the study pathway before you worry about the visa form.</h2>
+              <p class="mt-5 text-sm leading-7 text-brand-muted sm:text-base">Australia offers universities, vocational education and training, schools and English-language study options. The right route depends on your academic background, intended course, provider, location and timing.</p>
+              <a href="/services/academic-profile-guidance" class="mt-7 inline-flex rounded-full bg-brand-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">Review my profile →</a>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-3">
+              {australiaStudyOptions.map((item) => (
+                <article class="group rounded-3xl border border-brand-line bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+                  <div class="grid h-11 w-11 place-items-center rounded-xl bg-brand-surface text-brand-blue transition-transform duration-300 group-hover:scale-110">🎓</div>
+                  <h3 class="mt-5 text-lg font-extrabold">{item.title}</h3>
+                  <p class="mt-2 text-sm leading-6 text-brand-muted">{item.text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section class="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10">
+          <div class="mx-auto max-w-7xl rounded-[2rem] bg-brand-surface p-7 sm:p-10 lg:p-12">
+            <div class="max-w-2xl">
+              <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Your Australia study pathway</p>
+              <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Five stages. One clearer direction.</h2>
+              <p class="mt-4 text-sm leading-7 text-brand-muted sm:text-base">The Australian Government’s Study Australia guidance follows a similar sequence: explore study options, choose a course, plan your budget, prepare the Student visa application and get ready to study.</p>
+            </div>
+            <div class="mt-8 grid gap-3">
+              {australiaPlanning.map(([number, title, text]) => (
+                <div class="group grid gap-4 rounded-2xl border border-brand-line bg-white p-5 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg sm:grid-cols-[60px_1fr]">
+                  <span class="font-mono text-xs font-semibold text-brand-accent-text">{number}</span>
+                  <div>
+                    <h3 class="text-lg font-extrabold">{title}</h3>
+                    <p class="mt-1.5 text-sm leading-6 text-brand-muted">{text}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section class="mx-auto max-w-7xl px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10">
+          <div class="grid gap-8 lg:grid-cols-[1fr_.9fr]">
+            <div class="overflow-hidden rounded-[2rem] border border-brand-line bg-white">
+              <div class="relative aspect-[16/10] overflow-hidden bg-brand-surface">
+                <img src={destination.imageUrl} alt="Australia study destination" class="h-full w-full object-cover transition duration-700 hover:scale-105" loading="lazy" decoding="async" />
+              </div>
+              <div class="p-7 sm:p-9">
+                <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Study Australia</p>
+                <h2 class="mt-3 text-2xl font-extrabold sm:text-3xl">Use official information for the details that change.</h2>
+                <p class="mt-4 text-sm leading-7 text-brand-muted">Course availability, entry requirements, fees, visa evidence and other requirements can change. We help you organise your pathway, but the current requirements should always be checked against the relevant education provider and Australian Government sources.</p>
+              </div>
+            </div>
+            <div class="rounded-[2rem] border border-brand-line bg-white p-7 sm:p-9">
+              <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Before you apply</p>
+              <h2 class="mt-3 text-2xl font-extrabold sm:text-3xl">A simple readiness check.</h2>
+              <div class="mt-6 divide-y divide-brand-line">
+                {australiaChecks.map((check) => (
+                  <div class="flex gap-3 py-4 first:pt-0 last:pb-0">
+                    <span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-surface text-xs font-bold text-brand-blue">✓</span>
+                    <p class="text-sm leading-6 text-brand-muted">{check}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10">
+          <div class="mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-brand-ink text-white lg:grid lg:grid-cols-[1fr_.8fr]">
+            <div class="p-8 sm:p-12">
+              <p class="text-xs font-bold uppercase tracking-[.18em] text-white/45">Australia Student visa</p>
+              <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Prepare the visa stage around your genuine study purpose.</h2>
+              <p class="mt-4 max-w-2xl text-sm leading-7 text-white/65">Australia’s Genuine Student requirement applies to Student visa applications lodged from 23 March 2024. Applicants need to demonstrate that studying in Australia is the primary reason for applying and answer questions about their circumstances, study choice and the benefit of the course.</p>
+              <a href="/services/student-visa" class="mt-7 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Student visa guidance →</a>
+            </div>
+            <div class="border-t border-white/10 bg-white/[.04] p-8 sm:p-12 lg:border-l lg:border-t-0">
+              <p class="text-xs font-bold uppercase tracking-[.18em] text-white/45">Our role</p>
+              <div class="mt-5 grid gap-3">
+                <span class="rounded-xl bg-white/[.07] px-4 py-3 text-sm font-semibold text-white/80">Understand your study pathway</span>
+                <span class="rounded-xl bg-white/[.07] px-4 py-3 text-sm font-semibold text-white/80">Organise application preparation</span>
+                <span class="rounded-xl bg-white/[.07] px-4 py-3 text-sm font-semibold text-white/80">Review readiness before submission</span>
+                <span class="rounded-xl bg-white/[.07] px-4 py-3 text-sm font-semibold text-white/80">Support the pre-departure stage</span>
+              </div>
+              <p class="mt-5 text-xs leading-5 text-white/45">Admission decisions are made by education providers. Visa decisions are made by the Australian Government.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10">
+          <div class="mx-auto max-w-7xl rounded-[2rem] bg-brand-surface p-8 text-center sm:p-12">
+            <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Ready for Australia?</p>
+            <h2 class="mx-auto mt-3 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">Start with your study goal. We can help you understand the next step.</h2>
+            <p class="mx-auto mt-4 max-w-2xl text-sm leading-7 text-brand-muted">Bring your academic background, intended subject, preferred level and any destination preferences you already have.</p>
+            <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+              <a href="/contact#enquiry" class="inline-flex items-center justify-center rounded-full bg-brand-ink px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Start Your Study Enquiry →</a>
+              <a href="/destinations" class="inline-flex items-center justify-center rounded-full border border-brand-line bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Compare destinations</a>
+            </div>
+          </div>
+        </section>
+      </>
+    ) : (
     <section class="border-b border-brand-line bg-white">
+
       <div class="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12 lg:px-10">
         <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{pathways.map((pathway, index) => (<a href="/contact#enquiry" class="group rounded-2xl border border-brand-line bg-brand-surface p-6 transition hover:-translate-y-1 hover:bg-white hover:shadow-lg"><span class="text-xs font-bold uppercase tracking-[.15em] text-brand-accent-text">0{index + 1} · {pathway.eyebrow}</span><h2 class="mt-3 text-xl font-extrabold">{pathway.icon} {pathway.title}</h2><p class="mt-2 text-sm leading-6 text-brand-muted">{pathway.text}</p><span class="mt-5 inline-flex text-xs font-bold uppercase tracking-wider text-brand-blue">Discuss this route →</span></a>))}</div>
       </div>
