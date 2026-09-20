@@ -61,29 +61,6 @@ const process = [
     </div>
   </section>
 
-  <!-- DESTINATION SHORTCUTS -->
-  <section class="border-b border-brand-line bg-white">
-    <div class="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-7 sm:px-8 lg:flex-row lg:items-center lg:px-10">
-      <div class="shrink-0"><p class="text-[11px] font-bold uppercase tracking-[.17em] text-brand-muted">Explore destinations</p></div>
-      <div class="grid flex-1 grid-cols-2 gap-2 sm:grid-cols-5">
-        {destinationHighlights.map((destination) => (
-          <a href={`/destinations/${destination.slug}`} class="group flex items-center gap-2 rounded-xl border border-brand-line px-3 py-3 transition hover:border-brand-blue hover:bg-brand-accent-bg">
-            <span class="text-lg" aria-hidden="true">{destination.flag}</span>
-            <span class="min-w-0 truncate text-xs font-bold text-brand-ink">{destination.name}</span>
-            <span class="ml-auto text-brand-muted transition group-hover:translate-x-0.5">→</span>
-          </a>
-        ))}
-        {europeDestination && (
-          <a href="/destinations/europe" class="group flex items-center gap-2 rounded-xl border border-brand-blue/20 bg-brand-accent-bg px-3 py-3 transition hover:border-brand-blue hover:bg-white">
-            <span class="text-lg" aria-hidden="true">{europeDestination.flag}</span>
-            <span class="min-w-0 truncate text-xs font-bold text-brand-ink">Europe hub</span>
-            <span class="ml-auto text-brand-blue transition group-hover:translate-x-0.5">→</span>
-          </a>
-        )}
-      </div>
-    </div>
-  </section>
-
   <!-- INTRO / TRUST -->
   <section class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
     <div class="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-end">
@@ -358,7 +335,7 @@ const process = [
       <h2 class="mx-auto mt-3 max-w-3xl text-3xl font-extrabold tracking-[-.025em] sm:text-5xl">Have a destination in mind?</h2>
       <p class="mx-auto mt-5 max-w-2xl text-sm leading-7 text-brand-muted sm:text-base">Tell us what you want to study and where you are considering. We’ll help you understand the relevant study pathway, requirements and practical next step.</p>
       <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-        <a href="/contact#enquiry" class="inline-flex items-center justify-center rounded-full bg-gradient-brand px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-blue/20 transition hover:-translate-y-0.5">Book a consultation →</a>
+        <a href="/contact#enquiry" class="inline-flex items-center justify-center rounded-full bg-gradient-brand px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-blue/20 transition hover:-translate-y-0.5">Start Your Study Enquiry →</a>
         <a href="mailto:info@signupvisa.com" class="inline-flex items-center justify-center rounded-full border border-brand-line bg-white px-8 py-3.5 text-sm font-bold text-brand-ink transition hover:border-brand-blue">Email our team</a>
       </div>
     </div>
