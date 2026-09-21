@@ -239,9 +239,7 @@ function formatDate(value: string) {
       if (content?.getAttribute('aria-busy') === 'true') showFailure();
     }, 8000);
   </script>
-)}
-{posts.length > 0 && (
-  <script>
+<script>
     const initLatestBlogSlider = () => {
       const slider = document.getElementById('latest-blog-slider');
       const track = document.getElementById('latest-blog-slider-track');
