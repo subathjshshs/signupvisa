@@ -24,6 +24,24 @@ function stripHtml(value = ''): string {
     .trim();
 }
 
+
+function optimizeImageUrl(url = ''): string {
+  if (!url) return '';
+
+  const normalized = url
+    .replace(/\/s\d+(?:-c)?\//i, '/s1200/')
+    .replace(/=s\d+(?:-c)?(?:-[a-z]+)?$/i, '=s1200');
+
+  if (/^https?:\/\/i\.imgur\.com\//i.test(normalized)) {
+    return normalized.replace(/([a-z0-9_-]+)\.(jpe?g|png|webp)(\?.*)?$/i, (match, id, ext, query = '') => {
+      if (/[sbtmlh]$/i.test(id)) return match;
+      return `${id}l.${ext}${query}`;
+    });
+  }
+
+  return normalized;
+}
+
 function imageFromHtml(html = ''): string {
   const match = html.match(/<img[^>]+(?:src|data-src)=["']([^"']+)["']/i);
   return match?.[1] || '';
@@ -47,7 +65,7 @@ function parseJsonFeed(data: any, limit: number): BloggerPost[] {
       url: alternate?.href || BLOG_HOME,
       published: entry?.published?.$t || entry?.updated?.$t || '',
       excerpt: stripHtml(html).slice(0, 180),
-      imageUrl: entry?.media$thumbnail?.url || imageFromHtml(html),
+      imageUrl: optimizeImageUrl(entry?.media$thumbnail?.url || imageFromHtml(html)),
     };
   });
 }
@@ -65,7 +83,7 @@ function parseXmlFeed(xml: string, limit: number): BloggerPost[] {
       url: alternateMatch?.[1] || BLOG_HOME,
       published: xmlValue(entry, 'published') || xmlValue(entry, 'updated'),
       excerpt: stripHtml(content).slice(0, 180),
-      imageUrl: image,
+      imageUrl: optimizeImageUrl(image),
     };
   });
 }
