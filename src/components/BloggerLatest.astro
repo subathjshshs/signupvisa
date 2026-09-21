@@ -31,9 +31,10 @@ function formatDate(value: string) {
 
     <div id="latest-blog-content" class="mt-10" aria-busy={posts.length === 0 ? 'true' : 'false'}>
       {posts.length > 0 ? (
-        <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div id="latest-blog-slider" class="overflow-hidden md:overflow-visible">
+          <div id="latest-blog-slider-track" class="flex gap-5 md:grid md:grid-cols-2 lg:grid-cols-3">
           {posts.map((post) => (
-            <article class="group flex h-full flex-col overflow-hidden rounded-3xl border border-brand-line bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+            <article class="group flex h-full w-full shrink-0 flex-col overflow-hidden rounded-3xl md:w-auto border border-brand-line bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
               <a href={post.url} target="_blank" rel="noopener noreferrer" aria-label={`Read ${post.title}`}>
                 {post.imageUrl ? (
                   <img src={post.imageUrl} alt="" loading="lazy" decoding="async" class="aspect-[16/9] w-full object-cover transition duration-700 group-hover:scale-[1.02]" />
@@ -49,6 +50,7 @@ function formatDate(value: string) {
               </div>
             </article>
           ))}
+          </div>
         </div>
       ) : (
         <div id="latest-blog-empty" class="grid gap-5 md:grid-cols-2 lg:grid-cols-3" role="status" aria-live="polite" aria-label="Loading latest articles">
@@ -87,9 +89,18 @@ function formatDate(value: string) {
     }
 
     function upgradeImage(url = '') {
-      return url
+      const normalized = url
         .replace(/\/s(\d+)(?:-c)?\//i, '/s1200/')
         .replace(/=s\d+(?:-c)?(?:-[a-z]+)?$/i, '=s1200');
+
+      if (/^https?:\/\/i\.imgur\.com\//i.test(normalized)) {
+        return normalized.replace(/([a-z0-9_-]+)\.(jpe?g|png|webp)(\?.*)?$/i, (match, id, ext, query = '') => {
+          if (/[sbtmlh]$/i.test(id)) return match;
+          return `${id}l.${ext}${query}`;
+        });
+      }
+
+      return normalized;
     }
 
     function formatDate(value) {
@@ -133,12 +144,17 @@ function formatDate(value: string) {
       const content = document.getElementById('latest-blog-content');
       if (!content) return;
 
+      const slider = document.createElement('div');
+      slider.id = 'latest-blog-slider';
+      slider.className = 'overflow-hidden md:overflow-visible';
+
       const grid = document.createElement('div');
-      grid.className = 'grid gap-5 md:grid-cols-2 lg:grid-cols-3';
+      grid.id = 'latest-blog-slider-track';
+      grid.className = 'flex gap-5 md:grid md:grid-cols-2 lg:grid-cols-3';
 
       posts.forEach((post) => {
         const article = document.createElement('article');
-        article.className = 'group flex h-full flex-col overflow-hidden rounded-3xl border border-brand-line bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl';
+        article.className = 'group flex h-full w-full shrink-0 flex-col overflow-hidden rounded-3xl md:w-auto border border-brand-line bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl';
 
         const imageLink = document.createElement('a');
         imageLink.href = post.url;
@@ -204,8 +220,10 @@ function formatDate(value: string) {
         grid.appendChild(article);
       });
 
-      content.replaceChildren(grid);
+      slider.appendChild(grid);
+      content.replaceChildren(slider);
       content.setAttribute('aria-busy', 'false');
+      window.dispatchEvent(new Event('signup:blog-ready'));
     }
 
     window[callbackName] = renderPosts;
@@ -220,5 +238,92 @@ function formatDate(value: string) {
       const content = document.getElementById('latest-blog-content');
       if (content?.getAttribute('aria-busy') === 'true') showFailure();
     }, 8000);
+  </script>
+)}
+{posts.length > 0 && (
+  <script>
+    const initLatestBlogSlider = () => {
+      const slider = document.getElementById('latest-blog-slider');
+      const track = document.getElementById('latest-blog-slider-track');
+      if (!slider || !track) return;
+
+      const mobileQuery = window.matchMedia('(max-width: 767px)');
+      let index = 0;
+      let timer = 0;
+      let startX = 0;
+      let deltaX = 0;
+
+      const stop = () => {
+        if (timer) {
+          window.clearInterval(timer);
+          timer = 0;
+        }
+      };
+
+      const update = () => {
+        if (!mobileQuery.matches) {
+          track.style.transform = '';
+          return;
+        }
+        track.style.transform = `translateX(calc(-${index} * (100% + 1.25rem)))`;
+      };
+
+      const start = () => {
+        stop();
+        if (!mobileQuery.matches || track.children.length < 2) return;
+        timer = window.setInterval(() => {
+          index = (index + 1) % track.children.length;
+          update();
+        }, 4500);
+      };
+
+      const reset = () => {
+        index = 0;
+        update();
+        start();
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) start();
+        else stop();
+      }, { threshold: 0.2 });
+
+      observer.observe(slider);
+      slider.addEventListener('mouseenter', stop);
+      slider.addEventListener('mouseleave', start);
+      slider.addEventListener('focusin', stop);
+      slider.addEventListener('focusout', start);
+
+      slider.addEventListener('touchstart', (event) => {
+        startX = event.touches[0]?.clientX || 0;
+        deltaX = 0;
+        stop();
+      }, { passive: true });
+
+      slider.addEventListener('touchmove', (event) => {
+        deltaX = (event.touches[0]?.clientX || 0) - startX;
+      }, { passive: true });
+
+      slider.addEventListener('touchend', () => {
+        if (Math.abs(deltaX) > 45 && track.children.length > 1) {
+          index = deltaX < 0
+            ? (index + 1) % track.children.length
+            : (index - 1 + track.children.length) % track.children.length;
+          update();
+        }
+        start();
+      }, { passive: true });
+
+      mobileQuery.addEventListener?.('change', reset);
+      update();
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initLatestBlogSlider, { once: true });
+    } else {
+      initLatestBlogSlider();
+    }
+
+    window.addEventListener('signup:blog-ready', initLatestBlogSlider);
   </script>
 )}
