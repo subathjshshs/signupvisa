@@ -109,3 +109,28 @@ INSERT OR IGNORE INTO settings (key, value) VALUES
 
 INSERT OR IGNORE INTO services (slug, name, tagline, description, sort_order, is_active, is_featured) VALUES
   ('student-visa', 'Student Visa Processing', 'From application to acceptance letter to visa approval', 'End-to-end support for students applying to study abroad — university selection, application, documentation, and visa lodgement.', 1, 1, 1);
+
+
+-- Partnership applications are kept separate from student leads.
+CREATE TABLE IF NOT EXISTS partnership_applications (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  partnership_id TEXT UNIQUE,
+  partner_type TEXT NOT NULL,
+  full_name TEXT NOT NULL,
+  organization TEXT,
+  position TEXT,
+  country TEXT,
+  city TEXT,
+  website TEXT,
+  email TEXT NOT NULL,
+  phone TEXT,
+  communication_method TEXT,
+  profile_details TEXT,
+  partnership_goals TEXT,
+  what_they_offer TEXT,
+  what_they_need TEXT,
+  proposal TEXT NOT NULL,
+  status TEXT DEFAULT 'New',
+  created_at TEXT DEFAULT (datetime('now')),
+  updated_at TEXT DEFAULT (datetime('now'))
+);
