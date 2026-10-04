@@ -89,5 +89,44 @@ export const POST: APIRoute = async ({ request }) => {
     `UPDATE partnership_applications SET partnership_id = ?, updated_at = datetime('now') WHERE id = ?`
   ).bind(partnershipId, numericId).run();
 
+  // Save to D1 first. Google Sheets / Telegram are downstream copies.
+  // If the webhook is unavailable, the partnership application remains safe in D1.
+  const partnershipWebhook = 'https://script.google.com/macros/s/AKfycbyAFxYF_jueVSuyFGfKxGdYZ3Qp0ecGFNbvd3XrcI6d4Cn7_0hQbo2JIQ9oRJFbNpnwLA/exec';
+
+  const webhookPayload = {
+    partnership_id: partnershipId,
+    submitted_at: new Date().toISOString(),
+    status: 'New',
+    partner_type: partnerType,
+    full_name: fullName,
+    organization: clean(body.organization, 200),
+    position: clean(body.position, 150),
+    country: clean(body.country, 120),
+    city: clean(body.city, 120),
+    website: clean(body.website, 500),
+    email,
+    phone,
+    communication_method: clean(body.communication_method, 50) || 'Email',
+    profile_details: profileDetails,
+    partnership_goals: goals,
+    what_they_offer: clean(body.what_they_offer, 3000),
+    what_they_need: clean(body.what_they_need, 3000),
+    proposal,
+  };
+
+  try {
+    const webhookResponse = await fetch(partnershipWebhook, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(webhookPayload),
+    });
+
+    if (!webhookResponse.ok) {
+      console.error('Partnership Google Apps Script returned:', webhookResponse.status);
+    }
+  } catch (error) {
+    console.error('Partnership Google Sheets/Telegram webhook error:', error);
+  }
+
   return new Response(JSON.stringify({ ok: true, partnership_id: partnershipId }), { status: 200 });
 };
