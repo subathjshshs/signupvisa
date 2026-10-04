@@ -12,6 +12,33 @@ export const POST: APIRoute = async ({ request }) => {
     return new Response(JSON.stringify({ error: 'Invalid request.' }), { status: 400 });
   }
 
+  // Keep the endpoint safe to deploy even when the production D1 database
+  // has not yet been refreshed from the repository schema.
+  await db.prepare(`
+    CREATE TABLE IF NOT EXISTS partnership_applications (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      partnership_id TEXT UNIQUE,
+      partner_type TEXT NOT NULL,
+      full_name TEXT NOT NULL,
+      organization TEXT,
+      position TEXT,
+      country TEXT,
+      city TEXT,
+      website TEXT,
+      email TEXT NOT NULL,
+      phone TEXT,
+      communication_method TEXT,
+      profile_details TEXT,
+      partnership_goals TEXT,
+      what_they_offer TEXT,
+      what_they_need TEXT,
+      proposal TEXT NOT NULL,
+      status TEXT DEFAULT 'New',
+      created_at TEXT DEFAULT (datetime('now')),
+      updated_at TEXT DEFAULT (datetime('now'))
+    )
+  `).run();
+
   const partnerType = clean(body.partner_type, 100);
   const fullName = clean(body.full_name, 200);
   const email = clean(body.email, 200);
