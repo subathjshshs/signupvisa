@@ -3,6 +3,21 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import { getSiteSettings } from '../data/site-config';
 
 const settings = getSiteSettings();
+
+interface FieldProps {
+  label: string;
+  name: string;
+  placeholder?: string;
+  type?: string;
+  required?: boolean;
+  autocomplete?: string;
+}
+const Field = ({ label, name, placeholder, type = 'text', required = false, autocomplete }: FieldProps) => (
+  <div>
+    <label for={name} class="mb-1.5 block text-sm font-bold">{label} {required && <span aria-hidden="true">*</span>}</label>
+    <input id={name} name={name} type={type} required={required} placeholder={placeholder} autocomplete={autocomplete} class="w-full rounded-2xl border border-brand-line bg-brand-surface px-4 py-3 text-sm outline-none transition focus:border-brand-blue focus:bg-white" />
+  </div>
+);
 ---
 
 <SiteLayout
@@ -350,19 +365,3 @@ const settings = getSiteSettings();
     }
   </script>
 </SiteLayout>
-
----
-interface FieldProps {
-  label: string;
-  name: string;
-  placeholder?: string;
-  type?: string;
-  required?: boolean;
-  autocomplete?: string;
-}
-const Field = ({ label, name, placeholder, type = 'text', required = false, autocomplete }: FieldProps) => (
-  <div>
-    <label for={name} class="mb-1.5 block text-sm font-bold">{label} {required && <span aria-hidden="true">*</span>}</label>
-    <input id={name} name={name} type={type} required={required} placeholder={placeholder} autocomplete={autocomplete} class="w-full rounded-2xl border border-brand-line bg-brand-surface px-4 py-3 text-sm outline-none transition focus:border-brand-blue focus:bg-white" />
-  </div>
-);
