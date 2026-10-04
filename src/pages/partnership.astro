@@ -334,7 +334,7 @@ const Field = ({ label, name, placeholder, type = 'text', required = false, auto
         status.className = 'mt-4 min-h-5 text-sm text-brand-muted';
 
         const data = new FormData(form);
-        const payload = {};
+        const payload: Record<string, string> = {};
         for (const [key, value] of data.entries()) {
           if (key === 'partnership_goals') {
             payload[key] = payload[key] ? payload[key] + '||' + value : value;
