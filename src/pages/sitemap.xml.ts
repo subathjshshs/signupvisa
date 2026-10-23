@@ -4,18 +4,18 @@ import { services } from '../data/services';
 
 const staticRoutes = [
   '/',
-  '/services',
-  '/destinations',
-  '/about',
-  '/about/founder',
-  '/about/our-team',
-  '/professional-scope',
-  '/contact',
-  '/blog',
-  '/partnership',
-  '/privacy',
-  '/terms',
-  '/complaints',
+  '/services/',
+  '/destinations/',
+  '/about/',
+  '/about/founder/',
+  '/about/our-team/',
+  '/professional-scope/',
+  '/contact/',
+  '/blog/',
+  '/partnership/',
+  '/privacy/',
+  '/terms/',
+  '/complaints/',
 ];
 
 function escapeXml(value: string) {
@@ -26,11 +26,11 @@ export const GET: APIRoute = ({ site }) => {
   const base = (site?.toString() || 'https://signupvisa.com/').replace(/\/$/, '');
   const paths = [
     ...staticRoutes,
-    ...services.map((service) => `/services/${service.slug}`),
-    ...destinations.map((destination) => `/destinations/${destination.slug}`),
+    ...services.map((service) => `/services/${service.slug}/`),
+    ...destinations.map((destination) => `/destinations/${destination.slug}/`),
   ];
   const urls = [...new Set(paths)];
-  const body = urls.map((path) => `  <url><loc>${escapeXml(`${base}${path}`)}</loc></url>`).join('\n');
+  const body = urls.map((path) => `  <url><loc>${escapeXml(`${base}${path === '/' ? '' : path}`)}</loc></url>`).join('\n');
 
   return new Response(
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>`,
