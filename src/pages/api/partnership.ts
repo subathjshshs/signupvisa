@@ -50,7 +50,7 @@ export const POST: APIRoute = async ({ request }) => {
     return new Response(JSON.stringify({ error: 'Please complete all required partnership fields.' }), { status: 400 });
   }
 
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
   if (!emailPattern.test(email)) {
     return new Response(JSON.stringify({ error: 'Please enter a valid email address.' }), { status: 400 });
   }
@@ -119,6 +119,8 @@ export const POST: APIRoute = async ({ request }) => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(webhookPayload),
+      // Bound downstream waits without changing the payload or D1-first flow.
+      signal: AbortSignal.timeout(1500),
     });
 
     if (!webhookResponse.ok) {
