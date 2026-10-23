@@ -188,7 +188,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
         status.className = 'mt-3 min-h-5 text-sm font-semibold text-brand-success-text';
         if (help) help.textContent = '✓ Your enquiry has been submitted successfully. SIGNUP can now review your details and follow up using the contact information you provided.';
         form.reset();
-        if (window.turnstile) window.turnstile.reset();
+        if ((window as any).turnstile) (window as any).turnstile.reset();
         if (submitButton) {
           submitButton.classList.remove(...defaultButtonClasses);
           submitButton.classList.add(...successButtonClasses);
@@ -197,7 +197,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
         if (submitText) submitText.textContent = '✓ Request Submitted Successfully';
         if (submitArrow) submitArrow.classList.add('hidden');
       } catch {
-        if (window.turnstile) window.turnstile.reset();
+        if ((window as any).turnstile) (window as any).turnstile.reset();
         status.textContent = 'We could not send the request. Please try again.';
         status.className = 'mt-3 min-h-5 text-sm font-semibold text-red-600';
         if (help) help.textContent = 'Your enquiry was not submitted. Please try again. If the problem continues, email info@signupvisa.com directly.';
