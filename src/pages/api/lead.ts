@@ -43,6 +43,8 @@ export const POST: APIRoute = async ({ request }) => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(lead),
+      // Do not make the student wait indefinitely for a downstream copy.
+      signal: AbortSignal.timeout(1500),
     });
   } catch {
     // Keep the lead safely stored in D1 even if the external connector fails.
