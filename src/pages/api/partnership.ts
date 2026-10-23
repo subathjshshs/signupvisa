@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
+import { verifyTurnstile } from '../../lib/turnstile';
 
 const clean = (value: unknown, max = 200) => String(value ?? '').trim().slice(0, max);
 
@@ -10,6 +11,42 @@ export const POST: APIRoute = async ({ request }) => {
   const body = await request.json().catch(() => null);
   if (!body || typeof body !== 'object') {
     return new Response(JSON.stringify({ error: 'Invalid request.' }), { status: 400 });
+  }
+
+  if (String(body.website_confirm ?? '').trim()) {
+    return new Response(JSON.stringify({ error: 'Invalid submission.' }), { status: 400 });
+  }
+
+  const partnerType = clean(body.partner_type, 100);
+  const fullName = clean(body.full_name, 200);
+  const email = clean(body.email, 200);
+  const phone = clean(body.phone, 50);
+  const profileDetails = clean(body.profile_details, 3000);
+  const proposal = clean(body.proposal, 5000);
+
+  if (!partnerType || !fullName || !email || !phone || !profileDetails || !proposal) {
+    return new Response(JSON.stringify({ error: 'Please complete all required partnership fields.' }), { status: 400 });
+  }
+
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailPattern.test(email)) {
+    return new Response(JSON.stringify({ error: 'Please enter a valid email address.' }), { status: 400 });
+  }
+
+  const verification = await verifyTurnstile(
+    body['cf-turnstile-response'],
+    (env as any).TURNSTILE_SECRET_KEY,
+    'partnership',
+    request,
+  );
+  if (verification === 'unconfigured') {
+    return new Response(JSON.stringify({ error: 'Form verification is temporarily unavailable. Please email partners@signupvisa.com.' }), { status: 503 });
+  }
+  if (verification === 'unavailable') {
+    return new Response(JSON.stringify({ error: 'Could not verify the security check. Please try again.' }), { status: 503 });
+  }
+  if (verification !== 'verified') {
+    return new Response(JSON.stringify({ error: 'Please complete the security check and try again.' }), { status: 403 });
   }
 
   // Keep the endpoint safe to deploy even when the production D1 database
@@ -38,22 +75,6 @@ export const POST: APIRoute = async ({ request }) => {
       updated_at TEXT DEFAULT (datetime('now'))
     )
   `).run();
-
-  const partnerType = clean(body.partner_type, 100);
-  const fullName = clean(body.full_name, 200);
-  const email = clean(body.email, 200);
-  const phone = clean(body.phone, 50);
-  const profileDetails = clean(body.profile_details, 3000);
-  const proposal = clean(body.proposal, 5000);
-
-  if (!partnerType || !fullName || !email || !phone || !profileDetails || !proposal) {
-    return new Response(JSON.stringify({ error: 'Please complete all required partnership fields.' }), { status: 400 });
-  }
-
-  const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
-  if (!emailPattern.test(email)) {
-    return new Response(JSON.stringify({ error: 'Please enter a valid email address.' }), { status: 400 });
-  }
 
   const goals = clean(body.partnership_goals, 1500);
   const idResult = await db.prepare(

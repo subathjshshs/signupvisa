@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
+import { verifyTurnstile } from '../../lib/turnstile';
 
 const GOOGLE_SHEET_WEBHOOK = 'https://script.google.com/macros/s/AKfycbz8HHH5Czhx23sL5SnXZHZKdNEYriFyJEWUjHyWIgXUp8ZMAgUVsmPxjDZdICM7OeMBWw/exec';
 
@@ -10,6 +11,26 @@ export const POST: APIRoute = async ({ request }) => {
   const body = await request.json().catch(() => null);
   if (!body || !body.full_name || !body.phone) {
     return new Response(JSON.stringify({ error: 'Missing required fields' }), { status: 400 });
+  }
+
+  if (String(body.website_confirm ?? '').trim()) {
+    return new Response(JSON.stringify({ error: 'Invalid submission.' }), { status: 400 });
+  }
+
+  const verification = await verifyTurnstile(
+    body['cf-turnstile-response'],
+    (env as any).TURNSTILE_SECRET_KEY,
+    'lead',
+    request,
+  );
+  if (verification === 'unconfigured') {
+    return new Response(JSON.stringify({ error: 'Form verification is temporarily unavailable.' }), { status: 503 });
+  }
+  if (verification === 'unavailable') {
+    return new Response(JSON.stringify({ error: 'Could not verify the security check. Please try again.' }), { status: 503 });
+  }
+  if (verification !== 'verified') {
+    return new Response(JSON.stringify({ error: 'Please complete the security check and try again.' }), { status: 403 });
   }
 
   const lead = {

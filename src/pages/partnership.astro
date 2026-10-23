@@ -3,6 +3,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import { getSiteSettings } from '../data/site-config';
 
 const settings = getSiteSettings();
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 ---
 
 <SiteLayout
@@ -120,7 +121,7 @@ const settings = getSiteSettings();
         </div>
 
         <div>
-          <form id="partnership-form" class="rounded-[2rem] bg-white p-5 text-brand-ink shadow-2xl sm:p-8">
+          <form id="partnership-form" data-turnstile-site-key={turnstileSiteKey} class="rounded-[2rem] bg-white p-5 text-brand-ink shadow-2xl sm:p-8">
             <div id="form-progress" class="mb-7">
               <div class="flex items-center justify-between text-xs font-bold">
                 <span id="step-label">Step 1 of 5</span>
@@ -217,6 +218,17 @@ const settings = getSiteSettings();
                     <option value="Online meeting">Online meeting</option>
                   </select>
                 </div>
+                <div class="sm:col-span-2 sr-only" aria-hidden="true">
+                  <label for="website_confirm">Leave this field empty</label>
+                  <input id="website_confirm" name="website_confirm" type="text" tabindex="-1" autocomplete="off" />
+                </div>
+                <div class="sm:col-span-2">
+                  {turnstileSiteKey ? (
+                    <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="light" data-action="partnership"></div>
+                  ) : (
+                    <p class="rounded-xl bg-red-50 p-3 text-sm font-semibold text-red-700">Online application verification is not configured yet. Please email partners@signupvisa.com.</p>
+                  )}
+                </div>
                 <label class="sm:col-span-2 flex cursor-pointer items-start gap-3 rounded-2xl border border-brand-line bg-brand-surface p-4 text-xs leading-5">
                   <input id="declaration" name="declaration" type="checkbox" required class="mt-1 h-4 w-4 accent-brand-blue" />
                   <span>I confirm that the information provided is accurate and that I am authorised to discuss this partnership on behalf of myself or my organisation.</span>
@@ -254,8 +266,10 @@ const settings = getSiteSettings();
     </div>
   </section>
 
+  <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script>
     const form = document.getElementById('partnership-form');
+    const turnstileSiteKey = form?.dataset.turnstileSiteKey ?? '';
     const successPanel = document.getElementById('success-panel');
     if (form && successPanel) {
       const steps = Array.from(form.querySelectorAll('.form-step'));
@@ -313,6 +327,12 @@ const settings = getSiteSettings();
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
         if (!validateStep()) return;
+        const token = (new FormData(form).get('cf-turnstile-response') || '').toString();
+        if (!turnstileSiteKey || !token) {
+          status.textContent = 'Please complete the security check before submitting.';
+          status.className = 'mt-4 min-h-5 text-sm text-red-600';
+          return;
+        }
         submit.disabled = true;
         submit.textContent = 'Submitting…';
         status.textContent = 'Submitting your partnership application…';
@@ -336,6 +356,7 @@ const settings = getSiteSettings();
           });
           const result = await response.json().catch(() => ({}));
           if (!response.ok) throw new Error(result.error || 'Unable to submit application.');
+          form.reset();
           form.classList.add('hidden');
           successPanel.classList.remove('hidden');
           document.getElementById('partnership-id').textContent = 'Partnership ID: ' + result.partnership_id;
@@ -343,6 +364,7 @@ const settings = getSiteSettings();
         } catch (error) {
           status.textContent = error instanceof Error ? error.message : 'Something went wrong. Please try again or email partners@signupvisa.com.';
           status.className = 'mt-4 min-h-5 text-sm text-red-600';
+          if ((window as any).turnstile) (window as any).turnstile.reset();
           submit.disabled = false;
           submit.textContent = 'Submit Partnership Application →';
         }
