@@ -153,7 +153,8 @@ const settings = getSiteSettings();
 
     form?.addEventListener('submit', async (event) => {
       event.preventDefault();
-      if (!status) return;      status.textContent = 'Sending...';
+      if (!status) return;
+      status.textContent = 'Sending...';
       status.className = 'mt-3 min-h-5 text-sm text-brand-muted';
       if (help) help.textContent = 'Sending your enquiry now. Please wait for the submission to be confirmed.';
       if (submitButton) submitButton.disabled = true;
