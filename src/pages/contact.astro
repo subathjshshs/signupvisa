@@ -5,7 +5,6 @@ import { services } from '../data/services';
 import { destinations } from '../data/destinations';
 
 const settings = getSiteSettings();
-const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 ---
 <SiteLayout title="Contact SIGNUP | Study Abroad & Visa Guidance" description="Contact SIGNUP for study-abroad, admissions and student visa guidance, with practical pre-departure support." settings={settings}>
   <section class="relative overflow-hidden bg-brand-ink text-white">
@@ -44,7 +43,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
       </div>
 
       <div id="enquiry" class="scroll-mt-[190px]">
-        <form id="lead-form" data-turnstile-site-key={turnstileSiteKey} class="rounded-[2rem] border border-brand-line bg-white p-5 shadow-xl sm:p-6">
+        <form id="lead-form" class="rounded-[2rem] border border-brand-line bg-white p-5 shadow-xl sm:p-6">
           <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div>
               <span class="text-xs font-bold uppercase tracking-[.16em] text-brand-accent-text">Start an enquiry</span>
@@ -89,13 +88,6 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
                 <label for="website_confirm">Leave this field empty</label>
                 <input id="website_confirm" name="website_confirm" type="text" tabindex="-1" autocomplete="off" />
               </div>
-              {turnstileSiteKey ? (
-                <div class="mb-4">
-                  <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="light" data-action="lead"></div>
-                </div>
-              ) : (
-                <p class="mb-4 rounded-xl bg-red-50 p-3 text-sm font-semibold text-red-700">Online form verification is not configured yet. Please contact info@signupvisa.com.</p>
-              )}
               <button id="lead-submit" type="submit" class="group w-full rounded-full bg-gradient-brand px-6 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-brand-blue/20 transition hover:-translate-y-0.5 disabled:opacity-70 disabled:hover:translate-y-0"><span id="lead-submit-text">Send My Consultation Request</span> <span id="lead-submit-arrow" class="inline-block transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span></button>
               <p id="form-help" class="mt-2 text-[11px] leading-5 text-brand-muted sm:text-xs"><strong>What happens next?</strong> Submit your enquiry and we'll confirm when it's received. If there's a problem, we'll let you know what to do next.</p>
               <p id="form-status" class="mt-2 min-h-5 text-sm" role="status" aria-live="polite"></p>
@@ -149,7 +141,6 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
     </div>
   </section>
 
-  <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script>
     const form = document.getElementById('lead-form') as HTMLFormElement | null;
     const help = document.getElementById('form-help') as HTMLParagraphElement | null;
@@ -159,18 +150,10 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
     const submitArrow = document.getElementById('lead-submit-arrow');
     const defaultButtonClasses = ['bg-gradient-brand', 'shadow-lg', 'shadow-brand-blue/20'];
     const successButtonClasses = ['bg-emerald-600', 'shadow-lg', 'shadow-emerald-600/20'];
-    const turnstileSiteKey = form?.dataset.turnstileSiteKey ?? '';
 
     form?.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (!status) return;
-      const token = (new FormData(form).get('cf-turnstile-response') || '').toString();
-      if (!turnstileSiteKey || !token) {
-        status.textContent = 'Please complete the security check before submitting.';
-        status.className = 'mt-3 min-h-5 text-sm font-semibold text-red-600';
-        if (help) help.textContent = 'Complete the verification box. If it is unavailable, please contact info@signupvisa.com.';
-        return;
-      }
       status.textContent = 'Sending...';
       status.className = 'mt-3 min-h-5 text-sm text-brand-muted';
       if (help) help.textContent = 'Sending your enquiry now. Please wait for the submission to be confirmed.';
@@ -188,7 +171,6 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
         status.className = 'mt-3 min-h-5 text-sm font-semibold text-brand-success-text';
         if (help) help.textContent = '✓ Your enquiry has been submitted successfully. SIGNUP can now review your details and follow up using the contact information you provided.';
         form.reset();
-        if ((window as any).turnstile) (window as any).turnstile.reset();
         if (submitButton) {
           submitButton.classList.remove(...defaultButtonClasses);
           submitButton.classList.add(...successButtonClasses);
@@ -197,7 +179,6 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
         if (submitText) submitText.textContent = '✓ Request Submitted Successfully';
         if (submitArrow) submitArrow.classList.add('hidden');
       } catch {
-        if ((window as any).turnstile) (window as any).turnstile.reset();
         status.textContent = 'We could not send the request. Please try again.';
         status.className = 'mt-3 min-h-5 text-sm font-semibold text-red-600';
         if (help) help.textContent = 'Your enquiry was not submitted. Please try again. If the problem continues, email info@signupvisa.com directly.';
