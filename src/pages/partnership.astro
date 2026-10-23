@@ -364,7 +364,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
         } catch (error) {
           status.textContent = error instanceof Error ? error.message : 'Something went wrong. Please try again or email partners@signupvisa.com.';
           status.className = 'mt-4 min-h-5 text-sm text-red-600';
-          if (window.turnstile) window.turnstile.reset();
+          if ((window as any).turnstile) (window as any).turnstile.reset();
           submit.disabled = false;
           submit.textContent = 'Submit Partnership Application →';
         }
