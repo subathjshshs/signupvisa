@@ -30,4 +30,6 @@ jobs:
         run: npm ci
 
       - name: Build production site
+        env:
+          PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
         run: npm run build
