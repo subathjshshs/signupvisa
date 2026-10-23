@@ -13,6 +13,10 @@ export const POST: APIRoute = async ({ request }) => {
     return new Response(JSON.stringify({ error: 'Invalid request.' }), { status: 400 });
   }
 
+  if (String(body.website_confirm ?? '').trim()) {
+    return new Response(JSON.stringify({ error: 'Invalid submission.' }), { status: 400 });
+  }
+
   const partnerType = clean(body.partner_type, 100);
   const fullName = clean(body.full_name, 200);
   const email = clean(body.email, 200);
@@ -24,7 +28,7 @@ export const POST: APIRoute = async ({ request }) => {
     return new Response(JSON.stringify({ error: 'Please complete all required partnership fields.' }), { status: 400 });
   }
 
-  const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailPattern.test(email)) {
     return new Response(JSON.stringify({ error: 'Please enter a valid email address.' }), { status: 400 });
   }
