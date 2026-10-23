@@ -13,6 +13,9 @@ const staticRoutes = [
   '/contact',
   '/blog',
   '/partnership',
+  '/privacy',
+  '/terms',
+  '/complaints',
 ];
 
 function escapeXml(value: string) {
