@@ -12,6 +12,7 @@ interface Props {
 }
 const { title, description = 'Student-Focused International Education', settings = {}, noindex = false } = Astro.props;
 const companyName = settings.company_name || 'SIGNUP Visa & Migration';
+const pageTitle = title.includes(companyName) ? title : `${title} | ${companyName}`;
 const siteUrl = 'https://signupvisa.com';
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
 const isHome = Astro.url.pathname === '/';
@@ -43,7 +44,7 @@ const webpageSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
   '@id': `${canonicalUrl}#webpage`,
-  name: `${title} | ${companyName}`,
+  name: pageTitle,
   url: canonicalUrl,
   description,
   isPartOf: { '@id': `${siteUrl}/#website` },
@@ -63,20 +64,20 @@ const webpageSchema = {
     <link rel="manifest" href="/favicon/site.webmanifest" />
     <link rel="canonical" href={canonicalUrl} />
     <meta name="author" content={companyName} />
-    <title>{title} | {companyName}</title>
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={noindex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large'} />
     <meta name="theme-color" content="#071426" />
     <meta name="google-site-verification" content="b9HbvnobkKxBopdiSjLsPp1F_LgQoB_MjKSbwO3QjuY" />
     <meta property="og:site_name" content={companyName} />
-    <meta property="og:title" content={`${title} | ${companyName}`} />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:alt" content={`${companyName} website`} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={`${title} | ${companyName}`} />
+    <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-56510ZN484"></script>
