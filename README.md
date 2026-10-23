@@ -46,6 +46,10 @@ The D1 `DB` binding is retained for `src/pages/api/lead.ts`, which stores contac
 
 Do not remove or reset the existing production database as part of normal site development.
 
-## 6. Blog
+## 6. Form spam protection
+
+The public student enquiry and partnership forms require Cloudflare Turnstile verification. Before deploying this change, configure `PUBLIC_TURNSTILE_SITE_KEY` as a build environment variable and `TURNSTILE_SECRET_KEY` as a Worker secret. See [Turnstile spam-protection setup](docs/turnstile-spam-protection.md) for configuration and validation steps.
+
+## 7. Blog
 
 The website blog is being integrated with the separate Blogger publication at `https://blog.signupvisa.com/`. New Blogger articles will be surfaced automatically on the website; the Blogger publication remains independent.
