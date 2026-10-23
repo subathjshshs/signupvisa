@@ -20,7 +20,12 @@ export const POST: APIRoute = async ({ request }) => {
 
   const rawBody = await request.text();
   if (rawBody.length > 8192) return new Response(JSON.stringify({ error: 'Submission is too large.' }), { status: 413 });
-  const body = JSON.parse(rawBody || 'null') as Record<string, unknown> | null;
+  let body: Record<string, unknown> | null;
+  try {
+    body = JSON.parse(rawBody || 'null') as Record<string, unknown> | null;
+  } catch {
+    return new Response(JSON.stringify({ error: 'Invalid request.' }), { status: 400 });
+  }
   if (!body || !body.full_name || !body.phone) {
     return new Response(JSON.stringify({ error: 'Missing required fields' }), { status: 400 });
   }
