@@ -221,7 +221,6 @@ const settings = getSiteSettings();
                   <label for="website_confirm">Leave this field empty</label>
                   <input id="website_confirm" name="website_confirm" type="text" tabindex="-1" autocomplete="off" />
                 </div>
-                <div class="sm:col-span-2"></div>
                 <label class="sm:col-span-2 flex cursor-pointer items-start gap-3 rounded-2xl border border-brand-line bg-brand-surface p-4 text-xs leading-5">
                   <input id="declaration" name="declaration" type="checkbox" required class="mt-1 h-4 w-4 accent-brand-blue" />
                   <span>I confirm that the information provided is accurate and that I am authorised to discuss this partnership on behalf of myself or my organisation.</span>
@@ -317,7 +316,8 @@ const settings = getSiteSettings();
 
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
-        if (!validateStep()) return;        submit.disabled = true;
+        if (!validateStep()) return;
+        submit.disabled = true;
         submit.textContent = 'Submitting…';
         status.textContent = 'Submitting your partnership application…';
         status.className = 'mt-4 min-h-5 text-sm text-brand-muted';
