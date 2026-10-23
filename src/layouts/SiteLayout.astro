@@ -14,7 +14,7 @@ const { title, description = 'Student-Focused International Education', settings
 const companyName = settings.company_name || 'SIGNUP Visa & Migration';
 const pageTitle = title.includes(companyName) ? title : `${title} | ${companyName}`;
 const siteUrl = 'https://signupvisa.com';
-const normalizedPath = Astro.url.pathname === '/' ? '/' : `/${Astro.url.pathname.replace(/^\\/+|\\/+$/g, '')}/`;
+const normalizedPath = Astro.url.pathname === '/' ? '/' : `/${Astro.url.pathname.split('/').filter(Boolean).join('/')}/`;
 const canonicalUrl = new URL(normalizedPath, siteUrl).toString();
 const isHome = normalizedPath === '/';
 const showQuickContact = normalizedPath === '/contact/';
