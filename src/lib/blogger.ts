@@ -90,19 +90,17 @@ function parseXmlFeed(xml: string, limit: number): BloggerPost[] {
 
 export async function getBloggerPosts(limit = 6): Promise<BloggerPost[]> {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 2500);
+  // Keep external feed delays from holding up server-rendered pages for long.
+  const timeout = setTimeout(() => controller.abort(), 1200);
 
   try {
-    // Rotate the feed URL once per minute so a newly published Blogger post
-    // cannot remain hidden behind a stale edge cache for the full old TTL.
-    const cacheBucket = Math.floor(Date.now() / 60000);
-    const feedUrl = `${FEED_URL}&_=${cacheBucket}`;
-
-    const response = await fetch(feedUrl, {
+    // Use a stable cache key so Cloudflare can reuse the public feed response.
+    // A five-minute TTL balances page speed with reasonably fresh blog listings.
+    const response = await fetch(FEED_URL, {
       headers: { Accept: 'application/json, application/atom+xml, application/xml;q=0.9, */*;q=0.8' },
       signal: controller.signal,
       cache: 'force-cache',
-      cf: { cacheTtl: 60, cacheEverything: false },
+      cf: { cacheTtl: 300, cacheEverything: true },
     } as RequestInit & { cf: { cacheTtl: number; cacheEverything: boolean } });
 
     if (!response.ok) return [];
