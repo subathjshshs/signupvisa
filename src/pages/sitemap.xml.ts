@@ -2,7 +2,18 @@ import type { APIRoute } from 'astro';
 import { destinations } from '../data/destinations';
 import { services } from '../data/services';
 
-const staticRoutes = ['/', '/services', '/destinations', '/about', '/contact', '/blog', '/partnership'];
+const staticRoutes = [
+  '/',
+  '/services',
+  '/destinations',
+  '/about',
+  '/about/founder',
+  '/about/our-team',
+  '/professional-scope',
+  '/contact',
+  '/blog',
+  '/partnership',
+];
 
 function escapeXml(value: string) {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
