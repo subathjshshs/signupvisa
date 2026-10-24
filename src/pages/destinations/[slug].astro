@@ -8,7 +8,7 @@ const destination = slug ? getDestination(slug) : undefined;
 const settings = getSiteSettings();
 
 if (!destination) {
-  return Astro.redirect('/destinations');
+  return Astro.redirect('/destinations/');
 }
 
 const pathways = [
