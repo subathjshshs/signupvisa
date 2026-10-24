@@ -14,7 +14,7 @@ const { service: pathService } = Astro.props;
 const service = pathService ?? getService(Astro.params.slug ?? '');
 const settings = getSiteSettings();
 
-if (!service) return Astro.redirect('/services');
+if (!service) return Astro.redirect('/services/');
 
 const serviceDetails: Record<string, { eyebrow: string; intro: string; points: string[]; questions: string[]; note: string }> = {
   'academic-profile-guidance': {
