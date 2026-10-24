@@ -166,7 +166,6 @@ const preDepartureChecklist = [
   'I know what I need to do during my first few days.',
 ];
 
----
 const serviceSeo: Record<string, { title: string; description: string }> = {
   'academic-profile-guidance': {
     title: 'Study Abroad Profile Assessment in Bangladesh',
@@ -190,6 +189,7 @@ const seo = serviceSeo[service.slug] ?? {
   title: `${service.name} for Bangladeshi Students`,
   description: `${service.tagline} ${service.description}`,
 };
+---
 
 <SiteLayout title={seo.title} description={seo.description} settings={settings}>
   <main>
