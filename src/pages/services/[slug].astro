@@ -167,7 +167,31 @@ const preDepartureChecklist = [
 ];
 
 ---
-<SiteLayout title={`${service.name} for Bangladeshi Students`} description={`${service.tagline} ${service.description} Explore how SIGNUP can support your study-abroad planning and application preparation in Bangladesh.`} settings={settings}>
+const serviceSeo: Record<string, { title: string; description: string }> = {
+  'academic-profile-guidance': {
+    title: 'Study Abroad Profile Assessment in Bangladesh',
+    description: 'Review your academic background, study goals and destination options with SIGNUP Visa & Migration before planning your study-abroad application.',
+  },
+  'university-admission': {
+    title: 'University Admission Guidance in Bangladesh',
+    description: 'Get guidance on course selection, university applications, supporting documents and admission steps for studying abroad from Bangladesh.',
+  },
+  'student-visa': {
+    title: 'Student Visa Guidance for Bangladeshi Students',
+    description: 'Understand student visa requirements, supporting documents and preparation steps for your chosen study destination with SIGNUP Visa & Migration.',
+  },
+  'pre-departure-student-support': {
+    title: 'Pre-Departure Support for Students from Bangladesh',
+    description: 'Prepare for studying abroad with practical guidance on travel, accommodation, insurance and university arrival arrangements.',
+  },
+};
+
+const seo = serviceSeo[service.slug] ?? {
+  title: `${service.name} for Bangladeshi Students`,
+  description: `${service.tagline} ${service.description}`,
+};
+
+<SiteLayout title={seo.title} description={seo.description} settings={settings}>
   <main>
     <section class="relative overflow-hidden bg-brand-surface">
       <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_85%_15%,rgba(26,86,219,0.14),transparent_36%),radial-gradient(circle_at_5%_85%,rgba(124,58,237,0.10),transparent_30%)]"></div>
