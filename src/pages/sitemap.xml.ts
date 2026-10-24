@@ -16,6 +16,7 @@ const staticRoutes = [
   '/privacy/',
   '/terms/',
   '/complaints/',
+  '/success-stories/',
 ];
 
 function escapeXml(value: string) {
