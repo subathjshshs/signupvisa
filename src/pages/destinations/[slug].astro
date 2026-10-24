@@ -240,7 +240,6 @@ const journey = [
   ['03', 'Prepare the application', 'Organise the relevant documents and application details with structured guidance.'],
   ['04', 'Move to the next stage', 'Continue with clearer expectations and communication as your application progresses.'],
 ];
----
 
 const destinationSeo: Record<string, { title: string; description: string }> = {
   australia: {
@@ -285,6 +284,7 @@ const seo = destinationSeo[destination.slug] ?? {
   title: \`Study in \${destination.name}: Guidance for Bangladeshi Students\`,
   description: \`\${destination.summary} SIGNUP Visa & Migration provides practical guidance on study options, admission preparation and relevant student visa steps.\`,
 };
+---
 
 <SiteLayout
   title={seo.title}
