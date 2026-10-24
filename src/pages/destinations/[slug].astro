@@ -255,8 +255,8 @@ const destinationSeo: Record<string, { title: string; description: string }> = {
     description: 'Explore study options in Japan, including universities and language institutes, and understand admission, Certificate of Eligibility and student visa steps.',
   },
   cyprus: {
-    title: 'Study in Cyprus: Admission and Student Visa Guidance',
-    description: 'Explore higher-education options in Cyprus and prepare for institution admission and the applicable entry and residence process for students from Bangladesh.',
+    title: 'Study in Cyprus from Bangladesh: Admission & Visa Guide',
+    description: 'Study in Cyprus from Bangladesh with guidance on university admission, eligibility, English requirements, tuition planning, documents and student entry and residence steps.',
   },
   'south-korea': {
     title: 'Study in South Korea: Admission and Visa Guidance',
@@ -300,7 +300,7 @@ const seo = destinationSeo[destination.slug] ?? {
         <div class="grid items-end gap-10 pt-12 lg:grid-cols-[1fr_.72fr] lg:pt-16">
           <div>
             <div class="flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-[.18em] text-white/55"><span class="text-2xl" aria-hidden="true">{destination.flag}</span><span>{destination.name}</span><span class="h-px w-8 bg-white/20"></span><span>Study abroad first</span></div>
-            <h1 class="mt-5 max-w-4xl text-4xl font-extrabold leading-[1.03] tracking-[-.035em] sm:text-6xl lg:text-7xl">Study in <span class="text-white/55">{destination.name}</span> with a clearer pathway.</h1>
+            <h1 class="mt-5 max-w-4xl text-4xl font-extrabold leading-[1.03] tracking-[-.035em] sm:text-6xl lg:text-7xl">{destination.slug === 'cyprus' ? 'Study in Cyprus from Bangladesh' : <>Study in <span class="text-white/55">{destination.name}</span> with a clearer pathway.</>}</h1>
             <p class="mt-6 max-w-2xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">{destination.summary} Start with your study goal, then understand the admissions and student visa journey relevant to your situation.</p>
             <div class="mt-8 flex flex-col gap-3 sm:flex-row"><a href="/contact/#enquiry" class="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Discuss my study options <span class="ml-2">→</span></a><a href="/services/student-visa/" class="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/5 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-white/10">Student visa guidance</a></div>
           </div>
@@ -536,36 +536,44 @@ const seo = destinationSeo[destination.slug] ?? {
           </div>
         </section>
       </>
+
     ) : destination.slug === 'cyprus' ? (
       <>
         <section class="border-b border-brand-line bg-white">
-          <div class="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12 lg:px-10">
-            <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {pathways.map((pathway, index) => (
-                <a href="/contact/#enquiry" class="group rounded-2xl border border-brand-line bg-brand-surface p-6 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl">
-                  <span class="text-xs font-bold uppercase tracking-[.15em] text-brand-accent-text">0{index + 1} · {pathway.eyebrow}</span>
-                  <h2 class="mt-3 text-xl font-extrabold">{pathway.icon} {pathway.title}</h2>
-                  <p class="mt-2 text-sm leading-6 text-brand-muted">{pathway.text}</p>
-                  <span class="mt-5 inline-flex text-xs font-bold uppercase tracking-wider text-brand-blue">Discuss this route <span class="ml-1 transition-transform group-hover:translate-x-1">→</span></span>
+          <div class="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-10 lg:px-10">
+            <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                ['🎓', 'Study options', 'Compare institutions and programmes'],
+                ['📋', 'Entry requirements', 'Check academic and English criteria'],
+                ['💶', 'Budget planning', 'Review tuition and living expenses'],
+                ['🛂', 'Visa preparation', 'Understand entry and residence stages'],
+              ].map(([icon, title, text]) => (
+                <a href="#cyprus-guide" class="group flex items-start gap-3 rounded-2xl border border-brand-line bg-brand-surface p-4 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-lg sm:p-5">
+                  <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-xl transition-transform duration-300 group-hover:scale-110">{icon}</span>
+                  <span><span class="block text-sm font-extrabold text-brand-ink">{title}</span><span class="mt-1 block text-xs leading-5 text-brand-muted">{text}</span></span>
                 </a>
               ))}
             </div>
           </div>
         </section>
 
-        <section class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
-          <div class="grid gap-12 lg:grid-cols-[.72fr_1.28fr]">
-            <div>
-              <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Why Cyprus needs a clear plan</p>
-              <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Choose the right programme and institution before you focus on the paperwork.</h2>
-              <p class="mt-5 text-sm leading-7 text-brand-muted sm:text-base">Cyprus has public and private universities as well as other higher-education institutions. For third-country students, the study route also connects admission with entry and residence requirements, so the academic and immigration stages should be planned together.</p>
-              <a href="/services/academic-profile-guidance/" class="mt-7 inline-flex rounded-full bg-brand-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">Review my profile →</a>
+        <section id="cyprus-guide" class="mx-auto max-w-7xl scroll-mt-24 px-5 py-14 sm:px-8 sm:py-20 lg:px-10">
+          <div class="grid items-start gap-10 lg:grid-cols-[.78fr_1.22fr] lg:gap-16">
+            <div class="lg:sticky lg:top-24">
+              <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Your Cyprus study guide</p>
+              <h2 class="mt-3 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Clear answers before you choose a course.</h2>
+              <p class="mt-5 text-sm leading-7 text-brand-muted sm:text-base">Start with your academic background, intended subject and budget. Then check the institution’s current requirements and plan admission and immigration together.</p>
+              <div class="mt-7 flex flex-col gap-3 sm:flex-row lg:flex-col">
+                <a href="/services/academic-profile-guidance/" class="inline-flex min-h-11 items-center justify-center rounded-full bg-brand-ink px-6 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Review my academic profile →</a>
+                <a href="/contact/#enquiry" class="inline-flex min-h-11 items-center justify-center rounded-full border border-brand-line bg-white px-6 py-3.5 text-sm font-bold text-brand-ink transition hover:border-brand-ink">Ask about studying in Cyprus</a>
+              </div>
+              <p class="mt-4 text-xs leading-5 text-brand-muted">Requirements vary by institution, programme and individual circumstances. Confirm current details before applying or making payments.</p>
             </div>
             <div class="grid gap-4 sm:grid-cols-3">
               {cyprusStudyOptions.map((item) => (
-                <article class="group rounded-3xl border border-brand-line bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
-                  <div class="grid h-11 w-11 place-items-center rounded-xl bg-brand-surface text-brand-blue transition-transform duration-300 group-hover:scale-110">🎓</div>
-                  <h3 class="mt-5 text-lg font-extrabold">{item.title}</h3>
+                <article class="group rounded-2xl border border-brand-line bg-white p-5 transition duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-6">
+                  <div class="grid h-11 w-11 place-items-center rounded-xl bg-brand-surface text-xl transition-transform duration-300 group-hover:scale-110">🎓</div>
+                  <h3 class="mt-4 text-base font-extrabold sm:text-lg">{item.title}</h3>
                   <p class="mt-2 text-sm leading-6 text-brand-muted">{item.text}</p>
                 </article>
               ))}
@@ -573,84 +581,89 @@ const seo = destinationSeo[destination.slug] ?? {
           </div>
         </section>
 
-        <section class="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10">
-          <div class="mx-auto max-w-7xl rounded-[2rem] bg-brand-surface p-7 sm:p-10 lg:p-12">
+        <section class="bg-brand-surface px-5 py-14 sm:px-8 sm:py-18 lg:px-10">
+          <div class="mx-auto max-w-7xl">
             <div class="max-w-2xl">
-              <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Your Cyprus study pathway</p>
-              <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Five stages. One organised direction.</h2>
-              <p class="mt-4 text-sm leading-7 text-brand-muted sm:text-base">The academic and immigration authorities publish separate requirements for admission, English evidence, entry permits and residence. We help you organise the journey while you confirm current requirements with the relevant institution and authority.</p>
+              <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">How the journey works</p>
+              <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Five steps from planning to arrival.</h2>
+              <p class="mt-4 text-sm leading-7 text-brand-muted sm:text-base">Use this as a planning overview. Exact steps, documents and processing times depend on the institution and current rules.</p>
             </div>
-            <div class="mt-8 grid gap-3">
+            <ol class="mt-8 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
               {cyprusPlanning.map(([number, title, text]) => (
-                <div class="group grid gap-4 rounded-2xl border border-brand-line bg-white p-5 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg sm:grid-cols-[60px_1fr]">
-                  <span class="font-mono text-xs font-semibold text-brand-accent-text">{number}</span>
-                  <div>
-                    <h3 class="text-lg font-extrabold">{title}</h3>
-                    <p class="mt-1.5 text-sm leading-6 text-brand-muted">{text}</p>
-                  </div>
-                </div>
+                <li class="group rounded-2xl border border-brand-line bg-white p-5 transition duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-6">
+                  <span class="inline-flex h-9 min-w-9 items-center justify-center rounded-full bg-brand-ink px-2 font-mono text-xs font-bold text-white">{number}</span>
+                  <h3 class="mt-4 text-lg font-extrabold">{title}</h3>
+                  <p class="mt-2 text-sm leading-6 text-brand-muted">{text}</p>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
 
-        <section class="mx-auto max-w-7xl px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10">
-          <div class="grid gap-8 lg:grid-cols-[1fr_.9fr]">
+        <section class="mx-auto max-w-5xl px-5 py-14 sm:px-8 sm:py-20 lg:px-10">
+          <div class="text-center">
+            <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Cyprus questions, answered</p>
+            <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Open only the information you need.</h2>
+            <p class="mx-auto mt-4 max-w-2xl text-sm leading-7 text-brand-muted sm:text-base">Tap a question to expand the answer. These summaries help you plan; your institution and the competent authorities remain the final source for current requirements.</p>
+          </div>
+          <div class="mt-8 space-y-3">
+            <details class="cyprus-faq group rounded-2xl border border-brand-line bg-white p-5 transition duration-300 open:shadow-md sm:p-6">
+              <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-extrabold sm:text-lg"><span>What can I study in Cyprus?</span><span aria-hidden="true" class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-surface text-xl font-normal transition-transform duration-300 group-open:rotate-45">+</span></summary>
+              <div class="cyprus-faq-answer"><p class="pt-4 text-sm leading-7 text-brand-muted">Cyprus offers higher-education programmes through universities and other institutions. Qualification level, teaching language, availability and entry criteria vary. Check the exact programme, institution recognition or accreditation, course duration and intake before deciding.</p></div>
+            </details>
+            <details class="cyprus-faq group rounded-2xl border border-brand-line bg-white p-5 transition duration-300 open:shadow-md sm:p-6">
+              <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-extrabold sm:text-lg"><span>What academic qualifications do I need?</span><span aria-hidden="true" class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-surface text-xl font-normal transition-transform duration-300 group-open:rotate-45">+</span></summary>
+              <div class="cyprus-faq-answer"><p class="pt-4 text-sm leading-7 text-brand-muted">Entry requirements depend on your previous education, grades, intended qualification and institution. Bachelor’s, master’s and foundation routes can have different criteria. Prepare your certificates and transcripts so the institution can assess your profile.</p></div>
+            </details>
+            <details class="cyprus-faq group rounded-2xl border border-brand-line bg-white p-5 transition duration-300 open:shadow-md sm:p-6">
+              <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-extrabold sm:text-lg"><span>Do I need IELTS or another English test?</span><span aria-hidden="true" class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-surface text-xl font-normal transition-transform duration-300 group-open:rotate-45">+</span></summary>
+              <div class="cyprus-faq-answer"><p class="pt-4 text-sm leading-7 text-brand-muted">English-language requirements are set by the institution and programme. Some may accept specified alternative evidence or offer an eligible pathway, while others require a particular score. Confirm the rule for your chosen programme instead of assuming a waiver or minimum score.</p></div>
+            </details>
+            <details class="cyprus-faq group rounded-2xl border border-brand-line bg-white p-5 transition duration-300 open:shadow-md sm:p-6">
+              <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-extrabold sm:text-lg"><span>How much are tuition and living costs?</span><span aria-hidden="true" class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-surface text-xl font-normal transition-transform duration-300 group-open:rotate-45">+</span></summary>
+              <div class="cyprus-faq-answer"><p class="pt-4 text-sm leading-7 text-brand-muted">There is no single cost for every student. Tuition varies by institution, programme and study level; accommodation, food, transport, insurance and other living expenses depend on your circumstances. Request a current written fee breakdown and plan your full-year budget before committing.</p></div>
+            </details>
+            <details class="cyprus-faq group rounded-2xl border border-brand-line bg-white p-5 transition duration-300 open:shadow-md sm:p-6">
+              <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-extrabold sm:text-lg"><span>Which documents should I prepare?</span><span aria-hidden="true" class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-surface text-xl font-normal transition-transform duration-300 group-open:rotate-45">+</span></summary>
+              <div class="cyprus-faq-answer"><p class="pt-4 text-sm leading-7 text-brand-muted">Common starting documents include a valid passport, academic certificates and transcripts, English-language evidence where required, and institution-specific documents. Entry and residence steps may require additional financial, medical, police, certified or translated documents. Follow the current checklist for your case.</p></div>
+            </details>
+            <details class="cyprus-faq group rounded-2xl border border-brand-line bg-white p-5 transition duration-300 open:shadow-md sm:p-6">
+              <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-extrabold sm:text-lg"><span>How does student entry and residence work?</span><span aria-hidden="true" class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-surface text-xl font-normal transition-transform duration-300 group-open:rotate-45">+</span></summary>
+              <div class="cyprus-faq-answer"><p class="pt-4 text-sm leading-7 text-brand-muted">The process can involve admission to an eligible programme, applicable entry-permit steps before travel and residence-permit requirements after arrival. Confirm the exact procedure and supporting evidence with the institution and competent Cyprus authorities for your circumstances.</p><a href="/services/student-visa/" class="mt-3 inline-flex text-sm font-bold text-brand-blue underline underline-offset-4">Read our student visa guidance →</a></div>
+            </details>
+            <details class="cyprus-faq group rounded-2xl border border-brand-line bg-white p-5 transition duration-300 open:shadow-md sm:p-6">
+              <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-extrabold sm:text-lg"><span>When should I start preparing?</span><span aria-hidden="true" class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-surface text-xl font-normal transition-transform duration-300 group-open:rotate-45">+</span></summary>
+              <div class="cyprus-faq-answer"><p class="pt-4 text-sm leading-7 text-brand-muted">Start early enough to compare programmes, gather documents and allow time for institution decisions and immigration steps. Processing times vary, so ask the institution for current deadlines and avoid booking non-refundable travel before relevant approvals are confirmed.</p></div>
+            </details>
+          </div>
+        </section>
+
+        <section class="mx-auto max-w-7xl px-5 pb-14 sm:px-8 sm:pb-20 lg:px-10">
+          <div class="grid gap-8 lg:grid-cols-[.9fr_1.1fr]">
             <div class="overflow-hidden rounded-[2rem] border border-brand-line bg-white">
-              <div class="relative aspect-[16/10] overflow-hidden bg-brand-surface">
-                <img src={destination.imageUrl} alt="Cyprus study destination" class="h-full w-full object-cover transition duration-700 hover:scale-105" loading="lazy" decoding="async" />
-              </div>
-              <div class="p-7 sm:p-9">
-                <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Cyprus higher education</p>
-                <h2 class="mt-3 text-2xl font-extrabold sm:text-3xl">Look beyond the course title.</h2>
-                <p class="mt-4 text-sm leading-7 text-brand-muted">Check the institution, programme level, accreditation, entry criteria, English requirements, fees, location and current intake information before deciding where to apply.</p>
-              </div>
+              <div class="relative aspect-[16/10] overflow-hidden bg-brand-surface"><img src={destination.imageUrl} alt="Study destination in Cyprus" class="h-full w-full object-cover transition duration-700 hover:scale-105" loading="lazy" decoding="async" /></div>
+              <div class="p-6 sm:p-8"><p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">A practical checklist</p><h2 class="mt-3 text-2xl font-extrabold sm:text-3xl">Get the basics in order first.</h2><p class="mt-3 text-sm leading-7 text-brand-muted">Use this list to prepare for a focused discussion with an admissions team or adviser. It is a planning aid, not a substitute for the official checklist.</p></div>
             </div>
-            <div class="rounded-[2rem] border border-brand-line bg-white p-7 sm:p-9">
-              <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Before you apply</p>
-              <h2 class="mt-3 text-2xl font-extrabold sm:text-3xl">A simple readiness check.</h2>
-              <div class="mt-6 divide-y divide-brand-line">
-                {cyprusChecks.map((check) => (
-                  <div class="flex gap-3 py-4 first:pt-0 last:pb-0">
-                    <span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-surface text-xs font-bold text-brand-blue">✓</span>
-                    <p class="text-sm leading-6 text-brand-muted">{check}</p>
-                  </div>
-                ))}
-              </div>
+            <div class="rounded-[2rem] border border-brand-line bg-white p-6 sm:p-8">
+              <h2 class="text-xl font-extrabold sm:text-2xl">Before you apply</h2>
+              <ul class="mt-5 divide-y divide-brand-line">{cyprusChecks.map((check) => (<li class="flex gap-3 py-3 first:pt-0 last:pb-0"><span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-surface text-xs font-bold text-brand-blue" aria-hidden="true">✓</span><span class="text-sm leading-6 text-brand-muted">{check}</span></li>))}</ul>
             </div>
           </div>
         </section>
 
-        <section class="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10">
+        <section class="px-5 pb-14 sm:px-8 sm:pb-20 lg:px-10">
           <div class="mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-brand-ink text-white lg:grid lg:grid-cols-[1fr_.8fr]">
-            <div class="p-8 sm:p-12">
-              <p class="text-xs font-bold uppercase tracking-[.18em] text-white/45">Cyprus student entry & residence</p>
-              <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Prepare the academic and immigration stages together.</h2>
-              <p class="mt-4 max-w-2xl text-sm leading-7 text-white/65">Official Cyprus guidance states that third-country students admitted to recognised higher-education programmes may require an entry permit before entering Cyprus, followed by a temporary residence-permit process after arrival. Procedures and supporting documents can change, so the latest requirements should be confirmed with the institution, Cyprus diplomatic mission and Migration Department.</p>
-              <a href="/services/student-visa/" class="mt-7 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Student visa guidance →</a>
-            </div>
-            <div class="border-t border-white/10 bg-white/[.04] p-8 sm:p-12 lg:border-l lg:border-t-0">
-              <p class="text-xs font-bold uppercase tracking-[.18em] text-white/45">Important checks</p>
-              <div class="mt-5 grid gap-3">
-                <span class="rounded-xl bg-white/[.07] px-4 py-3 text-sm font-semibold text-white/80">Admission to the chosen institution</span>
-                <span class="rounded-xl bg-white/[.07] px-4 py-3 text-sm font-semibold text-white/80">Current entry-permit requirements</span>
-                <span class="rounded-xl bg-white/[.07] px-4 py-3 text-sm font-semibold text-white/80">Residence-permit preparation</span>
-                <span class="rounded-xl bg-white/[.07] px-4 py-3 text-sm font-semibold text-white/80">Officially translated & certified documents where required</span>
-              </div>
-              <p class="mt-5 text-xs leading-5 text-white/45">Admission decisions are made by education providers. Entry and residence decisions are made by the competent Cyprus authorities.</p>
-            </div>
+            <div class="p-7 sm:p-10 lg:p-12"><p class="text-xs font-bold uppercase tracking-[.18em] text-white/50">Student entry & residence</p><h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Plan admission and immigration as connected stages.</h2><p class="mt-4 max-w-2xl text-sm leading-7 text-white/70">Students from outside the EU may need specific entry and residence procedures. The applicable steps depend on the programme, institution and current official rules. Confirm the latest process with your institution and the competent Cyprus authorities before making travel plans.</p><a href="/services/student-visa/" class="mt-7 inline-flex min-h-11 items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Student visa guidance →</a></div>
+            <div class="border-t border-white/10 bg-white/[.04] p-7 sm:p-10 lg:border-l lg:border-t-0 lg:p-12"><p class="text-xs font-bold uppercase tracking-[.18em] text-white/50">Keep these checks together</p><div class="mt-5 grid gap-3"><span class="rounded-xl bg-white/[.07] px-4 py-3 text-sm font-semibold text-white/85">Institution and programme eligibility</span><span class="rounded-xl bg-white/[.07] px-4 py-3 text-sm font-semibold text-white/85">Current entry-permit procedure</span><span class="rounded-xl bg-white/[.07] px-4 py-3 text-sm font-semibold text-white/85">Residence requirements after arrival</span><span class="rounded-xl bg-white/[.07] px-4 py-3 text-sm font-semibold text-white/85">Certified or translated documents, where required</span></div><p class="mt-5 text-xs leading-5 text-white/50">Admission decisions are made by education providers. Entry and residence decisions are made by the competent authorities.</p></div>
           </div>
         </section>
 
-        <section class="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10">
-          <div class="mx-auto max-w-7xl rounded-[2rem] bg-brand-surface p-8 text-center sm:p-12">
-            <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Ready for Cyprus?</p>
-            <h2 class="mx-auto mt-3 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">Start with your study goal. We can help you understand the next step.</h2>
-            <p class="mx-auto mt-4 max-w-2xl text-sm leading-7 text-brand-muted">Bring your academic background, intended subject, preferred study level and any Cyprus programme or institution you are already considering.</p>
-            <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-              <a href="/contact/#enquiry" class="inline-flex items-center justify-center rounded-full bg-brand-ink px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Start Your Study Enquiry →</a>
-              <a href="/destinations/" class="inline-flex items-center justify-center rounded-full border border-brand-line bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Compare destinations</a>
-            </div>
+        <section class="px-5 pb-16 sm:px-8 sm:pb-24 lg:px-10">
+          <div class="mx-auto max-w-5xl rounded-[2rem] bg-brand-surface p-7 text-center sm:p-10 lg:p-14">
+            <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Start with your profile</p>
+            <h2 class="mx-auto mt-3 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">Thinking about studying in Cyprus from Bangladesh?</h2>
+            <p class="mx-auto mt-4 max-w-2xl text-sm leading-7 text-brand-muted sm:text-base">Tell us about your previous education, intended study level, subject interests and preferred intake. SIGNUP Visa & Migration can help you understand the next questions to ask and organise your preparation.</p>
+            <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row"><a href="/contact/#enquiry" class="inline-flex min-h-11 items-center justify-center rounded-full bg-brand-ink px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Start your study enquiry →</a><a href="/destinations/" class="inline-flex min-h-11 items-center justify-center rounded-full border border-brand-line bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Compare destinations</a></div>
           </div>
         </section>
       </>
