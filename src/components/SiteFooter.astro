@@ -9,12 +9,12 @@ const socials = [
   { name: 'LinkedIn', url: settings.linkedin_url || 'https://www.linkedin.com/company/signup-visa-migration/', icon: '<path fill="currentColor" d="M6.4 8.1H3.6V18h2.8V8.1zM5 3.5a1.65 1.65 0 100 3.3 1.65 1.65 0 000-3.3zM9 8.1H6.3V18H9v-5.2c0-1.37.26-2.7 1.96-2.7 1.67 0 1.69 1.57 1.69 2.79V18h2.75v-5.68c0-2.79-.6-4.93-3.84-4.93-1.55 0-2.59.85-3.01 1.66h-.04V8.1z"/>' },
 ];
 const footerLinks = [
-  { label: 'Home', href: '/' }, { label: 'Services', href: '/services' }, { label: 'Destinations', href: '/destinations' },
-  { label: 'Blog', href: '/blog' }, { label: 'About Us', href: '/about' }, { label: 'Partnerships', href: '/partnership' }, { label: 'Contact', href: '/contact' },
+  { label: 'Home', href: '/' }, { label: 'Services', href: '/services/' }, { label: 'Destinations', href: '/destinations/' },
+  { label: 'Blog', href: '/blog/' }, { label: 'About Us', href: '/about/' }, { label: 'Partnerships', href: '/partnership/' }, { label: 'Contact', href: '/contact/' },
 ];
 const trustLinks = [
-  { label: 'Privacy Policy', href: '/privacy' }, { label: 'Terms & Conditions', href: '/terms' },
-  { label: 'Professional Scope', href: '/professional-scope' }, { label: 'Complaints & Feedback', href: '/complaints' },
+  { label: 'Privacy Policy', href: '/privacy/' }, { label: 'Terms & Conditions', href: '/terms/' },
+  { label: 'Professional Scope', href: '/professional-scope/' }, { label: 'Complaints & Feedback', href: '/complaints/' },
 ];
 ---
 <footer class="border-t border-brand-line bg-brand-ink text-white/70">
@@ -30,7 +30,7 @@ const trustLinks = [
         <div class="mt-6 flex items-center gap-2.5">{socials.map((social) => <a href={social.url} target="_blank" rel="noopener noreferrer" class="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-white/70 transition-all duration-200 hover:-translate-y-1 hover:border-white/25 hover:bg-white/10 hover:text-white" aria-label={social.name}><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={social.icon}></svg></a>)}</div>
       </div>
       <div><h2 class="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-white/40">Explore</h2><nav class="grid grid-cols-2 gap-x-5 gap-y-3 text-sm" aria-label="Footer navigation">{footerLinks.map((link) => <a href={link.href} class="transition-colors hover:text-white">{link.label}</a>)}</nav></div>
-      <div><h2 class="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-white/40">Contact</h2><div class="space-y-4 text-sm"><div><p class="mb-1 text-xs text-white/35">General enquiries</p><a href="mailto:info@signupvisa.com" class="text-white/80 hover:text-white">info@signupvisa.com</a></div><div><p class="mb-1 text-xs text-white/35">Support</p><a href="mailto:support@signupvisa.com" class="text-white/80 hover:text-white">support@signupvisa.com</a></div><a href="/contact" class="inline-flex items-center gap-2 pt-1 font-semibold text-white hover:text-brand-accent">Contact our team <span aria-hidden="true">→</span></a></div></div>
+      <div><h2 class="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-white/40">Contact</h2><div class="space-y-4 text-sm"><div><p class="mb-1 text-xs text-white/35">General enquiries</p><a href="mailto:info@signupvisa.com" class="text-white/80 hover:text-white">info@signupvisa.com</a></div><div><p class="mb-1 text-xs text-white/35">Support</p><a href="mailto:support@signupvisa.com" class="text-white/80 hover:text-white">support@signupvisa.com</a></div><a href="/contact/" class="inline-flex items-center gap-2 pt-1 font-semibold text-white hover:text-brand-accent">Contact our team <span aria-hidden="true">→</span></a></div></div>
       <div><h2 class="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-white/40">Information</h2><nav class="grid gap-y-3 text-sm" aria-label="Legal and professional information">{trustLinks.map((link) => <a href={link.href} class="transition-colors hover:text-white">{link.label}</a>)}</nav></div>
     </div>
     <div class="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between"><span>© {year} {companyName}. All rights reserved.</span><span>Student-focused international education guidance.</span></div>
