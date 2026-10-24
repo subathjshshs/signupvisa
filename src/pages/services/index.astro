@@ -16,13 +16,13 @@ const settings = getSiteSettings();
           <h1 class="mt-5 max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">Clear guidance for your <span class="text-gradient">study-abroad pathway.</span></h1>
           <p class="mt-5 max-w-2xl text-base leading-7 text-brand-muted sm:text-lg">Start with your academic profile and study goal, choose a suitable course and destination, then prepare for university admission, student visa requirements and your move abroad with clearer next steps.</p>
           <div class="mt-8 flex flex-wrap gap-3">
-            <a href="/contact#enquiry" class="rounded-full bg-gradient-brand px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-blue/20 transition hover:-translate-y-0.5">Start Your Study Enquiry →</a>
-            <a href="/destinations" class="rounded-full border border-brand-line bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:border-brand-blue">Explore Destinations</a>
+            <a href="/contact/#enquiry" class="rounded-full bg-gradient-brand px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-blue/20 transition hover:-translate-y-0.5">Start Your Study Enquiry →</a>
+            <a href="/destinations/" class="rounded-full border border-brand-line bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:border-brand-blue">Explore Destinations</a>
           </div>
         </div>
         <div class="grid grid-cols-2 gap-3 sm:gap-4">
           {services.map((service, index) => (
-            <a href={`/services/${service.slug}`} class="group relative overflow-hidden rounded-2xl border border-white/80 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+            <a href={`/services/${service.slug}/`} class="group relative overflow-hidden rounded-2xl border border-white/80 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
               <div class="relative aspect-[4/3] overflow-hidden">
                 <img src={service.imageUrl} alt={service.name} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                 <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
@@ -62,7 +62,7 @@ const settings = getSiteSettings();
       </div>
       <div class="mt-10 grid gap-5 md:grid-cols-2">
         {services.map((service) => (
-          <a href={`/services/${service.slug}`} class="group grid gap-5 rounded-3xl border border-brand-line bg-white p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:grid-cols-[190px_1fr] sm:p-5">
+          <a href={`/services/${service.slug}/`} class="group grid gap-5 rounded-3xl border border-brand-line bg-white p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:grid-cols-[190px_1fr] sm:p-5">
             <div class="overflow-hidden rounded-2xl bg-brand-surface">
               <img src={service.imageUrl} alt="" loading="lazy" decoding="async" class="aspect-[4/3] h-full w-full object-cover transition duration-500 group-hover:scale-105" />
             </div>
@@ -86,7 +86,7 @@ const settings = getSiteSettings();
             <h2 class="mt-3 max-w-2xl text-2xl font-extrabold sm:text-3xl">Tell us what you want to study and where you want to go.</h2>
             <p class="mt-3 max-w-2xl text-sm leading-6 text-white/70">We can help you understand the study, admission and student visa steps that are relevant to your profile before you begin preparing an application.</p>
           </div>
-          <a href="/contact#enquiry" class="inline-flex justify-center rounded-full bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Start Your Enquiry →</a>
+          <a href="/contact/#enquiry" class="inline-flex justify-center rounded-full bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Start Your Enquiry →</a>
         </div>
       </div>
     </section>

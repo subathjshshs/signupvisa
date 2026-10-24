@@ -44,8 +44,8 @@ const process = [
         <h1 class="mt-5 max-w-4xl text-[2.85rem] font-extrabold leading-[1.02] tracking-[-.045em] sm:mt-7 sm:text-6xl lg:text-[5.2rem]">Plan your study journey.<br /><span class="text-white/65">Choose your destination.</span></h1>
         <p class="mt-5 max-w-2xl text-[15px] leading-6 text-white/75 sm:mt-7 sm:text-lg sm:leading-8">Student-focused guidance for study abroad, university admissions and student visa preparation — from choosing a suitable pathway to getting ready for your next stage.</p>
         <div class="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row">
-          <a href="/contact#enquiry" class="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-sm font-bold text-brand-ink shadow-xl transition hover:-translate-y-0.5 hover:bg-white/90">Start Your Study Enquiry <span class="ml-2">→</span></a>
-          <a href="/destinations" class="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/5 px-7 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/10">Explore destinations</a>
+          <a href="/contact/#enquiry" class="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-sm font-bold text-brand-ink shadow-xl transition hover:-translate-y-0.5 hover:bg-white/90">Start Your Study Enquiry <span class="ml-2">→</span></a>
+          <a href="/destinations/" class="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/5 px-7 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/10">Explore destinations</a>
         </div>
       </div>
 
@@ -110,7 +110,7 @@ const process = [
         <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Where could your study journey take you?</h2>
       </div>
       <div class="flex items-center gap-3">
-        <a href="/destinations" class="text-sm font-bold text-brand-blue hover:underline">Explore all destinations →</a>
+        <a href="/destinations/" class="text-sm font-bold text-brand-blue hover:underline">Explore all destinations →</a>
         <div class="hidden items-center gap-2 sm:flex">
           <button type="button" data-destination-prev aria-label="Previous destination" class="grid h-9 w-9 place-items-center rounded-full border border-brand-line bg-white text-brand-ink transition hover:border-brand-blue hover:bg-brand-accent-bg disabled:cursor-not-allowed disabled:opacity-40">←</button>
           <button type="button" data-destination-next aria-label="Next destination" class="grid h-9 w-9 place-items-center rounded-full border border-brand-line bg-white text-brand-ink transition hover:border-brand-blue hover:bg-brand-accent-bg disabled:cursor-not-allowed disabled:opacity-40">→</button>
@@ -122,7 +122,7 @@ const process = [
       <div data-destination-viewport class="overflow-hidden">
         <div data-destination-track class="flex gap-4">
           {destinationHighlights.map((destination) => (
-            <a href={`/destinations/${destination.slug}`} class="group relative min-w-0 shrink-0 basis-full overflow-hidden rounded-2xl bg-brand-ink text-white shadow-sm sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2rem)/3)]">
+            <a href={`/destinations/${destination.slug}/`} class="group relative min-w-0 shrink-0 basis-full overflow-hidden rounded-2xl bg-brand-ink text-white shadow-sm sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2rem)/3)]">
               <div class="relative aspect-[4/5] overflow-hidden">
                 <img src={destination.imageUrl} alt={`${destination.name} destination`} class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" decoding="async" />
                 <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,12,25,.04),rgba(5,12,25,.92))]"></div>
@@ -136,7 +136,7 @@ const process = [
             </a>
           ))}
           {europeDestination && (
-            <a href="/destinations/europe" class="group relative min-w-0 shrink-0 basis-full overflow-hidden rounded-2xl bg-brand-ink text-white shadow-sm sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2rem)/3)]">
+            <a href="/destinations/europe/" class="group relative min-w-0 shrink-0 basis-full overflow-hidden rounded-2xl bg-brand-ink text-white shadow-sm sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2rem)/3)]">
               <div class="relative aspect-[4/5] overflow-hidden">
                 <img src={europeDestination.imageUrl} alt="Europe study destination hub" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" decoding="async" />
                 <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,12,25,.05),rgba(5,12,25,.92))]"></div>
@@ -290,7 +290,7 @@ const process = [
           <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">How it works</p>
           <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Four practical steps.<br />One clearer journey.</h2>
           <p class="mt-5 max-w-md text-sm leading-7 text-brand-muted">Start with your goal and work through the pathway in a structured way, without losing sight of the next action.</p>
-          <a href="/contact#enquiry" class="mt-7 inline-flex rounded-full bg-brand-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">Start your enquiry →</a>
+          <a href="/contact/#enquiry" class="mt-7 inline-flex rounded-full bg-brand-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">Start your enquiry →</a>
         </div>
         <div class="divide-y divide-brand-line rounded-3xl border border-brand-line bg-white">
           {process.map((item) => (
@@ -316,8 +316,8 @@ const process = [
         <h2 class="mt-3 max-w-xl text-3xl font-extrabold tracking-tight sm:text-4xl">From first enquiry to a well-prepared application.</h2>
         <p class="mt-5 max-w-xl text-sm leading-7 text-white/65 sm:text-base">Get practical support with pathway decisions, documentation and application preparation. The goal is simple: make each stage easier to understand and manage.</p>
         <div class="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row">
-          <a href="/services/student-visa" class="inline-flex justify-center rounded-full bg-white px-6 py-3.5 text-sm font-bold text-brand-ink transition hover:bg-white/90">Student Visa</a>
-          <a href="/services" class="inline-flex justify-center rounded-full border border-white/20 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/10">All services</a>
+          <a href="/services/student-visa/" class="inline-flex justify-center rounded-full bg-white px-6 py-3.5 text-sm font-bold text-brand-ink transition hover:bg-white/90">Student Visa</a>
+          <a href="/services/" class="inline-flex justify-center rounded-full border border-white/20 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/10">All services</a>
         </div>
       </div>
     </div>
@@ -335,7 +335,7 @@ const process = [
       <h2 class="mx-auto mt-3 max-w-3xl text-3xl font-extrabold tracking-[-.025em] sm:text-5xl">Have a destination in mind?</h2>
       <p class="mx-auto mt-5 max-w-2xl text-sm leading-7 text-brand-muted sm:text-base">Tell us what you want to study and where you are considering. We’ll help you understand the relevant study pathway, requirements and practical next step.</p>
       <div class="mt-7 flex flex-col justify-center gap-3 sm:mt-8 sm:flex-row">
-        <a href="/contact#enquiry" class="inline-flex items-center justify-center rounded-full bg-gradient-brand px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-blue/20 transition hover:-translate-y-0.5">Start Your Study Enquiry →</a>
+        <a href="/contact/#enquiry" class="inline-flex items-center justify-center rounded-full bg-gradient-brand px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-blue/20 transition hover:-translate-y-0.5">Start Your Study Enquiry →</a>
         <a href="mailto:info@signupvisa.com" class="inline-flex items-center justify-center rounded-full border border-brand-line bg-white px-8 py-3.5 text-sm font-bold text-brand-ink transition hover:border-brand-blue">Email our team</a>
       </div>
     </div>
