@@ -242,9 +242,53 @@ const journey = [
 ];
 ---
 
+const destinationSeo: Record<string, { title: string; description: string }> = {
+  australia: {
+    title: 'Study in Australia: Guidance for Bangladeshi Students',
+    description: 'Explore Australian courses and institutions, university admission steps and Student visa preparation with study-abroad guidance for students from Bangladesh.',
+  },
+  malaysia: {
+    title: 'Study in Malaysia: Admission Guidance from Bangladesh',
+    description: 'Explore Malaysian universities and programmes, admission requirements and the international student process, including Student Pass preparation.',
+  },
+  japan: {
+    title: 'Study in Japan: University and Student Visa Guidance',
+    description: 'Explore study options in Japan, including universities and language institutes, and understand admission, Certificate of Eligibility and student visa steps.',
+  },
+  cyprus: {
+    title: 'Study in Cyprus: Admission and Student Visa Guidance',
+    description: 'Explore higher-education options in Cyprus and prepare for institution admission and the applicable entry and residence process for students from Bangladesh.',
+  },
+  'south-korea': {
+    title: 'Study in South Korea: Admission and Visa Guidance',
+    description: 'Explore Korean universities, graduate schools and language programmes, and understand admission and the applicable D-2 or D-4 student visa pathway.',
+  },
+  uk: {
+    title: 'Study in the UK: Guidance for Bangladeshi Students',
+    description: 'Explore UK courses and institutions, admission requirements, Confirmation of Acceptance for Studies (CAS) and Student visa preparation.',
+  },
+  'united-states': {
+    title: 'Study in the USA: Admission and Student Visa Guidance',
+    description: 'Explore US study options and understand admission to an eligible school, Form I-20, SEVIS and F or M student visa preparation.',
+  },
+  canada: {
+    title: 'Study in Canada: Admission and Study Permit Guidance',
+    description: 'Explore Canadian universities and colleges, designated learning institutions, admission steps and study permit preparation for students from Bangladesh.',
+  },
+  europe: {
+    title: 'Study in Europe: Explore Study Destinations',
+    description: 'Compare study options across European countries and understand that admission, student visa and residence requirements vary by country and institution.',
+  },
+};
+
+const seo = destinationSeo[destination.slug] ?? {
+  title: \`Study in \${destination.name}: Guidance for Bangladeshi Students\`,
+  description: \`\${destination.summary} SIGNUP Visa & Migration provides practical guidance on study options, admission preparation and relevant student visa steps.\`,
+};
+
 <SiteLayout
-  title=`${destination.name} Study Abroad for Bangladeshi Students`
-  description={`${destination.summary} Explore study options, university admission and student visa preparation for ${destination.name}. SIGNUP supports students in Bangladesh with practical guidance.`}
+  title={seo.title}
+  description={seo.description}
   settings={settings}
 >
   <main>
