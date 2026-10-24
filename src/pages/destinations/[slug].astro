@@ -252,13 +252,13 @@ const journey = [
       <div class="absolute inset-0 opacity-40"><img src={destination.imageUrl} alt="" class="h-full w-full object-cover" /></div>
       <div class="absolute inset-0 bg-gradient-to-r from-brand-ink via-brand-ink/90 to-brand-ink/45"></div>
       <div class="relative mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
-        <a href="/destinations" class="inline-flex items-center gap-2 text-sm font-semibold text-white/60 transition hover:text-white">← All destinations</a>
+        <a href="/destinations/" class="inline-flex items-center gap-2 text-sm font-semibold text-white/60 transition hover:text-white">← All destinations</a>
         <div class="grid items-end gap-10 pt-12 lg:grid-cols-[1fr_.72fr] lg:pt-16">
           <div>
             <div class="flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-[.18em] text-white/55"><span class="text-2xl" aria-hidden="true">{destination.flag}</span><span>{destination.name}</span><span class="h-px w-8 bg-white/20"></span><span>Study abroad first</span></div>
             <h1 class="mt-5 max-w-4xl text-4xl font-extrabold leading-[1.03] tracking-[-.035em] sm:text-6xl lg:text-7xl">Study in <span class="text-white/55">{destination.name}</span> with a clearer pathway.</h1>
             <p class="mt-6 max-w-2xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">{destination.summary} Start with your study goal, then understand the admissions and student visa journey relevant to your situation.</p>
-            <div class="mt-8 flex flex-col gap-3 sm:flex-row"><a href="/contact#enquiry" class="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Discuss my study options <span class="ml-2">→</span></a><a href="/services/student-visa" class="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/5 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-white/10">Student visa guidance</a></div>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row"><a href="/contact/#enquiry" class="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Discuss my study options <span class="ml-2">→</span></a><a href="/services/student-visa/" class="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/5 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-white/10">Student visa guidance</a></div>
           </div>
           <div class="hidden rounded-3xl border border-white/10 bg-white/10 p-6 backdrop-blur-sm lg:block"><p class="text-xs font-bold uppercase tracking-[.16em] text-white/45">Start with study</p><div class="mt-5 grid gap-3"><span class="rounded-xl bg-white/[.07] px-4 py-3 text-sm font-semibold text-white/80">🎓 Course & destination planning</span><span class="rounded-xl bg-white/[.07] px-4 py-3 text-sm font-semibold text-white/80">📄 Admissions preparation</span><span class="rounded-xl bg-white/[.07] px-4 py-3 text-sm font-semibold text-white/80">🛂 Student visa readiness</span></div></div>
         </div>
@@ -274,7 +274,7 @@ const journey = [
           <div class="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12 lg:px-10">
             <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {pathways.map((pathway, index) => (
-                <a href="/contact#enquiry" class="group rounded-2xl border border-brand-line bg-brand-surface p-6 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl">
+                <a href="/contact/#enquiry" class="group rounded-2xl border border-brand-line bg-brand-surface p-6 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl">
                   <span class="text-xs font-bold uppercase tracking-[.15em] text-brand-accent-text">0{index + 1} · {pathway.eyebrow}</span>
                   <h2 class="mt-3 text-xl font-extrabold">{pathway.icon} {pathway.title}</h2>
                   <p class="mt-2 text-sm leading-6 text-brand-muted">{pathway.text}</p>
@@ -291,7 +291,7 @@ const journey = [
               <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Why Malaysia needs a clear plan</p>
               <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Choose the right programme and institution before the Student Pass stage.</h2>
               <p class="mt-5 text-sm leading-7 text-brand-muted sm:text-base">Malaysia has public and private higher-education routes for international students. The academic choice, institution eligibility and immigration process are connected, so your study plan should be clear before the paperwork begins.</p>
-              <a href="/services/academic-profile-guidance" class="mt-7 inline-flex rounded-full bg-brand-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">Review my profile →</a>
+              <a href="/services/academic-profile-guidance/" class="mt-7 inline-flex rounded-full bg-brand-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">Review my profile →</a>
             </div>
             <div class="grid gap-4 sm:grid-cols-3">
               {malaysiaStudyOptions.map((item) => (
@@ -353,7 +353,7 @@ const journey = [
               <p class="text-xs font-bold uppercase tracking-[.18em] text-white/45">Malaysia Student Pass</p>
               <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Prepare the Student Pass process step by step.</h2>
               <p class="mt-4 max-w-2xl text-sm leading-7 text-white/65">For higher-education students, the current Malaysian process involves admission, EMGS or institution submission, academic screening, eVAL approval and—where required by nationality—the applicable visa step before travel. New students must also complete post-arrival medical screening within 7 working days.</p>
-              <a href="/services/student-visa" class="mt-7 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Student visa guidance →</a>
+              <a href="/services/student-visa/" class="mt-7 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Student visa guidance →</a>
             </div>
             <div class="border-t border-white/10 bg-white/[.04] p-8 sm:p-12 lg:border-l lg:border-t-0">
               <p class="text-xs font-bold uppercase tracking-[.18em] text-white/45">Important checks</p>
@@ -374,8 +374,8 @@ const journey = [
             <h2 class="mx-auto mt-3 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">Start with your study goal. We can help you understand the next step.</h2>
             <p class="mx-auto mt-4 max-w-2xl text-sm leading-7 text-brand-muted">Bring your academic background, intended subject, preferred study level and any Malaysia programme or institution you are already considering.</p>
             <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-              <a href="/contact#enquiry" class="inline-flex items-center justify-center rounded-full bg-brand-ink px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Start Your Study Enquiry →</a>
-              <a href="/destinations" class="inline-flex items-center justify-center rounded-full border border-brand-line bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Compare destinations</a>
+              <a href="/contact/#enquiry" class="inline-flex items-center justify-center rounded-full bg-brand-ink px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Start Your Study Enquiry →</a>
+              <a href="/destinations/" class="inline-flex items-center justify-center rounded-full border border-brand-line bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Compare destinations</a>
             </div>
           </div>
         </section>
@@ -386,7 +386,7 @@ const journey = [
           <div class="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12 lg:px-10">
             <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {pathways.map((pathway, index) => (
-                <a href="/contact#enquiry" class="group rounded-2xl border border-brand-line bg-brand-surface p-6 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl">
+                <a href="/contact/#enquiry" class="group rounded-2xl border border-brand-line bg-brand-surface p-6 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl">
                   <span class="text-xs font-bold uppercase tracking-[.15em] text-brand-accent-text">0{index + 1} · {pathway.eyebrow}</span>
                   <h2 class="mt-3 text-xl font-extrabold">{pathway.icon} {pathway.title}</h2>
                   <p class="mt-2 text-sm leading-6 text-brand-muted">{pathway.text}</p>
@@ -403,7 +403,7 @@ const journey = [
               <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Why Japan needs a clear plan</p>
               <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">The language, programme and admission route matter before the visa stage.</h2>
               <p class="mt-5 text-sm leading-7 text-brand-muted sm:text-base">Japan offers universities, graduate schools, junior colleges, specialised training routes and Japanese-language institutes. Programme language and admission requirements can differ significantly, so the study plan should be clear before the immigration process begins.</p>
-              <a href="/services/academic-profile-guidance" class="mt-7 inline-flex rounded-full bg-brand-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">Review my profile →</a>
+              <a href="/services/academic-profile-guidance/" class="mt-7 inline-flex rounded-full bg-brand-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">Review my profile →</a>
             </div>
             <div class="grid gap-4 sm:grid-cols-3">
               {japanStudyOptions.map((item) => (
@@ -465,7 +465,7 @@ const journey = [
               <p class="text-xs font-bold uppercase tracking-[.18em] text-white/45">Japan student visa</p>
               <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Prepare the Certificate of Eligibility and visa stage after admission.</h2>
               <p class="mt-4 max-w-2xl text-sm leading-7 text-white/65">Japan’s official guidance says that an international student or their proxy first applies for a Certificate of Eligibility (COE) in Japan. In many cases, the accepting school acts as the proxy. Once the COE is issued, the student applies for the visa through the Japanese embassy or consulate in their country or place of residence.</p>
-              <a href="/services/student-visa" class="mt-7 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Student visa guidance →</a>
+              <a href="/services/student-visa/" class="mt-7 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Student visa guidance →</a>
             </div>
             <div class="border-t border-white/10 bg-white/[.04] p-8 sm:p-12 lg:border-l lg:border-t-0">
               <p class="text-xs font-bold uppercase tracking-[.18em] text-white/45">Important checks</p>
@@ -486,8 +486,8 @@ const journey = [
             <h2 class="mx-auto mt-3 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">Start with your study goal. We can help you understand the next step.</h2>
             <p class="mx-auto mt-4 max-w-2xl text-sm leading-7 text-brand-muted">Bring your academic background, intended subject, preferred study level and any Japan programme or institution you are already considering.</p>
             <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-              <a href="/contact#enquiry" class="inline-flex items-center justify-center rounded-full bg-brand-ink px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Start Your Study Enquiry →</a>
-              <a href="/destinations" class="inline-flex items-center justify-center rounded-full border border-brand-line bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Compare destinations</a>
+              <a href="/contact/#enquiry" class="inline-flex items-center justify-center rounded-full bg-brand-ink px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Start Your Study Enquiry →</a>
+              <a href="/destinations/" class="inline-flex items-center justify-center rounded-full border border-brand-line bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Compare destinations</a>
             </div>
           </div>
         </section>
@@ -498,7 +498,7 @@ const journey = [
           <div class="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12 lg:px-10">
             <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {pathways.map((pathway, index) => (
-                <a href="/contact#enquiry" class="group rounded-2xl border border-brand-line bg-brand-surface p-6 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl">
+                <a href="/contact/#enquiry" class="group rounded-2xl border border-brand-line bg-brand-surface p-6 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl">
                   <span class="text-xs font-bold uppercase tracking-[.15em] text-brand-accent-text">0{index + 1} · {pathway.eyebrow}</span>
                   <h2 class="mt-3 text-xl font-extrabold">{pathway.icon} {pathway.title}</h2>
                   <p class="mt-2 text-sm leading-6 text-brand-muted">{pathway.text}</p>
@@ -515,7 +515,7 @@ const journey = [
               <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Why Cyprus needs a clear plan</p>
               <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Choose the right programme and institution before you focus on the paperwork.</h2>
               <p class="mt-5 text-sm leading-7 text-brand-muted sm:text-base">Cyprus has public and private universities as well as other higher-education institutions. For third-country students, the study route also connects admission with entry and residence requirements, so the academic and immigration stages should be planned together.</p>
-              <a href="/services/academic-profile-guidance" class="mt-7 inline-flex rounded-full bg-brand-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">Review my profile →</a>
+              <a href="/services/academic-profile-guidance/" class="mt-7 inline-flex rounded-full bg-brand-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">Review my profile →</a>
             </div>
             <div class="grid gap-4 sm:grid-cols-3">
               {cyprusStudyOptions.map((item) => (
@@ -583,7 +583,7 @@ const journey = [
               <p class="text-xs font-bold uppercase tracking-[.18em] text-white/45">Cyprus student entry & residence</p>
               <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Prepare the academic and immigration stages together.</h2>
               <p class="mt-4 max-w-2xl text-sm leading-7 text-white/65">Official Cyprus guidance states that third-country students admitted to recognised higher-education programmes may require an entry permit before entering Cyprus, followed by a temporary residence-permit process after arrival. Procedures and supporting documents can change, so the latest requirements should be confirmed with the institution, Cyprus diplomatic mission and Migration Department.</p>
-              <a href="/services/student-visa" class="mt-7 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Student visa guidance →</a>
+              <a href="/services/student-visa/" class="mt-7 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Student visa guidance →</a>
             </div>
             <div class="border-t border-white/10 bg-white/[.04] p-8 sm:p-12 lg:border-l lg:border-t-0">
               <p class="text-xs font-bold uppercase tracking-[.18em] text-white/45">Important checks</p>
@@ -604,8 +604,8 @@ const journey = [
             <h2 class="mx-auto mt-3 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">Start with your study goal. We can help you understand the next step.</h2>
             <p class="mx-auto mt-4 max-w-2xl text-sm leading-7 text-brand-muted">Bring your academic background, intended subject, preferred study level and any Cyprus programme or institution you are already considering.</p>
             <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-              <a href="/contact#enquiry" class="inline-flex items-center justify-center rounded-full bg-brand-ink px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Start Your Study Enquiry →</a>
-              <a href="/destinations" class="inline-flex items-center justify-center rounded-full border border-brand-line bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Compare destinations</a>
+              <a href="/contact/#enquiry" class="inline-flex items-center justify-center rounded-full bg-brand-ink px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Start Your Study Enquiry →</a>
+              <a href="/destinations/" class="inline-flex items-center justify-center rounded-full border border-brand-line bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Compare destinations</a>
             </div>
           </div>
         </section>
@@ -616,7 +616,7 @@ const journey = [
           <div class="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12 lg:px-10">
             <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {pathways.map((pathway, index) => (
-                <a href="/contact#enquiry" class="group rounded-2xl border border-brand-line bg-brand-surface p-6 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl">
+                <a href="/contact/#enquiry" class="group rounded-2xl border border-brand-line bg-brand-surface p-6 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl">
                   <span class="text-xs font-bold uppercase tracking-[.15em] text-brand-accent-text">0{index + 1} · {pathway.eyebrow}</span>
                   <h2 class="mt-3 text-xl font-extrabold">{pathway.icon} {pathway.title}</h2>
                   <p class="mt-2 text-sm leading-6 text-brand-muted">{pathway.text}</p>
@@ -633,7 +633,7 @@ const journey = [
               <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Why Australia needs a clear plan</p>
               <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Choose the study pathway before you worry about the visa form.</h2>
               <p class="mt-5 text-sm leading-7 text-brand-muted sm:text-base">Australia offers universities, vocational education and training, schools and English-language study options. The right route depends on your academic background, intended course, provider, location and timing.</p>
-              <a href="/services/academic-profile-guidance" class="mt-7 inline-flex rounded-full bg-brand-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">Review my profile →</a>
+              <a href="/services/academic-profile-guidance/" class="mt-7 inline-flex rounded-full bg-brand-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">Review my profile →</a>
             </div>
             <div class="grid gap-4 sm:grid-cols-3">
               {australiaStudyOptions.map((item) => (
@@ -701,7 +701,7 @@ const journey = [
               <p class="text-xs font-bold uppercase tracking-[.18em] text-white/45">Australia Student visa</p>
               <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Prepare the visa stage around your genuine study purpose.</h2>
               <p class="mt-4 max-w-2xl text-sm leading-7 text-white/65">Australia’s Genuine Student requirement applies to Student visa applications lodged from 23 March 2024. Applicants need to demonstrate that studying in Australia is the primary reason for applying and answer questions about their circumstances, study choice and the benefit of the course.</p>
-              <a href="/services/student-visa" class="mt-7 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Student visa guidance →</a>
+              <a href="/services/student-visa/" class="mt-7 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Student visa guidance →</a>
             </div>
             <div class="border-t border-white/10 bg-white/[.04] p-8 sm:p-12 lg:border-l lg:border-t-0">
               <p class="text-xs font-bold uppercase tracking-[.18em] text-white/45">Our role</p>
@@ -722,8 +722,8 @@ const journey = [
             <h2 class="mx-auto mt-3 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">Start with your study goal. We can help you understand the next step.</h2>
             <p class="mx-auto mt-4 max-w-2xl text-sm leading-7 text-brand-muted">Bring your academic background, intended subject, preferred level and any destination preferences you already have.</p>
             <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-              <a href="/contact#enquiry" class="inline-flex items-center justify-center rounded-full bg-brand-ink px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Start Your Study Enquiry →</a>
-              <a href="/destinations" class="inline-flex items-center justify-center rounded-full border border-brand-line bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Compare destinations</a>
+              <a href="/contact/#enquiry" class="inline-flex items-center justify-center rounded-full bg-brand-ink px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Start Your Study Enquiry →</a>
+              <a href="/destinations/" class="inline-flex items-center justify-center rounded-full border border-brand-line bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Compare destinations</a>
             </div>
           </div>
         </section>
@@ -734,7 +734,7 @@ const journey = [
           <div class="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12 lg:px-10">
             <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {pathways.map((pathway, index) => (
-                <a href="/contact#enquiry" class="group rounded-2xl border border-brand-line bg-brand-surface p-6 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl">
+                <a href="/contact/#enquiry" class="group rounded-2xl border border-brand-line bg-brand-surface p-6 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl">
                   <span class="text-xs font-bold uppercase tracking-[.15em] text-brand-accent-text">0{index + 1} · {pathway.eyebrow}</span>
                   <h2 class="mt-3 text-xl font-extrabold">{pathway.icon} {pathway.title}</h2>
                   <p class="mt-2 text-sm leading-6 text-brand-muted">{pathway.text}</p>
@@ -784,7 +784,7 @@ const journey = [
               <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Language & admission</p>
               <h2 class="mt-3 text-2xl font-extrabold sm:text-3xl">Match your language level to the programme.</h2>
               <p class="mt-4 text-sm leading-7 text-brand-muted">Language requirements are set by each university or department. Korean-taught programmes commonly use TOPIK evidence, while English-taught programmes may require English proficiency evidence. Confirm the current requirement with your chosen institution.</p>
-              <a href="/services/academic-profile-guidance" class="mt-7 inline-flex rounded-full bg-brand-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">Review my profile →</a>
+              <a href="/services/academic-profile-guidance/" class="mt-7 inline-flex rounded-full bg-brand-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">Review my profile →</a>
             </div>
             <div class="rounded-[2rem] border border-brand-line bg-white p-7 sm:p-9">
               <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Before you apply</p>
@@ -803,7 +803,7 @@ const journey = [
               <p class="text-xs font-bold uppercase tracking-[.18em] text-white/45">South Korea student visa</p>
               <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Choose the correct study status after admission.</h2>
               <p class="mt-4 max-w-2xl text-sm leading-7 text-white/65">For degree programmes, Study in Korea identifies D-2 study status. D-4 is used for non-degree training such as Korean-language study. D-2 guidance lists documents including a passport copy, recent photo, standard admission letter, proof of highest education and proof of financial ability; additional documents can depend on the programme and applicant’s country.</p>
-              <a href="/services/student-visa" class="mt-7 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Student visa guidance →</a>
+              <a href="/services/student-visa/" class="mt-7 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Student visa guidance →</a>
             </div>
             <div class="border-t border-white/10 bg-white/[.04] p-8 sm:p-12 lg:border-l lg:border-t-0">
               <p class="text-xs font-bold uppercase tracking-[.18em] text-white/45">Important checks</p>
@@ -823,8 +823,8 @@ const journey = [
             <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Ready for South Korea?</p>
             <h2 class="mx-auto mt-3 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">Start with your study goal. We can help you understand the next step.</h2>
             <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-              <a href="/contact#enquiry" class="inline-flex items-center justify-center rounded-full bg-brand-ink px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Start Your Study Enquiry →</a>
-              <a href="/destinations" class="inline-flex items-center justify-center rounded-full border border-brand-line bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Compare destinations</a>
+              <a href="/contact/#enquiry" class="inline-flex items-center justify-center rounded-full bg-brand-ink px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Start Your Study Enquiry →</a>
+              <a href="/destinations/" class="inline-flex items-center justify-center rounded-full border border-brand-line bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Compare destinations</a>
             </div>
           </div>
         </section>
@@ -835,7 +835,7 @@ const journey = [
           <div class="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12 lg:px-10">
             <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {pathways.map((pathway, index) => (
-                <a href="/contact#enquiry" class="group rounded-2xl border border-brand-line bg-brand-surface p-6 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl">
+                <a href="/contact/#enquiry" class="group rounded-2xl border border-brand-line bg-brand-surface p-6 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl">
                   <span class="text-xs font-bold uppercase tracking-[.15em] text-brand-accent-text">0{index + 1} · {pathway.eyebrow}</span>
                   <h2 class="mt-3 text-xl font-extrabold">{pathway.icon} {pathway.title}</h2>
                   <p class="mt-2 text-sm leading-6 text-brand-muted">{pathway.text}</p>
@@ -886,7 +886,7 @@ const journey = [
                 <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Choosing your application route</p>
                 <h2 class="mt-3 text-2xl font-extrabold sm:text-3xl">Undergraduate and postgraduate applications are not identical.</h2>
                 <p class="mt-4 text-sm leading-7 text-brand-muted">Many undergraduate applications are made through UCAS, while postgraduate courses commonly have their own application process through the university. Entry requirements vary by course and institution, including academic and English-language requirements.</p>
-                <a href="/services/university-admission" class="mt-7 inline-flex rounded-full bg-brand-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">Plan your admission →</a>
+                <a href="/services/university-admission/" class="mt-7 inline-flex rounded-full bg-brand-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">Plan your admission →</a>
               </div>
             </div>
             <div class="rounded-[2rem] border border-brand-line bg-white p-7 sm:p-9">
@@ -905,7 +905,7 @@ const journey = [
               <p class="text-xs font-bold uppercase tracking-[.18em] text-white/45">UK Student visa</p>
               <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Prepare the visa stage after your sponsored study place is ready.</h2>
               <p class="mt-4 max-w-2xl text-sm leading-7 text-white/65">GOV.UK states that a Student visa application requires a current passport or valid travel document and a Confirmation of Acceptance for Studies (CAS). Depending on circumstances, applicants may also need financial evidence, a TB test result, an ATAS certificate or other supporting documents. Check the current GOV.UK guidance before applying.</p>
-              <a href="/services/student-visa" class="mt-7 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Student visa guidance →</a>
+              <a href="/services/student-visa/" class="mt-7 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Student visa guidance →</a>
             </div>
             <div class="border-t border-white/10 bg-white/[.04] p-8 sm:p-12 lg:border-l lg:border-t-0">
               <p class="text-xs font-bold uppercase tracking-[.18em] text-white/45">Current financial guidance</p>
@@ -924,8 +924,8 @@ const journey = [
             <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Ready for the UK?</p>
             <h2 class="mx-auto mt-3 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">Start with your study goal. We can help you understand the next step.</h2>
             <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-              <a href="/contact#enquiry" class="inline-flex items-center justify-center rounded-full bg-brand-ink px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Start Your Study Enquiry →</a>
-              <a href="/destinations" class="inline-flex items-center justify-center rounded-full border border-brand-line bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Compare destinations</a>
+              <a href="/contact/#enquiry" class="inline-flex items-center justify-center rounded-full bg-brand-ink px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Start Your Study Enquiry →</a>
+              <a href="/destinations/" class="inline-flex items-center justify-center rounded-full border border-brand-line bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Compare destinations</a>
             </div>
           </div>
         </section>
@@ -936,7 +936,7 @@ const journey = [
           <div class="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12 lg:px-10">
             <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {pathways.map((pathway, index) => (
-                <a href="/contact#enquiry" class="group rounded-2xl border border-brand-line bg-brand-surface p-6 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl">
+                <a href="/contact/#enquiry" class="group rounded-2xl border border-brand-line bg-brand-surface p-6 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl">
                   <span class="text-xs font-bold uppercase tracking-[.15em] text-brand-accent-text">0{index + 1} · {pathway.eyebrow}</span>
                   <h2 class="mt-3 text-xl font-extrabold">{pathway.icon} {pathway.title}</h2>
                   <p class="mt-2 text-sm leading-6 text-brand-muted">{pathway.text}</p>
@@ -987,7 +987,7 @@ const journey = [
                 <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Application preparation</p>
                 <h2 class="mt-3 text-2xl font-extrabold sm:text-3xl">U.S. applications are institution-specific.</h2>
                 <p class="mt-4 text-sm leading-7 text-brand-muted">EducationUSA notes that U.S. applications can involve transcripts, recommendations, essays and required examinations, and that requirements differ by level and institution. Build the application around the actual institution list.</p>
-                <a href="/services/university-admission" class="mt-7 inline-flex rounded-full bg-brand-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">Plan your admission →</a>
+                <a href="/services/university-admission/" class="mt-7 inline-flex rounded-full bg-brand-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">Plan your admission →</a>
               </div>
             </div>
             <div class="rounded-[2rem] border border-brand-line bg-white p-7 sm:p-9">
@@ -1006,7 +1006,7 @@ const journey = [
               <p class="text-xs font-bold uppercase tracking-[.18em] text-white/45">USA student visa</p>
               <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">The F-1 stage starts after a school accepts you.</h2>
               <p class="mt-4 max-w-2xl text-sm leading-7 text-white/65">The U.S. Department of State says students must first be accepted by a SEVP-approved school. The school then registers the student in SEVIS and issues Form I-20. The student pays the I-901 SEVIS fee and uses the I-20 to apply for the F-1 visa. Applicants may also need evidence of academic preparation, intent to depart after study and how educational, living and travel costs will be paid.</p>
-              <a href="/services/student-visa" class="mt-7 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Student visa guidance →</a>
+              <a href="/services/student-visa/" class="mt-7 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Student visa guidance →</a>
             </div>
             <div class="border-t border-white/10 bg-white/[.04] p-8 sm:p-12 lg:border-l lg:border-t-0">
               <p class="text-xs font-bold uppercase tracking-[.18em] text-white/45">F-1 sequence</p>
@@ -1025,8 +1025,8 @@ const journey = [
             <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Ready for the USA?</p>
             <h2 class="mx-auto mt-3 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">Start with your study goal. We can help you understand the next step.</h2>
             <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-              <a href="/contact#enquiry" class="inline-flex items-center justify-center rounded-full bg-brand-ink px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Start Your Study Enquiry →</a>
-              <a href="/destinations" class="inline-flex items-center justify-center rounded-full border border-brand-line bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Compare destinations</a>
+              <a href="/contact/#enquiry" class="inline-flex items-center justify-center rounded-full bg-brand-ink px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Start Your Study Enquiry →</a>
+              <a href="/destinations/" class="inline-flex items-center justify-center rounded-full border border-brand-line bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Compare destinations</a>
             </div>
           </div>
         </section>
@@ -1037,7 +1037,7 @@ const journey = [
           <div class="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12 lg:px-10">
             <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {pathways.map((pathway, index) => (
-                <a href="/contact#enquiry" class="group rounded-2xl border border-brand-line bg-brand-surface p-6 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl">
+                <a href="/contact/#enquiry" class="group rounded-2xl border border-brand-line bg-brand-surface p-6 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl">
                   <span class="text-xs font-bold uppercase tracking-[.15em] text-brand-accent-text">0{index + 1} · {pathway.eyebrow}</span>
                   <h2 class="mt-3 text-xl font-extrabold">{pathway.icon} {pathway.title}</h2>
                   <p class="mt-2 text-sm leading-6 text-brand-muted">{pathway.text}</p>
@@ -1091,7 +1091,7 @@ const journey = [
                 <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Admission preparation</p>
                 <h2 class="mt-3 text-2xl font-extrabold sm:text-3xl">Every Canadian institution sets its own admission requirements.</h2>
                 <p class="mt-4 text-sm leading-7 text-brand-muted">The Government of Canada advises students to contact their chosen school for its application process, documents, tuition, health insurance, housing and language-test requirements. Start with the institution, then build the study-permit plan around the actual offer you receive.</p>
-                <a href="/services/university-admission" class="mt-7 inline-flex rounded-full bg-brand-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">Plan your admission →</a>
+                <a href="/services/university-admission/" class="mt-7 inline-flex rounded-full bg-brand-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">Plan your admission →</a>
               </div>
             </div>
             <div class="rounded-[2rem] border border-brand-line bg-white p-7 sm:p-9">
@@ -1111,7 +1111,7 @@ const journey = [
               <p class="text-xs font-bold uppercase tracking-[.18em] text-white/45">Canada study permit</p>
               <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">The study-permit stage begins with the right admission documents.</h2>
               <p class="mt-4 max-w-2xl text-sm leading-7 text-white/65">Most international students need a study permit to study in Canada. The application generally requires a Letter of Acceptance from a designated learning institution. Depending on the applicant and programme, a Provincial or Territorial Attestation Letter (PAL/TAL) may also be required. Public-DLI master’s and doctoral degree students are exempt from the PAL/TAL requirement starting January 1, 2026, subject to the current rules and Quebec requirements.</p>
-              <a href="/services/student-visa" class="mt-7 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Student visa guidance →</a>
+              <a href="/services/student-visa/" class="mt-7 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Student visa guidance →</a>
             </div>
             <div class="border-t border-white/10 bg-white/[.04] p-8 sm:p-12 lg:border-l lg:border-t-0">
               <p class="text-xs font-bold uppercase tracking-[.18em] text-white/45">Core documents</p>
@@ -1131,8 +1131,8 @@ const journey = [
             <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Ready for Canada?</p>
             <h2 class="mx-auto mt-3 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">Start with your study goal. We can help you understand the next step.</h2>
             <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-              <a href="/contact#enquiry" class="inline-flex items-center justify-center rounded-full bg-brand-ink px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Start Your Study Enquiry →</a>
-              <a href="/destinations" class="inline-flex items-center justify-center rounded-full border border-brand-line bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Compare destinations</a>
+              <a href="/contact/#enquiry" class="inline-flex items-center justify-center rounded-full bg-brand-ink px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Start Your Study Enquiry →</a>
+              <a href="/destinations/" class="inline-flex items-center justify-center rounded-full border border-brand-line bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Compare destinations</a>
             </div>
           </div>
         </section>
@@ -1143,7 +1143,7 @@ const journey = [
           <div class="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12 lg:px-10">
             <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {pathways.map((pathway, index) => (
-                <a href="/contact#enquiry" class="group rounded-2xl border border-brand-line bg-brand-surface p-6 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl">
+                <a href="/contact/#enquiry" class="group rounded-2xl border border-brand-line bg-brand-surface p-6 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl">
                   <span class="text-xs font-bold uppercase tracking-[.15em] text-brand-accent-text">0{index + 1} · {pathway.eyebrow}</span>
                   <h2 class="mt-3 text-xl font-extrabold">{pathway.icon} {pathway.title}</h2>
                   <p class="mt-2 text-sm leading-6 text-brand-muted">{pathway.text}</p>
@@ -1186,7 +1186,7 @@ const journey = [
             </div>
             <div class="mt-8 rounded-2xl border border-brand-line bg-white p-6">
               <p class="text-sm leading-7 text-brand-muted">These countries are starting points for comparison, not a ranking. Additional European destinations can be considered when their study options fit your profile.</p>
-              <a href="/destinations" class="mt-5 inline-flex rounded-full bg-brand-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">Compare destinations →</a>
+              <a href="/destinations/" class="mt-5 inline-flex rounded-full bg-brand-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">Compare destinations →</a>
             </div>
           </div>
         </section>
@@ -1201,7 +1201,7 @@ const journey = [
                 <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Application preparation</p>
                 <h2 class="mt-3 text-2xl font-extrabold sm:text-3xl">European applications are country- and institution-specific.</h2>
                 <p class="mt-4 text-sm leading-7 text-brand-muted">Europe is not one application system. Your requirements depend on the country, institution, programme and language of study. Start by checking the exact academic and application requirements for the destination you choose.</p>
-                <a href="/services/university-admission" class="mt-7 inline-flex rounded-full bg-brand-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">Plan your admission →</a>
+                <a href="/services/university-admission/" class="mt-7 inline-flex rounded-full bg-brand-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">Plan your admission →</a>
               </div>
             </div>
             <div class="rounded-[2rem] border border-brand-line bg-white p-7 sm:p-9">
@@ -1263,8 +1263,8 @@ const journey = [
             <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Explore Europe</p>
             <h2 class="mx-auto mt-3 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">Start with your study goal, then compare the countries that fit it.</h2>
             <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-              <a href="/contact#enquiry" class="inline-flex items-center justify-center rounded-full bg-brand-ink px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Start Your Study Enquiry →</a>
-              <a href="/destinations" class="inline-flex items-center justify-center rounded-full border border-brand-line bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Compare destinations</a>
+              <a href="/contact/#enquiry" class="inline-flex items-center justify-center rounded-full bg-brand-ink px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Start Your Study Enquiry →</a>
+              <a href="/destinations/" class="inline-flex items-center justify-center rounded-full border border-brand-line bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Compare destinations</a>
             </div>
           </div>
         </section>
@@ -1273,13 +1273,13 @@ const journey = [
     <section class="border-b border-brand-line bg-white">
 
       <div class="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12 lg:px-10">
-        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{pathways.map((pathway, index) => (<a href="/contact#enquiry" class="group rounded-2xl border border-brand-line bg-brand-surface p-6 transition hover:-translate-y-1 hover:bg-white hover:shadow-lg"><span class="text-xs font-bold uppercase tracking-[.15em] text-brand-accent-text">0{index + 1} · {pathway.eyebrow}</span><h2 class="mt-3 text-xl font-extrabold">{pathway.icon} {pathway.title}</h2><p class="mt-2 text-sm leading-6 text-brand-muted">{pathway.text}</p><span class="mt-5 inline-flex text-xs font-bold uppercase tracking-wider text-brand-blue">Discuss this route →</span></a>))}</div>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{pathways.map((pathway, index) => (<a href="/contact/#enquiry" class="group rounded-2xl border border-brand-line bg-brand-surface p-6 transition hover:-translate-y-1 hover:bg-white hover:shadow-lg"><span class="text-xs font-bold uppercase tracking-[.15em] text-brand-accent-text">0{index + 1} · {pathway.eyebrow}</span><h2 class="mt-3 text-xl font-extrabold">{pathway.icon} {pathway.title}</h2><p class="mt-2 text-sm leading-6 text-brand-muted">{pathway.text}</p><span class="mt-5 inline-flex text-xs font-bold uppercase tracking-wider text-brand-blue">Discuss this route →</span></a>))}</div>
       </div>
     </section>
 
     <section class="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
       <div class="grid gap-12 lg:grid-cols-[.7fr_1.3fr]">
-        <div><p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Study abroad in {destination.name}</p><h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Understand the destination before you apply.</h2><p class="mt-5 text-sm leading-7 text-brand-muted sm:text-base">{destination.description}</p><a href="/contact#enquiry" class="mt-7 inline-flex rounded-full bg-brand-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">Talk through my study plans →</a></div>
+        <div><p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Study abroad in {destination.name}</p><h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Understand the destination before you apply.</h2><p class="mt-5 text-sm leading-7 text-brand-muted sm:text-base">{destination.description}</p><a href="/contact/#enquiry" class="mt-7 inline-flex rounded-full bg-brand-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">Talk through my study plans →</a></div>
         <div class="rounded-[2rem] border border-brand-line bg-brand-surface p-7 sm:p-9"><p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Study pathway</p><div class="mt-4 divide-y divide-brand-line">{journey.map(([number, title, text]) => (<div class="grid gap-4 py-6 first:pt-2 sm:grid-cols-[60px_1fr]"><span class="font-mono text-xs font-semibold text-brand-accent-text">{number}</span><div><h3 class="text-lg font-extrabold">{title}</h3><p class="mt-1.5 text-sm leading-6 text-brand-muted">{text}</p></div></div>))}</div></div>
       </div>
     </section>
@@ -1287,7 +1287,7 @@ const journey = [
     <section class="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10">
       <div class="mx-auto grid max-w-7xl overflow-hidden rounded-[2rem] border border-brand-line bg-white lg:grid-cols-[.9fr_1.1fr]">
         <div class="relative min-h-[330px] bg-brand-surface"><img src={destination.imageUrl} alt={`${destination.name} study destination`} class="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" /><div class="absolute inset-0 bg-gradient-to-t from-brand-ink/60 to-transparent"></div><div class="absolute bottom-6 left-6 text-white"><span class="text-2xl" aria-hidden="true">{destination.flag}</span><p class="mt-1 text-sm font-bold">{destination.name}</p></div></div>
-        <div class="flex flex-col justify-center p-8 sm:p-12"><p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Next step</p><h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Ready to plan your study pathway?</h2><p class="mt-4 max-w-xl text-sm leading-7 text-brand-muted">Tell us your study goal, academic background and preferred destination. We can help you understand the relevant options and practical next step for {destination.name}.</p><a href="/services" class="mt-7 inline-flex w-fit rounded-full bg-gradient-brand px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Explore student services →</a></div>
+        <div class="flex flex-col justify-center p-8 sm:p-12"><p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Next step</p><h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Ready to plan your study pathway?</h2><p class="mt-4 max-w-xl text-sm leading-7 text-brand-muted">Tell us your study goal, academic background and preferred destination. We can help you understand the relevant options and practical next step for {destination.name}.</p><a href="/services/" class="mt-7 inline-flex w-fit rounded-full bg-gradient-brand px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Explore student services →</a></div>
       </div>
     </section>
     )}
