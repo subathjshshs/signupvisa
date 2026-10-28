@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import FormVerification from '../components/FormVerification.astro';
 import { getSiteSettings } from '../data/site-config';
 
 const settings = getSiteSettings();
@@ -221,6 +222,7 @@ const settings = getSiteSettings();
                   <label for="website_confirm">Leave this field empty</label>
                   <input id="website_confirm" name="website_confirm" type="text" tabindex="-1" autocomplete="off" />
                 </div>
+                <div class="sm:col-span-2"><FormVerification action="partnership" email="partners@signupvisa.com" /></div>
                 <label class="sm:col-span-2 flex cursor-pointer items-start gap-3 rounded-2xl border border-brand-line bg-brand-surface p-4 text-xs leading-5">
                   <input id="declaration" name="declaration" type="checkbox" required class="mt-1 h-4 w-4 accent-brand-blue" />
                   <span>I confirm that the information provided is accurate and that I am authorised to discuss this partnership on behalf of myself or my organisation.</span>
@@ -259,9 +261,11 @@ const settings = getSiteSettings();
   </section>
 
   <script>
+    import { formVerification } from '../lib/turnstile-client';
     const form = document.getElementById('partnership-form');
     const successPanel = document.getElementById('success-panel');
     if (form && successPanel) {
+      const verification = formVerification(form as HTMLFormElement);
       const steps = Array.from(form.querySelectorAll('.form-step'));
       const labels = ['Partnership type','About you','Collaboration','Proposal','Contact'];
       const progress = document.getElementById('progress-bar');
@@ -293,6 +297,7 @@ const settings = getSiteSettings();
 
       const render = () => {
         steps.forEach((step, i) => step.classList.toggle('hidden', i !== current));
+        if (current === steps.length - 1) verification.warmup();
         const number = current + 1;
         stepLabel.textContent = 'Step ' + number + ' of ' + steps.length;
         stepTitle.textContent = labels[current];
@@ -316,7 +321,7 @@ const settings = getSiteSettings();
 
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
-        if (!validateStep()) return;
+        if (submit.disabled || !validateStep()) return;
         submit.disabled = true;
         submit.textContent = 'Submitting…';
         status.textContent = 'Submitting your partnership application…';
@@ -333,6 +338,7 @@ const settings = getSiteSettings();
         }
 
         try {
+          payload['cf-turnstile-response'] = await verification.token();
           const response = await fetch('/api/partnership', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -346,6 +352,7 @@ const settings = getSiteSettings();
           document.getElementById('partnership-id').textContent = 'Partnership ID: ' + result.partnership_id;
           successPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
         } catch (error) {
+          verification.reset();
           status.textContent = error instanceof Error ? error.message : 'Something went wrong. Please try again or email partners@signupvisa.com.';
           status.className = 'mt-4 min-h-5 text-sm text-red-600';
           submit.disabled = false;
@@ -355,3 +362,4 @@ const settings = getSiteSettings();
     }
   </script>
 </SiteLayout>
+

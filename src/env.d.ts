@@ -8,10 +8,13 @@ declare namespace App {
 }
 
 interface Env {
+  TURNSTILE_SECRET_KEY?: string;
+  PUBLIC_TURNSTILE_SITE_KEY?: string;
   DB: D1Database;
   PARTNER_LOGOS?: R2Bucket;
   PARTNER_ADMIN_ACCESS_DOMAIN?: string;
   PARTNER_ADMIN_ACCESS_AUD?: string;
   PARTNER_ADMIN_EMAILS?: string;
 }
+
 

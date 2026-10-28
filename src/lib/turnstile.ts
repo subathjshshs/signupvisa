@@ -3,6 +3,8 @@ type TurnstileVerification = 'verified' | 'invalid' | 'unavailable' | 'unconfigu
 type TurnstileSiteverifyResponse = {
   success?: boolean;
   action?: string;
+  hostname?: string;
+  'error-codes'?: string[];
 };
 
 export async function verifyTurnstile(
@@ -27,16 +29,36 @@ export async function verifyTurnstile(
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: params.toString(),
-      signal: AbortSignal.timeout(3000),
+      signal: AbortSignal.timeout(5000),
     });
 
     if (!response.ok) return 'unavailable';
 
     const result = (await response.json()) as TurnstileSiteverifyResponse;
-    if (result.success !== true || result.action !== expectedAction) return 'invalid';
+    if (result['error-codes']?.includes('invalid-input-secret')) return 'unconfigured';
+    if (result['error-codes']?.includes('internal-error')) return 'unavailable';
+    if (result.success !== true || result.action !== expectedAction ||
+        result.hostname !== new URL(request.url).hostname) return 'invalid';
 
     return 'verified';
   } catch {
     return 'unavailable';
   }
+}
+
+
+// This guard must run before any D1 statement or downstream notification.
+export async function requireFormVerification(
+  body: Record<string, unknown>, secret: unknown, action: string, request: Request,
+): Promise<Response | null> {
+  const result = await verifyTurnstile(body['cf-turnstile-response'], secret, action, request);
+  if (result === 'verified') return null;
+  const email = action === 'partnership' ? 'partners@signupvisa.com' : 'info@signupvisa.com';
+  const error = result === 'invalid'
+    ? 'Please retry the verification and submit again. Your details have been kept.'
+    : `Verification is temporarily unavailable. Please try again or email ${email}.`;
+  return new Response(JSON.stringify({ error }), {
+    status: result === 'invalid' ? 403 : 503,
+    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+  });
 }

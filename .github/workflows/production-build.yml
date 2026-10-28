@@ -32,8 +32,12 @@ jobs:
       - name: Test partner management
         run: npm run test:partners
 
+      - name: Test form spam protection
+        run: npm run test:forms
+
       - name: Build production site
         env:
           PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
         run: npm run build
+
 
