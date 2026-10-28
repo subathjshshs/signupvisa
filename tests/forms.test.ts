@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { verifyTurnstile } from '../src/lib/turnstile';
+import { verifyTurnstile, requireFormVerification } from '../src/lib/turnstile';
 
 const runtime: Record<string, any> = {};
 (globalThis as any).__formTestEnv = runtime;
@@ -110,5 +110,51 @@ test('Siteverify HTTP errors and malformed responses remain unavailable', async 
     assert.equal(await verifyTurnstile('token', 'secret', 'lead', request('lead', {})), 'unavailable');
     globalThis.fetch = (async () => new Response('not json')) as typeof fetch;
     assert.equal(await verifyTurnstile('token', 'secret', 'lead', request('lead', {})), 'unavailable');
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+
+test('diagnostics separate runtime, secret, service and token failures without exposing credentials', async (t) => {
+  const originalFetch = globalThis.fetch;
+  const logs: unknown[][] = [];
+  t.mock.method(console, 'error', (...args: unknown[]) => logs.push(args));
+  const secret = 'private-diagnostic-secret';
+  const token = 'private-diagnostic-token';
+  const body = {'cf-turnstile-response': token};
+  const req = request('lead', {});
+  const check = async (code: string, value: unknown = secret, status = 503) => {
+    const response = await requireFormVerification(body, value, 'lead', req);
+    assert.equal(response?.status, status);
+    assert.equal((await response!.json()).code, code);
+  };
+  try {
+    globalThis.fetch = (async () => { throw new Error('must not fetch'); }) as typeof fetch;
+    await check('MISSING_RUNTIME_SECRET', '');
+    globalThis.fetch = (async () => Response.json({success: false, 'error-codes': ['invalid-input-secret']})) as typeof fetch;
+    await check('SECRET_REJECTED');
+    globalThis.fetch = (async () => new Response('', {status: 503})) as typeof fetch;
+    await check('SERVICE_HTTP_ERROR');
+    globalThis.fetch = (async () => new Response('not-json')) as typeof fetch;
+    await check('SERVICE_INVALID_RESPONSE');
+    globalThis.fetch = (async () => Response.json(null)) as typeof fetch;
+    await check('SERVICE_INVALID_RESPONSE');
+    globalThis.fetch = (async () => Response.json({success: false, 'error-codes': ['internal-error']})) as typeof fetch;
+    await check('SERVICE_INTERNAL_ERROR');
+    globalThis.fetch = (async () => { throw new DOMException(secret + token, 'TimeoutError'); }) as typeof fetch;
+    await check('SERVICE_TIMEOUT');
+    globalThis.fetch = (async () => { throw new Error(secret + token); }) as typeof fetch;
+    await check('SERVICE_CONNECTION_ERROR');
+    const before = logs.length;
+    globalThis.fetch = (async () => Response.json({success: false})) as typeof fetch;
+    await check('TOKEN_REJECTED', secret, 403);
+    globalThis.fetch = (async () => Response.json({success: true, action: 'other', hostname: 'signupvisa.com'})) as typeof fetch;
+    await check('ACTION_MISMATCH', secret, 403);
+    globalThis.fetch = (async () => Response.json({success: true, action: 'lead', hostname: 'other.example'})) as typeof fetch;
+    await check('HOSTNAME_MISMATCH', secret, 403);
+    assert.equal(logs.length, before, 'ordinary rejected bots must not flood error logs');
+    const serialized = JSON.stringify(logs);
+    assert.equal(serialized.includes(secret), false);
+    assert.equal(serialized.includes(token), false);
+    assert.equal(logs.length, 8);
   } finally { globalThis.fetch = originalFetch; }
 });
