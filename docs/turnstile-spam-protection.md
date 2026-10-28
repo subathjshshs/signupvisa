@@ -25,3 +25,10 @@ The earlier Turnstile removal left `src/lib/turnstile.ts` and the old setup docu
 Run `npm run test:forms`, `npm run test:partners` and `npm run build`. Tests mock Siteverify and D1 and send no live enquiries. They cover both endpoints, rejected direct scripted submissions, action/hostname mismatch, expired/reused tokens, configuration/service failures, rate limits, D1-first success, downstream failures, client expiration/retry, slow challenges, missing site keys and script load recovery.
 
 After approved deployment, first check both pages for configuration errors and try direct POSTs without a token (expect 403 and no D1 entry). Then submit one owner-authorised test enquiry through each actual form with real Turnstile verification; confirm one stored record per form and check existing downstream delivery separately. Test a long-lived form and mobile viewport, and monitor Turnstile analytics and genuine submission feedback. Do not claim the real dashboard configuration or end-to-end delivery is verified from a local build or mocked tests.
+
+
+## Troubleshooting verification outages
+
+The visitor-facing outage text remains simple. A rejected API response also includes a fixed `code` field so support can distinguish `MISSING_RUNTIME_SECRET`, `SECRET_REJECTED`, `SERVICE_HTTP_ERROR`, `SERVICE_INVALID_RESPONSE`, `SERVICE_INTERNAL_ERROR`, `SERVICE_TIMEOUT`, and `SERVICE_CONNECTION_ERROR`. Inspect the response to `/api/lead` or `/api/partnership` in the browser Network panel after a failed submission. The same code and form action appear in Worker error logs for service/configuration failures. These diagnostics never contain keys, tokens, visitor IPs, form fields, or raw exception messages. Normal invalid-token/action/hostname rejections have a response code but are not logged as service errors, avoiding log flooding by spam.
+
+A configuration/service error does not establish that the public key belongs in a different location. Use the diagnostic code to identify the actual failure before changing matching keys or their placement.
