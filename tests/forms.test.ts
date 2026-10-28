@@ -158,3 +158,41 @@ test('diagnostics separate runtime, secret, service and token failures without e
     assert.equal(logs.length, 8);
   } finally { globalThis.fetch = originalFetch; }
 });
+
+test('non-success Siteverify responses preserve safe evidence and never bypass D1 protection', async (t) => {
+  const originalFetch = globalThis.fetch;
+  const logs: unknown[][] = [];
+  t.mock.method(console, 'error', (...args: unknown[]) => logs.push(args));
+  const secret = 'private-http-secret';
+  const token = 'private-http-token';
+  const cases = [
+    {status:400, body:{success:false,'error-codes':['invalid-input-secret']}, code:'SECRET_REJECTED', apiStatus:503, errors:['invalid-input-secret']},
+    {status:400, body:{success:false,'error-codes':['missing-input-secret']}, code:'SECRET_REJECTED', apiStatus:503, errors:['missing-input-secret']},
+    {status:400, body:{success:false,'error-codes':['bad-request']}, code:'SERVICE_BAD_REQUEST', apiStatus:503, errors:['bad-request']},
+    {status:400, body:{success:false,'error-codes':['invalid-input-response']}, code:'TOKEN_REJECTED', apiStatus:403, errors:['invalid-input-response']},
+    {status:503, body:{success:false,'error-codes':['internal-error']}, code:'SERVICE_INTERNAL_ERROR', apiStatus:503, errors:['internal-error']},
+    {status:403, body:`<html>${secret}${token}</html>`, code:'SERVICE_HTTP_ERROR', apiStatus:503},
+    {status:429, body:{success:false}, code:'SERVICE_HTTP_ERROR', apiStatus:503},
+    {status:500, body:{success:true,action:'lead',hostname:'signupvisa.com'}, code:'SERVICE_HTTP_ERROR', apiStatus:503},
+    {status:400, body:{success:false,'error-codes':[secret,token,'bad-request','bad-request']}, code:'SERVICE_BAD_REQUEST', apiStatus:503, errors:['bad-request']},
+  ];
+  try {
+    for (const scenario of cases) {
+      await t.test(`${scenario.status}: ${scenario.code}`, async () => {
+        globalThis.fetch = (async () => typeof scenario.body === 'string'
+          ? new Response(scenario.body, {status:scenario.status,headers:{'Content-Type':'text/html'}})
+          : Response.json(scenario.body,{status:scenario.status})) as typeof fetch;
+        const response = await requireFormVerification({'cf-turnstile-response':token},secret,'lead',request('lead',{}));
+        assert.equal(response?.status,scenario.apiStatus);
+        const payload = await response!.json();
+        assert.equal(payload.code,scenario.code);
+        assert.equal(payload.upstream_status,scenario.status);
+        assert.deepEqual(payload.upstream_errors,scenario.errors);
+        assert.equal(JSON.stringify(payload).includes(secret),false);
+        assert.equal(JSON.stringify(payload).includes(token),false);
+      });
+    }
+    assert.equal(JSON.stringify(logs).includes(secret),false);
+    assert.equal(JSON.stringify(logs).includes(token),false);
+  } finally { globalThis.fetch = originalFetch; }
+});
