@@ -9,8 +9,10 @@ interface Props {
   description?: string;
   settings?: Record<string, string>;
   noindex?: boolean;
+  socialImage?: string;
+  socialImageAlt?: string;
 }
-const { title, description = 'Student-Focused International Education', settings = {}, noindex = false } = Astro.props;
+const { title, description = 'Student-Focused International Education', settings = {}, noindex = false, socialImage = '/images/hero/homebanner.webp', socialImageAlt } = Astro.props;
 const companyName = settings.company_name || 'SIGNUP Visa & Migration';
 const pageTitle = title.includes(companyName) ? title : `${title} | ${companyName}`;
 const siteUrl = 'https://signupvisa.com';
@@ -18,7 +20,7 @@ const normalizedPath = Astro.url.pathname === '/' ? '/' : `/${Astro.url.pathname
 const canonicalUrl = new URL(normalizedPath, siteUrl).toString();
 const isHome = normalizedPath === '/';
 const showQuickContact = normalizedPath === '/contact/';
-const ogImage = new URL('/images/hero/homebanner.webp', siteUrl).toString();
+const ogImage = new URL(socialImage, siteUrl).toString();
 const logoUrl = new URL('/images/logo/signupvisaweb%20logo.svg', siteUrl).toString();
 const sameAs = [settings.facebook_url, settings.instagram_url, settings.linkedin_url].filter(Boolean);
 const organizationSchema = {
@@ -76,7 +78,7 @@ const webpageSchema = {
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:alt" content={`${companyName} website`} />
+    <meta property="og:image:alt" content={socialImageAlt || `${companyName} website`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
@@ -99,3 +101,4 @@ const webpageSchema = {
     {showQuickContact && <QuickContact />}
   </body>
 </html>
+
