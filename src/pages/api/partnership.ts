@@ -24,19 +24,26 @@ export const POST: APIRoute = async ({ request }) => {
     return new Response(JSON.stringify({ error: 'Invalid submission.' }), { status: 400 });
   }
 
-  const partnerType = clean(body.partner_type, 100);
+  const selectedType = clean(body.partner_type, 100);
+  const otherType = clean(body.partner_type_other, 93);
+  // Cached five-step forms described Other in their required profile field.
+  if (selectedType === 'Other' && !otherType && !clean(body.profile_details, 3000)) {
+    return new Response(JSON.stringify({ error: 'Please describe your partner type.' }), { status: 400 });
+  }
+  const partnerType = selectedType === 'Other' && otherType ? `Other: ${otherType}` : selectedType;
   const fullName = clean(body.full_name, 200);
   const email = clean(body.email, 200);
   const phone = clean(body.phone, 50);
+  const country = clean(body.country, 120);
   const profileDetails = clean(body.profile_details, 3000);
   const proposal = clean(body.proposal, 5000);
 
-  if (!partnerType || !fullName || !email || !phone || !profileDetails || !proposal) {
+  if (!partnerType || !fullName || !phone || !country || !proposal) {
     return new Response(JSON.stringify({ error: 'Please complete all required partnership fields.' }), { status: 400 });
   }
 
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailPattern.test(email)) {
+  if (email && !emailPattern.test(email)) {
     return new Response(JSON.stringify({ error: 'Please enter a valid email address.' }), { status: 400 });
   }
 
@@ -94,12 +101,12 @@ export const POST: APIRoute = async ({ request }) => {
     fullName,
     clean(body.organization, 200),
     clean(body.position, 150),
-    clean(body.country, 120),
+    country,
     clean(body.city, 120),
     clean(body.website, 500),
     email,
     phone,
-    clean(body.communication_method, 50) || 'Email',
+    clean(body.communication_method, 50) || 'WhatsApp',
     profileDetails,
     goals,
     clean(body.what_they_offer, 3000),
@@ -129,12 +136,12 @@ export const POST: APIRoute = async ({ request }) => {
     full_name: fullName,
     organization: clean(body.organization, 200),
     position: clean(body.position, 150),
-    country: clean(body.country, 120),
+    country: country,
     city: clean(body.city, 120),
     website: clean(body.website, 500),
     email,
     phone,
-    communication_method: clean(body.communication_method, 50) || 'Email',
+    communication_method: clean(body.communication_method, 50) || 'WhatsApp',
     profile_details: profileDetails,
     partnership_goals: goals,
     what_they_offer: clean(body.what_they_offer, 3000),

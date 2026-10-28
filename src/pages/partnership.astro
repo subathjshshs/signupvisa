@@ -32,7 +32,7 @@ const settings = getSiteSettings();
           language centres, visa professionals and other legitimate organisations connected to international education.
         </p>
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href="#application" class="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-sm font-extrabold text-brand-ink transition hover:-translate-y-0.5">Start a partnership application →</a>
+          <a href="#application" class="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-sm font-extrabold text-brand-ink transition hover:-translate-y-0.5">Start a partnership conversation →</a>
           <a href="mailto:partners@signupvisa.com" class="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/5 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-white/10">partners@signupvisa.com</a>
         </div>
       </div>
@@ -88,7 +88,7 @@ const settings = getSiteSettings();
   <section class="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:px-10">
     <div class="grid gap-4 md:grid-cols-5">
       {[
-        ['01','Apply','Tell us who you are and what you want to build.'],
+        ['01','Enquire','Introduce yourself and tell us how you would like to work together.'],
         ['02','Review','Our team reviews the information provided.'],
         ['03','Discuss','We contact suitable applicants to understand the opportunity.'],
         ['04','Agree','Where appropriate, we share a proposal, terms and agreement.'],
@@ -107,12 +107,11 @@ const settings = getSiteSettings();
     <div class="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:px-10">
       <div class="grid gap-10 lg:grid-cols-[.7fr_1.3fr]">
         <div class="lg:sticky lg:top-28 lg:self-start">
-          <p class="text-xs font-bold uppercase tracking-[.18em] text-white/50">Partnership application</p>
-          <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Tell us about the partnership you have in mind.</h2>
+          <p class="text-xs font-bold uppercase tracking-[.18em] text-white/50">Partnership enquiry</p>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Let’s start a partnership conversation.</h2>
           <p class="mt-4 text-sm leading-7 text-white/65">
-            This first application is intentionally simple. We do not ask for document uploads at this stage.
-            If we need a company profile, licence, authorisation, proposal document or other supporting material,
-            we will request it later by email or WhatsApp after review.
+            Share your contact details and a short introduction. We’ll follow up on WhatsApp to discuss
+            the opportunity. Company profiles, documents and detailed proposals can come later.
           </p>
           <div class="mt-7 rounded-3xl border border-white/10 bg-white/[.05] p-5">
             <p class="text-xs font-bold uppercase tracking-[.16em] text-white/45">Partnership team</p>
@@ -122,129 +121,72 @@ const settings = getSiteSettings();
 
         <div>
           <form id="partnership-form" class="rounded-[2rem] bg-white p-5 text-brand-ink shadow-2xl sm:p-8">
-            <div id="form-progress" class="mb-7">
-              <div class="flex items-center justify-between text-xs font-bold">
-                <span id="step-label">Step 1 of 5</span>
-                <span id="step-title" class="text-brand-muted">Partnership type</span>
+            <h3 class="text-2xl font-black">Introduce yourself.</h3>
+            <p class="mt-2 text-sm leading-6 text-brand-muted">Just the essentials for our first conversation. Fields marked * are required.</p>
+            <div class="mt-6 grid gap-4 sm:grid-cols-2">
+              <div class="sm:col-span-2">
+                <label for="partner_type" class="mb-1.5 block text-sm font-bold">Partner type <span aria-hidden="true">*</span></label>
+                <select id="partner_type" name="partner_type" required class="w-full rounded-2xl border border-brand-line bg-brand-surface px-4 py-3 text-sm outline-none transition focus:border-brand-blue focus:bg-white">
+                  <option value="">Choose your partner type</option>
+                  {['University / College', 'Education Agency', 'Referral / Marketing Partner', 'Language Centre', 'Teacher / IELTS / PTE Instructor', 'Corporate / Institutional', 'Other'].map((type) => (
+                    <option value={type}>{type === 'Other' ? 'Other — please specify' : type}</option>
+                  ))}
+                </select>
               </div>
-              <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-brand-surface"><div id="progress-bar" class="h-full w-1/5 rounded-full bg-brand-blue transition-all duration-300"></div></div>
+              <div id="partner-type-other-field" class="hidden sm:col-span-2">
+                <label for="partner_type_other" class="mb-1.5 block text-sm font-bold">Please describe your partner type <span aria-hidden="true">*</span></label>
+                <input id="partner_type_other" name="partner_type_other" type="text" maxlength="93" disabled placeholder="For example: education event organiser" class="w-full rounded-2xl border border-brand-line bg-brand-surface px-4 py-3 text-sm outline-none transition focus:border-brand-blue focus:bg-white" />
+              </div>
+              <div>
+                <label for="full_name" class="mb-1.5 block text-sm font-bold">Full name <span aria-hidden="true">*</span></label>
+                <input id="full_name" name="full_name" type="text" required maxlength="200" autocomplete="name" placeholder="Your name" class="w-full rounded-2xl border border-brand-line bg-brand-surface px-4 py-3 text-sm outline-none transition focus:border-brand-blue focus:bg-white" />
+              </div>
+              <div>
+                <label for="organization" class="mb-1.5 block text-sm font-bold">Organisation / institution <span class="font-normal text-brand-muted">(optional)</span></label>
+                <input id="organization" name="organization" type="text" maxlength="200" autocomplete="organization" placeholder="Your organisation, if applicable" class="w-full rounded-2xl border border-brand-line bg-brand-surface px-4 py-3 text-sm outline-none transition focus:border-brand-blue focus:bg-white" />
+              </div>
+              <div>
+                <label for="country" class="mb-1.5 block text-sm font-bold">Country <span aria-hidden="true">*</span></label>
+                <input id="country" name="country" type="text" required maxlength="120" autocomplete="country-name" placeholder="Your country" class="w-full rounded-2xl border border-brand-line bg-brand-surface px-4 py-3 text-sm outline-none transition focus:border-brand-blue focus:bg-white" />
+              </div>
+              <div>
+                <label for="phone" class="mb-1.5 block text-sm font-bold">WhatsApp number <span aria-hidden="true">*</span></label>
+                <input id="phone" name="phone" type="tel" required maxlength="50" autocomplete="tel" aria-describedby="whatsapp-help" placeholder="For example: +880 1XXXXXXXXX" class="w-full rounded-2xl border border-brand-line bg-brand-surface px-4 py-3 text-sm outline-none transition focus:border-brand-blue focus:bg-white" />
+                <p id="whatsapp-help" class="mt-1 text-xs leading-5 text-brand-muted">Include your country code so we can reach you.</p>
+              </div>
+              <div>
+                <label for="email" class="mb-1.5 block text-sm font-bold">Email <span class="font-normal text-brand-muted">(optional)</span></label>
+                <input id="email" name="email" type="email" maxlength="200" autocomplete="email" placeholder="you@example.com" class="w-full rounded-2xl border border-brand-line bg-brand-surface px-4 py-3 text-sm outline-none transition focus:border-brand-blue focus:bg-white" />
+              </div>
+              <div>
+                <label for="website" class="mb-1.5 block text-sm font-bold">Website <span class="font-normal text-brand-muted">(optional)</span></label>
+                <input id="website" name="website" type="url" maxlength="500" autocomplete="url" placeholder="https://example.com" class="w-full rounded-2xl border border-brand-line bg-brand-surface px-4 py-3 text-sm outline-none transition focus:border-brand-blue focus:bg-white" />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="proposal" class="mb-1.5 block text-sm font-bold">How would you like to work with SIGNUP? <span aria-hidden="true">*</span></label>
+                <textarea id="proposal" name="proposal" required maxlength="1000" rows="3" placeholder="A sentence or two is enough — for example, student referrals, institutional representation or a teaching collaboration." class="w-full resize-y rounded-2xl border border-brand-line bg-brand-surface px-4 py-3 text-sm outline-none transition focus:border-brand-blue focus:bg-white"></textarea>
+              </div>
+              <div class="sr-only" aria-hidden="true">
+                <label for="website_confirm">Leave this field empty</label>
+                <input id="website_confirm" name="website_confirm" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <div class="sm:col-span-2"><FormVerification action="partnership" email="partners@signupvisa.com" /></div>
+              <label class="sm:col-span-2 flex cursor-pointer items-start gap-3 text-xs leading-5 text-brand-muted">
+                <input id="declaration" name="declaration" type="checkbox" required class="mt-1 h-4 w-4 shrink-0 accent-brand-blue" />
+                <span>I confirm that these details are accurate. Read our <a href="/privacy/" class="font-bold text-brand-blue underline">Privacy Policy</a>.</span>
+              </label>
             </div>
-
-            <div class="form-step" data-step="1">
-              <h3 class="text-2xl font-black">What kind of partner are you?</h3>
-              <p class="mt-2 text-sm leading-6 text-brand-muted">Choose the option that best describes your role.</p>
-              <div class="mt-6 grid gap-3 sm:grid-cols-2">
-                {[
-                  ['University / College','Institutional partnership'],
-                  ['Education Agency','Student recruitment or admissions'],
-                  ['Referral / Marketing Partner','Student referrals or outreach'],
-                  ['IELTS / PTE / Language Centre','Language training and pathways'],
-                  ['Instructor / Educator','Teaching, counselling or student network'],
-                  ['Visa / Immigration Partner','Professional immigration cooperation'],
-                  ['Corporate / Institutional','Business, training or strategic cooperation'],
-                  ['Other','Another legitimate education-related partnership'],
-                ].map(([value,desc]) => (
-                  <label class="cursor-pointer rounded-2xl border border-brand-line p-4 transition hover:border-brand-blue has-[:checked]:border-brand-blue has-[:checked]:bg-brand-accent-bg">
-                    <input type="radio" name="partner_type" value={value} class="sr-only" required />
-                    <span class="block text-sm font-extrabold">{value}</span>
-                    <span class="mt-1 block text-xs leading-5 text-brand-muted">{desc}</span>
-                  </label>
-                ))}
-              </div>
-            </div>
-
-            <div class="form-step hidden" data-step="2">
-              <h3 class="text-2xl font-black">Tell us about your work.</h3>
-              <p class="mt-2 text-sm leading-6 text-brand-muted">Only share information relevant to understanding the partnership.</p>
-              <div class="mt-6 grid gap-4 sm:grid-cols-2">
-                <div><label for="full_name" class="mb-1.5 block text-sm font-bold">Full name <span aria-hidden="true">*</span></label><input id="full_name" name="full_name" type="text" required placeholder="Your name" autocomplete="name" class="w-full rounded-2xl border border-brand-line bg-brand-surface px-4 py-3 text-sm outline-none transition focus:border-brand-blue focus:bg-white" /></div>
-                <div><label for="organization" class="mb-1.5 block text-sm font-bold">Organization / business</label><input id="organization" name="organization" type="text" placeholder="Organization name" autocomplete="organization" class="w-full rounded-2xl border border-brand-line bg-brand-surface px-4 py-3 text-sm outline-none transition focus:border-brand-blue focus:bg-white" /></div>
-                <div><label for="position" class="mb-1.5 block text-sm font-bold">Position / designation</label><input id="position" name="position" type="text" placeholder="Your role" class="w-full rounded-2xl border border-brand-line bg-brand-surface px-4 py-3 text-sm outline-none transition focus:border-brand-blue focus:bg-white" /></div>
-                <div><label for="country" class="mb-1.5 block text-sm font-bold">Country <span aria-hidden="true">*</span></label><input id="country" name="country" type="text" required placeholder="Country" autocomplete="country-name" class="w-full rounded-2xl border border-brand-line bg-brand-surface px-4 py-3 text-sm outline-none transition focus:border-brand-blue focus:bg-white" /></div>
-                <div><label for="city" class="mb-1.5 block text-sm font-bold">City</label><input id="city" name="city" type="text" placeholder="City" autocomplete="address-level2" class="w-full rounded-2xl border border-brand-line bg-brand-surface px-4 py-3 text-sm outline-none transition focus:border-brand-blue focus:bg-white" /></div>
-                <div><label for="website" class="mb-1.5 block text-sm font-bold">Website</label><input id="website" name="website" type="url" placeholder="https://example.com" class="w-full rounded-2xl border border-brand-line bg-brand-surface px-4 py-3 text-sm outline-none transition focus:border-brand-blue focus:bg-white" /></div>
-                <div class="sm:col-span-2">
-                  <label for="profile_details" class="mb-1.5 block text-sm font-bold">Briefly tell us what you do <span aria-hidden="true">*</span></label>
-                  <textarea id="profile_details" name="profile_details" required rows="4" placeholder="For example: your services, student network, market focus or institutional role." class="w-full resize-y rounded-2xl border border-brand-line bg-brand-surface px-4 py-3 text-sm outline-none transition focus:border-brand-blue focus:bg-white"></textarea>
-                </div>
-              </div>
-            </div>
-
-            <div class="form-step hidden" data-step="3">
-              <h3 class="text-2xl font-black">What would you like to build?</h3>
-              <p class="mt-2 text-sm leading-6 text-brand-muted">Select the areas that match your proposed collaboration.</p>
-              <div class="mt-6 grid gap-3 sm:grid-cols-2">
-                {['Student Referrals','Student Recruitment','University / College Representation','Admission Support','Visa Processing Collaboration','Joint Marketing','Events / Seminars','Regional Representation','Strategic Partnership','Other'].map((goal) => (
-                  <label class="flex cursor-pointer items-center gap-3 rounded-2xl border border-brand-line px-4 py-3.5 text-sm font-bold transition hover:border-brand-blue has-[:checked]:border-brand-blue has-[:checked]:bg-brand-accent-bg">
-                    <input type="checkbox" name="partnership_goals" value={goal} class="h-4 w-4 accent-brand-blue" />
-                    <span>{goal}</span>
-                  </label>
-                ))}
-              </div>
-              <div class="mt-5">
-                <label for="what_they_offer" class="mb-1.5 block text-sm font-bold">What can you bring to the partnership? <span aria-hidden="true">*</span></label>
-                <textarea id="what_they_offer" name="what_they_offer" required rows="4" placeholder="Your student reach, market access, institutional capability, expertise, services or other value." class="w-full resize-y rounded-2xl border border-brand-line bg-brand-surface px-4 py-3 text-sm outline-none transition focus:border-brand-blue focus:bg-white"></textarea>
-              </div>
-              <div class="mt-4">
-                <label for="what_they_need" class="mb-1.5 block text-sm font-bold">What would you like SIGNUP to provide? <span class="font-normal text-brand-muted">(optional)</span></label>
-                <textarea id="what_they_need" name="what_they_need" rows="3" placeholder="For example: admissions support, visa collaboration, new destinations, marketing or student application support." class="w-full resize-y rounded-2xl border border-brand-line bg-brand-surface px-4 py-3 text-sm outline-none transition focus:border-brand-blue focus:bg-white"></textarea>
-              </div>
-            </div>
-
-            <div class="form-step hidden" data-step="4">
-              <h3 class="text-2xl font-black">Tell us about your proposal.</h3>
-              <p class="mt-2 text-sm leading-6 text-brand-muted">Explain how you would like the partnership to work. Keep it practical.</p>
-              <div class="mt-6">
-                <label for="proposal" class="mb-1.5 block text-sm font-bold">Partnership proposal <span aria-hidden="true">*</span></label>
-                <textarea id="proposal" name="proposal" required rows="8" placeholder="Tell us what you propose, who the partnership would serve, the markets or destinations involved, and how you see each side contributing." class="w-full resize-y rounded-2xl border border-brand-line bg-brand-surface px-4 py-3 text-sm leading-6 outline-none transition focus:border-brand-blue focus:bg-white"></textarea>
-              </div>
-              <div class="mt-4 rounded-2xl border border-brand-line bg-brand-surface p-4 text-xs leading-5 text-brand-muted">
-                <strong class="text-brand-ink">No document upload is required.</strong> We will contact you if supporting documents or a formal proposal are needed after our initial review.
-              </div>
-            </div>
-
-            <div class="form-step hidden" data-step="5">
-              <h3 class="text-2xl font-black">How should we contact you?</h3>
-              <p class="mt-2 text-sm leading-6 text-brand-muted">Use an email and phone/WhatsApp number where our partnership team can reach you.</p>
-              <div class="mt-6 grid gap-4 sm:grid-cols-2">
-                <div><label for="email" class="mb-1.5 block text-sm font-bold">Email <span aria-hidden="true">*</span></label><input id="email" name="email" type="email" required placeholder="you@example.com" autocomplete="email" class="w-full rounded-2xl border border-brand-line bg-brand-surface px-4 py-3 text-sm outline-none transition focus:border-brand-blue focus:bg-white" /></div>
-                <div><label for="phone" class="mb-1.5 block text-sm font-bold">Phone / WhatsApp <span aria-hidden="true">*</span></label><input id="phone" name="phone" type="tel" required placeholder="+880..." autocomplete="tel" class="w-full rounded-2xl border border-brand-line bg-brand-surface px-4 py-3 text-sm outline-none transition focus:border-brand-blue focus:bg-white" /></div>
-                <div class="sm:col-span-2">
-                  <label for="communication_method" class="mb-1.5 block text-sm font-bold">Preferred communication</label>
-                  <select id="communication_method" name="communication_method" class="w-full rounded-2xl border border-brand-line bg-brand-surface px-4 py-3 text-sm outline-none focus:border-brand-blue">
-                    <option value="Email">Email</option>
-                    <option value="WhatsApp">WhatsApp</option>
-                    <option value="Phone">Phone</option>
-                    <option value="Online meeting">Online meeting</option>
-                  </select>
-                </div>
-                <div class="sm:col-span-2 sr-only" aria-hidden="true">
-                  <label for="website_confirm">Leave this field empty</label>
-                  <input id="website_confirm" name="website_confirm" type="text" tabindex="-1" autocomplete="off" />
-                </div>
-                <div class="sm:col-span-2"><FormVerification action="partnership" email="partners@signupvisa.com" /></div>
-                <label class="sm:col-span-2 flex cursor-pointer items-start gap-3 rounded-2xl border border-brand-line bg-brand-surface p-4 text-xs leading-5">
-                  <input id="declaration" name="declaration" type="checkbox" required class="mt-1 h-4 w-4 accent-brand-blue" />
-                  <span>I confirm that the information provided is accurate and that I am authorised to discuss this partnership on behalf of myself or my organisation.</span>
-                </label>
-              </div>
-            </div>
-
-            <div class="mt-8 flex flex-col-reverse gap-3 border-t border-brand-line pt-6 sm:flex-row sm:justify-between">
-              <button id="prev-step" type="button" class="hidden rounded-full border border-brand-line px-6 py-3 text-sm font-bold transition hover:border-brand-blue">← Back</button>
-              <button id="next-step" type="button" class="rounded-full bg-brand-ink px-7 py-3 text-sm font-extrabold text-white transition hover:-translate-y-0.5 sm:ml-auto">Continue →</button>
-              <button id="submit-partnership" type="submit" class="hidden rounded-full bg-gradient-brand px-7 py-3 text-sm font-extrabold text-white shadow-lg shadow-brand-blue/20 transition hover:-translate-y-0.5 disabled:opacity-60">Submit Partnership Application →</button>
-            </div>
+            <button id="submit-partnership" type="submit" class="mt-6 w-full rounded-full bg-gradient-brand px-7 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-brand-blue/20 transition hover:-translate-y-0.5 disabled:opacity-60">Send Partnership Enquiry →</button>
             <p id="form-status" class="mt-4 min-h-5 text-sm" role="status" aria-live="polite"></p>
           </form>
 
           <div id="success-panel" class="hidden rounded-[2rem] bg-white p-6 text-brand-ink shadow-2xl sm:p-10">
-            <span class="inline-flex rounded-full bg-brand-accent-bg px-3 py-1 text-xs font-bold uppercase tracking-[.16em] text-brand-accent-text">Application received</span>
-            <h3 class="mt-4 text-3xl font-black">Your partnership proposal has been received.</h3>
-            <p class="mt-3 max-w-2xl text-sm leading-7 text-brand-muted">Thank you for contacting SIGNUP. We will review the information and contact you if the opportunity is suitable for further discussion.</p>
+            <span class="inline-flex rounded-full bg-brand-accent-bg px-3 py-1 text-xs font-bold uppercase tracking-[.16em] text-brand-accent-text">Enquiry received</span>
+            <h3 class="mt-4 text-3xl font-black">Your partnership enquiry has been received.</h3>
+            <p class="mt-3 max-w-2xl text-sm leading-7 text-brand-muted">Thank you for contacting SIGNUP. Our team will review your introduction and follow up on WhatsApp to discuss the opportunity.</p>
             <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {[
-                ['01','Application Received'],
+                ['01','Enquiry Received'],
                 ['02','Internal Review'],
                 ['03','Partnership Discussion'],
                 ['04','Proposal / Terms'],
@@ -262,81 +204,34 @@ const settings = getSiteSettings();
 
   <script>
     import { formVerification } from '../lib/turnstile-client';
-    const form = document.getElementById('partnership-form');
+    const form = document.getElementById('partnership-form') as HTMLFormElement | null;
     const successPanel = document.getElementById('success-panel');
     if (form && successPanel) {
-      const verification = formVerification(form as HTMLFormElement);
-      const steps = Array.from(form.querySelectorAll('.form-step'));
-      const labels = ['Partnership type','About you','Collaboration','Proposal','Contact'];
-      const progress = document.getElementById('progress-bar');
-      const stepLabel = document.getElementById('step-label');
-      const stepTitle = document.getElementById('step-title');
-      const prev = document.getElementById('prev-step');
-      const next = document.getElementById('next-step');
-      const submit = document.getElementById('submit-partnership');
-      const status = document.getElementById('form-status');
-      let current = 0;
-
-      const currentFields = () => steps[current].querySelectorAll('input, select, textarea');
-      const validateStep = () => {
-        status.textContent = '';
-        const fields = Array.from(currentFields());
-        for (const field of fields) {
-          if (!field.checkValidity()) {
-            field.reportValidity();
-            return false;
-          }
-        }
-        if (current === 2 && form.querySelectorAll('input[name="partnership_goals"]:checked').length === 0) {
-          status.textContent = 'Please select at least one partnership area.';
-          status.className = 'mt-4 min-h-5 text-sm text-red-600';
-          return false;
-        }
-        return true;
+      const verification = formVerification(form);
+      const type = form.querySelector<HTMLSelectElement>('#partner_type')!;
+      const otherField = form.querySelector<HTMLElement>('#partner-type-other-field')!;
+      const otherInput = form.querySelector<HTMLInputElement>('#partner_type_other')!;
+      const submit = form.querySelector<HTMLButtonElement>('#submit-partnership')!;
+      const status = form.querySelector<HTMLElement>('#form-status')!;
+      const syncOther = () => {
+        const isOther = type.value === 'Other';
+        otherField.classList.toggle('hidden', !isOther);
+        otherInput.disabled = !isOther;
+        otherInput.required = isOther;
       };
-
-      const render = () => {
-        steps.forEach((step, i) => step.classList.toggle('hidden', i !== current));
-        if (current === steps.length - 1) verification.warmup();
-        const number = current + 1;
-        stepLabel.textContent = 'Step ' + number + ' of ' + steps.length;
-        stepTitle.textContent = labels[current];
-        progress.style.width = ((number / steps.length) * 100) + '%';
-        prev.classList.toggle('hidden', current === 0);
-        next.classList.toggle('hidden', current === steps.length - 1);
-        submit.classList.toggle('hidden', current !== steps.length - 1);
-        window.scrollTo({ top: form.getBoundingClientRect().top + window.scrollY - 100, behavior: 'smooth' });
-      };
-
-      next.addEventListener('click', () => {
-        if (!validateStep()) return;
-        current = Math.min(current + 1, steps.length - 1);
-        render();
-      });
-
-      prev.addEventListener('click', () => {
-        current = Math.max(current - 1, 0);
-        render();
-      });
+      type.addEventListener('change', syncOther);
+      syncOther();
+      verification.warmup();
 
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
-        if (submit.disabled || !validateStep()) return;
+        if (submit.disabled || !form.reportValidity()) return;
         submit.disabled = true;
-        submit.textContent = 'Submitting…';
-        status.textContent = 'Submitting your partnership application…';
+        submit.textContent = 'Sending your enquiry…';
+        status.textContent = 'Sending your partnership enquiry…';
         status.className = 'mt-4 min-h-5 text-sm text-brand-muted';
-
-        const data = new FormData(form);
-        const payload: Record<string, string> = {};
-        for (const [key, value] of data.entries()) {
-          if (key === 'partnership_goals') {
-            payload[key] = payload[key] ? payload[key] + '||' + value : value;
-          } else if (key !== 'declaration') {
-            payload[key] = value;
-          }
-        }
-
+        const payload = Object.fromEntries(new FormData(form).entries());
+        delete payload.declaration;
         try {
           payload['cf-turnstile-response'] = await verification.token();
           const response = await fetch('/api/partnership', {
@@ -345,21 +240,20 @@ const settings = getSiteSettings();
             body: JSON.stringify(payload),
           });
           const result = await response.json().catch(() => ({}));
-          if (!response.ok) throw new Error(result.error || 'Unable to submit application.');
+          if (!response.ok) throw new Error(result.error || 'Unable to send your enquiry. Please try again.');
           form.reset();
           form.classList.add('hidden');
           successPanel.classList.remove('hidden');
-          document.getElementById('partnership-id').textContent = 'Partnership ID: ' + result.partnership_id;
+          document.getElementById('partnership-id')!.textContent = 'Your reference: ' + result.partnership_id;
           successPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
         } catch (error) {
           verification.reset();
           status.textContent = error instanceof Error ? error.message : 'Something went wrong. Please try again or email partners@signupvisa.com.';
           status.className = 'mt-4 min-h-5 text-sm text-red-600';
           submit.disabled = false;
-          submit.textContent = 'Submit Partnership Application →';
+          submit.textContent = 'Send Partnership Enquiry →';
         }
       });
     }
   </script>
 </SiteLayout>
-
