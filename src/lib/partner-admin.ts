@@ -15,8 +15,16 @@ export function adminSettings(env: PartnerEnv) {
   const domain = env.PARTNER_ADMIN_ACCESS_DOMAIN?.trim() || '';
   const audience = env.PARTNER_ADMIN_ACCESS_AUD?.trim() || '';
   const emails = (env.PARTNER_ADMIN_EMAILS || '').split(',').map(v => v.trim().toLowerCase()).filter(Boolean);
-  if (!/^[a-z0-9-]+\.cloudflareaccess\.com$/i.test(domain) || !audience || !emails.length) {
-    throw new PartnerError(503, 'Institution management has not been configured.');
+  const missing = [
+    !domain && 'PARTNER_ADMIN_ACCESS_DOMAIN',
+    !audience && 'PARTNER_ADMIN_ACCESS_AUD',
+    !emails.length && 'PARTNER_ADMIN_EMAILS',
+  ].filter(Boolean);
+  if (missing.length) {
+    throw new PartnerError(503, `Missing Worker runtime settings: ${missing.join(', ')}. Add these under signupvisa > Settings > Variables and Secrets, then deploy.`);
+  }
+  if (!/^[a-z0-9-]+\.cloudflareaccess\.com$/i.test(domain)) {
+    throw new PartnerError(503, 'PARTNER_ADMIN_ACCESS_DOMAIN must be your team hostname ending in .cloudflareaccess.com, without https:// or a trailing slash.');
   }
   return { domain, audience, emails };
 }
