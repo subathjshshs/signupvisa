@@ -12,12 +12,12 @@ binding = "DB"
 database_name = "signupvisa"
 database_id = "c16be9de-6e85-488e-bf55-1af2f2c55e64"
 
-# Lightweight per-IP form rate limiting (5 requests per minute).
+# Lightweight per-IP form rate limiting (10 verified submissions per minute per form).
 [[unsafe.bindings]]
 name = "FORM_RATE_LIMITER"
 type = "ratelimit"
 namespace_id = "1001"
-simple = { limit = 5, period = 60 }
+simple = { limit = 10, period = 60 }
 
 
 # Optional institution-logo storage. Create the bucket before enabling this binding.
@@ -25,3 +25,4 @@ simple = { limit = 5, period = 60 }
 [[r2_buckets]]
 binding = "PARTNER_LOGOS"
 bucket_name = "signupvisa-partner-logos"
+

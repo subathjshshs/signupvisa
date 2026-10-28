@@ -1,0 +1,114 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { verifyTurnstile } from '../src/lib/turnstile';
+
+const runtime: Record<string, any> = {};
+(globalThis as any).__formTestEnv = runtime;
+const { POST: lead } = await import('../src/pages/api/lead');
+const { POST: partnership } = await import('../src/pages/api/partnership');
+const request = (action: string, body: unknown) => new Request(`https://signupvisa.com/api/${action}`, {
+  method: 'POST', headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '192.0.2.1' },
+  body: JSON.stringify(body),
+});
+const fields = {
+  full_name: 'Test Student', phone: '01700000000', email: 'test@example.com',
+  partner_type: 'Institution', profile_details: 'Test profile', proposal: 'Test proposal',
+  'cf-turnstile-response': 'valid-token',
+};
+
+for (const [action, handler] of [['lead', lead], ['partnership', partnership]] as const) {
+  test(`${action}: verification gates every D1 statement and webhook; valid submissions keep D1-first flow`, async (t) => {
+    const originalFetch = globalThis.fetch;
+    const events: string[] = [];
+    let validation: any = {};
+    let networkFailure = false;
+    let rejectLimit = false;
+    runtime.TURNSTILE_SECRET_KEY = 'private-test-secret';
+    runtime.FORM_RATE_LIMITER = { async limit({key}: {key: string}) {
+      assert.equal(key, `${action}:192.0.2.1`);
+      events.push('limit'); return {success: !rejectLimit};
+    }};
+    runtime.DB = { prepare() {
+      events.push('D1');
+      return { bind() { return this; }, async run() { return { meta: { last_row_id: 1 } }; } };
+    }};
+    globalThis.fetch = (async (url: any, options: any) => {
+      if (String(url).includes('/siteverify')) {
+        events.push('verify');
+        assert.equal(new URLSearchParams(options.body).get('secret'), 'private-test-secret');
+        assert.equal(new URLSearchParams(options.body).get('remoteip'), '192.0.2.1');
+        if (networkFailure) throw new Error('network down');
+        return Response.json(validation);
+      }
+      events.push('webhook');
+      // Verification credentials must never reach Sheets/Telegram.
+      assert.equal(options.body.includes('valid-token'), false);
+      assert.equal(options.body.includes('private-test-secret'), false);
+      throw new Error('downstream unavailable');
+    }) as typeof fetch;
+    const run = (body: unknown = fields) => handler({request: request(action, body)} as any);
+    const blocked = async (body: unknown, code: number) => {
+      events.length = 0;
+      const response = await run(body);
+      assert.equal(response.status, code);
+      assert.equal(events.includes('D1'), false);
+      assert.equal(events.includes('webhook'), false);
+    };
+    try {
+      await t.test('PowerShell-style request without token', () => blocked({...fields, 'cf-turnstile-response': ''}, 403));
+      await t.test('oversized token', () => blocked({...fields, 'cf-turnstile-response': 'x'.repeat(2049)}, 403));
+      await t.test('honeypot', () => blocked({...fields, website_confirm: 'spam'}, 400));
+      await t.test('invalid JSON shape', () => blocked([], 400));
+      await t.test('missing runtime secret', async () => {
+        runtime.TURNSTILE_SECRET_KEY = undefined;
+        await blocked(fields, 503); runtime.TURNSTILE_SECRET_KEY = 'private-test-secret';
+      });
+      await t.test('invalid token', async () => { validation = {success: false}; await blocked(fields, 403); });
+      await t.test('expired or reused token', async () => {
+        validation = {success: false, 'error-codes': ['timeout-or-duplicate']}; await blocked(fields, 403);
+      });
+      await t.test('wrong form action', async () => {
+        validation = {success: true, hostname: 'signupvisa.com', action: 'other'}; await blocked(fields, 403);
+      });
+      await t.test('wrong hostname', async () => {
+        validation = {success: true, hostname: 'other.example', action}; await blocked(fields, 403);
+      });
+      await t.test('wrong secret', async () => {
+        validation = {success: false, 'error-codes': ['invalid-input-secret']}; await blocked(fields, 503);
+      });
+      await t.test('Cloudflare internal error', async () => {
+        validation = {success: false, 'error-codes': ['internal-error']}; await blocked(fields, 503);
+      });
+      await t.test('network outage', async () => {
+        networkFailure = true; await blocked(fields, 503); networkFailure = false;
+      });
+      validation = {success: true, hostname: 'signupvisa.com', action};
+      await t.test('rate limited verified request', async () => {
+        rejectLimit = true; await blocked(fields, 429); rejectLimit = false;
+      });
+      await t.test('valid lead survives downstream outage', async () => {
+        events.length = 0;
+        const response = await run();
+        assert.equal(response.status, 200);
+        assert.equal((await response.json()).ok, true);
+        assert.equal(events[0], 'verify');
+        assert.equal(events.at(-1), 'webhook');
+        assert.ok(events.indexOf('D1') > events.indexOf('verify'));
+      });
+      await t.test('valid lead survives rate limiter outage', async () => {
+        runtime.FORM_RATE_LIMITER = { async limit() { throw new Error('limiter unavailable'); } };
+        assert.equal((await run()).status, 200);
+      });
+    } finally { globalThis.fetch = originalFetch; }
+  });
+}
+
+test('Siteverify HTTP errors and malformed responses remain unavailable', async () => {
+  const originalFetch = globalThis.fetch;
+  try {
+    globalThis.fetch = (async () => new Response('', { status: 503 })) as typeof fetch;
+    assert.equal(await verifyTurnstile('token', 'secret', 'lead', request('lead', {})), 'unavailable');
+    globalThis.fetch = (async () => new Response('not json')) as typeof fetch;
+    assert.equal(await verifyTurnstile('token', 'secret', 'lead', request('lead', {})), 'unavailable');
+  } finally { globalThis.fetch = originalFetch; }
+});

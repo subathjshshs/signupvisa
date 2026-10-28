@@ -1,22 +1,12 @@
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
+import { requireFormVerification } from '../../lib/turnstile';
 
 const GOOGLE_SHEET_WEBHOOK = 'https://script.google.com/macros/s/AKfycbz8HHH5Czhx23sL5SnXZHZKdNEYriFyJEWUjHyWIgXUp8ZMAgUVsmPxjDZdICM7OeMBWw/exec';
 
 export const POST: APIRoute = async ({ request }) => {
   const db = (env as any).DB;
   if (!db) return new Response(JSON.stringify({ error: 'DB unavailable' }), { status: 500 });
-
-  const clientIp = request.headers.get('CF-Connecting-IP');
-  const rateLimiter = (env as any).FORM_RATE_LIMITER;
-  if (clientIp && rateLimiter) {
-    try {
-      const { success } = await rateLimiter.limit({ key: clientIp });
-      if (!success) return new Response(JSON.stringify({ error: 'Too many submissions. Please wait a minute and try again.' }), { status: 429 });
-    } catch {
-      // Keep enquiries available if the rate-limit service is temporarily unavailable.
-    }
-  }
 
   const rawBody = await request.text();
   if (rawBody.length > 8192) return new Response(JSON.stringify({ error: 'Submission is too large.' }), { status: 413 });
@@ -26,12 +16,29 @@ export const POST: APIRoute = async ({ request }) => {
   } catch {
     return new Response(JSON.stringify({ error: 'Invalid request.' }), { status: 400 });
   }
-  if (!body || !body.full_name || !body.phone) {
+  if (!body || Array.isArray(body) || typeof body.full_name !== 'string' ||
+      typeof body.phone !== 'string' || !body.full_name.trim() || !body.phone.trim()) {
     return new Response(JSON.stringify({ error: 'Missing required fields' }), { status: 400 });
   }
 
   if (String(body.website_confirm ?? '').trim()) {
     return new Response(JSON.stringify({ error: 'Invalid submission.' }), { status: 400 });
+  }
+
+  const verificationError = await requireFormVerification(
+    body, (env as Env).TURNSTILE_SECRET_KEY, 'lead', request,
+  );
+  if (verificationError) return verificationError;
+
+  const clientIp = request.headers.get('CF-Connecting-IP');
+  const rateLimiter = (env as any).FORM_RATE_LIMITER;
+  if (clientIp && rateLimiter) {
+    try {
+      const { success } = await rateLimiter.limit({ key: `lead:${clientIp}` });
+      if (!success) return new Response(JSON.stringify({ error: 'Too many submissions. Please wait a minute and try again.' }), { status: 429 });
+    } catch {
+      // Keep enquiries available if the rate-limit service is temporarily unavailable.
+    }
   }
 
   const lead = {
@@ -74,3 +81,4 @@ export const POST: APIRoute = async ({ request }) => {
 
   return new Response(JSON.stringify({ ok: true }), { status: 200 });
 };
+

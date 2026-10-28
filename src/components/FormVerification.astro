@@ -1,0 +1,12 @@
+---
+import { env } from 'cloudflare:workers';
+const { action, email } = Astro.props;
+// Site keys are public. Support either runtime or the existing build setting.
+const siteKey = ((env as Env).PUBLIC_TURNSTILE_SITE_KEY || import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '').trim();
+---
+<div data-form-verification data-site-key={siteKey} data-action={action} class="my-3">
+  <div data-verification-widget></div>
+  <p data-verification-status class="text-xs leading-5 text-brand-muted" role="status" aria-live="polite"></p>
+  {!siteKey && <p class="text-sm text-red-600">Online verification is temporarily unavailable. Please email <a class="underline" href={`mailto:${email}`}>{email}</a>.</p>}
+  <noscript><p class="text-sm">Please enable JavaScript to submit this form, or email <a class="underline" href={`mailto:${email}`}>{email}</a>.</p></noscript>
+</div>

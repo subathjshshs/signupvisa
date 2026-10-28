@@ -1,23 +1,27 @@
-# Turnstile spam-protection setup
+# Form spam protection
 
-This change protects the public student enquiry and partnership application endpoints with Cloudflare Turnstile verification and a honeypot field. Both endpoints reject submissions before inserting into D1 unless Turnstile verification succeeds.
+## Audit and scope
 
-## Required configuration before enabling the forms
+The earlier Turnstile removal left `src/lib/turnstile.ts` and the old setup document in the repository, but neither public API called verification and neither form rendered the widget. The APIs had honeypots and a shared 5-request/minute/IP limiter. This restoration protects student `/api/lead` and `/api/partnership`; it does not change the partner admin, schemas, stored lead fields, or downstream payloads.
 
-1. In Cloudflare Turnstile, create a widget for the production hostnames actually used by SIGNUP (for example, `signupvisa.com` and `www.signupvisa.com` if both are active).
-2. Add the widget's **site key** as the build environment variable `PUBLIC_TURNSTILE_SITE_KEY` in the Cloudflare project's build/deployment settings. This value is public and is embedded in the form pages.
-3. Add the widget's **secret key** as a Worker secret named `TURNSTILE_SECRET_KEY`. Do not put the secret in source code, `.env.example`, or a `PUBLIC_*` variable. For Wrangler, use `npx wrangler secret put TURNSTILE_SECRET_KEY` from an authenticated environment targeting the correct production Worker.
-4. Deploy only after both values are configured. If the secret is missing, the APIs fail closed with HTTP 503. If the public site key is missing, the pages display a configuration warning and client-side submission is blocked. This is intentional to avoid silently accepting unverified traffic.
-5. Test both forms on the deployed site with a genuine Turnstile pass. Confirm one D1 record, one corresponding Google Sheets row, and the expected Telegram notification. Then test a request with no token and a request with a filled honeypot; neither should create a D1 record or reach the downstream webhook.
+## Cloudflare configuration before deployment
 
-## What the implementation does
+1. Use the existing **SIGNUP Visa Production Forms** widget, in **Managed** mode. Allow the actual production hostnames (`signupvisa.com`, plus `www.signupvisa.com` only if it serves forms). Preview domains need their own allowed hostname or a separate test widget.
+2. On the production **signupvisa Worker**, open **Settings → Variables and Secrets** (the runtime section, outside Build). Add `TURNSTILE_SECRET_KEY` as type **Secret**, using this widget's matching secret. A Build-only secret is unavailable to the live request handler. Never put it in source code or a `PUBLIC_*` value.
+3. Keep `PUBLIC_TURNSTILE_SITE_KEY` in Build variables, or put that public value in runtime Variables and Secrets as type **Text**. The server-rendered form component accepts runtime first, then the existing build value. This is a public key and is intentionally visible in HTML. Configure both values on the correct production environment. Do not enable production with mismatched keys.
+4. Obtain owner approval before deploying. The source changes alone do not confirm the dashboard keys, widget mode, hostname configuration or live verification. Do not expose secret values in screenshots or logs.
 
-- Verifies the token server-side against Cloudflare Siteverify before D1 insertion.
-- Requires the expected Turnstile action (`lead` or `partnership`) to match.
-- Fails closed if verification is missing, invalid, or unavailable.
-- Rejects submissions that fill the hidden `website_confirm` honeypot.
-- Preserves the existing D1-first insert flow and Google Sheets webhook payloads for valid submissions.
+## Behaviour
 
-## Rate limiting remains a separate dashboard task
+- Managed verification runs in the background with interaction-only appearance. Student verification starts on page load. Partnership verification starts when the final form step becomes visible.
+- Expired tokens and timed-out challenges refresh automatically. Submit waits for an available token, allowing up to 60 seconds for interaction; it does not immediately reject someone who clicks while verification is loading.
+- Failed script loading can retry on the next submit. Failed verification, API errors and network failures leave typed fields intact and re-enable submission. Contact emails provide an alternative when verification is unavailable. Details remain only in the current page, not after a page reload.
+- Siteverify runs before any D1 statement or notification. A token must be successful, single-use, match the form action, and match the request hostname. Missing, invalid, expired or reused tokens receive 403. Missing/wrong secret and verification service failures receive 503. There is no unverified D1 bypass during an outage.
+- The lightweight Worker limiter allows 10 **verified** submissions/minute/IP **per form**, with separate keys for student and partnership forms. Invalid bot checks do not consume this allowance. This is approximate per-location rate limiting, not a global quota. If the limiter alone fails, valid Turnstile submissions remain available.
+- Honeypots, existing input/body limits and D1-first storage remain. Sheets/Telegram connector errors cannot undo a successful D1 write. API requests are not automatically replayed, to avoid duplicate leads after ambiguous network failures.
 
-No Cloudflare WAF/rate-limiting rule is created by this code change. After confirming the account's available features, configure a rule for POST requests to `/api/lead` and `/api/partnership` with a conservative per-IP threshold, then monitor legitimate submissions and adjust the threshold as needed. Do not rely on the honeypot or Turnstile as a substitute for rate limiting.
+## Checks
+
+Run `npm run test:forms`, `npm run test:partners` and `npm run build`. Tests mock Siteverify and D1 and send no live enquiries. They cover both endpoints, rejected direct scripted submissions, action/hostname mismatch, expired/reused tokens, configuration/service failures, rate limits, D1-first success, downstream failures, client expiration/retry, slow challenges, missing site keys and script load recovery.
+
+After approved deployment, first check both pages for configuration errors and try direct POSTs without a token (expect 403 and no D1 entry). Then submit one owner-authorised test enquiry through each actual form with real Turnstile verification; confirm one stored record per form and check existing downstream delivery separately. Test a long-lived form and mobile viewport, and monitor Turnstile analytics and genuine submission feedback. Do not claim the real dashboard configuration or end-to-end delivery is verified from a local build or mocked tests.

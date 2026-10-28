@@ -16,6 +16,8 @@ pnpm-debug.log*
 
 # Environment variables
 .env
+.dev.vars
+.dev.vars.*
 .env.*
 !.env.example
 
@@ -23,3 +25,4 @@ pnpm-debug.log*
 .DS_Store
 .idea/
 .vscode/*.local.json
+

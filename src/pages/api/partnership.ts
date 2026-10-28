@@ -1,22 +1,12 @@
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
+import { requireFormVerification } from '../../lib/turnstile';
 
 const clean = (value: unknown, max = 200) => String(value ?? '').trim().slice(0, max);
 
 export const POST: APIRoute = async ({ request }) => {
   const db = (env as any).DB;
   if (!db) return new Response(JSON.stringify({ error: 'DB unavailable' }), { status: 500 });
-
-  const clientIp = request.headers.get('CF-Connecting-IP');
-  const rateLimiter = (env as any).FORM_RATE_LIMITER;
-  if (clientIp && rateLimiter) {
-    try {
-      const { success } = await rateLimiter.limit({ key: clientIp });
-      if (!success) return new Response(JSON.stringify({ error: 'Too many submissions. Please wait a minute and try again.' }), { status: 429 });
-    } catch {
-      // Keep genuine partnership enquiries available if rate limiting is temporarily unavailable.
-    }
-  }
 
   const rawBody = await request.text();
   if (rawBody.length > 20000) return new Response(JSON.stringify({ error: 'Submission is too large.' }), { status: 413 });
@@ -26,7 +16,7 @@ export const POST: APIRoute = async ({ request }) => {
   } catch {
     return new Response(JSON.stringify({ error: 'Invalid request.' }), { status: 400 });
   }
-  if (!body || typeof body !== 'object') {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
     return new Response(JSON.stringify({ error: 'Invalid request.' }), { status: 400 });
   }
 
@@ -48,6 +38,22 @@ export const POST: APIRoute = async ({ request }) => {
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailPattern.test(email)) {
     return new Response(JSON.stringify({ error: 'Please enter a valid email address.' }), { status: 400 });
+  }
+
+  const verificationError = await requireFormVerification(
+    body, (env as Env).TURNSTILE_SECRET_KEY, 'partnership', request,
+  );
+  if (verificationError) return verificationError;
+
+  const clientIp = request.headers.get('CF-Connecting-IP');
+  const rateLimiter = (env as any).FORM_RATE_LIMITER;
+  if (clientIp && rateLimiter) {
+    try {
+      const { success } = await rateLimiter.limit({ key: `partnership:${clientIp}` });
+      if (!success) return new Response(JSON.stringify({ error: 'Too many submissions. Please wait a minute and try again.' }), { status: 429 });
+    } catch {
+      // Keep genuine partnership enquiries available if rate limiting is temporarily unavailable.
+    }
   }
 
   // Keep the endpoint safe to deploy even when the production D1 database
@@ -154,3 +160,4 @@ export const POST: APIRoute = async ({ request }) => {
 
   return new Response(JSON.stringify({ ok: true, partnership_id: partnershipId }), { status: 200 });
 };
+
