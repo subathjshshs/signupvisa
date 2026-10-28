@@ -53,3 +53,8 @@ The public student enquiry and partnership forms require Cloudflare Turnstile ve
 ## 7. Blog
 
 The website blog is being integrated with the separate Blogger publication at `https://blog.signupvisa.com/`. New Blogger articles will be surfaced automatically on the website; the Blogger publication remains independent.
+
+
+## Institution logo management
+
+Optional staff management at `/admin/partners/` publishes institution logos to the main Destinations page. This uses a separate D1 table, private R2 storage and Cloudflare Access. Complete the one-time activation and acceptance checks in [docs/partner-management.md](docs/partner-management.md). Future logo changes are made through the staff form without code deployments.
