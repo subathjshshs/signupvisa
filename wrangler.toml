@@ -22,6 +22,6 @@ simple = { limit = 5, period = 60 }
 
 # Optional institution-logo storage. Create the bucket before enabling this binding.
 # See docs/partner-management.md for Access settings and activation.
-# [[r2_buckets]]
-# binding = "PARTNER_LOGOS"
-# bucket_name = "signupvisa-partner-logos"
+[[r2_buckets]]
+binding = "PARTNER_LOGOS"
+bucket_name = "signupvisa-partner-logos"
