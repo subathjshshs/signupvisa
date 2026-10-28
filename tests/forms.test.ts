@@ -12,7 +12,7 @@ const request = (action: string, body: unknown) => new Request(`https://signupvi
 });
 const fields = {
   full_name: 'Test Student', phone: '01700000000', email: 'test@example.com',
-  partner_type: 'Institution', profile_details: 'Test profile', proposal: 'Test proposal',
+  partner_type: 'Institution', country: 'Bangladesh', profile_details: 'Test profile', proposal: 'Test proposal',
   'cf-turnstile-response': 'valid-token',
 };
 
@@ -194,5 +194,108 @@ test('non-success Siteverify responses preserve safe evidence and never bypass D
     }
     assert.equal(JSON.stringify(logs).includes(secret),false);
     assert.equal(JSON.stringify(logs).includes(token),false);
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+test('short partnership enquiries preserve the D1 and Sheets/Telegram payload contract', async (t) => {
+  const originalFetch = globalThis.fetch;
+  const inserts: unknown[][] = [];
+  const copies: Record<string, unknown>[] = [];
+  let verified = false;
+  runtime.TURNSTILE_SECRET_KEY = 'short-form-test-secret';
+  runtime.FORM_RATE_LIMITER = { async limit() { return { success: true }; } };
+  runtime.DB = { prepare(sql: string) {
+    assert.equal(verified, true, 'no D1 work before verification');
+    let values: unknown[] = [];
+    return {
+      bind(...args: unknown[]) { values = args; return this; },
+      async run() {
+        if (sql.includes('INSERT INTO partnership_applications')) inserts.push(values);
+        return { meta: { last_row_id: 42 } };
+      },
+    };
+  }};
+  globalThis.fetch = (async (url: any, options: any) => {
+    if (String(url).includes('/siteverify')) {
+      verified = true;
+      return Response.json({ success: true, action: 'partnership', hostname: 'signupvisa.com' });
+    }
+    assert.ok(String(url).includes('AKfycbyAFxYF_jueVSuyFGfKxGdYZ3Qp0ecGFNbvd3XrcI6d4Cn7_0hQbo2JIQ9oRJFbNpnwLA/exec'));
+    assert.ok(inserts.length > copies.length, 'save to D1 before the downstream copy');
+    copies.push(JSON.parse(options.body));
+    return Response.json({ok: true});
+  }) as typeof fetch;
+  const minimum = {
+    partner_type: 'Teacher / IELTS / PTE Instructor', full_name: 'Example Teacher',
+    country: 'Bangladesh', phone: '+880 1700000000', proposal: 'I would like to refer students.',
+    'cf-turnstile-response': 'short-form-test-token',
+  };
+  const run = async (body: unknown) => {
+    verified = false;
+    return partnership({request: request('partnership', body)} as any);
+  };
+  const expectedKeys = [
+    'partnership_id','submitted_at','status','partner_type','full_name','organization',
+    'position','country','city','website','email','phone','communication_method',
+    'profile_details','partnership_goals','what_they_offer','what_they_need','proposal',
+  ].sort();
+  try {
+    await t.test('required WhatsApp and optional email; no removed fields required', async () => {
+      const response = await run(minimum);
+      assert.equal(response.status, 200);
+      assert.deepEqual(await response.json(), {ok: true, partnership_id: 'SP-0042'});
+      const copy = copies.at(-1)!;
+      assert.deepEqual(Object.keys(copy).sort(), expectedKeys);
+      assert.equal(copy.email, '');
+      assert.equal(copy.phone, minimum.phone);
+      assert.equal(copy.partner_type, minimum.partner_type);
+      assert.equal(copy.communication_method, 'WhatsApp');
+      assert.equal(copy.proposal, minimum.proposal);
+      for (const key of ['profile_details','partnership_goals','position','city','what_they_offer','what_they_need']) {
+        assert.equal(copy[key], '');
+      }
+      const row = inserts.at(-1)!;
+      assert.equal(row[7], '', 'email NOT NULL remains satisfied without a migration');
+      assert.equal(row[8], minimum.phone);
+      assert.equal(row[14], minimum.proposal);
+      assert.equal(JSON.stringify(copy).includes('short-form-test-token'), false);
+    });
+    await t.test('Other text is stored in the existing partner_type column/key', async () => {
+      assert.equal((await run({...minimum, partner_type: 'Other', partner_type_other: 'Education event organiser'})).status, 200);
+      assert.equal(copies.at(-1)!.partner_type, 'Other: Education event organiser');
+      assert.equal(inserts.at(-1)![0], 'Other: Education event organiser');
+      assert.deepEqual(Object.keys(copies.at(-1)!).sort(), expectedKeys);
+    });
+    await t.test('legacy fields and existing communication preference remain intact', async () => {
+      assert.equal((await run({...minimum, partner_type: 'Other', profile_details: 'Legacy profile', email: 'example@example.com',
+        what_they_offer: 'Student network', partnership_goals: 'Student Referrals||Joint Marketing',
+        communication_method: 'Email', position: 'Director', city: 'Dhaka'})).status, 200);
+      const copy = copies.at(-1)!;
+      assert.equal(copy.partner_type, 'Other');
+      assert.equal(copy.profile_details, 'Legacy profile');
+      assert.equal(copy.what_they_offer, 'Student network');
+      assert.equal(copy.partnership_goals, 'Student Referrals||Joint Marketing');
+      assert.equal(copy.communication_method, 'Email');
+      assert.equal(copy.email, 'example@example.com');
+      assert.equal(copy.city, 'Dhaka');
+    });
+    await t.test('missing essentials, missing Other description and invalid optional email are rejected before storage', async () => {
+      const beforeInserts = inserts.length;
+      const beforeCopies = copies.length;
+      for (const body of [
+        {...minimum, phone: ''}, {...minimum, country: ''}, {...minimum, full_name: ''},
+        {...minimum, proposal: ''}, {...minimum, partner_type: ''},
+        {...minimum, email: 'invalid email'}, {...minimum, partner_type: 'Other', partner_type_other: '   '},
+      ]) assert.equal((await run(body)).status, 400);
+      assert.equal(inserts.length, beforeInserts);
+      assert.equal(copies.length, beforeCopies);
+    });
+    await t.test('an unverified short enquiry cannot reach D1 or downstream integrations', async () => {
+      const beforeInserts = inserts.length;
+      const beforeCopies = copies.length;
+      assert.equal((await run({...minimum, 'cf-turnstile-response': ''})).status, 403);
+      assert.equal(inserts.length, beforeInserts);
+      assert.equal(copies.length, beforeCopies);
+    });
   } finally { globalThis.fetch = originalFetch; }
 });
