@@ -9,17 +9,20 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test:partners": "node --import tsx --test tests/partners.test.ts"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.2.5",
-    "astro": "^7.2.9"
+    "astro": "^7.2.9",
+    "jose": "^6.2.13"
   },
   "allowScripts": {
     "esbuild": true
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",
-    "tailwindcss": "^4.3.3"
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.23.15"
   }
 }

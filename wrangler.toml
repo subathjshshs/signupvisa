@@ -5,8 +5,8 @@ compatibility_flags = ["nodejs_compat"]
 [assets]
 directory = "./dist"
 
-# D1 is retained only for contact/lead submissions.
-# Site content is static and does not depend on this database.
+# D1 stores enquiries and the optional partner-institution catalogue.
+# The public site remains available if the partner catalogue is not configured.
 [[d1_databases]]
 binding = "DB"
 database_name = "signupvisa"
@@ -18,3 +18,10 @@ name = "FORM_RATE_LIMITER"
 type = "ratelimit"
 namespace_id = "1001"
 simple = { limit = 5, period = 60 }
+
+
+# Optional institution-logo storage. Create the bucket before enabling this binding.
+# See docs/partner-management.md for Access settings and activation.
+# [[r2_buckets]]
+# binding = "PARTNER_LOGOS"
+# bucket_name = "signupvisa-partner-logos"
