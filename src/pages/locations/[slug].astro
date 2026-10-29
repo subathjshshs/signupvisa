@@ -10,23 +10,40 @@ const { location } = Astro.props;
 const faqs = [
   { q: `How do I contact SIGNUP for ${location.name}?`, a: `Email ${location.email}, call ${location.phone}, or use the meeting booking link. Include your name and a short explanation of the support you need.` },
   { q: 'Can I start with an online consultation?', a: 'Yes. Book a meeting using our calendar or submit your student profile for an initial assessment. Have your academic results, English test details if available, preferred course and budget ready for the discussion.' },
-  { q: 'Can I visit an office at this location?', a: 'Please contact our team before travelling. We will confirm whether an in-person appointment is available and provide the meeting details. This page lists a location contact and does not confirm a walk-in office.' },
+  { q: `Can I visit SIGNUP in ${location.name}?`, a: location.visitAnswer },
   { q: 'What happens after my profile assessment?', a: 'Our team reviews the information you provide and discusses suitable next steps with you. Entry requirements, fees and deadlines must be confirmed for the specific institution and intake. Admission and visa decisions rest with the relevant institutions and authorities.' },
 ];
 const breadcrumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://signupvisa.com/' }, { '@type': 'ListItem', position: 2, name: 'Our Locations', item: 'https://signupvisa.com/locations/' }, { '@type': 'ListItem', position: 3, name: location.name, item: `https://signupvisa.com/locations/${location.slug}/` }] };
+const officeSchema = location.office ? {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': 'https://signupvisa.com/locations/moulvibazar/#office',
+  name: 'SIGNUP Visa & Migration — Moulvibazar',
+  url: 'https://signupvisa.com/locations/moulvibazar/',
+  telephone: location.phone,
+  email: location.email,
+  parentOrganization: { '@id': 'https://signupvisa.com/#organization' },
+  address: { '@type': 'PostalAddress', streetAddress: location.office.streetAddress, addressLocality: location.office.locality, postalCode: location.office.postalCode, addressCountry: location.office.country },
+  hasMap: location.office.directionsUrl,
+} : null;
 ---
-<SiteLayout title={`Study Abroad Guidance for ${location.name} | Contact SIGNUP`} description={`Contact SIGNUP for ${location.name}: ${location.email}, ${location.phone}. Discuss study options, application preparation and your next steps with our team.`} settings={getSiteSettings()}>
+<SiteLayout title={`${location.seoTitle} | SIGNUP Visa & Migration`} description={location.seoDescription} settings={getSiteSettings()}>
   <main class="l-page">
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
+    {officeSchema && <script type="application/ld+json" set:html={JSON.stringify(officeSchema)} />}
     <header class="l-hero"><div class="l-wrap">
       <nav class="l-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/locations/">Our locations</a><span aria-hidden="true">/</span><span aria-current="page">{location.name}</span></nav>
       <span class="l-eyebrow">{location.group} · SIGNUP CONTACT</span>
-      <h1>Your study journey.<br /><span>Your {location.name} contact.</span></h1><p>{location.intro}</p><a class="l-hero-link" href="#contact-heading">Connect with our team <span aria-hidden="true">↓</span></a>
+      <h1>{location.heading}<br /><span>{location.headingLocation}</span></h1><p>{location.intro}</p><a class="l-hero-link" href="#contact-heading">Connect with our team <span aria-hidden="true">↓</span></a>
     </div></header>
     <div class="l-wrap l-content">
       <div class="l-layout">
         <div>
-          <section class="l-panel" aria-labelledby="support-heading"><span class="l-kicker">YOUR NEXT STEP</span><h2 id="support-heading">A clearer plan, from the start.</h2><p>{location.focus}</p>
+          <section class="l-panel" aria-labelledby="support-heading"><span class="l-kicker">YOUR NEXT STEP</span><h2 id="support-heading">{location.supportHeading}</h2><p>{location.supportText}</p>
+            {location.office && <div class="rounded-2xl border border-brand-line bg-brand-surface p-4">
+              <address class="text-sm not-italic leading-6"><strong>SIGNUP Visa &amp; Migration</strong><br />{location.office.streetAddress}<br />{location.office.locality} {location.office.postalCode}, Bangladesh</address>
+              <a class="l-text-link" href={location.office.directionsUrl} target="_blank" rel="noopener noreferrer">Get directions to our office <span aria-hidden="true">↗</span></a>
+            </div>}
             <div class="l-services">{[['01', 'Study planning', 'Academic profile and course guidance.'], ['02', 'Admission support', 'Institution and application preparation.'], ['03', 'Visa preparation', 'Guidance on student visa documents.'], ['04', 'Before you travel', 'Pre-departure planning and next steps.']].map(([number, title, text]) => <div><span>{number}</span><h3>{title}</h3><p>{text}</p></div>)}</div>
             <a class="l-text-link" href={location.guide}>{location.guideLabel} <span aria-hidden="true">→</span></a>
           </section>
@@ -34,10 +51,11 @@ const breadcrumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList
         </div>
         <aside class="l-panel l-contact-panel" aria-labelledby="contact-heading"><div class="l-contact-top"><span class="l-kicker">LET’S TALK</span><span class="l-contact-tag">{location.group}</span></div><h2 id="contact-heading">Contact {location.name}</h2><dl><dt>Email</dt><dd><a href={`mailto:${location.email}`}>{location.email}</a></dd><dt>Phone</dt><dd><a href={`tel:${location.phone}`}>{location.phone === '+61414310417' ? '+61 414 310 417' : '+880 1604 194086'}</a></dd></dl>
           <a class="l-button" href={`https://wa.me/${location.phone.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer">Chat on WhatsApp <span aria-hidden="true">↗</span></a>
-          <p class="l-small">Contact us before travelling to confirm in-person appointment availability.</p><LocationActions />
+          <p class="l-small">{location.office ? 'Contact us to arrange your Moulvibazar office visit.' : 'Start online or by phone. Confirm meeting arrangements before travelling.'}</p><LocationActions />
         </aside>
       </div>
       <section class="l-faq l-panel" aria-labelledby="faq-heading"><div class="l-section-heading"><div><span class="l-kicker">BEFORE WE TALK</span><h2 id="faq-heading">Useful questions</h2></div></div>{faqs.map(faq => <details><summary><span>{faq.q}</span><span class="l-faq-plus" aria-hidden="true">+</span></summary><p>{faq.a}</p></details>)}</section>
+      <section class="l-panel" aria-labelledby="guides-heading"><span class="l-kicker">PLAN YOUR APPLICATION</span><h2 id="guides-heading">Explore study destinations and support</h2><p>Use our destination guides to understand course options and preparation before choosing your next step.</p><div class="l-actions"><a class="l-text-link" href="/destinations/cyprus/">Study in Cyprus from Bangladesh <span aria-hidden="true">→</span></a><a class="l-text-link" href="/destinations/australia/">Explore study in Australia <span aria-hidden="true">→</span></a><a class="l-text-link" href="/services/">Admission and student support <span aria-hidden="true">→</span></a></div></section>
       <nav class="l-other" aria-label="Other locations"><h2>Find another location</h2><div>{locations.filter(l => l.slug !== location.slug).map(l => <a href={`/locations/${l.slug}/`}>{l.name}</a>)}</div></nav>
     </div>
   </main>
