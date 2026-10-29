@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { destinations } from '../data/destinations';
+import { locations } from '../data/locations';
 import { services } from '../data/services';
 
 const staticRoutes = [
@@ -11,6 +12,7 @@ const staticRoutes = [
   '/about/our-team/',
   '/professional-scope/',
   '/contact/',
+  '/locations/',
   '/blog/',
   '/partnership/',
   '/privacy/',
@@ -26,6 +28,7 @@ export const GET: APIRoute = ({ site }) => {
   const base = (site?.toString() || 'https://signupvisa.com/').replace(/\/$/, '');
   const paths = [
     ...staticRoutes,
+    ...locations.map((location) => `/locations/${location.slug}/`),
     ...services.map((service) => `/services/${service.slug}/`),
     ...destinations.map((destination) => `/destinations/${destination.slug}/`),
   ];
@@ -42,3 +45,4 @@ export const GET: APIRoute = ({ site }) => {
     },
   );
 };
+
