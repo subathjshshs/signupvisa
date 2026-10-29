@@ -21,23 +21,23 @@ const breadcrumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList
     <header class="l-hero"><div class="l-wrap">
       <nav class="l-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/locations/">Our locations</a><span aria-hidden="true">/</span><span aria-current="page">{location.name}</span></nav>
       <span class="l-eyebrow">{location.group} · SIGNUP CONTACT</span>
-      <h1>Study-abroad guidance<br />for {location.name}.</h1><p>{location.intro}</p>
+      <h1>Your study journey.<br /><span>Your {location.name} contact.</span></h1><p>{location.intro}</p><a class="l-hero-link" href="#contact-heading">Connect with our team <span aria-hidden="true">↓</span></a>
     </div></header>
     <div class="l-wrap l-content">
       <div class="l-layout">
         <div>
           <section class="l-panel" aria-labelledby="support-heading"><span class="l-kicker">YOUR NEXT STEP</span><h2 id="support-heading">A clearer plan, from the start.</h2><p>{location.focus}</p>
-            <ul class="l-services"><li>Academic profile and course guidance</li><li>Institution and admission application support</li><li>Student visa document preparation guidance</li><li>Pre-departure planning and next steps</li></ul>
+            <div class="l-services">{[['01', 'Study planning', 'Academic profile and course guidance.'], ['02', 'Admission support', 'Institution and application preparation.'], ['03', 'Visa preparation', 'Guidance on student visa documents.'], ['04', 'Before you travel', 'Pre-departure planning and next steps.']].map(([number, title, text]) => <div><span>{number}</span><h3>{title}</h3><p>{text}</p></div>)}</div>
             <a class="l-text-link" href={location.guide}>{location.guideLabel} <span aria-hidden="true">→</span></a>
           </section>
           <section class="l-panel" aria-labelledby="process-heading"><h2 id="process-heading">How to get started</h2><ol class="l-steps"><li><span>01</span><div><h3>Share your profile</h3><p>Tell us your qualifications, study goal and preferred intake.</p></div></li><li><span>02</span><div><h3>Discuss your options</h3><p>Talk through course suitability, costs and documents.</p></div></li><li><span>03</span><div><h3>Agree on next steps</h3><p>Understand the support and requirements before proceeding.</p></div></li></ol></section>
         </div>
-        <aside class="l-panel l-contact-panel" aria-labelledby="contact-heading"><span class="l-kicker">LET’S TALK</span><h2 id="contact-heading">Contact {location.name}</h2><dl><dt>Email</dt><dd><a href={`mailto:${location.email}`}>{location.email}</a></dd><dt>Phone</dt><dd><a href={`tel:${location.phone}`}>{location.phone === '+61414310417' ? '+61 414 310 417' : '+880 1604 194086'}</a></dd></dl>
+        <aside class="l-panel l-contact-panel" aria-labelledby="contact-heading"><div class="l-contact-top"><span class="l-kicker">LET’S TALK</span><span class="l-contact-tag">{location.group}</span></div><h2 id="contact-heading">Contact {location.name}</h2><dl><dt>Email</dt><dd><a href={`mailto:${location.email}`}>{location.email}</a></dd><dt>Phone</dt><dd><a href={`tel:${location.phone}`}>{location.phone === '+61414310417' ? '+61 414 310 417' : '+880 1604 194086'}</a></dd></dl>
           <a class="l-button" href={`https://wa.me/${location.phone.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer">Chat on WhatsApp <span aria-hidden="true">↗</span></a>
           <p class="l-small">Contact us before travelling to confirm in-person appointment availability.</p><LocationActions />
         </aside>
       </div>
-      <section class="l-faq" aria-labelledby="faq-heading"><div class="l-section-heading"><div><span class="l-kicker">BEFORE WE TALK</span><h2 id="faq-heading">Useful questions</h2></div></div>{faqs.map(faq => <details><summary>{faq.q}</summary><p>{faq.a}</p></details>)}</section>
+      <section class="l-faq l-panel" aria-labelledby="faq-heading"><div class="l-section-heading"><div><span class="l-kicker">BEFORE WE TALK</span><h2 id="faq-heading">Useful questions</h2></div></div>{faqs.map(faq => <details><summary><span>{faq.q}</span><span class="l-faq-plus" aria-hidden="true">+</span></summary><p>{faq.a}</p></details>)}</section>
       <nav class="l-other" aria-label="Other locations"><h2>Find another location</h2><div>{locations.filter(l => l.slug !== location.slug).map(l => <a href={`/locations/${l.slug}/`}>{l.name}</a>)}</div></nav>
     </div>
   </main>

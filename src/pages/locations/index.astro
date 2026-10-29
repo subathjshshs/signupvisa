@@ -11,10 +11,12 @@ const groups = ['International', 'Bangladesh'];
   <main class="l-page">
     <header class="l-hero"><div class="l-wrap">
       <nav class="l-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Our locations</span></nav>
-      <span class="l-eyebrow">CONNECT WITH SIGNUP</span>
-      <h1>Closer to your next step.</h1>
+      <div class="l-hero-grid"><div>
+      <span class="l-eyebrow">OUR LOCATIONS · YOUR NEXT STEP</span>
+      <h1>Wherever you are.<br /><span>A clearer way forward.</span></h1>
       <p>Find your location. Speak to our team. Plan your study-abroad journey with clear, personal guidance.</p>
-      <nav class="l-jumps" aria-label="Location groups"><a href="#international">International <span>2</span></a><a href="#bangladesh">Bangladesh <span>9</span></a></nav>
+      </div><aside class="l-hero-aside"><span class="l-kicker">ONE CONVERSATION TO START</span><h2>Your study plans.<br />Our personal guidance.</h2><p>From your first question to application preparation, connect with the team that can help.</p><a class="l-button l-light" href="/contact/#enquiry">Talk to SIGNUP <span aria-hidden="true">↗</span></a></aside></div>
+      <nav class="l-jumps" aria-label="Location groups"><a href="#international">International <span>02</span></a><a href="#bangladesh">Bangladesh <span>09</span></a></nav>
     </div></header>
     <div class="l-wrap l-content">
       {groups.map(group => <section class="l-section" id={group.toLowerCase()} aria-labelledby={`${group}-heading`}>
@@ -22,7 +24,7 @@ const groups = ['International', 'Bangladesh'];
         <div class:list={['l-grid', { 'l-international': group === 'International' }]}>{locations.filter(l => l.group === group).map(location => <LocationCard location={location} />)}</div>
       </section>)}
       <aside class="l-note">These are location contacts for reaching our team. Contact us before arranging an in-person visit to confirm availability and meeting details.</aside>
-      <section class="l-cta" aria-labelledby="start-heading"><div><span class="l-kicker">WHEREVER YOU ARE</span><h2 id="start-heading">Start with your study plans.</h2><p>Tell us about your qualifications and goals, or choose a time to talk.</p></div><LocationActions /></section>
+      <section class="l-cta" aria-labelledby="start-heading"><div><span class="l-kicker">WHEREVER YOU ARE</span><h2 id="start-heading">Your next chapter<br /><span>starts with a conversation.</span></h2><p>Tell us about your qualifications and goals, or choose a time to talk.</p></div><LocationActions /></section>
     </div>
   </main>
 </SiteLayout>
