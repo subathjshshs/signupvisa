@@ -1,0 +1,14 @@
+---
+import type { Location } from '../data/locations';
+interface Props { location: Location }
+const { location } = Astro.props;
+---
+<article class="l-card">
+  <span class="l-kicker">{location.group === 'International' ? 'International contact' : 'Student support'}</span>
+  <h3><a class="l-card-title" href={`/locations/${location.slug}/`}>{location.name}<span aria-hidden="true">↗</span></a></h3>
+  <div class="l-contact-lines">
+    <a href={`mailto:${location.email}`}>{location.email}</a>
+    <a href={`tel:${location.phone}`}>{location.phone === '+61414310417' ? '+61 414 310 417' : '+880 1604 194086'}</a>
+  </div>
+  <a class="l-detail" href={`/locations/${location.slug}/`}>View location <span class="sr-only">: {location.name}</span><span aria-hidden="true">→</span></a>
+</article>

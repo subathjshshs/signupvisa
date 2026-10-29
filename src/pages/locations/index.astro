@@ -1,0 +1,28 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import LocationCard from '../../components/LocationCard.astro';
+import LocationActions from '../../components/LocationActions.astro';
+import { locations } from '../../data/locations';
+import { getSiteSettings } from '../../data/site-config';
+import '../../styles/locations.css';
+const groups = ['International', 'Bangladesh'];
+---
+<SiteLayout title="Our Locations | Bangladesh, Cyprus & Australia" description="Find SIGNUP contacts in Cyprus, Australia and nine Bangladesh locations. Connect by phone or email, book a meeting or request a free student profile assessment." settings={getSiteSettings()}>
+  <main class="l-page">
+    <header class="l-hero"><div class="l-wrap">
+      <nav class="l-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Our locations</span></nav>
+      <span class="l-eyebrow">CONNECT WITH SIGNUP</span>
+      <h1>Closer to your next step.</h1>
+      <p>Find your location. Speak to our team. Plan your study-abroad journey with clear, personal guidance.</p>
+      <nav class="l-jumps" aria-label="Location groups"><a href="#international">International <span>2</span></a><a href="#bangladesh">Bangladesh <span>9</span></a></nav>
+    </div></header>
+    <div class="l-wrap l-content">
+      {groups.map(group => <section class="l-section" id={group.toLowerCase()} aria-labelledby={`${group}-heading`}>
+        <div class="l-section-heading"><div><span class="l-kicker">{group === 'International' ? 'BEYOND BANGLADESH' : 'ACROSS BANGLADESH'}</span><h2 id={`${group}-heading`}>{group}</h2></div><p>{group === 'International' ? 'Cyprus and Australia contacts' : 'One team, nine location contacts'}</p></div>
+        <div class:list={['l-grid', { 'l-international': group === 'International' }]}>{locations.filter(l => l.group === group).map(location => <LocationCard location={location} />)}</div>
+      </section>)}
+      <aside class="l-note">These are location contacts for reaching our team. Contact us before arranging an in-person visit to confirm availability and meeting details.</aside>
+      <section class="l-cta" aria-labelledby="start-heading"><div><span class="l-kicker">WHEREVER YOU ARE</span><h2 id="start-heading">Start with your study plans.</h2><p>Tell us about your qualifications and goals, or choose a time to talk.</p></div><LocationActions /></section>
+    </div>
+  </main>
+</SiteLayout>
