@@ -38,7 +38,7 @@ export const POST: APIRoute = async ({ request }) => {
   const profileDetails = clean(body.profile_details, 3000);
   const proposal = clean(body.proposal, 5000);
 
-  if (!partnerType || !fullName || !phone || !country || !proposal) {
+  if (!partnerType || !fullName || !phone || !country) {
     return new Response(JSON.stringify({ error: 'Please complete all required partnership fields.' }), { status: 400 });
   }
 
