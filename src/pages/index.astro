@@ -1,10 +1,13 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import BloggerLatest from '../components/BloggerLatest.astro';
+import PartnerLogos from '../components/PartnerLogos.astro';
 import { destinations } from '../data/destinations';
 import { getSiteSettings } from '../data/site-config';
 import { HERO_IMAGE, SERVICE_IMAGES } from '../lib/images';
 
+// Keep published institution changes visible on the next page load.
+Astro.response.headers.set('Cache-Control', 'no-store');
 const settings = getSiteSettings();
 const destinationHighlights = destinations.filter((destination) => destination.slug !== 'europe');
 const europeDestination = destinations.find((destination) => destination.slug === 'europe');
@@ -281,6 +284,8 @@ const process = [
       updateControls();
     }
   </script>
+
+  <PartnerLogos compact />
 
   <!-- PROCESS -->
   <section class="bg-brand-surface">
