@@ -1,0 +1,21 @@
+---
+import type { LocalStudentGuide } from '../data/local-student-guides';
+interface Props { guide: LocalStudentGuide }
+const { guide } = Astro.props;
+---
+<section class="l-panel" aria-labelledby="process-heading">
+  <span class="l-kicker">YOUR FIRST CONVERSATION</span>
+  <h2 id="process-heading">{guide.planHeading}</h2>
+  <ol class="l-steps">{guide.steps.map((step, i) => <li><span>{String(i + 1).padStart(2, '0')}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></li>)}</ol>
+  <details class="mt-5 rounded-2xl border border-brand-line bg-brand-surface px-4">
+    <summary class="cursor-pointer py-3 text-sm font-bold focus-visible:outline-2 focus-visible:outline-brand-blue">What to prepare for your assessment</summary>
+    <ul class="list-disc space-y-2 pb-4 pl-5 text-xs leading-6 text-brand-muted">{guide.prepare.map(item => <li>{item}</li>)}</ul>
+  </details>
+</section>
+<section class="l-panel" aria-labelledby="trust-heading">
+  <span class="l-kicker">KNOW WHO YOU ARE SPEAKING TO</span>
+  <h2 id="trust-heading">Make an informed choice.</h2>
+  <p>Get to know founder MD Afjal Hossan and the SIGNUP team, and read our published service scope. Ask about course suitability, charges and responsibilities before committing.</p>
+  <div class="l-actions"><a class="l-text-link" href="/about/our-team/">Meet the SIGNUP team →</a><a class="l-text-link" href="/professional-scope/">Read our service scope →</a></div>
+  <p class="l-small">Admission and visa decisions belong to institutions and authorities. For questions about your information or service experience, read our <a class="underline" href="/privacy/">privacy policy</a> or <a class="underline" href="/complaints/">contact us with feedback</a>.</p>
+</section>
