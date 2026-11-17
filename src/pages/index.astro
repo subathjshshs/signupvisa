@@ -466,26 +466,80 @@ const process = [
   </script>
 
   <!-- PROCESS -->
-  <section class="bg-brand-surface">
-    <div class="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-24 lg:px-10">
-      <div class="grid gap-8 sm:gap-12 lg:grid-cols-[.75fr_1.25fr]">
+  <section class="signup-process" aria-labelledby="signup-process-heading">
+    <div class="signup-process-inner">
+      <div class="signup-process-heading">
         <div>
-          <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">How it works</p>
-          <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Four practical steps.<br />One clearer journey.</h2>
-          <p class="mt-5 max-w-md text-sm leading-7 text-brand-muted">Start with your goal and work through the pathway in a structured way, without losing sight of the next action.</p>
-          <a href="/contact/#enquiry" class="mt-7 inline-flex rounded-full bg-brand-ink px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5">Start your enquiry →</a>
+          <p class="signup-process-eyebrow">How it works</p>
+          <h2 id="signup-process-heading">From your first enquiry to your next step.</h2>
         </div>
-        <div class="divide-y divide-brand-line rounded-3xl border border-brand-line bg-white">
-          {process.map((item) => (
-            <div class="grid gap-2.5 px-5 py-5 sm:grid-cols-[72px_1fr] sm:gap-4 sm:px-8 sm:py-7">
-              <span class="font-mono text-xs font-bold text-brand-accent-text">{item.number}</span>
-              <div><h3 class="text-lg font-bold">{item.title}</h3><p class="mt-1.5 max-w-xl text-sm leading-6 text-brand-muted">{item.text}</p></div>
+        <p>There is no single pathway for every student. We start with your profile and help you understand the stages involved.</p>
+      </div>
+
+      <ol class="signup-process-steps">
+        {process.map((item) => (
+          <li class="signup-process-step">
+            <div class="signup-process-step-top" aria-hidden="true">
+              <span class="signup-process-dot"></span>
+              <span class="signup-process-num">{item.number}</span>
             </div>
-          ))}
-        </div>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="signup-process-bottom">
+        <p>Not sure where to begin? Share your academic background and goals with our team.</p>
+        <a href="/contact/#enquiry">
+          Start your free assessment
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
       </div>
     </div>
   </section>
+
+  <style>
+    .signup-process{padding:clamp(55px,7vw,104px) 22px;background:#f4f7fc}
+    .signup-process-inner{max-width:1200px;margin:0 auto}
+    .signup-process-heading{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(20px,5vw,75px);align-items:end}
+    .signup-process-eyebrow{margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:.04em;color:#1d58a9}
+    .signup-process-heading h2{margin:0;max-width:680px;color:#102342;font-size:clamp(32px,3.55vw,49px);font-weight:730;line-height:1.17;letter-spacing:-.04em;text-wrap:balance}
+    .signup-process-heading > p{max-width:440px;margin:0 0 4px;color:#586a83;font-size:15px;line-height:1.8}
+    .signup-process-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative;margin:40px 0 0;padding:0;list-style:none}
+    .signup-process-steps::before{content:"";position:absolute;z-index:0;top:32px;left:40px;right:40px;height:1px;background:#bed0e9}
+    .signup-process-step{position:relative;z-index:1;min-width:0;padding:22px 20px 24px;border:1px solid #e0e8f4;border-radius:20px;background:#fff;box-shadow:0 8px 22px rgba(25,59,107,.045);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+    .signup-process-step:hover{transform:translateY(-3px);border-color:#b9d0ef;box-shadow:0 13px 28px rgba(25,59,107,.09)}
+    .signup-process-step-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}
+    .signup-process-dot{display:block;width:14px;height:14px;border-radius:50%;background:#235db4;border:4px solid #e7f1ff;box-shadow:0 0 0 1px #84addd}
+    .signup-process-num{font-size:12px;font-weight:750;letter-spacing:.025em;color:#285aa0;font-variant-numeric:tabular-nums}
+    .signup-process-step h3{margin:0;color:#162b4a;font-size:17px;font-weight:710;line-height:1.35;letter-spacing:-.018em}
+    .signup-process-step p{margin:11px 0 0;color:#63718a;font-size:13px;line-height:1.75}
+    .signup-process-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:20px;padding:22px 25px;border-radius:18px;background:#102d5b}
+    .signup-process-bottom p{margin:0;max-width:530px;color:#dbe7f9;font-size:13px;line-height:1.7}
+    .signup-process-bottom a{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:44px;padding:12px 18px;border-radius:999px;flex:none;background:#fff;color:#123569;font-size:13px;font-weight:710;text-decoration:none;transition:background .2s ease,transform .2s ease}
+    .signup-process-bottom a:hover{background:#e6f1ff;transform:translateY(-1px)}
+    .signup-process-bottom svg{height:18px;width:18px}
+    @media(max-width:900px){
+      .signup-process-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .signup-process-steps::before{display:none}
+    }
+    @media(max-width:650px){
+      .signup-process{padding:45px 18px 55px}
+      .signup-process-heading{grid-template-columns:1fr;gap:12px}
+      .signup-process-heading h2{font-size:clamp(29px,7.3vw,37px)}
+      .signup-process-heading > p{font-size:13px;line-height:1.7}
+      .signup-process-steps{grid-template-columns:1fr;gap:9px;margin-top:25px}
+      .signup-process-step{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:12px;padding:16px;border-radius:15px;box-shadow:none}
+      .signup-process-step-top{grid-row:span 2;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;margin:3px 0 0}
+      .signup-process-step h3{font-size:15px}
+      .signup-process-step p{margin-top:5px;font-size:12.5px;line-height:1.65}
+      .signup-process-bottom{align-items:stretch;flex-direction:column;gap:15px;margin-top:15px;padding:20px;border-radius:16px}
+      .signup-process-bottom a{justify-content:space-between}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .signup-process-step,.signup-process-bottom a{transition:none}
+    }
+  </style>
 
   <!-- FEATURE IMAGE / APPLICATION SUPPORT -->
   <section class="px-5 py-14 sm:px-8 sm:py-24 lg:px-10">
