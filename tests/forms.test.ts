@@ -279,12 +279,18 @@ test('short partnership enquiries preserve the D1 and Sheets/Telegram payload co
       assert.equal(copy.email, 'example@example.com');
       assert.equal(copy.city, 'Dhaka');
     });
+    await t.test('optional proposal can be blank without changing storage and webhook contracts', async () => {
+      const response = await run({...minimum, proposal: ''});
+      assert.equal(response.status, 200);
+      assert.equal(inserts.at(-1)![14], '');
+      assert.equal(copies.at(-1)!.proposal, '');
+    });
     await t.test('missing essentials, missing Other description and invalid optional email are rejected before storage', async () => {
       const beforeInserts = inserts.length;
       const beforeCopies = copies.length;
       for (const body of [
         {...minimum, phone: ''}, {...minimum, country: ''}, {...minimum, full_name: ''},
-        {...minimum, proposal: ''}, {...minimum, partner_type: ''},
+        {...minimum, partner_type: ''},
         {...minimum, email: 'invalid email'}, {...minimum, partner_type: 'Other', partner_type_other: '   '},
       ]) assert.equal((await run(body)).status, 400);
       assert.equal(inserts.length, beforeInserts);
