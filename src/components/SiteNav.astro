@@ -31,22 +31,23 @@ const active = (url: string) => url === '/' ? currentPath === '/' : currentPath.
 <header class:list={['signup-header', { 'signup-header-home': onHome }]} data-signup-header>
   <div class="signup-nav-shell">
     <a class="signup-nav-logo" href="/" aria-label={`${companyName} home`}>
-      <img src="/images/logo/signupvisaweb logo.svg" width="220" height="82" alt={companyName} decoding="async" fetchpriority="high" />
+      <span class="signup-nav-logo-desktop"><img src="/images/logo/signupvisaweb logo.svg" width="220" height="220" alt={companyName} decoding="async" fetchpriority="high" /></span>
+      <span class="signup-nav-logo-mobile" aria-hidden="true"><span class="signup-nav-logo-mobile-badge"><img src="/images/logo/signupvisaweb logo.svg" width="64" height="64" alt="" decoding="async" /></span></span>
     </a>
 
     <nav class="signup-desktop-links" aria-label="Primary navigation">
       <div class="signup-nav-group">
-        <button type="button" class:list={['signup-nav-trigger', { 'is-current': active('/destinations') }]} aria-expanded="false" aria-controls="signup-menu-destinations" data-signup-toggle="destinations">Destinations <span class="signup-nav-chevron" aria-hidden="true">⌄</span></button>
+        <button type="button" class:list={['signup-nav-trigger', { 'is-current': active('/destinations') }]} aria-expanded="false" aria-controls="signup-menu-destinations" data-signup-toggle="destinations">Destinations <svg class="signup-nav-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
       </div>
-      <button type="button" class:list={['signup-nav-trigger', { 'is-current': active('/services') }]} aria-expanded="false" aria-controls="signup-menu-services" data-signup-toggle="services">Services <span class="signup-nav-chevron" aria-hidden="true">⌄</span></button>
+      <button type="button" class:list={['signup-nav-trigger', { 'is-current': active('/services') }]} aria-expanded="false" aria-controls="signup-menu-services" data-signup-toggle="services">Services <svg class="signup-nav-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
       <a href="/blog/" class:list={['signup-nav-link', { 'is-current': active('/blog') }]}>Blog</a>
-      <button type="button" class:list={['signup-nav-trigger', { 'is-current': active('/about') }]} aria-expanded="false" aria-controls="signup-menu-about" data-signup-toggle="about">About <span class="signup-nav-chevron" aria-hidden="true">⌄</span></button>
+      <button type="button" class:list={['signup-nav-trigger', { 'is-current': active('/about') }]} aria-expanded="false" aria-controls="signup-menu-about" data-signup-toggle="about">About <svg class="signup-nav-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
       <a href="/contact/" class:list={['signup-nav-link', { 'is-current': active('/contact') }]}>Contact</a>
     </nav>
 
     <div class="signup-nav-actions">
       <a href="mailto:info@signupvisa.com" class="signup-nav-email" aria-label="Email SIGNUP">✉ <span>Contact us</span></a>
-      <a class="signup-nav-cta" href="/contact/#enquiry">Free Assessment <span aria-hidden="true">↗</span></a>
+      <a class="signup-nav-cta" href="/contact/#enquiry"><span class="signup-nav-cta-text">Free Assessment</span><span class="signup-nav-cta-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       <button type="button" class="signup-mobile-trigger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="signup-mobile-panel" data-signup-mobile-toggle><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -54,7 +55,7 @@ const active = (url: string) => url === '/' ? currentPath === '/' : currentPath.
   <div class="signup-dropdown" id="signup-menu-destinations" data-signup-panel="destinations" hidden>
     <div class="signup-dropdown-heading"><span>Study destinations</span><a href="/destinations/">View all destinations ↗</a></div>
     <div class="signup-destination-grid">
-      {destinationLinks.map((destination) => <a class="signup-destination" href={destination.href}><span class="signup-country-flag" aria-hidden="true">{destination.flag}</span><span><strong>{destination.label}</strong><small>{destination.detail}</small></span><span class="signup-item-arrow" aria-hidden="true">↗</span></a>)}
+      {destinationLinks.map((destination) => <a class="signup-destination" href={destination.href}><span class="signup-country-flag" aria-hidden="true">{destination.flag}</span><span><strong>{destination.label}</strong><small>{destination.detail}</small></span><span class="signup-item-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>)}
     </div>
     <div class="signup-dropdown-foot">Explore study opportunities with profile-focused admission guidance from SIGNUP.</div>
   </div>
@@ -90,28 +91,37 @@ const active = (url: string) => url === '/' ? currentPath === '/' : currentPath.
     </div>
     <a class="signup-mobile-mainlink" href="/blog/">Blog</a>
     <a class="signup-mobile-mainlink" href="/contact/">Contact</a>
-    <a class="signup-mobile-cta" href="/contact/#enquiry">Start your free assessment <span aria-hidden="true">↗</span></a>
+    <a class="signup-mobile-cta" href="/contact/#enquiry">Start your free assessment <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   </nav>
 </header>
 
 <style>
   .signup-header { position: sticky; top: 0; z-index: 60; padding: 16px clamp(12px, 2.25vw, 38px) 0; transition: padding .32s ease; }
   .signup-header-home { position: fixed; inset: 0 0 auto; }
-  .signup-nav-shell { height: 76px; width: 100%; max-width: 1600px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 0 9px 0 23px; background: rgba(255,255,255,.97); border: 1px solid rgba(226,235,246,.85); border-radius: 100px; box-shadow: 0 12px 38px rgba(7,27,58,.15); backdrop-filter: blur(18px); transition: height .32s ease,border-radius .32s ease,box-shadow .32s ease; }
+  .signup-nav-shell { position: relative; isolation: isolate; height: 76px; width: 100%; max-width: 1600px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 0 9px 0 21px; background: linear-gradient(180deg,rgba(255,255,255,.99),rgba(247,250,255,.97)); border: 1px solid rgba(220,231,245,.95); border-radius: 100px; box-shadow: 0 12px 38px rgba(7,27,58,.15),inset 0 1px 0 rgba(255,255,255,.9); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); transition: height .32s ease,border-radius .32s ease,box-shadow .32s ease,background .32s ease; }
+  .signup-nav-shell::after { content: ''; position: absolute; inset: 1px; z-index: -1; border-radius: inherit; background: linear-gradient(110deg,transparent 25%,rgba(206,229,255,.23) 48%,transparent 68%); background-size: 250% 100%; background-position: 110% center; pointer-events: none; transition: background-position .7s ease; }
+  .signup-nav-shell:hover::after { background-position: -70% center; }
   .signup-header.is-scrolled { padding: 0; }
-  .signup-header.is-scrolled .signup-nav-shell { max-width: none; height: 65px; border-radius: 0 0 18px 18px; box-shadow: 0 8px 24px rgba(7,27,58,.15); }
+  .signup-header.is-scrolled .signup-nav-shell { max-width: none; height: 65px; border-radius: 0 0 18px 18px; box-shadow: 0 10px 28px rgba(7,27,58,.17),inset 0 1px 0 #fff; }
   .signup-nav-logo { display: flex; flex: 0 0 auto; align-items: center; min-width: 0; }
-  .signup-nav-logo img { width: 153px; max-width: 100%; height: 57px; object-fit: contain; }
+  .signup-nav-logo-desktop { display: inline-flex; align-items: center; }
+  .signup-nav-logo-desktop img { width: 55px; height: 55px; max-width: 100%; object-fit: cover; border-radius: 50%; border: 1px solid #e1e8f3; }
+  .signup-nav-logo-mobile { display: none; }
+  .signup-nav-logo-mobile-badge { display: grid; place-items: center; width: 47px; height: 47px; border-radius: 50%; overflow: hidden; border: 1px solid rgba(200,217,241,.95); background: #fff; box-shadow: 0 3px 13px rgba(16,53,106,.12),inset 0 1px 0 #fff; }
+  .signup-nav-logo-mobile-badge img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; transform: scale(1.08); }
   .signup-desktop-links { display: flex; align-items: center; justify-content: center; gap: clamp(0px, .5vw, 12px); }
-  .signup-nav-link,.signup-nav-trigger { color: #17253d; font-weight: 650; font-size: 13px; padding: 12px clamp(9px, .9vw, 16px); background: transparent; text-decoration: none; border: 0; border-radius: 99px; cursor: pointer; white-space: nowrap; transition: background .2s,color .2s; }
-  .signup-nav-link:hover,.signup-nav-trigger:hover,.signup-nav-trigger[aria-expanded=true],.signup-nav-link.is-current,.signup-nav-trigger.is-current { color: #175bb7; background: #edf5ff; }
-  .signup-nav-chevron { margin-left: 5px; font-size: 17px; display: inline-block; transition: transform .2s; }
-  .signup-nav-trigger[aria-expanded=true] .signup-nav-chevron { transform: rotate(180deg); }
+  .signup-nav-link,.signup-nav-trigger { display: inline-flex; align-items: center; gap: 5px; color: #1b2e4c; font-weight: 600; font-size: 14px; line-height: 1.3; padding: 12px clamp(9px,.85vw,14px); background: transparent; text-decoration: none; border: 0; border-radius: 99px; cursor: pointer; white-space: nowrap; transition: background .2s,color .2s; }
+  .signup-nav-link:hover,.signup-nav-trigger:hover,.signup-nav-trigger[aria-expanded=true],.signup-nav-link.is-current,.signup-nav-trigger.is-current { color: #175bb7; background: rgba(23,91,183,.085); }
+  .signup-nav-chevron { width: 15px; height: 15px; flex: none; color: #6a7893; transition: transform .22s ease,color .22s ease; }
+  .signup-nav-trigger[aria-expanded=true] .signup-nav-chevron { transform: rotate(180deg); color: #175bb7; }
   .signup-nav-actions { display: flex; align-items: center; gap: 10px; }
   .signup-nav-email { color: #173966; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-size: 12px; font-weight: 650; white-space: nowrap; }
-  .signup-nav-cta,.signup-mobile-cta { display: inline-flex; align-items: center; gap: 15px; padding: 6px 6px 6px 18px; border-radius: 99px; background: #1943a3; color: white; text-decoration: none; font-size: 12px; font-weight: 750; white-space: nowrap; transition: background .2s,transform .2s; }
-  .signup-nav-cta:hover,.signup-mobile-cta:hover { background: #0e337f; transform: translateY(-1px); }
-  .signup-nav-cta span,.signup-mobile-cta span { width: 38px; height: 38px; border-radius: 50%; background: #ffb24f; color: #112b61; display: grid; place-items: center; font-size: 20px; }
+  .signup-nav-cta,.signup-mobile-cta { display: inline-flex; align-items: center; gap: 12px; padding: 6px 6px 6px 18px; border-radius: 99px; background: linear-gradient(135deg,#1e55b9,#163e94); color: white; text-decoration: none; font-size: 13px; font-weight: 700; white-space: nowrap; box-shadow: 0 8px 18px rgba(24,73,161,.18); transition: background .2s,transform .2s,box-shadow .2s; }
+  .signup-nav-cta:hover,.signup-mobile-cta:hover { background: linear-gradient(135deg,#245fc9,#103680); transform: translateY(-1px); box-shadow: 0 11px 24px rgba(24,73,161,.24); }
+  .signup-nav-cta-icon,.signup-mobile-cta > span { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(180deg,#ffc779,#ffad43); color: #133776; display: grid; place-items: center; box-shadow: inset 0 1px 0 rgba(255,255,255,.6); flex: none; transition: transform .2s ease; }
+  .signup-nav-cta:hover .signup-nav-cta-icon,.signup-mobile-cta:hover > span { transform: translate(1px,-1px); }
+  .signup-nav-cta-icon svg,.signup-mobile-cta > span svg { width: 19px; height: 19px; }
+  .signup-nav-cta-text { display: inline-block; }
   .signup-mobile-trigger { display: none; width: 46px; height: 46px; border: 1px solid #dbe5f1; background: white; border-radius: 50%; cursor: pointer; place-content: center; gap: 5px; }
   .signup-mobile-trigger span { display: block; width: 19px; height: 2px; background: #142a4b; border-radius: 3px; transition: transform .2s,opacity .2s; }
   .signup-mobile-trigger[aria-expanded=true] span:first-child { transform: translateY(7px) rotate(45deg); }
@@ -124,12 +134,14 @@ const active = (url: string) => url === '/' ? currentPath === '/' : currentPath.
   .signup-dropdown-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 750; color: #1c2d49; font-size: 13px; margin-bottom: 14px; }
   .signup-dropdown-heading a { color: #155baf; text-decoration: none; font-size: 12px; }
   .signup-destination-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 7px; }
-  .signup-destination { display: flex; align-items: center; gap: 11px; padding: 14px 11px; border-radius: 15px; color: #14223d; text-decoration: none; min-width: 0; transition: background .2s,transform .2s; }
-  .signup-destination:hover,.signup-simple-item:hover { background: #eff5ff; transform: translateY(-1px); }
-  .signup-country-flag { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-size: 26px; background: #f2f6fa; }
+  .signup-destination { display: flex; align-items: center; gap: 11px; padding: 14px 11px; border-radius: 15px; color: #14223d; text-decoration: none; min-width: 0; transition: background .2s,transform .2s,box-shadow .2s; }
+  .signup-destination:hover,.signup-simple-item:hover { background: linear-gradient(180deg,#f5f9ff,#ecf4ff); transform: translateY(-1px); box-shadow: inset 0 0 0 1px rgba(27,98,191,.1); }
+  .signup-country-flag { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; font-size: 26px; background: linear-gradient(180deg,#fff,#f0f5fb); box-shadow: inset 0 0 0 1px rgba(216,227,243,.9); }
   .signup-destination strong,.signup-simple-item strong { display: block; font-weight: 750; font-size: 13px; }
   .signup-destination small,.signup-simple-item small { display: block; color: #6f7c90; margin-top: 4px; font-size: 11px; line-height: 1.4; }
-  .signup-item-arrow { margin-left: auto; font-size: 13px; color: #7d9cc2; }
+  .signup-item-arrow { margin-left: auto; display: grid; place-items: center; width: 25px; height: 25px; flex: none; border-radius: 50%; color: #7d9cc2; transition: color .2s,background .2s,transform .2s; }
+  .signup-item-arrow svg { width: 15px; height: 15px; }
+  .signup-destination:hover .signup-item-arrow { color: #1859ad; background: #daeafa; transform: translate(1px,-1px); }
   .signup-dropdown-foot { border-top: 1px solid #e8edf5; margin-top: 17px; padding-top: 15px; font-size: 12px; color: #64758b; }
   .signup-dropdown-small { left: auto; right: max(3%, calc((100% - 1000px)/2)); width: min(690px,94vw); }
   .signup-simple-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
@@ -139,7 +151,9 @@ const active = (url: string) => url === '/' ? currentPath === '/' : currentPath.
   @media (max-width: 1080px) {
     .signup-header { padding: 11px 14px 0; }
     .signup-nav-shell { height: 67px; padding: 0 9px 0 16px; }
-    .signup-nav-logo img { width: 146px; height: 51px; }
+    .signup-nav-logo-desktop { display: none; }
+    .signup-nav-logo-mobile { display: inline-flex; align-items: center; }
+    .signup-nav-logo-mobile-badge { width: 46px; height: 46px; }
     .signup-desktop-links,.signup-nav-email,.signup-nav-cta { display: none; }
     .signup-mobile-trigger { display: grid; }
     .signup-header.is-scrolled .signup-nav-shell { height: 59px; }
@@ -156,8 +170,8 @@ const active = (url: string) => url === '/' ? currentPath === '/' : currentPath.
     .signup-mobile-submenu .signup-mobile-all { color: #165bb0; }
     .signup-mobile-cta { justify-content: space-between; margin: 9px 5px 2px; }
   }
-  @media (max-width: 400px) { .signup-mobile-submenu { grid-template-columns: 1fr; } .signup-nav-logo img { width: 134px; } }
-  @media (prefers-reduced-motion: reduce) { .signup-header,.signup-nav-shell,.signup-mobile-trigger span,.signup-nav-chevron,.signup-destination,.signup-simple-item,.signup-dropdown,.signup-mobile-panel { animation: none !important; transition: none !important; } }
+  @media (max-width: 400px) { .signup-mobile-submenu { grid-template-columns: 1fr; } .signup-nav-logo-mobile-badge { width: 43px; height: 43px; } }
+  @media (prefers-reduced-motion: reduce) { .signup-header,.signup-nav-shell,.signup-nav-shell::after,.signup-mobile-trigger span,.signup-nav-chevron,.signup-destination,.signup-simple-item,.signup-dropdown,.signup-mobile-panel,.signup-nav-cta,.signup-mobile-cta,.signup-item-arrow { animation: none !important; transition: none !important; } }
 </style>
 
 <script>
