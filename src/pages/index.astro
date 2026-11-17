@@ -12,13 +12,6 @@ const settings = getSiteSettings();
 const destinationHighlights = destinations.filter((destination) => destination.slug !== 'europe');
 const europeDestination = destinations.find((destination) => destination.slug === 'europe');
 
-const valuePoints = [
-  { number: '01', title: 'Clear guidance', text: 'Understand your options before you commit to a pathway.' },
-  { number: '02', title: 'Profile-focused planning', text: 'Recommendations shaped around your goals, background and destination.' },
-  { number: '03', title: 'Document support', text: 'Stay organised with practical application and document guidance.' },
-  { number: '04', title: 'Step-by-step communication', text: 'Know what comes next throughout your application journey.' },
-];
-
 const process = [
   { number: '01', title: 'Tell us your goal', text: 'Share what you want to study, your academic background and the destination you are considering.' },
   { number: '02', title: 'Assess your pathway', text: 'We help you understand suitable destinations, admission options, student visa requirements and the next practical steps.' },
@@ -33,32 +26,206 @@ const process = [
   settings={settings}
 >
   <!-- HERO -->
-  <section class="relative isolate overflow-hidden bg-brand-ink text-white">
-    <img src={HERO_IMAGE} alt="International destination and travel" class="absolute inset-0 -z-30 h-full w-full object-cover" fetchpriority="high" decoding="async" />
-    <div class="absolute inset-0 -z-20 bg-[linear-gradient(90deg,rgba(5,12,25,.97)_0%,rgba(5,12,25,.86)_42%,rgba(5,12,25,.42)_100%)]"></div>
-    <div class="absolute inset-0 -z-20 bg-[linear-gradient(0deg,rgba(5,12,25,.88)_0%,transparent_55%)]"></div>
-
-    <div class="mx-auto max-w-7xl px-5 pb-14 pt-12 sm:px-8 sm:pb-24 sm:pt-20 lg:px-10 lg:pt-24">
-      <div class="max-w-4xl">
-        <h1 class="max-w-4xl text-[2.85rem] font-extrabold leading-[1.02] tracking-[-.045em] sm:mt-7 sm:text-6xl lg:text-[5.2rem]">Study abroad from Bangladesh.<br /><span class="text-white/65">Choose your destination.</span></h1>
-        <p class="mt-5 max-w-2xl text-[15px] leading-6 text-white/75 sm:mt-7 sm:text-lg sm:leading-8">Student-focused guidance for study abroad, university admissions and student visa preparation — from choosing a suitable pathway to getting ready for your next stage.</p>
-        <div class="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row">
-          <a href="/contact/#enquiry" class="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-sm font-bold text-brand-ink shadow-xl transition hover:-translate-y-0.5 hover:bg-white/90">Start Your Study Enquiry <span class="ml-2">→</span></a>
-          <a href="/destinations/" class="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/5 px-7 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/10">Explore destinations</a>
+  <section class="signup-home-hero" aria-labelledby="signup-home-hero-title">
+    <img
+      class="signup-home-hero-image"
+      src={HERO_IMAGE}
+      alt=""
+      fetchpriority="high"
+      decoding="async"
+      width="1920"
+      height="1080"
+    />
+    <div class="signup-home-hero-shade" aria-hidden="true"></div>
+    <div class="signup-home-hero-inner">
+      <div class="signup-home-hero-copy">
+        <h1 id="signup-home-hero-title">
+          Study abroad from Bangladesh.
+          <span>Start with a clear plan.</span>
+        </h1>
+        <p>
+          Explore study destinations, compare university options and prepare your admissions
+          and student visa applications with practical guidance from SIGNUP Visa &amp; Migration.
+        </p>
+        <div class="signup-home-hero-actions">
+          <a class="signup-home-hero-primary" href="/contact/#enquiry">
+            Get a free assessment
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </a>
+          <a class="signup-home-hero-secondary" href="/destinations/">
+            Explore destinations
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </a>
         </div>
-      </div>
-
-      <div class="mt-10 grid gap-2.5 sm:mt-14 sm:grid-cols-2 sm:gap-3 lg:grid-cols-4">
-        {valuePoints.map((point) => (
-          <div class="group rounded-2xl border border-white/15 bg-white/[.08] p-4 sm:p-5 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-white/30 hover:bg-white/[.1] hover:shadow-xl hover:shadow-black/20">
-            <div class="flex items-center justify-between"><span class="font-mono text-[11px] font-bold text-white/45 transition duration-300 group-hover:text-white/70">{point.number}</span><span class="h-1.5 w-1.5 rounded-full bg-white/60 transition duration-300 group-hover:scale-125 group-hover:bg-white"></span></div>
-            <h2 class="mt-4 text-base font-bold transition duration-300 group-hover:translate-x-0.5">{point.title}</h2>
-            <p class="mt-1.5 text-xs leading-5 text-white/60">{point.text}</p>
-          </div>
-        ))}
       </div>
     </div>
   </section>
+
+  <style>
+    .signup-home-hero {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      min-height: clamp(610px, 86svh, 830px);
+      background: #071426;
+      color: white;
+    }
+    .signup-home-hero-image,
+    .signup-home-hero-shade {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .signup-home-hero-image {
+      z-index: -2;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      animation: signup-hero-image-appear 1.3s ease-out both;
+    }
+    .signup-home-hero-shade {
+      z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(5,17,36,.93) 0%, rgba(5,17,36,.79) 43%, rgba(5,17,36,.26) 100%),
+        linear-gradient(0deg,rgba(5,17,36,.52),transparent 42%);
+    }
+    .signup-home-hero-inner {
+      width: min(100%, 1280px);
+      margin: 0 auto;
+      padding: 156px 36px 112px;
+    }
+    .signup-home-hero-copy {
+      max-width: 790px;
+      animation: signup-hero-copy-appear .68s ease-out both;
+    }
+    .signup-home-hero h1 {
+      margin: 0;
+      max-width: 760px;
+      font-size: clamp(3.3rem, 5.7vw, 5.8rem);
+      font-weight: 750;
+      letter-spacing: -.052em;
+      line-height: 1.07;
+      text-wrap: balance;
+    }
+    .signup-home-hero h1 span {
+      display: block;
+      color: #d0e0f7;
+    }
+    .signup-home-hero p {
+      max-width: 575px;
+      margin: 26px 0 0;
+      font-size: clamp(1rem, 1.34vw, 1.14rem);
+      font-weight: 400;
+      line-height: 1.77;
+      color: rgba(241,246,255,.88);
+    }
+    .signup-home-hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 34px;
+    }
+    .signup-home-hero-actions a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      min-height: 52px;
+      padding: 12px 21px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 650;
+      line-height: 1.2;
+      text-decoration: none;
+      transition: background .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+    }
+    .signup-home-hero-actions a svg {
+      width: 18px;
+      height: 18px;
+      flex: none;
+      transition: transform .2s ease;
+    }
+    .signup-home-hero-actions a:hover svg {
+      transform: translateX(3px);
+    }
+    .signup-home-hero-primary {
+      background: #fff;
+      color: #102c56;
+      box-shadow: 0 12px 28px rgba(4,15,32,.21);
+    }
+    .signup-home-hero-primary:hover {
+      background: #e9f3ff;
+      box-shadow: 0 15px 32px rgba(4,15,32,.24);
+      transform: translateY(-2px);
+    }
+    .signup-home-hero-secondary {
+      border-color: rgba(245,249,255,.48) !important;
+      color: #fff;
+      background: rgba(255,255,255,.055);
+    }
+    .signup-home-hero-secondary:hover {
+      border-color: rgba(255,255,255,.85) !important;
+      background: rgba(255,255,255,.13);
+      transform: translateY(-2px);
+    }
+    @keyframes signup-hero-copy-appear {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes signup-hero-image-appear {
+      from { opacity: .7; transform: scale(1.025); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @media (max-width: 767px) {
+      .signup-home-hero {
+        min-height: min(720px, 92svh);
+        align-items: end;
+      }
+      .signup-home-hero-image { object-position: 58% center; }
+      .signup-home-hero-shade {
+        background:
+          linear-gradient(0deg, rgba(5,17,36,.96) 0%, rgba(5,17,36,.82) 40%, rgba(5,17,36,.24) 100%),
+          linear-gradient(90deg, rgba(5,17,36,.38), transparent);
+      }
+      .signup-home-hero-inner { padding: 150px 22px 62px; }
+      .signup-home-hero h1 {
+        max-width: 600px;
+        font-size: clamp(2.65rem, 9vw, 3.8rem);
+        line-height: 1.09;
+        letter-spacing: -.045em;
+      }
+      .signup-home-hero p {
+        margin-top: 19px;
+        max-width: 520px;
+        font-size: 15px;
+        line-height: 1.67;
+      }
+      .signup-home-hero-actions { gap: 11px; margin-top: 27px; }
+      .signup-home-hero-actions a { min-height: 49px; padding: 12px 17px; font-size: 13px; gap: 10px; }
+    }
+    @media (max-width: 390px) {
+      .signup-home-hero { min-height: 685px; }
+      .signup-home-hero-inner { padding: 133px 18px 45px; }
+      .signup-home-hero h1 { font-size: 2.47rem; }
+      .signup-home-hero-actions { align-items: stretch; flex-direction: column; }
+      .signup-home-hero-actions a { justify-content: space-between; width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .signup-home-hero-image,
+      .signup-home-hero-copy { animation: none; }
+      .signup-home-hero-actions a,
+      .signup-home-hero-actions a svg { transition: none; }
+    }
+  </style>
 
   <!-- INTRO / TRUST -->
   <section class="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-24 lg:px-10">
