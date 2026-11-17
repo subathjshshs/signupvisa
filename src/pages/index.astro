@@ -227,46 +227,68 @@ const process = [
     }
   </style>
 
-  <!-- INTRO / TRUST -->
-  <section class="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-24 lg:px-10">
-    <div class="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-end">
-      <div>
-        <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Why SIGNUP</p>
-        <h2 class="mt-3 max-w-2xl text-3xl font-extrabold leading-tight tracking-[-.025em] sm:text-5xl">Student-focused guidance for the decisions behind your journey.</h2>
-      </div>
-      <p class="max-w-xl text-sm leading-7 text-brand-muted sm:text-base">SIGNUP Visa &amp; Migration is a student-focused international education consultancy helping students explore study-abroad opportunities, understand admissions and student visa pathways, and prepare applications with clear, practical guidance.</p>
-    </div>
+  <!-- VERIFIED INSTITUTIONS / TRUST -->
+  <PartnerLogos showDestinationsLink />
 
-    <div class="mt-8 grid gap-3 sm:mt-12 sm:gap-4 lg:grid-cols-3">
-      <div class="group relative overflow-hidden rounded-3xl border border-brand-line bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-brand-blue hover:shadow-xl hover:shadow-brand-blue/10 focus-within:-translate-y-1 focus-within:border-brand-blue focus-within:shadow-xl focus-within:shadow-brand-blue/10 sm:p-8">
-        <div class="flex items-start justify-between">
-          <span class="font-mono text-xs font-bold text-brand-accent-text transition duration-300 group-hover:-translate-y-0.5">01</span>
-          <span class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-surface text-sm font-bold text-brand-blue transition duration-300 group-hover:translate-x-1 group-hover:bg-brand-accent-bg" aria-hidden="true">→</span>
+  <section class="signup-home-trust" aria-labelledby="signup-home-trust-title">
+    <div class="signup-home-trust-inner">
+      <div class="signup-home-trust-head">
+        <div>
+          <p class="signup-home-trust-label">Why SIGNUP</p>
+          <h2 id="signup-home-trust-title">A clearer way to plan your study abroad journey.</h2>
         </div>
-        <h3 class="mt-6 text-lg font-bold text-brand-ink">Start with your study goal</h3>
-        <p class="mt-2 text-sm leading-6 text-brand-muted">We help you connect your academic background and goals with suitable course and destination options.</p>
-        <div class="mt-5 h-px w-10 bg-brand-blue transition-all duration-300 group-hover:w-16" aria-hidden="true"></div>
+        <p class="signup-home-trust-intro">Choosing where and what to study is a major decision. We help you understand the practical steps, explore suitable options and prepare with care.</p>
       </div>
-      <div class="group relative overflow-hidden rounded-3xl border border-brand-line bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-brand-blue hover:shadow-xl hover:shadow-brand-blue/10 focus-within:-translate-y-1 focus-within:border-brand-blue focus-within:shadow-xl focus-within:shadow-brand-blue/10 sm:p-8">
-        <div class="flex items-start justify-between">
-          <span class="font-mono text-xs font-bold text-brand-accent-text transition duration-300 group-hover:-translate-y-0.5">02</span>
-          <span class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-surface text-sm font-bold text-brand-blue transition duration-300 group-hover:translate-x-1 group-hover:bg-brand-accent-bg" aria-hidden="true">→</span>
-        </div>
-        <h3 class="mt-8 text-lg font-bold text-brand-ink">Prepare with structure</h3>
-        <p class="mt-2 text-sm leading-6 text-brand-muted">We provide practical guidance through admissions, supporting documents and the relevant student visa pathway.</p>
-        <div class="mt-7 h-px w-10 bg-brand-blue transition-all duration-300 group-hover:w-16" aria-hidden="true"></div>
+      <div class="signup-home-trust-grid">
+        <article class="signup-home-trust-item">
+          <span class="signup-home-trust-rule" aria-hidden="true"></span>
+          <h3>Guidance shaped around your profile</h3>
+          <p>Discuss your academic background, preferences and budget before choosing a university or course.</p>
+        </article>
+        <article class="signup-home-trust-item">
+          <span class="signup-home-trust-rule" aria-hidden="true"></span>
+          <h3>Organised application support</h3>
+          <p>Understand admission requirements, required documents and the steps involved in your application.</p>
+        </article>
+        <article class="signup-home-trust-item">
+          <span class="signup-home-trust-rule" aria-hidden="true"></span>
+          <h3>Clear communication</h3>
+          <p>Know what to prepare and what comes next. Universities and immigration authorities make the final decisions.</p>
+        </article>
       </div>
-      <div class="group relative overflow-hidden rounded-3xl border border-brand-line bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-brand-blue hover:shadow-xl hover:shadow-brand-blue/10 focus-within:-translate-y-1 focus-within:border-brand-blue focus-within:shadow-xl focus-within:shadow-brand-blue/10 sm:p-8">
-        <div class="flex items-start justify-between">
-          <span class="font-mono text-xs font-bold text-brand-accent-text transition duration-300 group-hover:-translate-y-0.5">03</span>
-          <span class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-surface text-sm font-bold text-brand-blue transition duration-300 group-hover:translate-x-1 group-hover:bg-brand-accent-bg" aria-hidden="true">→</span>
-        </div>
-        <h3 class="mt-8 text-lg font-bold text-brand-ink">Know our role</h3>
-        <p class="mt-2 text-sm leading-6 text-brand-muted">We guide and help organise the process. Admission and visa decisions remain with the relevant institutions and authorities.</p>
-        <div class="mt-7 h-px w-10 bg-brand-blue transition-all duration-300 group-hover:w-16" aria-hidden="true"></div>
-      </div>
+      <a class="signup-home-trust-link" href="/about/">Learn more about SIGNUP <span aria-hidden="true">→</span></a>
     </div>
   </section>
+
+  <style>
+    .signup-home-trust { background: #f8fafd; padding: clamp(54px,6vw,96px) 0; }
+    .signup-home-trust-inner { width: min(100% - 44px,1200px); margin: 0 auto; }
+    .signup-home-trust-head { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(22px,5vw,82px); align-items: end; }
+    .signup-home-trust-label { margin: 0 0 14px; color: #23539b; font-size: 12px; line-height: 1.4; font-weight: 700; letter-spacing: .075em; }
+    .signup-home-trust h2 { margin: 0; max-width: 650px; color: #101f38; font-size: clamp(30px,3.4vw,48px); font-weight: 730; line-height: 1.14; letter-spacing: -.038em; text-wrap: balance; }
+    .signup-home-trust-intro { margin: 0; max-width: 470px; color: #52627a; font-size: 15px; line-height: 1.85; }
+    .signup-home-trust-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 26px; margin-top: 44px; border-top: 1px solid #d8e2ef; }
+    .signup-home-trust-item { padding: 23px 9px 0 0; }
+    .signup-home-trust-rule { display: block; width: 38px; height: 3px; background: #1c58b0; border-radius: 99px; margin-bottom: 24px; }
+    .signup-home-trust h3 { margin: 0; color: #132a4d; font-size: 19px; line-height: 1.35; font-weight: 690; letter-spacing: -.02em; }
+    .signup-home-trust-item p { margin: 12px 0 0; color: #58677c; font-size: 14px; line-height: 1.85; }
+    .signup-home-trust-link { display: inline-flex; align-items: center; gap: 13px; margin-top: 30px; color: #1d55a5; text-decoration: none; font-size: 14px; font-weight: 700; border-bottom: 1px solid transparent; padding-bottom: 3px; }
+    .signup-home-trust-link:hover { border-bottom-color: currentColor; }
+    .signup-home-trust-link span { font-size: 19px; transition: transform .2s ease; }
+    .signup-home-trust-link:hover span { transform: translateX(3px); }
+    @media (max-width: 760px) {
+      .signup-home-trust-inner { width: min(100% - 40px,640px); }
+      .signup-home-trust-head { grid-template-columns: 1fr; gap: 17px; }
+      .signup-home-trust-label { margin-bottom: 11px; }
+      .signup-home-trust-intro { font-size: 14px; line-height: 1.75; }
+      .signup-home-trust-grid { grid-template-columns: 1fr; gap: 0; margin-top: 30px; }
+      .signup-home-trust-item { padding: 23px 0 24px; border-bottom: 1px solid #d8e2ef; }
+      .signup-home-trust-rule { margin-bottom: 15px; width: 30px; }
+      .signup-home-trust h3 { font-size: 17px; }
+      .signup-home-trust-item p { margin-top: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .signup-home-trust-link span { transition: none; } }
+  </style>
 
   <!-- DESTINATIONS -->
   <section class="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-24 lg:px-10" data-destination-carousel>
@@ -447,8 +469,6 @@ const process = [
       updateControls();
     }
   </script>
-
-  <PartnerLogos showDestinationsLink />
 
   <!-- PROCESS -->
   <section class="bg-brand-surface">
