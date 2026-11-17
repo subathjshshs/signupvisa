@@ -23,7 +23,7 @@ const homeTrackPartners = Array.from({ length: homeRepeatCount }, () => partners
   <div class="partner-home-window" aria-label="Partner institution logos">
     <div class="partner-home-track">
       <ul class="partner-home-group">
-        {homeTrackPartners.map((partner, index) => <li>
+        {homeTrackPartners.map((partner, index) => <li class={index >= partners.length ? 'partner-home-repeated' : undefined}>
           {index < partners.length ?
             <a class="partner-home-card" href={partner.website} target="_blank" rel="noopener noreferrer" aria-label={`${partner.name}, ${partner.country} — official website (opens in a new tab)`}>
               <span class="partner-home-logo"><img src={`/partner-logos/${partner.id}/`} alt="" width="180" height="80" loading="lazy" decoding="async"/></span>
@@ -90,7 +90,7 @@ const homeTrackPartners = Array.from({ length: homeRepeatCount }, () => partners
   @media(prefers-reduced-motion:reduce){
     .partner-home.is-moving .partner-home-track{animation:none;width:100%;display:block}
     .partner-home-group{flex-wrap:wrap;justify-content:center;padding:0 18px}
-    .partner-home-copy{display:none}
+    .partner-home-copy,.partner-home-repeated{display:none}
     .partner-home-link svg,a.partner-home-card{transition:none}
   }
 </style>
