@@ -40,25 +40,23 @@ const process = [
     <div class="signup-home-hero-inner">
       <div class="signup-home-hero-copy">
         <h1 id="signup-home-hero-title">
-          Study abroad from Bangladesh.
-          <span>Start with a clear plan.</span>
+          <span class="signup-home-hero-title-main">Study abroad from Bangladesh.</span>
+          <span class="signup-home-hero-title-follow">Find a path that <em>fits.</em></span>
         </h1>
-        <p>
-          Explore study destinations, compare university options and prepare your admissions
-          and student visa applications with practical guidance from SIGNUP Visa &amp; Migration.
+        <p class="signup-home-hero-description">
+          Explore universities and courses that match your academic background, budget and goals.
+          Get practical support with admissions, student visa preparation and the next steps.
         </p>
         <div class="signup-home-hero-actions">
           <a class="signup-home-hero-primary" href="/contact/#enquiry">
             Get a free assessment
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
-            </svg>
+            <span class="signup-home-hero-action-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </span>
           </a>
           <a class="signup-home-hero-secondary" href="/destinations/">
             Explore destinations
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
-            </svg>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
           </a>
         </div>
       </div>
@@ -74,7 +72,7 @@ const process = [
       overflow: hidden;
       min-height: clamp(610px, 86svh, 830px);
       background: #071426;
-      color: white;
+      color: #fff;
     }
     .signup-home-hero-image,
     .signup-home-hero-shade {
@@ -93,8 +91,8 @@ const process = [
     .signup-home-hero-shade {
       z-index: -1;
       background:
-        linear-gradient(90deg, rgba(5,17,36,.93) 0%, rgba(5,17,36,.79) 43%, rgba(5,17,36,.26) 100%),
-        linear-gradient(0deg,rgba(5,17,36,.52),transparent 42%);
+        linear-gradient(90deg, rgba(5,17,36,.92) 0%, rgba(5,17,36,.76) 44%, rgba(5,17,36,.2) 100%),
+        linear-gradient(0deg, rgba(5,17,36,.5), transparent 46%);
     }
     .signup-home-hero-inner {
       width: min(100%, 1280px);
@@ -102,75 +100,108 @@ const process = [
       padding: 156px 36px 112px;
     }
     .signup-home-hero-copy {
-      max-width: 790px;
+      max-width: 850px;
       animation: signup-hero-copy-appear .68s ease-out both;
     }
     .signup-home-hero h1 {
       margin: 0;
-      max-width: 760px;
-      font-size: clamp(3.3rem, 5.7vw, 5.8rem);
-      font-weight: 750;
-      letter-spacing: -.052em;
-      line-height: 1.07;
+      max-width: 840px;
+      font-family: "Aptos Display", "Segoe UI Variable Display", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+      font-size: clamp(3.15rem, 5.6vw, 5.75rem);
+      font-weight: 710;
+      letter-spacing: -.053em;
+      line-height: 1.075;
       text-wrap: balance;
+      -webkit-font-smoothing: antialiased;
     }
-    .signup-home-hero h1 span {
-      display: block;
-      color: #d0e0f7;
+    .signup-home-hero-title-main,
+    .signup-home-hero-title-follow { display: block; }
+    .signup-home-hero-title-main { color: #fff; }
+    .signup-home-hero-title-follow {
+      margin-top: .12em;
+      color: #f1f6ff;
+      font-weight: 485;
+      letter-spacing: -.048em;
     }
-    .signup-home-hero p {
-      max-width: 575px;
-      margin: 26px 0 0;
-      font-size: clamp(1rem, 1.34vw, 1.14rem);
+    .signup-home-hero-title-follow em {
+      color: #bedafa;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.055em;
       font-weight: 400;
-      line-height: 1.77;
-      color: rgba(241,246,255,.88);
+      font-style: italic;
+      letter-spacing: -.055em;
+      padding-right: .07em;
+    }
+    .signup-home-hero-description {
+      max-width: 610px;
+      margin: 28px 0 0;
+      font-family: "Aptos", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+      font-size: clamp(1.04rem, 1.36vw, 1.15rem);
+      font-weight: 400;
+      letter-spacing: -.008em;
+      line-height: 1.73;
+      color: rgba(243,248,255,.88);
+      text-wrap: pretty;
     }
     .signup-home-hero-actions {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 13px;
-      margin-top: 34px;
+      gap: 12px;
+      margin-top: 35px;
     }
     .signup-home-hero-actions a {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 18px;
-      min-height: 52px;
-      padding: 12px 21px;
+      min-height: 54px;
+      padding: 11px 20px;
       border: 1px solid transparent;
       border-radius: 999px;
+      font-family: "Aptos", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
       font-size: 14px;
       font-weight: 650;
       line-height: 1.2;
+      letter-spacing: -.005em;
       text-decoration: none;
       transition: background .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
     }
-    .signup-home-hero-actions a svg {
-      width: 18px;
-      height: 18px;
+    .signup-home-hero-actions a:focus-visible {
+      outline: 3px solid #b9d9ff;
+      outline-offset: 4px;
+    }
+    .signup-home-hero-actions svg {
+      width: 17px;
+      height: 17px;
       flex: none;
       transition: transform .2s ease;
     }
-    .signup-home-hero-actions a:hover svg {
-      transform: translateX(3px);
-    }
+    .signup-home-hero-actions a:hover svg { transform: translateX(3px); }
     .signup-home-hero-primary {
       background: #fff;
-      color: #102c56;
-      box-shadow: 0 12px 28px rgba(4,15,32,.21);
+      color: #12356b;
+      box-shadow: 0 11px 28px rgba(4,15,32,.18);
     }
     .signup-home-hero-primary:hover {
-      background: #e9f3ff;
-      box-shadow: 0 15px 32px rgba(4,15,32,.24);
+      background: #edf5ff;
+      box-shadow: 0 13px 30px rgba(4,15,32,.22);
       transform: translateY(-2px);
     }
+    .signup-home-hero-action-arrow {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #e8f2ff;
+      color: #164f9f;
+      flex: none;
+    }
     .signup-home-hero-secondary {
-      border-color: rgba(245,249,255,.48) !important;
+      border-color: rgba(242,247,255,.45) !important;
       color: #fff;
-      background: rgba(255,255,255,.055);
+      background: rgba(255,255,255,.065);
     }
     .signup-home-hero-secondary:hover {
       border-color: rgba(255,255,255,.85) !important;
@@ -193,29 +224,31 @@ const process = [
       .signup-home-hero-image { object-position: 58% center; }
       .signup-home-hero-shade {
         background:
-          linear-gradient(0deg, rgba(5,17,36,.96) 0%, rgba(5,17,36,.82) 40%, rgba(5,17,36,.24) 100%),
-          linear-gradient(90deg, rgba(5,17,36,.38), transparent);
+          linear-gradient(0deg, rgba(5,17,36,.96) 0%, rgba(5,17,36,.8) 43%, rgba(5,17,36,.23) 100%),
+          linear-gradient(90deg, rgba(5,17,36,.32), transparent);
       }
-      .signup-home-hero-inner { padding: 150px 22px 62px; }
+      .signup-home-hero-inner { padding: 145px 22px 59px; }
       .signup-home-hero h1 {
         max-width: 600px;
-        font-size: clamp(2.65rem, 9vw, 3.8rem);
-        line-height: 1.09;
-        letter-spacing: -.045em;
+        font-size: clamp(2.65rem, 9.2vw, 3.8rem);
+        line-height: 1.1;
+        letter-spacing: -.047em;
       }
-      .signup-home-hero p {
+      .signup-home-hero-title-follow { margin-top: .15em; }
+      .signup-home-hero-description {
         margin-top: 19px;
         max-width: 520px;
-        font-size: 15px;
-        line-height: 1.67;
+        font-size: 14.5px;
+        line-height: 1.66;
       }
-      .signup-home-hero-actions { gap: 11px; margin-top: 27px; }
-      .signup-home-hero-actions a { min-height: 49px; padding: 12px 17px; font-size: 13px; gap: 10px; }
+      .signup-home-hero-actions { gap: 10px; margin-top: 27px; }
+      .signup-home-hero-actions a { min-height: 50px; padding: 10px 16px; font-size: 13px; gap: 10px; }
+      .signup-home-hero-action-arrow { width: 30px; height: 30px; }
     }
     @media (max-width: 390px) {
       .signup-home-hero { min-height: 685px; }
       .signup-home-hero-inner { padding: 133px 18px 45px; }
-      .signup-home-hero h1 { font-size: 2.47rem; }
+      .signup-home-hero h1 { font-size: clamp(2.26rem, 10.2vw, 2.48rem); }
       .signup-home-hero-actions { align-items: stretch; flex-direction: column; }
       .signup-home-hero-actions a { justify-content: space-between; width: 100%; }
     }
@@ -223,7 +256,7 @@ const process = [
       .signup-home-hero-image,
       .signup-home-hero-copy { animation: none; }
       .signup-home-hero-actions a,
-      .signup-home-hero-actions a svg { transition: none; }
+      .signup-home-hero-actions svg { transition: none; }
     }
   </style>
 
