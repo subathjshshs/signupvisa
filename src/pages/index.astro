@@ -232,62 +232,57 @@ const process = [
 
   <section class="signup-home-trust" aria-labelledby="signup-home-trust-title">
     <div class="signup-home-trust-inner">
-      <div class="signup-home-trust-head">
-        <div>
-          <p class="signup-home-trust-label">Why SIGNUP</p>
-          <h2 id="signup-home-trust-title">A clearer way to plan your study abroad journey.</h2>
-        </div>
-        <p class="signup-home-trust-intro">Choosing where and what to study is a major decision. We help you understand the practical steps, explore suitable options and prepare with care.</p>
+      <div class="signup-home-trust-intro">
+        <p class="signup-home-trust-kicker">Why SIGNUP</p>
+        <h2 id="signup-home-trust-title">Study abroad, with a clear plan.</h2>
+        <p>From choosing a course to preparing your documents, we help you understand each stage before moving forward.</p>
+        <a href="/about/" class="signup-home-trust-more">About SIGNUP <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
-      <div class="signup-home-trust-grid">
-        <article class="signup-home-trust-item">
-          <span class="signup-home-trust-rule" aria-hidden="true"></span>
-          <h3>Guidance shaped around your profile</h3>
-          <p>Discuss your academic background, preferences and budget before choosing a university or course.</p>
-        </article>
-        <article class="signup-home-trust-item">
-          <span class="signup-home-trust-rule" aria-hidden="true"></span>
-          <h3>Organised application support</h3>
-          <p>Understand admission requirements, required documents and the steps involved in your application.</p>
-        </article>
-        <article class="signup-home-trust-item">
-          <span class="signup-home-trust-rule" aria-hidden="true"></span>
-          <h3>Clear communication</h3>
-          <p>Know what to prepare and what comes next. Universities and immigration authorities make the final decisions.</p>
-        </article>
-      </div>
-      <a class="signup-home-trust-link" href="/about/">Learn more about SIGNUP <span aria-hidden="true">→</span></a>
+      <ol class="signup-home-trust-steps">
+        <li>
+          <span class="signup-home-trust-number">01</span>
+          <div><h3>Understand your options</h3><p>Review courses and destinations that fit your academic profile and budget.</p></div>
+        </li>
+        <li>
+          <span class="signup-home-trust-number">02</span>
+          <div><h3>Prepare your application</h3><p>Get practical guidance on admission requirements and documents.</p></div>
+        </li>
+        <li>
+          <span class="signup-home-trust-number">03</span>
+          <div><h3>Know what comes next</h3><p>Stay informed through student visa preparation and pre-departure.</p></div>
+        </li>
+      </ol>
     </div>
   </section>
 
   <style>
-    .signup-home-trust { background: #f8fafd; padding: clamp(54px,6vw,96px) 0; }
-    .signup-home-trust-inner { width: min(100% - 44px,1200px); margin: 0 auto; }
-    .signup-home-trust-head { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(22px,5vw,82px); align-items: end; }
-    .signup-home-trust-label { margin: 0 0 14px; color: #23539b; font-size: 12px; line-height: 1.4; font-weight: 700; letter-spacing: .075em; }
-    .signup-home-trust h2 { margin: 0; max-width: 650px; color: #101f38; font-size: clamp(30px,3.4vw,48px); font-weight: 730; line-height: 1.14; letter-spacing: -.038em; text-wrap: balance; }
-    .signup-home-trust-intro { margin: 0; max-width: 470px; color: #52627a; font-size: 15px; line-height: 1.85; }
-    .signup-home-trust-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 26px; margin-top: 44px; border-top: 1px solid #d8e2ef; }
-    .signup-home-trust-item { padding: 23px 9px 0 0; }
-    .signup-home-trust-rule { display: block; width: 38px; height: 3px; background: #1c58b0; border-radius: 99px; margin-bottom: 24px; }
-    .signup-home-trust h3 { margin: 0; color: #132a4d; font-size: 19px; line-height: 1.35; font-weight: 690; letter-spacing: -.02em; }
-    .signup-home-trust-item p { margin: 12px 0 0; color: #58677c; font-size: 14px; line-height: 1.85; }
-    .signup-home-trust-link { display: inline-flex; align-items: center; gap: 13px; margin-top: 30px; color: #1d55a5; text-decoration: none; font-size: 14px; font-weight: 700; border-bottom: 1px solid transparent; padding-bottom: 3px; }
-    .signup-home-trust-link:hover { border-bottom-color: currentColor; }
-    .signup-home-trust-link span { font-size: 19px; transition: transform .2s ease; }
-    .signup-home-trust-link:hover span { transform: translateX(3px); }
-    @media (max-width: 760px) {
-      .signup-home-trust-inner { width: min(100% - 40px,640px); }
-      .signup-home-trust-head { grid-template-columns: 1fr; gap: 17px; }
-      .signup-home-trust-label { margin-bottom: 11px; }
-      .signup-home-trust-intro { font-size: 14px; line-height: 1.75; }
-      .signup-home-trust-grid { grid-template-columns: 1fr; gap: 0; margin-top: 30px; }
-      .signup-home-trust-item { padding: 23px 0 24px; border-bottom: 1px solid #d8e2ef; }
-      .signup-home-trust-rule { margin-bottom: 15px; width: 30px; }
-      .signup-home-trust h3 { font-size: 17px; }
-      .signup-home-trust-item p { margin-top: 8px; }
+    .signup-home-trust{padding:38px 22px 68px;background:#fff}
+    .signup-home-trust-inner{width:min(100%,1200px);margin:0 auto;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(30px,5vw,80px);align-items:center;padding:clamp(28px,4vw,50px);border-radius:26px;background:linear-gradient(110deg,#0b2652,#164486);color:#fff;box-shadow:0 16px 35px rgba(19,59,113,.13)}
+    .signup-home-trust-kicker{margin:0 0 12px;font-size:12px;font-weight:680;color:#b4d1fa;letter-spacing:.025em}
+    .signup-home-trust h2{margin:0;max-width:470px;font-size:clamp(28px,3.2vw,43px);font-weight:710;letter-spacing:-.036em;line-height:1.17;text-wrap:balance}
+    .signup-home-trust-intro > p:not(.signup-home-trust-kicker){margin:15px 0 0;max-width:440px;font-size:14px;line-height:1.75;color:#d3e2f5}
+    .signup-home-trust-more{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding-bottom:3px;color:#fff;font-size:13px;font-weight:650;text-decoration:none;border-bottom:1px solid #7296c5}
+    .signup-home-trust-more:hover{border-color:#fff}
+    .signup-home-trust-more svg{width:16px;height:16px;transition:transform .2s ease}
+    .signup-home-trust-more:hover svg{transform:translateX(3px)}
+    .signup-home-trust-steps{padding:0;margin:0;list-style:none;border-top:1px solid rgba(214,231,255,.23)}
+    .signup-home-trust-steps li{display:flex;gap:19px;align-items:flex-start;padding:19px 0;border-bottom:1px solid rgba(214,231,255,.23)}
+    .signup-home-trust-number{display:grid;place-items:center;flex:none;width:39px;height:39px;border-radius:12px;background:rgba(181,215,255,.13);border:1px solid rgba(181,215,255,.19);color:#d1e5ff;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+    .signup-home-trust-steps h3{margin:0;font-size:16px;font-weight:690;line-height:1.35;letter-spacing:-.012em;color:#fff}
+    .signup-home-trust-steps p{margin:5px 0 0;max-width:490px;font-size:12.5px;line-height:1.65;color:#c7d8ee}
+    @media(max-width:780px){
+      .signup-home-trust{padding:22px 14px 44px}
+      .signup-home-trust-inner{grid-template-columns:1fr;gap:20px;padding:27px 23px;border-radius:20px}
+      .signup-home-trust-kicker{margin-bottom:9px}
+      .signup-home-trust h2{font-size:clamp(26px,6vw,34px);max-width:410px}
+      .signup-home-trust-intro > p:not(.signup-home-trust-kicker){margin-top:10px;font-size:13px;line-height:1.6}
+      .signup-home-trust-more{margin-top:12px}
+      .signup-home-trust-steps li{gap:14px;padding:14px 0}
+      .signup-home-trust-number{width:34px;height:34px;border-radius:10px;font-size:11px}
+      .signup-home-trust-steps h3{font-size:14px}
+      .signup-home-trust-steps p{margin-top:4px;font-size:12px;line-height:1.52}
     }
-    @media (prefers-reduced-motion: reduce) { .signup-home-trust-link span { transition: none; } }
+    @media(prefers-reduced-motion:reduce){.signup-home-trust-more svg{transition:none}}
   </style>
 
   <!-- DESTINATIONS -->
