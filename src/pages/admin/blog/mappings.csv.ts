@@ -10,10 +10,11 @@ export const GET:APIRoute=async ({request})=>{
     if(!(env as PartnerEnv).DB)throw Error('Blog database unavailable.');
     await ensureBlogSchema((env as PartnerEnv).DB!);
     const rows=await listLegacyMappings(env as PartnerEnv);
-    const header=['Old Blogger URL','New SIGNUP URL','Original publication date','Native status','Cover imported','Redirect verified'];
+    const header=['Old Blogger URL','New SIGNUP URL','Admin edit URL','Original publication date','Native status','Cover imported','Redirect verified'];
     const data=rows.map(row=>[
       row.legacy_source_url,
       'https://signupvisa.com/blog/'+row.slug+'/',
+      'https://signupvisa.com/admin/blog/?edit='+row.id+'#editor',
       row.legacy_published_at,
       row.status,row.image_key?'yes':'no',row.legacy_redirect_verified?'yes':'no'
     ]);
