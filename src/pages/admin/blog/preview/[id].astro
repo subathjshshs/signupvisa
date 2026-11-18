@@ -1,0 +1,20 @@
+---
+import {env} from 'cloudflare:workers';
+import {requirePartnerAdmin,adminFailure,PartnerError,type PartnerEnv} from '../../../../lib/partner-admin';
+import {blogPostById} from '../../../../lib/native-blog';
+import {getSiteSettings} from '../../../../data/site-config';
+import SiteLayout from '../../../../layouts/SiteLayout.astro';
+import BlogArticle from '../../../../components/BlogArticle.astro';
+let post;
+try{
+  await requirePartnerAdmin(Astro.request,env as PartnerEnv);
+  post=await blogPostById(env as PartnerEnv,Astro.params.id||'');
+  if(!post)throw new PartnerError(404,'Article not found.');
+}catch(error){return adminFailure(error);}
+Astro.response.headers.set('Cache-Control','no-store');
+Astro.response.headers.set('X-Robots-Tag','noindex,nofollow');
+Astro.response.headers.set('X-Frame-Options','DENY');
+---
+<SiteLayout title={'Preview: '+post.title} description={post.excerpt} settings={getSiteSettings()} noindex={true}>
+  <BlogArticle post={post} preview={true}/>
+</SiteLayout>

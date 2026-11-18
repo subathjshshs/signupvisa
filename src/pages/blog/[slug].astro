@@ -1,14 +1,23 @@
 ---
-import Layout from '../../layouts/SiteLayout.astro';
-import { getSiteSettings } from '../../data/site-config';
-
-const settings = getSiteSettings();
-const { slug } = Astro.params;
-
-// Blog content is managed on Blogger. The homepage and blog hub already link
-// directly to each article's canonical Blogger URL. Keep /blog/:slug as a
-// safe fallback for legacy/internal links that do not carry a mapped URL.
-if (slug) return Astro.redirect(`https://blog.signupvisa.com/`);
-return Astro.redirect('/blog');
+import {env} from 'cloudflare:workers';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import BlogArticle from '../../components/BlogArticle.astro';
+import {getBlogPost} from '../../lib/native-blog';
+import type {PartnerEnv} from '../../lib/partner-admin';
+import {getSiteSettings} from '../../data/site-config';
+const post=await getBlogPost(env as PartnerEnv,Astro.params.slug||'');
+if(!post)return new Response('Article not found',{status:404,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}});
+Astro.response.headers.set('Cache-Control','no-store');
+const settings=getSiteSettings();
+const schema={
+  '@context':'https://schema.org','@type':'BlogPosting',
+  headline:post.title,datePublished:post.published_at||post.created_at,dateModified:post.updated_at,
+  description:post.meta_description||post.excerpt,
+  author:{'@type':'Organization',name:post.author},publisher:{'@id':'https://signupvisa.com/#organization'},
+  mainEntityOfPage:'https://signupvisa.com/blog/'+post.slug+'/'
+};
 ---
-<Layout title="Blog" settings={settings} />
+<SiteLayout title={post.meta_title||post.title} description={post.meta_description||post.excerpt} settings={settings} socialImage={post.image_key?'/blog-images/'+post.id+'/':undefined}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <BlogArticle post={post}/>
+</SiteLayout>

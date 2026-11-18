@@ -1,9 +1,13 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import { env } from 'cloudflare:workers';
+import { listBlogPosts } from '../../lib/native-blog';
+import type { PartnerEnv } from '../../lib/partner-admin';
 import BloggerLatest from '../../components/BloggerLatest.astro';
 import { getSiteSettings } from '../../data/site-config';
 const settings = getSiteSettings();
-const topics = ['All guides', 'Cyprus', 'Malaysia', 'Admissions', 'Student visa', 'Scholarships', 'Planning'];
+const topics = ['All guides', 'Cyprus', 'Malaysia', 'Admissions', 'Student visa', 'Scholarships', 'Planning', 'Student life', 'Other'];
+const nativePosts = await listBlogPosts(env as PartnerEnv, false, 18);
 ---
 <SiteLayout
   title="Study Abroad Guides for Bangladeshi Students"
@@ -37,7 +41,26 @@ const topics = ['All guides', 'Cyprus', 'Malaysia', 'Admissions', 'Student visa'
       </div>
       <p class="signup-journal-results" id="signup-journal-results" role="status" aria-live="polite"></p>
 
-      <BloggerLatest limit={12} heading="Latest study guides" compact={true} />
+
+      {nativePosts.length > 0 && <section class="signup-native-blog" aria-labelledby="native-blog-heading">
+        <div class="signup-native-head"><div><h2 id="native-blog-heading">Published by SIGNUP</h2><p>Original guides available directly on signupvisa.com.</p></div></div>
+        <div class="signup-native-grid">
+          {nativePosts.map((post) => <article class="signup-native-card" data-journal-topic={post.category} data-journal-search={(post.title+' '+post.excerpt).toLowerCase()}>
+            <a class="signup-native-image" href={'/blog/'+post.slug+'/'} aria-label={'Read '+post.title}>
+              {post.image_key ? <img src={'/blog-images/'+post.id+'/'} alt="" loading="lazy" decoding="async" /> :
+                <span>Study guides <small>SIGNUP Visa &amp; Migration</small></span>}
+            </a>
+            <div class="signup-native-card-body"><span class="signup-journal-category">{post.category}</span>
+              <h3><a href={'/blog/'+post.slug+'/'}>{post.title}</a></h3>
+              <p>{post.excerpt}</p>
+              <div class="signup-native-card-foot"><time datetime={post.published_at||post.created_at}>{new Date(post.published_at||post.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</time>
+                <a href={'/blog/'+post.slug+'/'}>Read guide →</a></div>
+            </div>
+          </article>)}
+        </div>
+      </section>}
+
+      <BloggerLatest limit={12} heading="Latest from our Blogger archive" compact={true} />
 
       <div class="signup-journal-no-results" id="signup-journal-no-results" hidden>
         <h3>No matching guides found</h3>
@@ -63,6 +86,26 @@ const topics = ['All guides', 'Cyprus', 'Malaysia', 'Admissions', 'Student visa'
   </main>
 
 <style is:global>
+  .signup-native-blog{margin:30px 0 38px}
+  .signup-native-head h2{font-size:clamp(27px,3vw,35px);font-weight:730;letter-spacing:-.035em;margin:0}
+  .signup-native-head p{color:#718198;font-size:13px;margin:8px 0 0}
+  .signup-native-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+  .signup-native-card{min-width:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid #dce6f3;border-radius:17px;background:#fff;box-shadow:0 6px 16px rgba(10,47,99,.045)}
+  .signup-native-card[hidden]{display:none!important}
+  .signup-native-image{display:block;aspect-ratio:16/9;overflow:hidden;background:#12376c}
+  .signup-native-image img{width:100%;height:100%;object-fit:cover;display:block}
+  .signup-native-image span{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;font-size:22px;font-weight:700;color:#fff}
+  .signup-native-image small{font-size:11px;font-weight:400;color:#c7d9f1;margin-top:6px}
+  .signup-native-card-body{display:flex;flex-direction:column;flex:1;padding:20px;align-items:flex-start}
+  .signup-native-card-body h3{margin:12px 0 0;font-size:18px;font-weight:700;letter-spacing:-.018em;line-height:1.35}
+  .signup-native-card-body h3 a{color:#162947;text-decoration:none}
+  .signup-native-card-body>p{font-size:13px;line-height:1.65;color:#667891;margin:10px 0 17px}
+  .signup-native-card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;width:100%;font-size:12px}
+  .signup-native-card-foot time{color:#7e8da1}
+  .signup-native-card-foot a{color:#1b55a5;font-weight:700;text-decoration:none}
+  .signup-native-card .signup-journal-category{display:inline-flex;align-items:center;padding:5px 9px;border-radius:5px;background:#eaf1fb;color:#2258a1;font-size:11px;font-weight:700}
+  @media(max-width:900px){.signup-native-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:650px){.signup-native-grid{grid-template-columns:1fr;gap:15px}}
   .signup-journal{background:#fff;color:#14243e}
   .signup-journal-container{width:min(100% - 44px,1180px);margin:0 auto}
   .signup-journal-top{padding:51px 0 40px;border-bottom:1px solid #e3eaf4}
@@ -179,7 +222,7 @@ const topics = ['All guides', 'Cyprus', 'Malaysia', 'Admissions', 'Student visa'
       if(/\badmission|application|university|college|intake\b/i.test(t))return 'Admissions';
       return 'Planning';
     }
-    function list(){return Array.from(feed.querySelectorAll<HTMLElement>('article'))}
+    function list(){return [...Array.from(feed.querySelectorAll<HTMLElement>('article')), ...Array.from(root!.querySelectorAll<HTMLElement>('.signup-native-card'))];}
     function apply(){
       const items=list();
       const q=search!.value.trim().toLocaleLowerCase();
@@ -200,7 +243,7 @@ const topics = ['All guides', 'Cyprus', 'Malaysia', 'Admissions', 'Student visa'
         const heading=item.querySelector('h3');
         const title=heading?.textContent?.trim()||'';
         const excerpt=item.querySelector('p')?.textContent?.trim()||'';
-        const category=topic(title,excerpt);
+        const category=item.dataset.journalTopic||topic(title,excerpt);
         categories.add(category);
         item.dataset.journalTopic=category;
         item.dataset.journalSearch=(title+' '+excerpt).toLowerCase();
