@@ -1,5 +1,6 @@
 ---
 import StudyGuide from '../../components/StudyGuide.astro';
+import { localStudentGuides } from '../../data/local-student-guides';
 import { bookingUrl, locations } from '../../data/locations';
 import { OFFICE_MOULVIBAZAR } from '../../lib/images';
 
@@ -41,9 +42,10 @@ const preparation = [
   'One or two subjects or destinations you are considering',
   'Your preferred intake and approximate study budget',
 ];
+const localFaqs = localStudentGuides.moulvibazar?.faqs ?? [];
 const questions = [
   { question: 'Can I visit the Moulvibazar office?', answer: location.visitAnswer },
-  { question: 'Can I start online or over the phone?', answer: 'Yes. Use the assessment form, call us or message us on WhatsApp to start. You can discuss your options before deciding whether to visit.' },
+  ...localFaqs.map(({ q, a }) => ({ question: q, answer: a })),
   { question: 'Can I book before taking an English test?', answer: 'Yes. Bring your academic results and tell us whether you have a test planned. We can help you identify which English requirements to verify with each institution.' },
 ];
 ---
@@ -58,6 +60,7 @@ const questions = [
   heading="Study abroad consultancy in Moulvibazar"
   lead="Meet our team to discuss your study goals, shortlist suitable courses and understand what to prepare for admission and your student visa application."
   image={OFFICE_MOULVIBAZAR}
+  imageSize={{ width: 960, height: 600 }}
   imageAlt="SIGNUP Visa & Migration’s Moulvibazar office"
   secondary={{ href: '#visit', label: 'Plan an office visit' }}
   links={[
@@ -109,10 +112,11 @@ const questions = [
 
   <section id="prepare" aria-labelledby="prepare-heading" class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
     <h2 id="prepare-heading" class="text-2xl font-bold tracking-tight sm:text-3xl">What to bring to your consultation</h2>
-    <p class="mt-2 leading-7 text-slate-700">Bring what you have so far. Each item helps us give you more specific guidance.</p>
+    <p class="mt-2 leading-7 text-slate-700">Bring what you have so far. We can use your information to discuss course fit, likely costs and the documents you’ll need next.</p>
     <ul class="mt-5 grid gap-3 sm:grid-cols-2">
       {preparation.map((item) => <li class="rounded-xl bg-[#f2f6fb] p-4 font-medium">{item}</li>)}
     </ul>
+    <p class="mt-4 leading-7 text-slate-700">You can <a href="/about/our-team/" class="font-bold text-[#174884] underline underline-offset-4">meet our counselling team</a> and <a href="/professional-scope/" class="font-bold text-[#174884] underline underline-offset-4">review the scope of our services</a> before booking.</p>
   </section>
 
   <section id="questions" aria-labelledby="questions-heading">
