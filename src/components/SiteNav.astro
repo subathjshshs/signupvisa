@@ -28,7 +28,7 @@ const aboutLinks = [
 ];
 const active = (url: string) => url === '/' ? currentPath === '/' : currentPath.startsWith(url);
 ---
-<header class:list={['signup-header', { 'signup-header-home': onHome }]} data-signup-header data-nav-theme={onHome ? 'light' : 'navy'}>
+<header class:list={['signup-header', { 'signup-header-home': onHome }]} data-signup-header data-nav-theme={onHome ? 'light' : 'blue'}>
   <div class="signup-nav-shell">
     <a class="signup-nav-logo" href="/" aria-label={`${companyName} home`}>
       <span class="signup-nav-logo-desktop"><img src="/images/logo/signupvisaweb logo.svg" width="220" height="220" alt={companyName} decoding="async" fetchpriority="high" /></span>
@@ -104,62 +104,51 @@ const active = (url: string) => url === '/' ? currentPath === '/' : currentPath.
   .signup-header { position: sticky; top: 0; z-index: 60; padding: 16px clamp(12px, 2.25vw, 38px) 0; transition: padding .32s ease; }
   .signup-header-home { position: fixed; inset: 0 0 auto; }
   .signup-nav-shell { position: relative; isolation: isolate; height: 72px; width: 100%; max-width: 1600px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 0 9px 0 21px; background: linear-gradient(180deg,rgba(255,255,255,.995),rgba(248,250,253,.985)); border: 1px solid rgba(224,232,243,.96); border-radius: 100px; box-shadow: 0 10px 34px rgba(11,34,67,.13),inset 0 1px 0 rgba(255,255,255,.92); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); transition: height .32s ease,border-radius .32s ease,box-shadow .32s ease,background .32s ease; }
-  /* Two liquid-fill layers transition the floating bar between distinct contrast modes. */
+  /* Water-fill reveal: one calm, soft-blue surface rises from bottom to top.
+     Only the main SECTION theme changes this mask; individual cards/text cannot. */
   .signup-nav-shell::before,.signup-nav-shell::after {
     content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1;
-    pointer-events: none; clip-path: circle(0% at 85% 105%);
-    transition: clip-path .48s cubic-bezier(.19,.76,.25,1);
+    pointer-events: none; will-change: clip-path;
+    clip-path: polygon(0 110%,16% 106%,32% 109%,48% 103%,64% 108%,80% 105%,100% 110%,100% 110%,0 110%);
+    transition: clip-path .72s cubic-bezier(.22,.82,.24,1);
   }
-  .signup-nav-shell::before { background: linear-gradient(112deg,#142f5d 0%,#1b4d95 57%,#2057b5 100%); }
-  .signup-nav-shell::after { background: linear-gradient(117deg,rgba(238,247,255,.92),rgba(209,229,253,.87)); }
-  .signup-header[data-nav-theme="navy"] .signup-nav-shell::before,
-  .signup-header[data-nav-theme="frosted"] .signup-nav-shell::after { clip-path: circle(175% at 85% 105%); }
-  .signup-header[data-nav-theme="navy"] .signup-nav-shell {
-    border-color: rgba(121,165,227,.37);
-    box-shadow: 0 13px 34px rgba(12,42,88,.2),inset 0 1px 0 rgba(255,255,255,.16);
+  .signup-nav-shell::before {
+    background: linear-gradient(108deg,#dcecff 0%,#c9e2ff 37%,#d5e9ff 65%,#e5f2ff 100%);
   }
-  .signup-header[data-nav-theme="frosted"] .signup-nav-shell {
-    background: rgba(244,250,255,.82);
-    border-color: rgba(184,214,248,.88);
-    box-shadow: 0 12px 33px rgba(12,51,110,.16),inset 0 1px 0 rgba(255,255,255,.85);
+  .signup-nav-shell::after {
+    background: linear-gradient(176deg,rgba(255,255,255,.45),transparent 68%);
   }
-  .signup-header[data-nav-theme="navy"] .signup-nav-link,
-  .signup-header[data-nav-theme="navy"] .signup-nav-trigger,
-  .signup-header[data-nav-theme="navy"] .signup-nav-email { color: #f3f8ff; }
-  .signup-header[data-nav-theme="navy"] .signup-nav-chevron { color: #d3e3fa; }
-  .signup-header[data-nav-theme="navy"] .signup-nav-link:hover,
-  .signup-header[data-nav-theme="navy"] .signup-nav-trigger:hover,
-  .signup-header[data-nav-theme="navy"] .signup-nav-link.is-current,
-  .signup-header[data-nav-theme="navy"] .signup-nav-trigger.is-current,
-  .signup-header[data-nav-theme="navy"] .signup-nav-trigger[aria-expanded=true] {
-    color: #fff; background: rgba(255,255,255,.15);
+  .signup-header[data-nav-theme="blue"] .signup-nav-shell::before,
+  .signup-header[data-nav-theme="blue"] .signup-nav-shell::after {
+    clip-path: polygon(0 -10%,16% -7%,32% -9%,48% -5%,64% -8%,80% -6%,100% -10%,100% 110%,0 110%);
   }
-  .signup-header[data-nav-theme="navy"] .signup-nav-trigger[aria-expanded=true] .signup-nav-chevron { color: #fff; }
-  .signup-header[data-nav-theme="navy"] .signup-nav-cta {
-    background: #f9fbff; color: #174481; box-shadow: 0 5px 15px rgba(5,22,51,.14);
+  .signup-header[data-nav-theme="blue"] .signup-nav-shell {
+    border-color: rgba(145,187,237,.78);
+    box-shadow: 0 13px 31px rgba(23,74,141,.16),inset 0 1px 0 rgba(255,255,255,.8);
   }
-  .signup-header[data-nav-theme="navy"] .signup-nav-cta:hover { background: #eaf3ff; }
-  .signup-header[data-nav-theme="navy"] .signup-nav-logo-desktop img {
-    border-color: rgba(255,255,255,.9); box-shadow: 0 0 0 2px rgba(255,255,255,.9);
+  .signup-header[data-nav-theme="blue"] .signup-nav-link,
+  .signup-header[data-nav-theme="blue"] .signup-nav-trigger,
+  .signup-header[data-nav-theme="blue"] .signup-nav-email { color: #153765; }
+  .signup-header[data-nav-theme="blue"] .signup-nav-link:hover,
+  .signup-header[data-nav-theme="blue"] .signup-nav-trigger:hover,
+  .signup-header[data-nav-theme="blue"] .signup-nav-link.is-current,
+  .signup-header[data-nav-theme="blue"] .signup-nav-trigger.is-current,
+  .signup-header[data-nav-theme="blue"] .signup-nav-trigger[aria-expanded=true] {
+    color: #0c4696; background: rgba(21,83,172,.10);
   }
-  .signup-header[data-nav-theme="navy"] .signup-nav-logo-mobile-badge { border-color: rgba(255,255,255,.95); }
-  .signup-header[data-nav-theme="navy"] .signup-nav-email:hover { color: #cce3ff; }
-  .signup-header[data-nav-theme="frosted"] .signup-nav-link,
-  .signup-header[data-nav-theme="frosted"] .signup-nav-trigger,
-  .signup-header[data-nav-theme="frosted"] .signup-nav-email { color: #173962; }
-  .signup-header[data-nav-theme="frosted"] .signup-nav-link:hover,
-  .signup-header[data-nav-theme="frosted"] .signup-nav-trigger:hover,
-  .signup-header[data-nav-theme="frosted"] .signup-nav-link.is-current,
-  .signup-header[data-nav-theme="frosted"] .signup-nav-trigger.is-current,
-  .signup-header[data-nav-theme="frosted"] .signup-nav-trigger[aria-expanded=true] { color: #1554a4; background: rgba(25,90,175,.095); }
-  .signup-header .signup-nav-link,.signup-header .signup-nav-trigger,.signup-header .signup-nav-email,
-  .signup-header .signup-nav-chevron,.signup-header .signup-nav-cta { transition: color .37s ease,background-color .37s ease,box-shadow .37s ease; }
-  @supports not (clip-path: circle(150% at 80% 100%)) {
-    .signup-header[data-nav-theme="navy"] .signup-nav-shell { background: #183e7b; }
-    .signup-header[data-nav-theme="frosted"] .signup-nav-shell { background: #e2efff; }
+  .signup-header .signup-nav-link,.signup-header .signup-nav-trigger,
+  .signup-header .signup-nav-email,.signup-header .signup-nav-chevron,
+  .signup-header .signup-nav-cta {
+    transition: color .4s ease,background-color .4s ease,box-shadow .4s ease;
+  }
+  @supports not (clip-path: polygon(0 0,100% 0,100% 100%,0 100%)) {
+    .signup-header[data-nav-theme="blue"] .signup-nav-shell { background: #d9eaff; }
+    .signup-nav-shell::before,.signup-nav-shell::after { display: none; }
   }
   .signup-header.is-scrolled { padding: 0; }
   .signup-header.is-scrolled .signup-nav-shell { max-width: none; height: 63px; border-radius: 0 0 18px 18px; box-shadow: 0 9px 27px rgba(11,34,67,.15),inset 0 1px 0 #fff; }
+  .signup-header.is-scrolled[data-nav-theme="blue"] .signup-nav-shell { box-shadow: 0 9px 25px rgba(23,74,141,.17),inset 0 1px 0 rgba(255,255,255,.85); }
+
   .signup-nav-logo { display: flex; flex: 0 0 auto; align-items: center; min-width: 0; }
   .signup-nav-logo-desktop { display: inline-flex; align-items: center; }
   .signup-nav-logo-desktop img { width: 52px; height: 52px; max-width: 100%; object-fit: cover; border-radius: 50%; border: 1px solid #e1e8f3; }
@@ -236,7 +225,7 @@ const active = (url: string) => url === '/' ? currentPath === '/' : currentPath.
 </style>
 
 <script>
-  import { navThemeForCSSColor, navThemeForGradient, type NavTheme } from '../lib/nav-theme';
+  import { themeForMainSurface, type NavTheme } from '../lib/nav-theme';
 
   const header = document.querySelector<HTMLElement>('[data-signup-header]');
   if (header) {
@@ -334,47 +323,50 @@ const active = (url: string) => url === '/' ? currentPath === '/' : currentPath.
     });
     window.addEventListener('resize', () => { if (window.innerWidth > 1080) closeMobile(); else closeDesktop(); }, { passive: true });
     const shell = header.querySelector<HTMLElement>('.signup-nav-shell');
-    const surfaceModes: Record<string,NavTheme> = {
-      dark:'light',light:'navy',blue:'frosted',
-      white:'navy',navy:'navy',frosted:'frosted'
-    };
-    const backgroundAt = (element:HTMLElement): NavTheme|null => {
-      // Explicit section tokens are more reliable for photo and multi-stop gradient heroes.
-      const tagged = element.closest<HTMLElement>('[data-nav-surface]');
-      const explicit = tagged?.dataset.navSurface;
-      if (explicit && surfaceModes[explicit]) return surfaceModes[explicit];
-      let node:HTMLElement|null = element;
-      for (let depth=0;node && depth<16;depth++,node=node.parentElement) {
-        const style = window.getComputedStyle(node);
-        const gradient = navThemeForGradient(style.backgroundImage);
-        if (gradient) return gradient;
-        const solid = navThemeForCSSColor(style.backgroundColor);
-        if (solid) return solid;
+    // Read only the PRIMARY section surface below the navbar, never the background
+    // of text, images, links or cards. Two modes only: light (white) and blue.
+    const majorSurfaceForPoint=(target:HTMLElement):NavTheme => {
+      const sections:HTMLElement[]=[];
+      let main:HTMLElement|null=null;
+      for(let node:HTMLElement|null=target;node && node!==document.body;node=node.parentElement){
+        if(node.tagName==='SECTION'||node.tagName==='FOOTER')sections.push(node);
+        else if(node.tagName==='MAIN'&&!main)main=node;
       }
-      return null;
-    };
-    const syncNavbarTheme = () => {
-      if (!shell || !document.elementsFromPoint) return;
-      const rect = shell.getBoundingClientRect();
-      if (rect.width<20 || !window.innerHeight) return;
-      // Sample the visible section directly beneath the floating bar. This works
-      // for fixed home headers and sticky inner-page headers without pixel sampling.
-      const y=Math.min(window.innerHeight-2,Math.max(1,rect.bottom+9));
-      const samples=[.22,.5,.78];
-      const votes:Record<NavTheme,number>={light:0,navy:0,frosted:0};
-      for(const ratio of samples){
-        const x=Math.max(1,Math.min(window.innerWidth-2,rect.left+rect.width*ratio));
-        const stacked=document.elementsFromPoint(x,y);
-        for(const element of stacked){
-          if(header.contains(element))continue;
-          const theme=backgroundAt(element as HTMLElement);
-          if(theme){votes[theme]++;break;}
-        }
+      // Outermost wide section wins: an inner card cannot override its parent.
+      for(const section of sections.reverse()){
+        const rect=section.getBoundingClientRect();
+        if(rect.width < window.innerWidth*.73 || rect.height < 95)continue;
+        const style=window.getComputedStyle(section);
+        const theme=themeForMainSurface(section.dataset.navSurface,style.backgroundColor,style.backgroundImage);
+        if(theme)return theme;
       }
-      const current = (header.dataset.navTheme || 'light') as NavTheme;
-      const order:NavTheme[]=['light','navy','frosted'];
-      const theme=order.reduce((best,next)=>votes[next]>votes[best]?next:best,current);
-      if (votes[theme]>0 && header.dataset.navTheme!==theme)header.dataset.navTheme=theme;
+      // Main is a fallback only when the surrounding section paints no background.
+      if(main){
+        const style=window.getComputedStyle(main);
+        const theme=themeForMainSurface(main.dataset.navSurface,style.backgroundColor,style.backgroundImage);
+        if(theme)return theme;
+      }
+      return 'blue';
+    };
+    const syncNavbarTheme=()=>{
+      if(!shell||!document.elementsFromPoint||window.innerWidth<5||window.innerHeight<5)return;
+      const rect=shell.getBoundingClientRect();
+      if(rect.width<20)return;
+      // Sample just below the bar, across the page; ignore overlay menus.
+      const y=Math.min(window.innerHeight-2,Math.max(2,rect.bottom+9));
+      const votes:Record<NavTheme,number>={light:0,blue:0};
+      for(const ratio of [.18,.5,.82]){
+        const x=Math.min(window.innerWidth-2,Math.max(2,rect.left+rect.width*ratio));
+        const hits=document.elementsFromPoint(x,y);
+        const element=hits.find(hit=>!header.contains(hit));
+        const target=element instanceof HTMLElement?element:element?.parentElement;
+        if(target)votes[majorSurfaceForPoint(target)]++;
+      }
+      if(!votes.light&&!votes.blue)return;
+      // Tie: retain the current finish; prevents flickering near section boundaries.
+      const old=header.dataset.navTheme==='light'?'light':'blue';
+      const next=votes.light>votes.blue?'light':votes.blue>votes.light?'blue':old;
+      if(next!==old)header.dataset.navTheme=next;
     };
     let ticking = false;
     const updateScrollState = () => {
