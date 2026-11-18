@@ -3,7 +3,7 @@ import { ensureBlogSchema, blogPostById, slugifyBlogTitle } from './native-blog'
 
 const BLOGGER_ID = '7169008174680734865';
 const BLOG_ORIGIN = 'https://blog.signupvisa.com';
-export const IMPORT_BATCH_SIZE = 8;
+export const IMPORT_BATCH_SIZE = 5;
 export const MAX_IMPORT_POSTS = 600;
 export interface BloggerSourcePost {
   source_id: string; source_url: string; title: string; body_html: string;
@@ -127,7 +127,7 @@ export async function fetchBloggerBatch(startIndex:number, fetcher:typeof fetch=
   if(!Number.isInteger(startIndex)||startIndex<1||startIndex>MAX_IMPORT_POSTS)throw new PartnerError(400,'Invalid Blogger feed position.');
   const url='https://www.blogger.com/feeds/'+BLOGGER_ID+'/posts/default?alt=json&max-results='+IMPORT_BATCH_SIZE+'&start-index='+startIndex;
   let response:Response;
-  try{response=await fetcher(url,{headers:{Accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(12000)});}
+  try{response=await fetcher(url,{headers:{Accept:'application/json'},redirect:'follow',signal:AbortSignal.timeout(8500)});}
   catch{throw new PartnerError(502,'Blogger feed could not be reached. Try again later.');}
   if(!response.ok)throw new PartnerError(502,'Blogger feed returned HTTP '+response.status+'.');
   let json:any;
@@ -146,7 +146,7 @@ async function copyCover(env:PartnerEnv,source:string,id:string){
   const original=safeBloggerCover(source);
   if(!original||!env.PARTNER_LOGOS)return null;
   let res:Response;
-  try{res=await fetch(original,{redirect:'error',signal:AbortSignal.timeout(4000)});}
+  try{res=await fetch(original,{redirect:'error',signal:AbortSignal.timeout(2500)});}
   catch{return null;}
   if(!res.ok)return null;
   let bytes:Uint8Array;
