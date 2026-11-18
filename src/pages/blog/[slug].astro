@@ -2,13 +2,15 @@
 import {env} from 'cloudflare:workers';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import BlogArticle from '../../components/BlogArticle.astro';
-import {getBlogPost} from '../../lib/native-blog';
+import {getBlogPost,listBlogPosts} from '../../lib/native-blog';
 import type {PartnerEnv} from '../../lib/partner-admin';
 import {getSiteSettings} from '../../data/site-config';
 const post=await getBlogPost(env as PartnerEnv,Astro.params.slug||'');
 if(!post)return new Response('Article not found',{status:404,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}});
 Astro.response.headers.set('Cache-Control','no-store');
 const settings=getSiteSettings();
+const otherPosts=(await listBlogPosts(env as PartnerEnv,false,60)).filter(item=>item.id!==post.id);
+const related=[...otherPosts.filter(item=>item.category===post.category),...otherPosts.filter(item=>item.category!==post.category)].slice(0,3);
 const legacyCanonical=post.legacy_source_url && !post.legacy_redirect_verified ? post.legacy_source_url : undefined;
 const schema={
   '@context':'https://schema.org','@type':'BlogPosting',
@@ -20,5 +22,5 @@ const schema={
 ---
 <SiteLayout title={post.meta_title||post.title} description={post.meta_description||post.excerpt} settings={settings} socialImage={post.image_key?'/blog-images/'+post.id+'/':undefined} canonicalOverride={legacyCanonical}>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-  <BlogArticle post={post}/>
+  <BlogArticle post={post} related={related}/>
 </SiteLayout>

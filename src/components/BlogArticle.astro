@@ -1,79 +1,261 @@
 ---
-import type {BlogPost} from '../lib/native-blog';
-import {renderBlogMarkdown} from '../lib/native-blog';
-interface Props { post:BlogPost; preview?:boolean }
-const {post,preview=false}=Astro.props;
-const html=renderBlogMarkdown(post.body_markdown);
-const date=post.published_at||post.updated_at;
-const formatted=new Intl.DateTimeFormat('en',{day:'numeric',month:'long',year:'numeric'}).format(new Date(date));
-const paragraphs=post.body_markdown.trim().split(/\s+/).filter(Boolean).length;
-const readingTime=Math.max(1,Math.ceil(paragraphs/220));
-const imageSrc=post.image_key?(preview?'/admin/blog/image/':'/blog-images/')+post.id+'/':null;
+import type { BlogPost } from '../lib/native-blog';
+import { renderBlogMarkdown } from '../lib/native-blog';
+
+interface Props { post: BlogPost; preview?: boolean; related?: BlogPost[] }
+const {post, preview = false, related = []} = Astro.props;
+const assessmentURL = 'https://docs.google.com/forms/d/e/1FAIpQLSdztqVePZbaawroXkcdmenkhKTgHBF3rCSoECSdcf24Y7i_fQ/viewform';
+const rawHtml = renderBlogMarkdown(post.body_markdown);
+const headingSlugs = new Set<string>();
+const outline: {id:string; text:string; level:number}[] = [];
+function slugify(value:string) {
+  return value.toLowerCase().replace(/<[^>]*>/g,'').replace(/&[^;]+;/g,' ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70) || 'section';
+}
+// The Markdown renderer escapes author-supplied HTML. Only its own heading tags are annotated.
+const html = rawHtml.replace(/<(h[23])>([\s\S]*?)<\/\1>/g,(_full,tag:string,text:string)=>{
+  const base = slugify(text);
+  let id=base, i=2;
+  while(headingSlugs.has(id)) id=base+'-'+i++;
+  headingSlugs.add(id);
+  outline.push({id,text:text.replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>'),level:Number(tag[1])});
+  return '<'+tag+' id="'+id+'">'+text+'</'+tag+'>';
+});
+const date=post.published_at||post.legacy_published_at||post.created_at;
+const formatted = new Intl.DateTimeFormat('en',{day:'numeric',month:'long',year:'numeric'}).format(new Date(date));
+const updated = new Intl.DateTimeFormat('en',{day:'numeric',month:'short',year:'numeric'}).format(new Date(post.updated_at));
+const words=post.body_markdown.trim().split(/\s+/).filter(Boolean).length;
+const readTime=Math.max(1,Math.ceil(words/210));
+const cover=post.image_key?(preview?'/admin/blog/image/':'/blog-images/')+post.id+'/':null;
+const relatedPosts=related.filter(item=>item.id!==post.id).slice(0,3);
 ---
-<article class="signup-article">
-  <div class="signup-article-container">
-    <nav class="signup-article-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a><span aria-hidden="true">/</span><span aria-current="page">{post.category}</span></nav>
-    {preview&&<div class="signup-article-preview">Staff preview — {post.status}. This page is private and is not indexed by search engines.</div>}
-    <header class="signup-article-header">
-      <p class="signup-article-category">{post.category}</p>
-      <h1>{post.title}</h1>
-      <p class="signup-article-summary">{post.excerpt}</p>
-      <div class="signup-article-byline"><span>{post.author}</span><span aria-hidden="true">·</span><time datetime={date}>{formatted}</time><span aria-hidden="true">·</span><span>{readingTime} min read</span></div>
-    </header>
-    {imageSrc&&<figure class="signup-article-cover"><img src={imageSrc} alt="" loading="eager" decoding="async"/><figcaption>Photo: SIGNUP Visa &amp; Migration</figcaption></figure>}
-    <div class="signup-article-layout">
-      <aside class="signup-article-side">
-        <p>STUDY GUIDE</p>
-        <a href="/blog/">← All guides</a>
-        <a href="/destinations/">Explore destinations</a>
-        <a href="/contact/#enquiry">Free assessment</a>
-      </aside>
-      <div class="signup-article-content">
-        <div class="signup-article-prose" set:html={html} />
-        {post.legacy_source_url && !post.legacy_redirect_verified && <p class="signup-article-original">Originally published on the SIGNUP Blogger archive. <a href={post.legacy_source_url} target="_blank" rel="noopener noreferrer">View original article ↗</a></p>}
-        <div class="signup-article-disclaimer">Admission, fees and visa requirements can change. Check official institution and government sources before making decisions. SIGNUP provides guidance; admission and visa decisions are made by the relevant authorities.</div>
-        <div class="signup-article-cta">
-          <div><h2>Need guidance for your own profile?</h2><p>Share your background, goals and preferred destination with our admissions team.</p></div>
-          <a href="/contact/#enquiry">Get a free assessment <span aria-hidden="true">↗</span></a>
+<article class="signup-story" id="story-start">
+  <div class="signup-story-progress" aria-hidden="true"><span id="signup-story-progress-bar"></span></div>
+  <div class="signup-story-shell">
+    <nav class="signup-story-crumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">Study guides</a><span aria-hidden="true">/</span><span>{post.category}</span>
+    </nav>
+    {preview && <div class="signup-story-preview" role="status">Private preview · {post.status} — this article is not publicly indexed.</div>}
+    <header class="signup-story-heading">
+      <div class="signup-story-heading-copy">
+        <div class="signup-story-topline"><span class="signup-story-topic">{post.category}</span><span class="signup-story-dot" aria-hidden="true"></span><span>THE SIGNUP JOURNAL</span></div>
+        <h1>{post.title}</h1>
+        {post.excerpt && <p class="signup-story-deck">{post.excerpt}</p>}
+        <div class="signup-story-meta">
+          <span class="signup-story-avatar" aria-hidden="true">S</span>
+          <div><strong>{post.author}</strong><span><time datetime={date}>{formatted}</time><span aria-hidden="true"> · </span>{readTime} min read</span></div>
         </div>
       </div>
+      <aside class="signup-story-intro-aside" aria-label="Personal guidance">
+        <div class="signup-story-intro-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M10 11h28v22H23l-9 6v-6h-4V11Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M17 20h14M17 26h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <span>FOR YOUR NEXT STEP</span>
+        <h2>Every student has a different path.</h2>
+        <p>Share your academic profile and preferences. Our admissions team can review suitable study options.</p>
+        <a href={assessmentURL} target="_blank" rel="noopener noreferrer">Free profile assessment <span aria-hidden="true">↗</span></a>
+        <small>Opens the SIGNUP student intake form</small>
+      </aside>
+    </header>
+    {cover ? (
+      <figure class="signup-story-cover"><img src={cover} alt="" decoding="async" fetchpriority="high"/><figcaption>{post.category} · SIGNUP Study Guides</figcaption></figure>
+    ) : <div class="signup-story-cover-plain" role="img" aria-label="SIGNUP study guide">
+      <span>Study with clarity.</span><small>THE SIGNUP JOURNAL</small>
+    </div>}
+    <div class="signup-story-reading">
+      <aside class="signup-story-aside">
+        <div class="signup-story-aside-inner">
+          {outline.length>0 && <nav class="signup-story-toc" aria-label="On this page">
+            <h2>In this guide</h2>
+            {outline.slice(0,16).map(item=><a href={'#'+item.id} class:list={['signup-story-toc-link',{'sub':item.level===3}]}>{item.text}</a>)}
+          </nav>}
+          <div class="signup-story-side-links"><a href="/blog/">← All study guides</a><a href="/destinations/">Explore destinations ↗</a></div>
+        </div>
+      </aside>
+      <div class="signup-story-body">
+        {outline.length>0 && <details class="signup-story-mobile-toc">
+          <summary>In this guide <span aria-hidden="true">⌄</span></summary>
+          <nav aria-label="Jump to a section">{outline.slice(0,16).map(item=><a href={'#'+item.id}>{item.text}</a>)}</nav>
+        </details>}
+        <div class="signup-story-prose" id="signup-story-prose" set:html={html} />
+        <section class="signup-story-assessment" aria-labelledby="signup-story-cta-title">
+          <div class="signup-story-assessment-copy">
+            <span>PERSONALIZED GUIDANCE</span>
+            <h2 id="signup-story-cta-title">Your next chapter starts with the right information.</h2>
+            <p>Not sure which university or programme fits your qualifications? Complete a free profile assessment so our team can understand your background and suggest suitable options.</p>
+            <a href={assessmentURL} target="_blank" rel="noopener noreferrer">Start my free profile assessment <span aria-hidden="true">↗</span></a>
+            <small>No admission or visa outcome is guaranteed.</small>
+          </div>
+          <div class="signup-story-assessment-graphic" aria-hidden="true"><span>YOUR STUDY PLAN</span><div>01 <i></i> PROFILE</div><div>02 <i></i> OPTIONS</div><div>03 <i></i> NEXT STEPS</div></div>
+        </section>
+        {post.legacy_source_url && !post.legacy_redirect_verified && <p class="signup-story-original">This guide was originally published on SIGNUP's Blogger archive. <a href={post.legacy_source_url} rel="noopener noreferrer" target="_blank">View original article ↗</a></p>}
+        <p class="signup-story-note">Information may change over time. Confirm current fees, admission criteria, scholarships and visa requirements with official institutions and authorities. SIGNUP offers application guidance; final decisions rest with the relevant institutions and authorities.</p>
+        <div class="signup-story-end-links"><a href="/blog/">← Browse more guides</a><a href={assessmentURL} target="_blank" rel="noopener noreferrer">Assess my profile ↗</a></div>
+      </div>
     </div>
+
+    {relatedPosts.length>0 && <section class="signup-story-related" aria-labelledby="signup-story-related-title">
+      <div class="signup-story-related-head"><div><span>KEEP EXPLORING</span><h2 id="signup-story-related-title">More guides for your journey</h2></div><a href="/blog/">View all articles ↗</a></div>
+      <div class="signup-story-related-grid">
+        {relatedPosts.map(item=><article class="signup-story-related-card">
+          <a href={'/blog/'+item.slug+'/'} aria-label={'Read '+item.title}>
+            {item.image_key ? <img src={'/blog-images/'+item.id+'/'} alt="" loading="lazy" decoding="async"/> :
+              <span class="signup-story-related-fallback" aria-hidden="true">SIGNUP <small>STUDY GUIDES</small></span>}
+          </a>
+          <div><span class="signup-story-related-tag">{item.category}</span><h3><a href={'/blog/'+item.slug+'/'}>{item.title}</a></h3><p>{item.excerpt}</p><a class="signup-story-related-read" href={'/blog/'+item.slug+'/'}>Read guide <span aria-hidden="true">↗</span></a></div>
+        </article>)}
+      </div>
+    </section>}
   </div>
 </article>
+
+<script>
+  const article=document.querySelector<HTMLElement>('.signup-story');
+  const bar=document.getElementById('signup-story-progress-bar');
+  if(article && bar){
+    let scheduled=false;
+    const update=()=>{
+      scheduled=false;
+      const top=article.getBoundingClientRect().top+window.scrollY;
+      const distance=Math.max(1,article.offsetHeight-window.innerHeight);
+      const progress=Math.min(1,Math.max(0,(window.scrollY-top)/distance));
+      bar.style.transform='scaleX('+progress+')';
+    };
+    const requestUpdate=()=>{if(!scheduled){scheduled=true;window.requestAnimationFrame(update);}};
+    window.addEventListener('scroll',requestUpdate,{passive:true});
+    window.addEventListener('resize',requestUpdate,{passive:true});
+    update();
+  }
+  document.querySelectorAll<HTMLAnchorElement>('.signup-story-mobile-toc nav a').forEach(link=>{
+    link.addEventListener('click',()=>{const details=link.closest('details');if(details)details.open=false;});
+  });
+</script>
+
 <style>
-  .signup-article{background:#fff;color:#152742;padding:45px 22px 85px}
-  .signup-article-container{max-width:1130px;margin:auto}
-  .signup-article-breadcrumb{display:flex;flex-wrap:wrap;gap:10px;color:#73829b;font-size:12px}
-  .signup-article-breadcrumb a{color:#1b559f;text-decoration:none}
-  .signup-article-header{max-width:840px;margin:38px auto 30px;text-align:center}
-  .signup-article-category{color:#1c5dab;font-size:12px;font-weight:720;margin:0 0 16px}
-  .signup-article-header h1{font-size:clamp(34px,5vw,60px);line-height:1.12;letter-spacing:-.046em;font-weight:730;margin:0;text-wrap:balance}
-  .signup-article-summary{font-size:clamp(15px,1.8vw,19px);line-height:1.7;color:#5b6b83;margin:20px auto 16px;max-width:750px}
-  .signup-article-byline{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;color:#7a89a0;font-size:12px}
-  .signup-article-cover{margin:0 auto 47px;max-width:1010px}
-  .signup-article-cover img{display:block;width:100%;max-height:550px;object-fit:cover;border-radius:18px}
-  .signup-article-cover figcaption{text-align:right;margin-top:7px;color:#8896a8;font-size:11px}
-  .signup-article-layout{display:grid;grid-template-columns:200px minmax(0,740px);gap:clamp(25px,5vw,75px);justify-content:center}
-  .signup-article-side{position:sticky;top:110px;align-self:start;display:flex;flex-direction:column;gap:15px;border-left:1px solid #dce5f1;padding:0 0 0 21px;font-size:13px}
-  .signup-article-side p{font-size:11px;font-weight:700;letter-spacing:.08em;margin:0 0 3px;color:#7a8aa1}
-  .signup-article-side a{text-decoration:none;color:#305d98}
-  .signup-article-side a:hover{text-decoration:underline}
-  .signup-article-prose{color:#263a53;font-size:16px;line-height:1.85;overflow-wrap:anywhere}
-  .signup-article-prose :global(h2){font-size:27px;letter-spacing:-.03em;margin:37px 0 15px;line-height:1.3;color:#10274a}
-  .signup-article-prose :global(h3){font-size:22px;margin:29px 0 11px;color:#10274a}
-  .signup-article-prose :global(h4){font-size:18px;margin:24px 0 9px;color:#10274a}
-  .signup-article-prose :global(p){margin:0 0 19px}
-  .signup-article-prose :global(ul),.signup-article-prose :global(ol){margin:0 0 22px;padding-left:27px}
-  .signup-article-prose :global(li){margin:8px 0}
-  .signup-article-prose :global(a){color:#1d5bb0;text-underline-offset:3px}
-  .signup-article-prose :global(blockquote){padding:13px 20px;margin:24px 0;border-left:3px solid #2766bf;background:#f2f7fe;color:#34577e}
-  .signup-article-original{margin-top:30px;font-size:12px;color:#62748e}
-  .signup-article-original a{color:#2058a8;text-decoration:underline;text-underline-offset:3px}
-  .signup-article-disclaimer{border-top:1px solid #e0e7f1;margin-top:40px;padding-top:16px;color:#708098;font-size:12px;line-height:1.7}
-  .signup-article-cta{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-top:28px;padding:26px;border-radius:17px;background:#0f3265;color:#fff}
-  .signup-article-cta h2{font-size:23px;line-height:1.25;margin:0;color:#fff}
-  .signup-article-cta p{font-size:13px;color:#d2dff0;margin:8px 0 0;line-height:1.6}
-  .signup-article-cta a{background:#fff;color:#154580;border-radius:99px;padding:12px 16px;font-size:12px;font-weight:700;text-decoration:none;flex:none}
-  .signup-article-preview{margin-top:22px;background:#fff9e5;border:1px solid #e8c674;border-radius:8px;padding:12px 14px;font-size:13px;color:#755a18}
-  @media(max-width:750px){.signup-article{padding:27px 18px 58px}.signup-article-header{margin:27px auto 24px}.signup-article-cover{margin-bottom:24px}.signup-article-cover img{border-radius:12px}.signup-article-layout{grid-template-columns:1fr}.signup-article-side{position:static;flex-direction:row;flex-wrap:wrap;border-left:0;border-bottom:1px solid #e0e7f1;padding:0 0 17px;gap:15px}.signup-article-side p{display:none}.signup-article-prose{font-size:15px;line-height:1.8}.signup-article-cta{align-items:stretch;flex-direction:column}.signup-article-cta a{align-self:flex-start}}
+  .signup-story{--story-navy:#112e53;--story-blue:#2259ad;--story-muted:#62738a;background:#fff;color:#172b49;padding:0 20px 100px}
+  .signup-story-shell{max-width:1180px;margin:auto}
+  .signup-story-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:100;background:transparent;pointer-events:none}
+  .signup-story-progress span{display:block;width:100%;height:100%;background:#256dd6;transform:scaleX(0);transform-origin:left center}
+  .signup-story-crumb{display:flex;align-items:center;flex-wrap:wrap;gap:11px;padding:27px 0 0;color:#8b9ab0;font-size:12px}
+  .signup-story-crumb a{text-decoration:none;color:#315e9d}
+  .signup-story-crumb a:hover{text-decoration:underline}
+  .signup-story-preview{margin-top:22px;padding:12px 16px;background:#fff8e5;border:1px solid #e5ca89;border-radius:10px;color:#725821;font-size:13px}
+  .signup-story-heading{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:clamp(35px,5vw,80px);align-items:center;padding:48px 0 42px}
+  .signup-story-heading-copy{min-width:0}
+  .signup-story-topline{display:flex;align-items:center;gap:12px;color:#74859b;font-size:11px;letter-spacing:.12em;font-weight:750}
+  .signup-story-topic{padding:7px 11px;background:#e8f0fb;color:#1b57a4;border-radius:5px;letter-spacing:0;font-size:12px;text-transform:none}
+  .signup-story-dot{width:4px;height:4px;border-radius:50%;background:#8ba5c7}
+  .signup-story-heading h1{font-size:clamp(37px,5.2vw,64px);font-weight:740;line-height:1.09;letter-spacing:-.052em;margin:20px 0 0;text-wrap:balance;max-width:810px}
+  .signup-story-deck{margin:20px 0 25px;color:#586b86;font-size:clamp(16px,1.6vw,19px);line-height:1.72;max-width:760px}
+  .signup-story-meta{display:flex;align-items:center;gap:11px}
+  .signup-story-avatar{width:39px;height:39px;display:grid;place-items:center;border:1px solid #cbdcf0;border-radius:50%;background:#f1f6fc;color:#194e98;font-size:17px;font-weight:800}
+  .signup-story-meta div{display:flex;flex-direction:column;gap:2px}
+  .signup-story-meta strong{font-size:12px;color:#263c5c}
+  .signup-story-meta div>span{font-size:11px;color:#77869c}
+  .signup-story-intro-aside{background:#f5f8fc;border:1px solid #e1eaf4;border-radius:17px;padding:26px}
+  .signup-story-intro-icon{display:grid;place-items:center;width:45px;height:45px;border-radius:12px;color:#1e59a7;background:#e4eefb;margin-bottom:20px}
+  .signup-story-intro-icon svg{width:30px;height:30px}
+  .signup-story-intro-aside>span,.signup-story-assessment-copy>span{font-size:10px;letter-spacing:.15em;font-weight:760;color:#3d71b9}
+  .signup-story-intro-aside h2{margin:10px 0 10px;font-size:23px;font-weight:735;line-height:1.22;letter-spacing:-.03em;color:#143155}
+  .signup-story-intro-aside p{font-size:13px;line-height:1.7;color:#64768e;margin:0}
+  .signup-story-intro-aside>a{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding:12px 13px;border-radius:9px;background:#1a519f;color:#fff;text-decoration:none;font-size:12px;font-weight:740}
+  .signup-story-intro-aside>a:hover{background:#103e86}
+  .signup-story-intro-aside>small{display:block;margin-top:9px;font-size:10px;color:#8a97a8}
+  .signup-story-cover{margin:0;position:relative;border-radius:19px;overflow:hidden;background:#11345e}
+  .signup-story-cover img{display:block;width:100%;max-height:540px;aspect-ratio:16/8;object-fit:cover}
+  .signup-story-cover figcaption{position:absolute;bottom:15px;left:17px;color:#fff;background:rgba(9,30,58,.69);backdrop-filter:blur(8px);font-size:11px;padding:7px 12px;border-radius:6px}
+  .signup-story-cover-plain{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;height:260px;border-radius:19px;background:radial-gradient(ellipse at 75% 30%,#2b619d 0%,transparent 55%),linear-gradient(120deg,#102b52,#174276);color:#fff}
+  .signup-story-cover-plain>span{font-size:clamp(27px,4vw,50px);font-weight:710;letter-spacing:-.04em}
+  .signup-story-cover-plain>small{font-size:10px;letter-spacing:.2em;color:#c4dcf7}
+  .signup-story-reading{display:grid;grid-template-columns:218px minmax(0,745px);justify-content:center;align-items:start;gap:clamp(38px,5.5vw,90px);padding:48px 0 0}
+  .signup-story-aside-inner{position:sticky;top:104px;max-height:calc(100vh - 120px);overflow:auto;scrollbar-width:thin}
+  .signup-story-toc{display:flex;flex-direction:column;gap:2px}
+  .signup-story-toc h2{font-size:12px;color:#143356;margin:0 0 17px;letter-spacing:.075em;text-transform:uppercase}
+  .signup-story-toc-link{border-left:2px solid #dce5f1;padding:9px 0 9px 13px;text-decoration:none;font-size:12px;line-height:1.42;color:#62748d}
+  .signup-story-toc-link:hover{border-left-color:#1e61b8;color:#164b94;background:#f6f9fc}
+  .signup-story-toc-link.sub{padding-left:25px;font-size:11px}
+  .signup-story-side-links{display:flex;flex-direction:column;gap:13px;padding-top:23px;margin-top:20px;border-top:1px solid #e6edf5}
+  .signup-story-side-links a{font-size:12px;font-weight:640;color:#275c9b;text-decoration:none}
+  .signup-story-side-links a:hover{text-decoration:underline}
+  .signup-story-body{min-width:0}
+  .signup-story-mobile-toc{display:none}
+  .signup-story-prose{font-size:17px;line-height:1.92;letter-spacing:-.004em;color:#34445b;overflow-wrap:anywhere}
+  .signup-story-prose :global(>p:first-child){font-size:19px;line-height:1.8;color:#253d5b}
+  .signup-story-prose :global(p){margin:0 0 23px}
+  .signup-story-prose :global(h2){font-size:clamp(24px,2.4vw,31px);color:#153052;line-height:1.25;letter-spacing:-.035em;font-weight:745;margin:45px 0 17px;scroll-margin-top:105px}
+  .signup-story-prose :global(h3){font-size:23px;line-height:1.28;color:#1c385a;font-weight:715;margin:30px 0 13px;scroll-margin-top:105px}
+  .signup-story-prose :global(h4){font-size:19px;color:#254366;margin:25px 0 11px}
+  .signup-story-prose :global(ul),.signup-story-prose :global(ol){padding:0 0 0 26px;margin:0 0 24px}
+  .signup-story-prose :global(li){padding-left:4px;margin:9px 0}
+  .signup-story-prose :global(li::marker){color:#2870bd}
+  .signup-story-prose :global(a){color:#1b60b0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#b6cce7}
+  .signup-story-prose :global(a:hover){text-decoration-color:#1b60b0}
+  .signup-story-prose :global(blockquote){margin:31px 0;padding:21px 26px;background:#f2f7fd;border-left:4px solid #2365b3;border-radius:0 11px 11px 0;color:#31577b}
+  .signup-story-assessment{display:grid;grid-template-columns:1fr 164px;gap:20px;background:#103360;border-radius:19px;overflow:hidden;margin-top:46px;padding:33px;color:#fff}
+  .signup-story-assessment-copy>span{color:#aac9f5}
+  .signup-story-assessment-copy h2{margin:12px 0 12px;font-size:clamp(25px,2.8vw,33px);line-height:1.19;color:#fff;font-weight:735;letter-spacing:-.035em}
+  .signup-story-assessment-copy p{margin:0;max-width:490px;font-size:13px;color:#d8e5f6;line-height:1.75}
+  .signup-story-assessment-copy a{display:inline-flex;align-items:center;gap:24px;background:#fff;border-radius:10px;color:#174a8e;margin-top:22px;padding:13px 17px;text-decoration:none;font-size:13px;font-weight:750}
+  .signup-story-assessment-copy a:hover{background:#eaf2fe}
+  .signup-story-assessment-copy small{display:block;font-size:10px;color:#bdcfe5;margin-top:11px}
+  .signup-story-assessment-graphic{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:8px;border-left:1px solid rgba(255,255,255,.23)}
+  .signup-story-assessment-graphic>span{color:#9fbee6;font-size:9px;letter-spacing:.13em}
+  .signup-story-assessment-graphic>div{font-size:11px;letter-spacing:.08em;color:#edf6ff}
+  .signup-story-assessment-graphic i{display:inline-block;width:17px;height:1px;background:#82b5ed;vertical-align:middle;margin:0 5px}
+  .signup-story-original{font-size:12px;line-height:1.65;color:#64768d;margin-top:28px}
+  .signup-story-original a{color:#1e5cac}
+  .signup-story-note{font-size:12px;line-height:1.8;color:#78859a;border-top:1px solid #e2e9f2;padding-top:22px;margin:30px 0 20px}
+  .signup-story-end-links{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;font-weight:690}
+  .signup-story-end-links a{color:#1f579e;text-decoration:none}
+  .signup-story-end-links a:hover{text-decoration:underline}
+  .signup-story-related{border-top:1px solid #e1e8f3;margin-top:72px;padding-top:37px}
+  .signup-story-related-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:24px}
+  .signup-story-related-head span{font-size:11px;color:#3870ad;letter-spacing:.12em;font-weight:730}
+  .signup-story-related-head h2{font-size:clamp(26px,3vw,36px);margin:8px 0 0;line-height:1.2;letter-spacing:-.035em}
+  .signup-story-related-head>a{color:#1c59a2;font-size:12px;text-decoration:none;font-weight:710;white-space:nowrap}
+  .signup-story-related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+  .signup-story-related-card{border:1px solid #e0e8f2;border-radius:15px;overflow:hidden;min-width:0}
+  .signup-story-related-card>a:first-child{display:block;aspect-ratio:16/9;overflow:hidden;background:#133863}
+  .signup-story-related-card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+  .signup-story-related-card:hover img{transform:scale(1.025)}
+  .signup-story-related-fallback{display:grid;place-items:center;align-content:center;gap:5px;height:100%;color:#fff;font-size:20px;font-weight:750}
+  .signup-story-related-fallback small{font-size:10px;font-weight:500;color:#d4e6f8}
+  .signup-story-related-card>div{padding:19px}
+  .signup-story-related-tag{color:#245b9e;font-size:11px;font-weight:700}
+  .signup-story-related-card h3{font-size:17px;letter-spacing:-.018em;line-height:1.35;margin:9px 0}
+  .signup-story-related-card h3 a{color:#183354;text-decoration:none}
+  .signup-story-related-card p{color:#64758c;font-size:12px;line-height:1.7;margin:0 0 15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .signup-story-related-read{font-size:12px;color:#1c5caa;text-decoration:none;font-weight:710}
+  .signup-story a:focus-visible,.signup-story summary:focus-visible{outline:3px solid #5c99dc;outline-offset:4px}
+  @media(max-width:950px){
+    .signup-story-heading{grid-template-columns:minmax(0,1fr) 240px;gap:24px}
+    .signup-story-heading h1{font-size:clamp(35px,5.5vw,53px)}
+    .signup-story-intro-aside{padding:20px}
+    .signup-story-reading{grid-template-columns:175px minmax(0,1fr);gap:35px}
+  }
+  @media(max-width:720px){
+    .signup-story{padding:0 17px 65px}
+    .signup-story-crumb{padding-top:18px}
+    .signup-story-heading{display:block;padding:29px 0 26px}
+    .signup-story-heading h1{font-size:clamp(34px,8.6vw,47px);letter-spacing:-.046em;margin-top:17px}
+    .signup-story-deck{font-size:15px;margin-top:15px}
+    .signup-story-intro-aside{display:none}
+    .signup-story-cover{border-radius:13px}
+    .signup-story-cover img{aspect-ratio:16/10;max-height:none}
+    .signup-story-cover-plain{height:170px;border-radius:13px}
+    .signup-story-reading{display:block;padding:29px 0 0}
+    .signup-story-aside{display:none}
+    .signup-story-mobile-toc{display:block;background:#f6f9fd;border:1px solid #dce6f3;border-radius:11px;margin-bottom:26px}
+    .signup-story-mobile-toc summary{display:flex;justify-content:space-between;cursor:pointer;padding:13px 16px;color:#214d86;font-size:13px;font-weight:700}
+    .signup-story-mobile-toc nav{display:flex;flex-direction:column;gap:0;padding:0 15px 13px}
+    .signup-story-mobile-toc nav a{padding:9px 3px;text-decoration:none;color:#4c688b;font-size:12px}
+    .signup-story-prose{font-size:15px;line-height:1.85}
+    .signup-story-prose :global(>p:first-child){font-size:16px}
+    .signup-story-prose :global(h2){margin-top:34px;font-size:25px}
+    .signup-story-prose :global(h3){font-size:20px}
+    .signup-story-assessment{grid-template-columns:1fr;padding:24px;margin-top:35px;border-radius:13px}
+    .signup-story-assessment-graphic{display:none}
+    .signup-story-assessment-copy a{font-size:12px;gap:9px}
+    .signup-story-related{margin-top:47px}
+    .signup-story-related-grid{grid-template-columns:1fr;gap:15px}
+    .signup-story-related-head{align-items:start;flex-direction:column}
+  }
+  @media(prefers-reduced-motion:reduce){.signup-story-related-card img{transition:none}}
 </style>
