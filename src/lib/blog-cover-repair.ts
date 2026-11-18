@@ -27,8 +27,9 @@ export function highResolutionBloggerImageURL(raw:string):string {
 export function extractCoverFromLegacyHTML(html:string):string {
   const tags=html.match(/<img\b[^>]*>/gi)||[];
   for(const tag of tags){
-    for(const key of ['data-src','src']){
-      const match=new RegExp('\\b'+key+'\\s*=\\s*(?:"([^"]+)"|\\'([^\\']+)\\')','i').exec(tag);
+    const candidates=[/\bdata-src\s*=\s*(?:"([^"]+)"|'([^']+)')/i,/\bsrc\s*=\s*(?:"([^"]+)"|'([^']+)')/i];
+    for(const pattern of candidates){
+      const match=pattern.exec(tag);
       const value=match?.[1]||match?.[2]||'';
       if(trustedBloggerImageURL(value))return value.replace(/&amp;/g,'&');
     }
