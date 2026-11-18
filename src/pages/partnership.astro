@@ -16,7 +16,10 @@ const settings = getSiteSettings();
     <div class="partner-wrap relative grid gap-9 px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-24 lg:grid-cols-[1.25fr_.75fr] lg:items-center lg:gap-16 lg:px-10 lg:pb-24 lg:pt-28">
       <div class="max-w-3xl">
         <p class="partner-eyebrow partner-eyebrow-light"><span aria-hidden="true"></span> SIGNUP PARTNER NETWORK</p>
-        <h1 class="partner-hero-title mt-5 text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">Help students move forward. <span>Partner with SIGNUP.</span></h1>
+        <h1 class="partner-hero-title mt-5">
+          <span class="partner-hero-title-main">Help students move forward.</span>
+          <span class="partner-hero-title-follow">Partner with <em>SIGNUP.</em></span>
+        </h1>
         <p class="mt-5 max-w-2xl text-[15px] leading-7 text-white/80 sm:text-lg sm:leading-8">
           Work with our admissions team on student referrals, recruitment and education partnerships. Find the right arrangement for your role, with clear responsibilities and agreed terms.
         </p>
@@ -308,26 +311,43 @@ const settings = getSiteSettings();
        glass effects or repeated decorative cards. Local to this page only. */
     .partner-intro,.partner-role-section,.partner-how-section,.partner-faq-section,.partner-application{
       --p-ink:#162b47;--p-text:#243750;--p-muted:#627287;
-      --p-blue:#245ba6;--p-soft:#f2f6fb;--p-line:#dce4ee;
+      --p-blue:#1770E8;--p-soft:#f2f6fb;--p-line:#dce4ee;
     }
     .partner-wrap{max-width:1190px;margin:0 auto}
     .partner-intro{background:#152d4c;isolation:isolate}
     .partner-intro .partner-wrap{min-height:505px}
     .partner-eyebrow{
       display:flex;align-items:center;gap:12px;font-size:11px;font-weight:720;
-      letter-spacing:.115em;color:#245ba6
+      letter-spacing:.115em;color:#1770E8
     }
     .partner-eyebrow>span{width:22px;height:1px;flex:none;background:currentColor}
     .partner-eyebrow-light{color:#acc9e9}
+    /* Match the homepage hero's actual Aptos Display type scale and two-line rhythm. */
     .partner-hero-title{
-      line-height:1.095;letter-spacing:-.041em;text-wrap:balance;max-width:790px;
-      font-weight:760
+      max-width:840px;margin:20px 0 0;
+      font-family:"Aptos Display","Segoe UI Variable Display","Helvetica Neue",ui-sans-serif,system-ui,sans-serif;
+      font-size:clamp(3.15rem,5.6vw,5.75rem);
+      font-weight:710;letter-spacing:-.053em;line-height:1.075;
+      text-wrap:balance;-webkit-font-smoothing:antialiased
     }
-    .partner-hero-title>span{color:#d4e5f7}
+    .partner-hero-title-main,.partner-hero-title-follow{display:block}
+    .partner-hero-title-main{color:#fff}
+    .partner-hero-title-follow{
+      margin-top:.12em;color:#f1f6ff;font-weight:485;letter-spacing:-.048em
+    }
+    .partner-hero-title-follow em{
+      color:#bedafa;font-family:Georgia,"Times New Roman",serif;
+      font-size:1.055em;font-weight:400;font-style:italic;
+      letter-spacing:-.055em;padding-right:.07em
+    }
+    .partner-intro .partner-wrap>div>p:not(.partner-eyebrow){
+      font-family:"Aptos","Segoe UI",ui-sans-serif,system-ui,sans-serif
+    }
     .partner-button{
       display:inline-flex;align-items:center;justify-content:space-between;
       gap:22px;min-height:48px;padding:12px 19px;border-radius:8px;
-      font-size:13px;font-weight:720;text-decoration:none;
+      font-family:"Aptos","Segoe UI",ui-sans-serif,system-ui,sans-serif;
+      font-size:14px;font-weight:650;letter-spacing:-.005em;text-decoration:none;
       transition:background-color .18s,border-color .18s
     }
     .partner-button-light{color:#173b67;background:#fff}
@@ -387,7 +407,7 @@ const settings = getSiteSettings();
     .partner-role-index{
       display:grid;place-items:center;flex:none;
       width:51px;height:49px;border-radius:6px;
-      background:#f1f5fa;color:#245ba6;font-size:13px;font-weight:730
+      background:#f1f5fa;color:#1770E8;font-size:13px;font-weight:730
     }
     .partner-role-card[open] .partner-role-index{background:#e6eef9;color:#184b8a}
     .partner-role-summary-text{
@@ -414,7 +434,7 @@ const settings = getSiteSettings();
     }
     .partner-role-detail-columns{display:grid;grid-template-columns:1fr 1fr;gap:28px}
     .partner-role-detail-label{
-      color:#1f548f;font-size:12px;font-weight:730;letter-spacing:0
+      color:#1764bb;font-size:12px;font-weight:730;letter-spacing:0
     }
     .partner-role-detail-columns p{
       margin:9px 0 0;color:#53647a;font-size:13px;line-height:1.78
@@ -427,11 +447,11 @@ const settings = getSiteSettings();
     .partner-role-note{margin:12px 0 0;color:#79879a;font-size:11px;line-height:1.7}
     .partner-role-apply{
       display:inline-flex;align-items:center;gap:20px;margin-top:20px;
-      padding:11px 17px;border-radius:7px;color:#fff;background:#245ba6;
+      padding:11px 17px;border-radius:7px;color:#fff;background:#1770E8;
       text-decoration:none;font-size:12px;font-weight:730;
       transition:background-color .18s
     }
-    .partner-role-apply:hover{background:#174982}
+    .partner-role-apply:hover{background:#125abc}
     .partner-campus-card{
       display:flex;align-items:center;gap:24px;
       padding:24px 26px;background:#f0f4f9;
@@ -451,7 +471,7 @@ const settings = getSiteSettings();
     .partner-campus-action{
       display:inline-flex;align-items:center;gap:13px;flex:none;
       padding:11px 15px;border:1px solid #b6cbe3;border-radius:7px;
-      background:#fff;color:#245a9c;text-decoration:none;font-size:12px;font-weight:720
+      background:#fff;color:#1770E8;text-decoration:none;font-size:12px;font-weight:720
     }
     .partner-campus-action:hover{border-color:#7ea8d7;background:#f8fbff}
 
@@ -468,7 +488,7 @@ const settings = getSiteSettings();
     }
     .partner-process-number{
       display:block;width:auto;height:auto;background:transparent;
-      border-radius:0;color:#255a9d;font-weight:720;font-size:13px
+      border-radius:0;color:#1770E8;font-weight:720;font-size:13px
     }
     .partner-process-grid h3{
       margin:18px 0 9px;font-size:18px;font-weight:720;letter-spacing:-.018em;color:#1a3557
@@ -496,7 +516,7 @@ const settings = getSiteSettings();
     .partner-faq-plus{
       display:grid;place-items:center;width:27px;height:27px;flex:none;
       border:1px solid #dbe4ef;border-radius:50%;background:#fff;
-      color:#346699;font-size:18px;font-weight:450;
+      color:#1770E8;font-size:18px;font-weight:450;
       transition:transform .18s
     }
     .partner-faq-items details[open] .partner-faq-plus{transform:rotate(45deg)}
@@ -516,13 +536,13 @@ const settings = getSiteSettings();
       border-radius:7px;background-color:#fbfcfe;
     }
     .partner-form input:not([type="checkbox"]):focus,.partner-form select:focus,.partner-form textarea:focus{
-      box-shadow:0 0 0 3px rgba(36,91,166,.12)
+      box-shadow:0 0 0 3px rgba(23,112,232,.15)
     }
     #partnership-form .partner-submit{
-      background:#245ba6;background-image:none;border-radius:8px;
+      background:#1770E8;background-image:none;border-radius:8px;
       box-shadow:none;transition:background-color .18s
     }
-    #partnership-form .partner-submit:hover{background:#194b89;transform:none}
+    #partnership-form .partner-submit:hover{background:#125abc;transform:none}
     .partner-form-privacy{line-height:1.65}
     .partner-form-side-note{background:#203b5c;border-color:#405b78;border-radius:9px}
     .partner-success-steps>div{border-radius:8px}
@@ -556,12 +576,16 @@ const settings = getSiteSettings();
       .partner-process-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}
       .partner-faq-layout{grid-template-columns:1fr;gap:25px}
     }
+    @media(max-width:760px){
+      .partner-hero-title{font-size:clamp(2.65rem,9.2vw,3.8rem);line-height:1.1;letter-spacing:-.047em}
+      .partner-hero-title-follow{margin-top:.15em}
+    }
     @media(max-width:430px){
       .partner-process-grid{grid-template-columns:1fr;gap:22px}
       .partner-role-audience{font-size:10px}
       .partner-role-index{width:36px;height:36px}
       .partner-role-toggle{width:31px;height:31px}
-      .partner-hero-title{letter-spacing:-.035em}
+      .partner-hero-title{font-size:clamp(2.26rem,10.2vw,2.48rem);letter-spacing:-.047em}
     }
     @media(prefers-reduced-motion:reduce){
       .partner-button,.partner-role-toggle svg,.partner-faq-plus,.partner-role-apply{
