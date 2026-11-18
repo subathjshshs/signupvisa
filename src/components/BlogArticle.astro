@@ -8,6 +8,7 @@ const assessmentURL = 'https://docs.google.com/forms/d/e/1FAIpQLSdztqVePZbaawroX
 const rawHtml = renderBlogMarkdown(post.body_markdown);
 const headingSlugs = new Set<string>();
 const outline: {id:string; text:string; level:number}[] = [];
+let majorSectionIndex=0;
 function slugify(value:string) {
   return value.toLowerCase().replace(/<[^>]*>/g,'').replace(/&[^;]+;/g,' ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70) || 'section';
 }
@@ -18,7 +19,8 @@ const html = rawHtml.replace(/<(h[23])>([\s\S]*?)<\/\1>/g,(_full,tag:string,text
   while(headingSlugs.has(id)) id=base+'-'+i++;
   headingSlugs.add(id);
   outline.push({id,text:text.replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>'),level:Number(tag[1])});
-  return '<'+tag+' id="'+id+'">'+text+'</'+tag+'>';
+  const marker=tag==='h2' ? ' data-story-index="'+String(++majorSectionIndex).padStart(2,'0')+'"' : '';
+  return '<'+tag+' id="'+id+'"'+marker+'>'+text+'</'+tag+'>';
 });
 const date=post.published_at||post.legacy_published_at||post.created_at;
 const formatted = new Intl.DateTimeFormat('en',{day:'numeric',month:'long',year:'numeric'}).format(new Date(date));
@@ -76,7 +78,20 @@ const relatedPosts=related.filter(item=>item.id!==post.id).slice(0,3);
           <summary><span>In this guide <small>Jump to any section</small></span><span aria-hidden="true">⌄</span></summary>
           <nav aria-label="Jump to a section">{outline.slice(0,16).map((item,index)=><a data-story-mobile-section={item.id} aria-current={index===0?'location':undefined} href={'#'+item.id}>{item.text}</a>)}</nav>
         </details>}
-        {post.excerpt && <div class="signup-story-key-answer" aria-label="Guide overview"><span>AT A GLANCE</span><p>{post.excerpt}</p></div>}
+        <div class="signup-story-reader-bar" aria-label="Reading preferences">
+          <div class="signup-story-reader-meta">
+            <span class="signup-story-reader-mark" aria-hidden="true"></span>
+            <span>READING GUIDE</span>
+            <strong>{readTime} min read</strong>
+            {outline.length>0 && <small>· {outline.filter(item=>item.level===2).length||outline.length} sections</small>}
+          </div>
+          <div class="signup-story-font-controls" role="group" aria-label="Article text size">
+            <span class="signup-story-font-label">Text size</span>
+            <button type="button" data-story-font="smaller" aria-label="Decrease article text size">A−</button>
+            <output id="signup-story-font-size" aria-live="polite" aria-atomic="true">Normal</output>
+            <button type="button" data-story-font="larger" aria-label="Increase article text size">A+</button>
+          </div>
+        </div>
         <div class="signup-story-prose" id="signup-story-prose" set:html={html} />
         <section class="signup-story-assessment" aria-labelledby="signup-story-cta-title">
           <div class="signup-story-assessment-copy">
@@ -90,7 +105,7 @@ const relatedPosts=related.filter(item=>item.id!==post.id).slice(0,3);
         </section>
         {post.legacy_source_url && !post.legacy_redirect_verified && <p class="signup-story-original">This guide was originally published on SIGNUP's Blogger archive. <a href={post.legacy_source_url} rel="noopener noreferrer" target="_blank">View original article ↗</a></p>}
         <p class="signup-story-note">Information may change over time. Confirm current fees, admission criteria, scholarships and visa requirements with official institutions and authorities. SIGNUP offers application guidance; final decisions rest with the relevant institutions and authorities.</p>
-        <div class="signup-story-end-links"><a href="/blog/">← Browse more guides</a><a href={assessmentURL} target="_blank" rel="noopener noreferrer">Assess my profile ↗</a></div>
+        <div class="signup-story-end-links"><a href="/blog/">← Browse more guides</a><a href="#story-start">Back to top ↑</a><a href={assessmentURL} target="_blank" rel="noopener noreferrer">Assess my profile ↗</a></div>
       </div>
     </div>
 
@@ -170,6 +185,24 @@ const relatedPosts=related.filter(item=>item.id!==post.id).slice(0,3);
   document.querySelectorAll<HTMLAnchorElement>('.signup-story-mobile-toc nav a').forEach(link=>{
     link.addEventListener('click',()=>{const details=link.closest('details');if(details)details.open=false;});
   });
+  // Small, accessible reading comfort control; this only affects article prose,
+  // and never rewrites the author's content.
+  if(article){
+    const smaller=article.querySelector<HTMLButtonElement>('[data-story-font="smaller"]');
+    const larger=article.querySelector<HTMLButtonElement>('[data-story-font="larger"]');
+    const output=article.querySelector<HTMLOutputElement>('#signup-story-font-size');
+    let fontSize=Math.max(16,Math.min(21,parseFloat(getComputedStyle(article).getPropertyValue('--reader-font'))||17));
+    const syncFont=()=>{
+      article.style.setProperty('--reader-font',fontSize+'px');
+      if(output)output.value=fontSize+'px';
+      if(smaller)smaller.disabled=fontSize<=16;
+      if(larger)larger.disabled=fontSize>=21;
+    };
+    smaller?.addEventListener('click',()=>{fontSize=Math.max(16,fontSize-1);syncFont();});
+    larger?.addEventListener('click',()=>{fontSize=Math.min(21,fontSize+1);syncFont();});
+    syncFont();
+  }
+
 </script>
 
 <style>
