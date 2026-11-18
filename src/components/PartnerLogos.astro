@@ -2,23 +2,39 @@
 import { env } from 'cloudflare:workers';
 import { listPartners, type Partner } from '../lib/partners';
 import type { PartnerEnv } from '../lib/partner-admin';
-interface Props { showDestinationsLink?: boolean; }
-const { showDestinationsLink = false } = Astro.props;
+interface Props { showDestinationsLink?: boolean; cyprusOnly?: boolean; }
+const { showDestinationsLink = false, cyprusOnly = false } = Astro.props;
+const useHomeCarousel = showDestinationsLink || cyprusOnly;
+const cyprusLocations = new Set([
+  'cyprus', 'republic of cyprus', 'cyprus republic', 'southern cyprus', 'south cyprus',
+  'northern cyprus', 'north cyprus', 'cyprus north', 'cyprus northern',
+  'trnc', 'northern cyprus trnc', 'north cyprus trnc', 'cyprus trnc', 'republic of cyprus south',
+  'turkish republic of northern cyprus', 'turkish republic of north cyprus',
+]);
+const headingId = cyprusOnly ? 'cyprus-partners-heading' : 'partner-home-heading';
 let partners: Partner[] = [];
-try { partners = await listPartners(env as PartnerEnv); }
+try {
+  partners = await listPartners(env as PartnerEnv);
+  if (cyprusOnly) {
+    partners = partners.filter(({ country }) => {
+      const location = country.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+      return cyprusLocations.has(location.replace(/^the /, ''));
+    });
+  }
+}
 catch { console.error('Partner institution list unavailable'); }
 // Repeat a small verified list within the visual track so it can scroll seamlessly.
 // Only the first occurrence is interactive; the rest are decorative copies.
 const homeRepeatCount = partners.length > 1 ? Math.max(1, Math.ceil(10 / partners.length)) : 1;
 const homeTrackPartners = Array.from({ length: homeRepeatCount }, () => partners).flat();
 ---
-{showDestinationsLink && partners.length > 0 && <section class="partner-home" aria-labelledby="partner-home-heading" data-partner-home data-count={partners.length}>
+{useHomeCarousel && partners.length > 0 && <section class:list={["partner-home", { "partner-home-cyprus": cyprusOnly }]} aria-labelledby={headingId} data-partner-home data-count={partners.length}>
   <div class="partner-home-heading">
     <div>
-      <h2 id="partner-home-heading">Our international partner institutions</h2>
-      <p>Explore the institutions and study destinations connected with SIGNUP.</p>
+      <h2 id={headingId}>{cyprusOnly ? "Our Cyprus partner institutions" : "Our international partner institutions"}</h2>
+      <p>{cyprusOnly ? "Explore SIGNUP’s published partners in the Republic of Cyprus and Northern Cyprus." : "Explore the institutions and study destinations connected with SIGNUP."}</p>
     </div>
-    <a class="partner-home-link" href="/destinations/">Explore destinations <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    {cyprusOnly ? <button type="button" class="partner-home-pause" hidden>Pause logos</button> : <a class="partner-home-link" href="/destinations/">Explore destinations <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>}
   </div>
   <div class="partner-home-window" aria-label="Partner institution logos">
     <div class="partner-home-track">
@@ -70,6 +86,18 @@ const homeTrackPartners = Array.from({ length: homeRepeatCount }, () => partners
   .partner-home-logo img{display:block;width:155px;max-width:100%;height:69px;object-fit:contain}
   .partner-home-card strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:8px;font-size:12px;font-weight:680;line-height:1.34;max-height:2.68em}
   .partner-home-card small{margin-top:auto;color:#677994;font-size:10px;line-height:1.25}
+  .partner-home-cyprus{overflow:hidden;border:1px solid #d5e6fa;border-radius:clamp(18px,3vw,30px);background:linear-gradient(125deg,#e7f3ff,#f9fcff 75%);padding-block:clamp(24px,4vw,42px)}
+  .partner-home-cyprus .partner-home-window{touch-action:auto}
+  .partner-home-cyprus:not(.is-moving) .partner-home-window,
+  .partner-home-cyprus:has(.partner-home-card:focus-visible) .partner-home-window{mask-image:none}
+  .partner-home-cyprus:not(.is-moving) .partner-home-track,
+  .partner-home-cyprus:has(.partner-home-card:focus-visible) .partner-home-track{animation:none;width:100%;display:block}
+  .partner-home-cyprus:not(.is-moving) .partner-home-group,
+  .partner-home-cyprus:has(.partner-home-card:focus-visible) .partner-home-group{flex-wrap:wrap;justify-content:center;padding:0 16px}
+  .partner-home-cyprus:not(.is-moving) :is(.partner-home-copy,.partner-home-repeated),
+  .partner-home-cyprus:has(.partner-home-card:focus-visible) :is(.partner-home-copy,.partner-home-repeated){display:none}
+  .partner-home-pause{min-height:44px;flex:none;border:1px solid #b2cdea;border-radius:12px;padding:8px 14px;color:#174884;background:#fff;font-size:.875rem;font-weight:700;cursor:pointer}
+  .partner-home-pause:focus-visible{outline:3px solid #4e87d3;outline-offset:3px}
   @keyframes partner-home-slide{to{transform:translateX(-50%)}}
   @media(max-width:650px){
     .partner-home{padding:27px 0 26px}
@@ -98,7 +126,20 @@ const homeTrackPartners = Array.from({ length: homeRepeatCount }, () => partners
   document.querySelectorAll<HTMLElement>('[data-partner-home]').forEach(strip => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const count = Number(strip.dataset.count) || 0;
-    const update = () => strip.classList.toggle('is-moving', count > 1 && !motion.matches);
+    const pauseButton = strip.querySelector<HTMLButtonElement>('.partner-home-pause');
+    let userPaused = false;
+    const update = () => {
+      const canMove = count > 1 && !motion.matches;
+      strip.classList.toggle('is-moving', canMove && !userPaused);
+      if (pauseButton) {
+        pauseButton.hidden = !canMove;
+        pauseButton.textContent = userPaused ? 'Play logos' : 'Pause logos';
+      }
+    };
+    pauseButton?.addEventListener('click', () => {
+      userPaused = !userPaused;
+      update();
+    });
     strip.style.setProperty('--partner-home-duration', `${Math.max(65, count * 16)}s`);
     let resumeTimer: ReturnType<typeof setTimeout> | undefined;
     const pauseBriefly = () => {
@@ -115,7 +156,7 @@ const homeTrackPartners = Array.from({ length: homeRepeatCount }, () => partners
   });
 </script>
 
-{!showDestinationsLink && partners.length > 0 && <section class="partner-strip" aria-labelledby="partner-strip-title" data-partner-strip data-count={partners.length}>
+{!useHomeCarousel && partners.length > 0 && <section class="partner-strip" aria-labelledby="partner-strip-title" data-partner-strip data-count={partners.length}>
   <div class="partner-heading"><h2 id="partner-strip-title">Our international partner institutions</h2><button type="button" class="partner-pause" hidden aria-pressed="false">Pause logos</button></div>
   <div class="partner-window"><div class="partner-track">
     <ul class="partner-group">{partners.map(partner=><li><a class="partner-identity" href={partner.website} target="_blank" rel="noopener noreferrer" aria-label={`${partner.name}, ${partner.country} — official website (opens in a new tab)`}><img src={`/partner-logos/${partner.id}/`} alt={`${partner.name} logo`} width="180" height="88" loading="lazy" decoding="async"/><span class="partner-name">{partner.name}</span><span class="partner-country">{partner.country}</span></a></li>)}</ul>

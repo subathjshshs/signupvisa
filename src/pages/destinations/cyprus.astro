@@ -1,89 +1,125 @@
 ---
-import StudyGuide from '../../components/StudyGuide.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PartnerLogos from '../../components/PartnerLogos.astro';
+import { getSiteSettings } from '../../data/site-config';
 import { DESTINATION_IMAGES } from '../../lib/images';
 import '../../styles/cyprus.css';
-export const prerender = true;
-const feesSource = 'https://www.uclancyprus.ac.cy/study/admissions/fees-scholarships/';
-const migrationSource = 'https://www.gov.cy/mip-md/en/documents/students/';
-const englishSource = 'https://highereducation.ac.cy/en/spoudes-cyprus/gnosi-anglikis-glossa';
-const admissionSource = 'https://highereducation.ac.cy/index.php/en/citizens-info-student-admission';
-const workSource = 'https://www.gov.cy/mip-md/en/documents/economic-activities-by-students/';
-const atlantisSource = 'https://www.atlantiscollege.ac.cy/hospitality-tourism-diploma.html';
-const incSource = 'https://internapa.ac.cy/ba-hospitality-tourism-management/';
-const sections = [['overview', 'Overview'], ['pathways', 'Study options'], ['requirements', 'Requirements'], ['costs', 'Costs'], ['application', 'Application'], ['questions', 'FAQs']];
-const pathways = [
-  { number: '01', label: 'Build your foundation', title: 'English preparation', text: 'An accredited English foundation route can help eligible students prepare for further study.', detail: 'Foundation programmes have their own minimum English entry criteria. Confirm accreditation, duration, tuition and the conditions for progressing to your chosen qualification.', link: '#requirements', action: 'Compare English requirements' },
-  { number: '02', label: 'Explore a qualification', title: 'Diploma & bachelor’s', text: 'Compare practical diploma programmes and undergraduate degrees against your study goals.', detail: 'Prepare your SSC/HSC certificates and transcripts, or equivalent qualifications. The institution assesses academic eligibility; subjects, grades and English requirements depend on the programme.', link: '#programmes', action: 'See programme examples' },
-  { number: '03', label: 'Take your next step', title: 'Postgraduate study', text: 'Build on your degree with a programme that fits your academic background and career direction.', detail: 'Prepare your degree certificate and transcripts. Ask the university about subject prerequisites, English evidence, references and any work-experience requirements before applying.', link: '/services/academic-profile-guidance/', action: 'Review my academic profile' },
+
+// Partners are read from the same published Worker data as the homepage.
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'no-store');
+
+const path = '/destinations/cyprus/';
+const origin = 'https://signupvisa.com';
+const assessment = '/contact/?destination=cyprus#enquiry';
+const image = DESTINATION_IMAGES.cyprus;
+const sources = {
+  english: 'https://highereducation.ac.cy/en/spoudes-cyprus/gnosi-anglikis-glossa',
+  fees: 'https://www.uclancyprus.ac.cy/study/admissions/fees-scholarships/',
+  migration: 'https://www.gov.cy/mip-md/en/documents/students/',
+  accreditation: 'https://www.dipae.ac.cy/index.php/en/',
+};
+const breadcrumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [['Home', '/'], ['Destinations', '/destinations/'], ['Cyprus', path]].map(([name, url], i) => ({
+    '@type': 'ListItem', position: i + 1, name, item: new URL(url, origin).href,
+  })),
+};
+const tabs = [
+  ['programmes', 'Partners'], ['overview', 'Overview'], ['requirements', 'English'],
+  ['costs', 'Budget'], ['application', 'How to apply'], ['questions', 'FAQs'],
+];
+const routes = [
+  { title: 'English foundation', detail: 'An accredited preparation route for eligible students working toward degree entry.' },
+  { title: 'Diploma or bachelor’s', detail: 'Compare entry after HSC, A levels or an equivalent qualification.' },
+  { title: 'Postgraduate', detail: 'Find graduate programmes that fit your degree and subject background.' },
 ];
 const steps = [
-  { title: 'Choose your course', text: 'Compare the qualification, institution, teaching language and location.', detail: 'Check the exact programme in the CYQAA accreditation register, including its validity dates. Ask whether it is accepting international applicants for your intended intake.' },
-  { title: 'Confirm your offer & budget', text: 'Get entry conditions, fees and deadlines in writing.', detail: 'Ask for the tuition schedule, deposit, additional charges, refund terms and accommodation options. Confirm the deadline for Bangladeshi applicants, not just the course start date.' },
-  { title: 'Prepare admission documents', text: 'Organise your passport, academic records and English evidence.', detail: 'Follow the institution’s current checklist for translations and certification. Check that your name, dates and qualifications are consistent across documents.' },
-  { title: 'Complete entry-permit steps', text: 'Follow the applicable process for a third-country student.', detail: 'Admission alone is not permission to travel. Confirm the financial, medical, police-clearance and other evidence required for your case with the institution and competent authorities.' },
-  { title: 'Prepare for arrival & residence', text: 'Plan your accommodation and post-arrival requirements.', detail: 'The Department of Higher Education says third-country students must apply for a residence permit within 10 days of arrival. Confirm the current appointment, registration and document procedure before travelling.' },
+  { title: 'Share your profile', detail: 'Tell us your results, preferred subject and budget.' },
+  { title: 'Compare your options', detail: 'Confirm the programme, intake, fees and English requirements.' },
+  { title: 'Prepare your documents', detail: 'Gather records and follow the institution’s instructions for admission and student entry.' },
 ];
+const documents = ['Passport', 'Academic certificates and transcripts', 'English results, if available', 'Preferred course and intake', 'Estimated budget'];
 const questions = [
-  { q: 'Can I study in Cyprus without IELTS?', a: 'IELTS is one accepted test, not the only option. The Department of Higher Education lists alternatives, including PTE Academic and TOEFL iBT. Foundation study also has minimum English criteria. Do not assume that a medium-of-instruction letter or an institution test automatically satisfies the requirements for a Bangladeshi applicant.', source: englishSource, label: 'Check the official English criteria' },
-  { q: 'Can I apply with IELTS 4.0 or PTE 43?', a: 'These scores appear in the published minimum criteria for accredited English foundation programmes. They are not the published minimums for direct undergraduate or postgraduate entry. The institution must confirm your eligibility, the available foundation programme and progression conditions.', source: englishSource, label: 'Compare foundation and degree entry' },
-  { q: 'Which intake should I choose?', a: 'Choose an intake after confirming your programme’s availability and the international application deadline. For example, Atlantis College lists October, February and June for its Hospitality & Tourism Management diploma. This is a programme example, not a Cyprus-wide intake calendar.', source: atlantisSource, label: 'See the programme’s listed intakes' },
-  { q: 'Can international students work during their studies?', a: 'The Migration Department describes conditional paid employment outside study time, with a maximum of 20 hours per week during classes and 38 during breaks. Eligibility, permitted activity and employment procedures still apply. Confirm your own entitlement before accepting work, and budget for study without relying on a job.', source: workSource, label: 'Read the official employment conditions' },
-  { q: 'Is this guide about the Republic of Cyprus or Northern Cyprus?', a: 'This guide covers the Republic of Cyprus. Institutions and immigration arrangements in Northern Cyprus follow a different system. Check the location, programme recognition and relevant authorities for any offer before making a decision.' },
-  { q: 'Does an offer letter guarantee a student visa?', a: 'No. An education provider decides admission, while the competent authorities decide entry and residence permission. SIGNUP helps you prepare and understand the process; admission, visas, scholarships and jobs are not guaranteed.', source: '/professional-scope/', label: 'Understand SIGNUP’s professional scope' },
+  { title: 'Can I apply after HSC?', answer: 'Share your subjects and grades so the institution can assess equivalency and confirm any course-specific requirements.' },
+  { title: 'Can I study in Cyprus without IELTS?', answer: 'The Republic of Cyprus lists alternatives including PTE Academic and TOEFL iBT. Ask your institution which evidence it accepts for your route.', link: sources.english, label: 'Official English criteria' },
+  { title: 'When should I apply?', answer: 'Ask your institution for the international deadline for your chosen intake. Allow time to gather documents and complete any entry-permit steps.' },
+  { title: 'Does admission include permission to travel?', answer: 'The institution decides admission. Confirm entry and residence steps with the institution and the relevant authorities before booking travel.', link: sources.migration, label: 'Official student entry guidance' },
+  { title: 'Which part of Cyprus does this guide cover?', answer: 'The admissions and entry guidance here applies to the Republic of Cyprus. For Northern Cyprus, confirm the institution, programme recognition and applicable entry process separately.' },
 ];
 ---
-<StudyGuide
-  title="Study in Cyprus from Bangladesh: Costs & Requirements"
-  description="Compare Cyprus study options, English requirements, tuition and entry steps for Bangladeshi students. Estimate your budget and get a free assessment."
-  path="/destinations/cyprus/"
-  parent={{ name: 'Destinations', path: '/destinations/' }}
-  label="Cyprus"
-  eyebrow="Republic of Cyprus"
-  heading="Study in Cyprus from Bangladesh"
-  lead="Compare routes based on your qualifications, English results and budget. Use the first-year budget planner and document checklist to prepare for your application."
-  image={DESTINATION_IMAGES.cyprus}
-  imageAlt="Cyprus flag beside the sea at sunset"
-  imageSize={{ width: 1920, height: 1342 }}
-  secondary={{ href: '#application-checklist', label: 'Open the document checklist' }}
-  links={sections.map(([id, label]) => ({ id, label }))}
->
-  <div slot="expanded-guide" class="cy-page">
-    <section id="overview" class="cy-section cy-wrap" aria-labelledby="overview-title">
-      <div class="cy-section-head"><div><h2 id="overview-title">Planning your studies in Cyprus</h2></div><p>Choose a recognised programme, meet its entry criteria, plan your full budget, then prepare admission and immigration together.</p></div>
-      <div class="cy-grid cy-grid-four">
-        {[['01', 'Your study route', 'Foundation, diploma, degree or postgraduate study.', '#pathways', 'Explore pathways'], ['02', 'Your English level', 'Compare direct entry and foundation requirements.', '#requirements', 'Check requirements'], ['03', 'Your full budget', 'Tuition is one part of the cost. Plan the whole year.', '#costs', 'Build your budget'], ['04', 'Your application', 'From course selection to entry and residence steps.', '#application', 'See the process']].map(([n,title,text,href,action]) => <a class="cy-card cy-overview" href={href}><h3>{title}</h3><p>{text}</p><span class="cy-text-link">{action}<span aria-hidden="true">↗</span></span></a>)}
-      </div>
-      <p class="cy-note">This guide covers the <strong>Republic of Cyprus</strong>. Always check the institution’s location and the exact programme’s recognition before applying.</p>
-    </section>
 
-    <section id="pathways" class="cy-section cy-tint" aria-labelledby="pathways-title"><div class="cy-wrap">
-      <div class="cy-section-head"><div><h2 id="pathways-title">Study options for Bangladeshi students</h2></div><p>Your previous education and intended qualification shape your route. Check the preparation needed for each route below.</p></div>
-      <div class="cy-grid cy-grid-three">{pathways.map(item => <article class="cy-card cy-pathway"><h3>{item.title}</h3><p>{item.text}</p><details class="cy-detail-inline"><summary>What to prepare <span class="cy-plus" aria-hidden="true">+</span></summary><div class="cy-answer"><p>{item.detail}</p><a class="cy-text-link" href={item.link}>{item.action} <span aria-hidden="true">→</span></a></div></details></article>)}</div>
-      <div id="programmes" class="cy-subsection">
-        <div class="cy-section-head"><div><h3 class="cy-subtitle">Compare programme examples</h3></div><p>Use the college’s own information to compare options. Confirm current availability, eligibility and a written fee offer for your intake.</p></div>
-        <div class="cy-grid cy-grid-two">
-          <article class="cy-card cy-programme"><div class="cy-programme-top"><span class="cy-tag">Bachelor’s degree</span><span class="cy-label">4 years</span></div><h4>InterNapa College</h4><p class="cy-programme-name">BA Hospitality &amp; Tourism Management</p><p>A four-year programme combining hospitality, tourism and business studies.</p><dl><div><dt>Qualification</dt><dd>Bachelor of Arts</dd></div><div><dt>Credits</dt><dd>240 ECTS</dd></div><div><dt>Tuition &amp; intake</dt><dd>Request a current written offer</dd></div></dl><a class="cy-text-link" href={incSource}>View official programme <span aria-hidden="true">↗</span></a></article>
-          <article class="cy-card cy-programme"><div class="cy-programme-top"><span class="cy-tag">Diploma</span><span class="cy-label">2 years</span></div><h4>Atlantis College</h4><p class="cy-programme-name">Hospitality &amp; Tourism Management</p><p>A two-year diploma taught in English; an optional foundation year is listed separately.</p><dl><div><dt>Published tuition</dt><dd>€5,800 / year</dd></div><div><dt>Listed intakes</dt><dd>October, February &amp; June</dd></div><div><dt>Fee check</dt><dd>28 October 2026</dd></div></dl><a class="cy-text-link" href={atlantisSource}>View official programme &amp; fees <span aria-hidden="true">↗</span></a></article>
+<SiteLayout title="Study in Cyprus from Bangladesh: Costs & Requirements" description="Compare study routes, English requirements and costs for studying in Cyprus from Bangladesh. Explore SIGNUP’s Cyprus partners and request a free assessment." settings={getSiteSettings()} socialImage={image} socialImageAlt="Cyprus flag beside the sea at sunset">
+  <main class="cy-page">
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
+    <header class="cy-hero">
+      <div class="cy-wrap">
+        <nav class="cy-crumb" aria-label="Breadcrumb">
+          <a href="/">Home</a><span aria-hidden="true">/</span>
+          <a href="/destinations/">Destinations</a><span aria-hidden="true">/</span>
+          <span aria-current="page">Cyprus</span>
+        </nav>
+        <div class="cy-hero-grid">
+          <div class="cy-hero-copy">
+            <p class="cy-kicker">Admissions guidance for Bangladeshi students</p>
+            <h1>Study in Cyprus <span>from Bangladesh</span></h1>
+            <p class="cy-lead">Find a course that fits, see what it could cost and get help preparing your application.</p>
+            <div class="cy-actions">
+              <a class="cy-button cy-primary" href={assessment}>Get a free Cyprus assessment <span aria-hidden="true">↗</span></a>
+              <a class="cy-button cy-outline" href="#programmes">Explore partners <span aria-hidden="true">↓</span></a>
+            </div>
+            <p class="cy-hero-note">We’ll discuss your course fit, budget and next steps.</p>
+          </div>
+          <figure class="cy-hero-image">
+            <img src={image} alt="Cyprus flag beside the sea at sunset" width="1920" height="1342" fetchpriority="high" decoding="async" />
+          </figure>
         </div>
-        <p class="cy-note">Programme examples are not offers of admission. Published tuition may exclude other charges; request the total cost and refund terms before paying.</p>
       </div>
-    </div></section>
+    </header>
 
-    <section id="requirements" class="cy-section cy-wrap" aria-labelledby="requirements-title">
-      <div class="cy-section-head"><div><h2 id="requirements-title">IELTS and PTE requirements</h2></div><p>Bangladeshi applicants need to consider both the national criteria for third-country students and the institution’s own requirements.</p></div>
-      <div class="cy-requirement-grid">
-        <div class="cy-score-panel"><table><caption>Published minimum English criteria — selected tests</caption><thead><tr><th scope="col">Test</th><th scope="col">Degree entry<small>Undergraduate / postgraduate</small></th><th scope="col">English foundation<small>Accredited programme</small></th></tr></thead><tbody>{[['IELTS','5.0','4.0'],['PTE Academic','58','43'],['TOEFL iBT','71','42']].map(([test,degree,foundation]) => <tr><th scope="row">{test}</th><td>{degree}</td><td>{foundation}</td></tr>)}</tbody></table><p class="cy-note">Institutions may require higher scores. Other accepted qualifications are listed in the <a href={englishSource}>official Department of Higher Education criteria</a>.</p></div>
-        <aside class="cy-callout"><h3>Foundation entry is a separate route.</h3><p>IELTS 4.0 or PTE 43 can meet the published minimum for an accredited English foundation programme. These are not the direct degree-entry minimums.</p><p>Check the programme’s accreditation, progression conditions and extra cost with the institution.</p><a class="cy-text-link" href="/contact/#enquiry">Discuss my English results <span aria-hidden="true">→</span></a></aside>
+    <nav class="cy-jump" aria-label="On this page">
+      <ul class="cy-wrap">{tabs.map(([id, label]) => <li><a href={'#' + id}>{label}</a></li>)}</ul>
+    </nav>
+
+    <div class="cy-wrap cy-content">
+      <div id="programmes" class="cy-partner-area">
+        <PartnerLogos cyprusOnly />
+        <p>Check the location and recognition of your exact programme before applying. The English and entry guidance below covers the Republic of Cyprus. <a href={sources.accreditation}>Check programme accreditation</a>.</p>
       </div>
-      <details class="cy-accordion"><summary><span>Academic requirements for SSC/HSC and degree holders</span><span class="cy-plus" aria-hidden="true">+</span></summary><div class="cy-answer"><p>For undergraduate study, prepare your secondary qualifications, including SSC/HSC certificates and transcripts where applicable. For postgraduate study, prepare your degree certificate and transcripts. The institution assesses equivalence, grades and subject prerequisites for the exact programme; there is no single GPA stated here for every route.</p><a href={admissionSource} class="cy-text-link">Read official admission guidance <span aria-hidden="true">↗</span></a></div></details>
-    </section>
 
-    <section id="costs" class="cy-section cy-tint" aria-labelledby="costs-title"><div class="cy-wrap">
-      <div class="cy-section-head"><div><h2 id="costs-title">Tuition fees and living costs</h2></div><p>Start with a written tuition quote. Add accommodation, everyday expenses and one-off costs to understand what your first year could involve. <a href={feesSource}>Check UCLan Cyprus fees and scholarships</a> for one institution’s published costs.</p></div>
-      <div class="cy-budget-layout">
-        <div class="cy-cost-cards">{[['01','Tuition & college charges','Check annual tuition, registration, any foundation fee, deposits and refund terms.'],['02','Monthly living expenses','Include rent, utilities, food, local transport and everyday spending.'],['03','Travel & other costs','Include flights, insurance, documents, permit fees and an emergency reserve.']].map(([n,title,text]) => <article class="cy-cost-card"><div><h3>{title}</h3><p>{text}</p></div></article>)}<p class="cy-note">The Atlantis diploma above lists €5,800 annual tuition as one specific example. It is not an all-inclusive price or a Cyprus-wide average.</p></div>
+      <section id="overview" aria-labelledby="routes-heading">
+        <div id="pathways" class="cy-section-head"><h2 id="routes-heading">Find your study route</h2></div>
+        <div class="cy-grid-three">
+          {routes.map(({ title, detail }) => (
+            <article class="cy-card cy-route"><h3>{title}</h3><p>{detail}</p></article>
+          ))}
+        </div>
+      </section>
+
+      <section id="requirements" class="cy-split" aria-labelledby="english-heading">
+        <div>
+          <h2 id="english-heading">Check your English level</h2>
+          <p>Compare selected published minimums for the Republic of Cyprus. Confirm the requirements for your chosen institution and programme.</p>
+          <a class="cy-text-link" href={sources.english}>Read the official English criteria <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="cy-card cy-score-panel">
+          <table>
+            <caption>Selected English test minimums</caption>
+            <thead><tr><th scope="col">Test</th><th scope="col">Degree entry</th><th scope="col">Foundation</th></tr></thead>
+            <tbody>{[['IELTS', '5.0', '4.0'], ['PTE Academic', '58', '43'], ['TOEFL iBT', '71', '42']].map(([test, degree, foundation]) => <tr><th scope="row">{test}</th><td>{degree}</td><td>{foundation}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="costs" class="cy-split cy-budget" aria-labelledby="costs-title">
+        <div>
+          <h2 id="costs-title">Plan your study budget</h2>
+          <p>Start with your tuition quote. Add rent, food and transport, plus one-off costs such as flights, documents and insurance.</p>
+          <a class="cy-text-link" href={sources.fees}>See UCLan Cyprus fees and scholarships <span aria-hidden="true">↗</span></a>
+        </div>
         <div class="cy-card cy-calculator" data-budget-calculator>
-          <h3>Your first-year budget planner</h3><p id="budget-help">Enter your own estimates in euros. Nothing is submitted or saved.</p>
+          <h3>First-year budget planner</h3><p id="budget-help">Add your own estimates in euros.</p>
           <div class="cy-fields">
             <label for="cy-tuition">Annual tuition (€)<input id="cy-tuition" name="tuition" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="Your college quote" aria-describedby="budget-help" /></label>
             <label for="cy-living">Monthly living costs (€)<input id="cy-living" name="living" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="Rent + daily expenses" /></label>
@@ -94,22 +130,45 @@ const questions = [
           <p class="cy-fine">Tuition + 12 months of living costs + other costs. This planning total is not a fee quote, visa-funds requirement or live exchange rate.</p>
           <noscript><p class="cy-note">To calculate manually: annual tuition + (monthly living costs × 12) + other costs. Multiply the euro total by your bank’s BDT-per-euro rate for a BDT estimate.</p></noscript>
         </div>
-      </div>
-    </div></section>
+      </section>
 
-    <section id="application" class="cy-section cy-wrap" aria-labelledby="application-title">
-      <div class="cy-section-head"><div><h2 id="application-title">How to apply from Bangladesh</h2></div><p>Use this as your planning sequence. Your institution and the competent authorities confirm the checklist and deadlines for your case.</p></div>
-      <div class="cy-application-grid"><ol class="cy-steps">{steps.map((step,i) => <li><span class="cy-step-number" aria-hidden="true">{String(i+1).padStart(2,'0')}</span><details class="cy-step-detail"><summary><span><strong>{step.title}</strong><span class="cy-step-description">{step.text}</span></span><span class="cy-plus" aria-hidden="true">+</span></summary><div class="cy-answer"><p>{step.detail}</p>{i===4 && <a class="cy-text-link" href={admissionSource}>Official entry &amp; residence guidance ↗</a>}</div></details></li>)}</ol>
-      <aside class="cy-card cy-checklist"><h3 id="application-checklist" tabindex="-1">Your starting document checklist</h3><p>Tick off what you have ready before speaking with the team.</p><ul>{['Valid passport','SSC/HSC or equivalent certificates and transcripts','Degree records, if applying for postgraduate study','English-language test results','Preferred course and intake','Your estimated budget and funding plan'].map(item => <li><label class="flex min-h-11 w-full cursor-pointer items-start gap-3 py-2"><input type="checkbox" class="mt-1 size-5 shrink-0 accent-[#174884]" /><span>{item}</span></label></li>)}</ul><p class="cy-fine">This is a consultation checklist. Entry and residence applications may require additional financial, medical, police-clearance and certified documents.</p><a href="/services/student-visa/" class="cy-text-link">Explore student visa support →</a></aside></div>
-    </section>
+      <section id="application" aria-labelledby="application-heading">
+        <div class="cy-section-head"><h2 id="application-heading">How to apply from Bangladesh</h2></div>
+        <div class="cy-application-grid">
+          <ol class="cy-steps">
+            {steps.map(({title, detail}, i) => (
+              <li><span class="cy-step" aria-hidden="true">{i + 1}</span><div><h3>{title}</h3><p>{detail}</p></div></li>
+            ))}
+          </ol>
+          <div id="application-checklist" class="cy-card cy-checklist">
+            <h3>Document checklist</h3>
+            <ul>{documents.map(item => <li><label><input type="checkbox" /><span>{item}</span></label></li>)}</ul>
+          </div>
+        </div>
+      </section>
 
-    <section id="questions" class="cy-section cy-tint" aria-labelledby="questions-title"><div class="cy-wrap cy-faq-layout"><div><h2 id="questions-title">Frequently asked questions</h2><p>Open the questions relevant to your plans. For a profile-specific answer, speak with our team.</p><a class="cy-button cy-button-outline" href="/contact/#enquiry">Ask about my situation <span aria-hidden="true">↗</span></a></div><div class="cy-faq-list">{questions.map(item => <details class="cy-accordion"><summary><span>{item.q}</span><span class="cy-plus" aria-hidden="true">+</span></summary><div class="cy-answer"><p>{item.a}</p>{item.source && <a class="cy-text-link" href={item.source}>{item.label} <span aria-hidden="true">↗</span></a>}</div></details>)}</div></div></section>
+      <section id="questions" class="cy-split cy-faq" aria-labelledby="questions-heading">
+        <div><h2 id="questions-heading">Common questions</h2><p>Start here, then ask us about your own application.</p></div>
+        <div>
+          {questions.map(({title, answer, link, label}) => (
+            <details>
+              <summary>{title}</summary>
+              <p>{answer} {link && <a href={link}>{label}</a>}</p>
+            </details>
+          ))}
+        </div>
+      </section>
 
-    <section class="cy-section cy-wrap" aria-labelledby="support-title"><div class="cy-support"><div><h2 id="support-title">Speak with SIGNUP about studying in Cyprus</h2><p>Tell us what you have studied, your English results and your intended budget. We can help you compare options and organise the next steps.</p><div class="cy-actions"><a class="cy-button cy-button-light" href="/contact/#enquiry">Start my Cyprus enquiry <span aria-hidden="true">↗</span></a><a class="cy-hero-link" href="/locations/moulvibazar/">Visit our Moulvibazar office →</a></div></div><ul class="cy-support-list">{[['Profile guidance','Connect your background with suitable study options.'],['Admission preparation','Organise course choices and supporting documents.'],['Student visa guidance','Understand the relevant entry and residence steps.'],['Pre-departure support','Prepare for travel, accommodation and arrival.']].map(([title,text]) => <li><span aria-hidden="true">✓</span><div><h3>{title}</h3><p>{text}</p></div></li>)}</ul></div>
-      <details class="cy-accordion cy-sources"><summary><span>Sources &amp; information review <small>Checked 28 October 2026</small></span><span class="cy-plus" aria-hidden="true">+</span></summary><div class="cy-answer"><p>This guide draws on the official sources below. Requirements, fees and availability can change; confirm the current information for your programme and applicant category before applying or paying.</p><ul><li><a href={englishSource}>Cyprus Department of Higher Education — English-language criteria</a></li><li><a href={admissionSource}>Cyprus Department of Higher Education — admission, entry and residence</a></li><li><a href={migrationSource}>Migration Department — entry and residence for students</a></li><li><a href={feesSource}>UCLan Cyprus — fees and scholarships</a></li><li><a href={workSource}>Migration Department — economic activities by students</a></li><li><a href={incSource}>InterNapa College — BA Hospitality &amp; Tourism Management</a></li><li><a href={atlantisSource}>Atlantis College — Hospitality &amp; Tourism Management diploma</a></li><li><a href="https://www.dipae.ac.cy/index.php/en/">CYQAA — programme accreditation</a></li></ul><p>For questions about SIGNUP’s role, see our <a href="/professional-scope/">professional scope</a> or <a href="mailto:info@signupvisa.com">contact the team</a>.</p></div></details>
-    </section>
-  </div>
-</StudyGuide>
+      <section class="cy-cta" aria-labelledby="support-title">
+        <div><h2 id="support-title">Ready to explore your options?</h2><p>Share your profile. We’ll help you work out what to check and prepare next.</p></div>
+        <div class="cy-actions">
+          <a class="cy-button cy-primary" href={assessment}>Start my Cyprus enquiry <span aria-hidden="true">↗</span></a>
+          <a class="cy-button cy-outline" href="/locations/moulvibazar/">Visit our Moulvibazar office</a>
+        </div>
+      </section>
+    </div>
+  </main>
+</SiteLayout>
 
 <script>
   const page = document.querySelector<HTMLElement>('.cy-page');

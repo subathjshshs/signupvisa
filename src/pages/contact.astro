@@ -6,6 +6,7 @@ import { services } from '../data/services';
 import { destinations } from '../data/destinations';
 
 const settings = getSiteSettings();
+const requestedDestination = Astro.url.searchParams.get('destination');
 ---
 <SiteLayout title="Contact a Study Abroad Consultancy in Bangladesh" description="Contact SIGNUP Visa & Migration in Bangladesh for study-abroad planning, university admission guidance, student visa preparation and pre-departure support." settings={settings}>
   <section class="relative overflow-hidden bg-brand-ink text-white">
@@ -76,7 +77,7 @@ const settings = getSiteSettings();
               <label for="interested_destination" class="mb-1 block text-sm font-bold">Preferred destination</label>
               <select id="interested_destination" name="interested_destination" class="w-full rounded-2xl border border-brand-line bg-brand-surface px-4 py-2.5 text-sm outline-none focus:border-brand-blue">
                 <option value="">Choose a destination</option>
-                {destinations.map((destination) => <option value={destination.name}>{destination.name}</option>)}
+                {destinations.map((destination) => <option value={destination.name} selected={destination.slug === requestedDestination}>{destination.name}</option>)}
                 <option value="Other">Other</option>
               </select>
             </div>
