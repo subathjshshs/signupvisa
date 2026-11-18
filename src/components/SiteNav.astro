@@ -336,7 +336,7 @@ const active = (url: string) => url === '/' ? currentPath === '/' : currentPath.
     const shell = header.querySelector<HTMLElement>('.signup-nav-shell');
     const surfaceModes: Record<string,NavTheme> = {
       dark:'light',light:'navy',blue:'frosted',
-      white:'light',navy:'navy',frosted:'frosted'
+      white:'navy',navy:'navy',frosted:'frosted'
     };
     const backgroundAt = (element:HTMLElement): NavTheme|null => {
       // Explicit section tokens are more reliable for photo and multi-stop gradient heroes.
