@@ -79,6 +79,52 @@ export async function listBlogPosts(env:BlogEnv,includeDrafts=false,limit=100):P
     const r=await env.DB.prepare(sql).bind(Math.min(200,Math.max(1,limit))).all<BlogPost>();return r.results||[];
   }catch{return [];}
 }
+export interface PublishedBlogPage {
+  posts: BlogPost[];
+  total: number;
+  totalPages: number;
+  page: number;
+  pageSize: number;
+}
+
+export async function listPublishedBlogPage(
+  env: BlogEnv,
+  filters: {page: number; pageSize?: number; topic?: string; q?: string}
+): Promise<PublishedBlogPage> {
+  const pageSize=Math.min(50,Math.max(1,Math.trunc(filters.pageSize||10)));
+  const page=Number.isSafeInteger(filters.page)&&filters.page>=1?filters.page:1;
+  const empty:PublishedBlogPage={posts:[],total:0,totalPages:1,page,pageSize};
+  if(!env.DB)return empty;
+  const where=["status = 'published'"];
+  const args:string[]=[];
+  if(filters.topic && BLOG_CATEGORIES.includes(filters.topic as typeof BLOG_CATEGORIES[number])){
+    where.push('category = ?');
+    args.push(filters.topic);
+  }
+  const query=(filters.q||'').trim().slice(0,100);
+  if(query){
+    // Escape SQL LIKE wildcard characters; user input must remain literal.
+    const pattern='%'+query.replace(/[%_\\]/g,'\\export async function getBlogPost(env:BlogEnv,slug:string,includeDrafts=false):Promise<BlogPost|null>{')+'%';
+    where.push("(title LIKE ? ESCAPE '\\' OR excerpt LIKE ? ESCAPE '\\')");
+    args.push(pattern,pattern);
+  }
+  const predicate=where.join(' AND ');
+  try{
+    const count=await env.DB.prepare('SELECT COUNT(*) AS total FROM blog_posts WHERE '+predicate)
+      .bind(...args).first<{total:number}>();
+    const total=Math.max(0,Number(count?.total||0));
+    const totalPages=Math.max(1,Math.ceil(total/pageSize));
+    if(page>totalPages)return {...empty,total,totalPages};
+    const result=await env.DB.prepare(
+      'SELECT * FROM blog_posts WHERE '+predicate+
+      ' ORDER BY published_at DESC, created_at DESC, id DESC LIMIT ? OFFSET ?'
+    ).bind(...args,pageSize,(page-1)*pageSize).all<BlogPost>();
+    return {posts:result.results||[],total,totalPages,page,pageSize};
+  }catch{
+    return empty;
+  }
+}
+
 export async function getBlogPost(env:BlogEnv,slug:string,includeDrafts=false):Promise<BlogPost|null>{
   if(!env.DB||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))return null;
   try{const sql=includeDrafts?"SELECT * FROM blog_posts WHERE slug = ?":"SELECT * FROM blog_posts WHERE slug = ? AND status = 'published'";

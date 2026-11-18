@@ -10,7 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test:partners": "node --import tsx --test tests/partners.test.ts tests/blog.test.ts tests/blog-archive-filter.test.ts tests/nav-theme.test.ts tests/partnership-roles.test.ts",
+    "test:partners": "node --import tsx --test tests/partners.test.ts tests/blog.test.ts tests/blog-pagination.test.ts tests/blog-archive-filter.test.ts tests/nav-theme.test.ts tests/partnership-roles.test.ts",
     "test:forms": "node --import tsx --import ./tests/cloudflare-mock.mjs --test tests/forms.test.ts tests/turnstile-client.test.ts"
   },
   "dependencies": {
