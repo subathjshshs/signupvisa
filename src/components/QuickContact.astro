@@ -7,9 +7,9 @@ const whatsapp = 'https://wa.me/8801604194086';
   <div class="signup-contact-panel" id="signup-contact-options" role="dialog" aria-modal="false" aria-labelledby="signup-contact-heading" hidden>
     <div class="signup-contact-panel-top">
       <div>
-        <span class="signup-contact-eyebrow"><span aria-hidden="true"></span> SIGNUP SUPPORT</span>
+        <span class="signup-contact-eyebrow">SIGNUP SUPPORT</span>
         <h2 id="signup-contact-heading">How can we help?</h2>
-        <p>Choose the easiest way to reach our team.</p>
+        <p>Choose how you’d like to get in touch.</p>
       </div>
       <button type="button" class="signup-contact-close" data-signup-contact-close aria-label="Close contact options">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -20,7 +20,7 @@ const whatsapp = 'https://wa.me/8801604194086';
         <span class="signup-contact-option-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M20.2 11.6a8.2 8.2 0 0 1-12.1 7.2L3.6 20l1.3-4.2a8.2 8.2 0 1 1 15.3-4.2Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M8.6 8.5c.2-.3.3-.3.6-.3h.4c.2 0 .3.1.4.3l.6 1.4c.1.2 0 .4-.1.5l-.6.6c.3.8 1.4 1.9 2.2 2.2l.6-.5c.2-.2.4-.2.6-.1l1.4.6c.2.1.3.3.3.5 0 .8-.7 1.4-1.5 1.5-1.1 0-2.8-.8-4.1-2.1-1.4-1.4-2.2-3-2.2-4.1 0-.3.1-.6.4-.9Z"/></svg>
         </span>
-        <span class="signup-contact-option-copy"><strong>WhatsApp</strong><small>{phone} · Start a chat</small></span>
+        <span class="signup-contact-option-copy"><strong>WhatsApp</strong><small>Start a chat · {phone}</small></span>
         <span class="signup-contact-arrow" aria-hidden="true">↗</span>
       </a>
       <a href={'tel:'+phone} class="signup-contact-option">
@@ -74,26 +74,50 @@ const whatsapp = 'https://wa.me/8801604194086';
 </script>
 <style>
 .signup-contact-widget{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:75;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.signup-contact-panel{position:absolute;bottom:calc(100% + 12px);right:0;width:min(360px,calc(100vw - 30px));border:1px solid #dce6f2;background:rgba(255,255,255,.985);border-radius:20px;box-shadow:0 24px 64px rgba(10,31,68,.23),0 6px 18px rgba(10,31,68,.08);overflow:hidden}
-.signup-contact-panel[hidden]{display:none!important}
-.signup-contact-panel-top{display:flex;justify-content:space-between;gap:14px;padding:22px 21px 15px;background:linear-gradient(110deg,#f9fbff,#eff5ff)}
-.signup-contact-eyebrow{display:flex;align-items:center;gap:8px;font-weight:760;letter-spacing:.15em;font-size:10px;color:#2760a9}
-.signup-contact-eyebrow span{height:2px;width:14px;background:#306ac0}
-.signup-contact-panel h2{font-size:22px;line-height:1.2;font-weight:750;letter-spacing:-.035em;color:#172e51;margin:9px 0 7px}
-.signup-contact-panel-top p{margin:0;color:#718098;font-size:12px;line-height:1.5}
-.signup-contact-close{width:31px;height:31px;display:grid;place-items:center;flex:none;background:#fff;border:1px solid #dce6f2;color:#527095;border-radius:50%;cursor:pointer}
-.signup-contact-close svg{width:15px;height:15px}
-.signup-contact-options{display:grid;gap:8px;padding:13px}
-.signup-contact-option{display:flex;align-items:center;gap:12px;min-width:0;padding:12px 11px;border:1px solid #e9eff7;border-radius:12px;background:#fbfcff;color:#192f51;text-decoration:none;transition:background .2s,border-color .2s}
-.signup-contact-option:hover{background:#edf5ff;border-color:#c6dcf5}
-.signup-contact-option-icon{width:39px;height:39px;display:grid;place-items:center;flex:none;border-radius:11px;background:#e8f0fc;color:#205aa7}
-.signup-contact-whatsapp .signup-contact-option-icon{background:#e5f8ec;color:#16814c}
-.signup-contact-option-icon svg{width:20px;height:20px}
-.signup-contact-option-copy{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
-.signup-contact-option-copy strong{font-size:13px;font-weight:750}
-.signup-contact-option-copy small{color:#637690;font-size:11px;line-height:1.4;overflow-wrap:anywhere}
-.signup-contact-arrow{color:#2d67ad;font-size:17px}
-.signup-contact-panel-foot{padding:12px 21px;background:#f5f8fc;color:#75859b;font-size:11px;border-top:1px solid #e5edf7}
+.signup-contact-panel {
+  position:absolute; bottom:calc(100% + 12px); right:0;
+  width:min(360px,calc(100vw - max(18px,env(safe-area-inset-right)) - max(14px,env(safe-area-inset-left))));
+  max-height:calc(100dvh - max(18px,env(safe-area-inset-bottom)) - 80px);
+  border:1px solid #d6e6f8; border-radius:23px; overflow:auto;
+  background:#fff; box-shadow:0 24px 60px #102c593b,0 6px 18px #102c5914;
+}
+.signup-contact-panel[hidden] { display:none!important }
+.signup-contact-panel-top {
+  display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+  padding:20px 17px 20px 20px;
+  background:radial-gradient(ellipse at 100% 0%,#3476c5,transparent 70%),linear-gradient(135deg,#102c55,#194e93);
+}
+.signup-contact-eyebrow { display:block; color:#d2e7ff; font-size:11px; letter-spacing:.11em; font-weight:720 }
+.signup-contact-panel h2 { margin:5px 0 5px; color:#fff; font-size:24px; line-height:1.15; letter-spacing:-.04em; font-weight:780 }
+.signup-contact-panel-top p { margin:0; color:#e0edff; font-size:13px; line-height:1.45 }
+.signup-contact-close {
+  width:44px; height:44px; display:grid; place-items:center; flex:none;
+  border:1px solid #ffffff50; border-radius:14px; background:#ffffff1a; color:#fff; cursor:pointer;
+  transition:background .18s ease;
+}
+.signup-contact-close:hover { background:#ffffff35 }
+.signup-contact-close svg { width:18px; height:18px }
+.signup-contact-options { display:grid; padding:12px 12px 7px }
+.signup-contact-option {
+  display:flex; align-items:center; gap:11px; min-width:0; min-height:60px; padding:9px 10px;
+  border:1px solid transparent; border-radius:13px;
+  color:#163150; text-decoration:none; transition:background .18s ease,border-color .18s ease;
+}
+.signup-contact-option:hover { background:#eef6ff; border-color:#d7e8fb }
+.signup-contact-whatsapp { margin-bottom:5px; background:#eaf8ef; border-color:#d3eddf }
+.signup-contact-whatsapp:hover { background:#def3e7; border-color:#a9ddbf }
+.signup-contact-option-icon {
+  width:38px; height:38px; display:grid; place-items:center; flex:none;
+  border-radius:11px; background:#e8f2ff; color:#245eaa;
+}
+.signup-contact-whatsapp .signup-contact-option-icon { background:#d4efdd; color:#10683c }
+.signup-contact-option-icon svg { width:19px; height:19px }
+.signup-contact-option-copy { display:grid; gap:2px; min-width:0; flex:1 }
+.signup-contact-option-copy strong { font-size:14px; font-weight:750; line-height:1.25 }
+.signup-contact-option-copy small { color:#485f7b; font-size:12px; line-height:1.35; overflow-wrap:anywhere }
+.signup-contact-arrow { display:grid; place-items:center; width:28px; height:28px; flex:none; border-radius:50%; background:#f0f6ff; color:#245eaa; font-size:15px }
+.signup-contact-whatsapp .signup-contact-arrow { background:#fff; color:#10683c }
+.signup-contact-panel-foot { padding:10px 20px 11px; background:#f3f8ff; border-top:1px solid #e2edf9; color:#455e7e; font-size:11px; line-height:1.4 }
 .signup-contact-launcher{display:flex;align-items:center;gap:10px;padding:6px 13px 6px 7px;min-height:54px;border:1px solid rgba(255,255,255,.17);border-radius:999px;color:#fff;background:linear-gradient(115deg,#123b78,#2059ad);box-shadow:0 9px 31px rgba(13,48,102,.28);font-size:13px;font-weight:750;cursor:pointer;transition:transform .2s,box-shadow .2s}
 .signup-contact-launcher:hover{transform:translateY(-2px);box-shadow:0 15px 35px rgba(13,48,102,.35)}
 .signup-contact-launcher-icon{display:grid;place-items:center;height:40px;width:40px;flex:none;background:#fff;color:#18519a;border-radius:50%}
@@ -106,7 +130,7 @@ const whatsapp = 'https://wa.me/8801604194086';
   .signup-contact-launcher{min-height:51px;gap:0;padding:5px}
   .signup-contact-launcher-icon{width:41px;height:41px}
   .signup-contact-launcher-label,.signup-contact-launcher-chevron{display:none}
-  .signup-contact-panel{bottom:calc(100% + 10px);max-height:min(510px,calc(100dvh - 100px));overflow-y:auto}
+  .signup-contact-panel{bottom:calc(100% + 10px);width:min(360px,calc(100vw - max(15px,env(safe-area-inset-right)) - max(12px,env(safe-area-inset-left))));max-height:calc(100dvh - max(15px,env(safe-area-inset-bottom)) - 73px)}
 }
-@media(prefers-reduced-motion:reduce){.signup-contact-launcher,.signup-contact-option,.signup-contact-launcher-chevron{transition:none}}
+@media(prefers-reduced-motion:reduce){.signup-contact-launcher,.signup-contact-option,.signup-contact-launcher-chevron,.signup-contact-close{transition:none}}
 </style>
