@@ -9,7 +9,7 @@ test('SIGNUP blog shows 10 articles per page and stable numeric links',()=>{
   assert.equal(blogArchiveHref(2,{topic:'',q:''}),'/blog/page/2/');
   assert.equal(blogArchiveHref(3,{topic:'Cyprus',q:'visa & study'}),'/blog/page/3/?topic=Cyprus&q=visa+%26+study');
   assert.deepEqual(blogPageNumbers(2,3),[1,2,3]);
-  assert.deepEqual(blogPageNumbers(5,15),[1,2,'…',4,5,6,'…',14,15]);
+  assert.deepEqual(blogPageNumbers(5,15),[1,2,3,4,5,6,'…',14,15]);
   assert.deepEqual(blogPageNumbers(1,1),[]);
 });
 
