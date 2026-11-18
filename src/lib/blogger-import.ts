@@ -220,7 +220,7 @@ export async function importBloggerBatch(env:PartnerEnv,startIndex:number) {
 export async function listLegacyMappings(env:PartnerEnv){
   if(!env.DB)return [];
   const result=await env.DB.prepare(
-    "SELECT slug,legacy_source_url,legacy_published_at,legacy_redirect_verified,status,image_key,legacy_cover_url FROM blog_posts WHERE legacy_source_url IS NOT NULL ORDER BY legacy_published_at DESC LIMIT 1000"
-  ).all<{slug:string;legacy_source_url:string;legacy_published_at:string;legacy_redirect_verified:number;status:string;image_key:string|null;legacy_cover_url:string|null}>();
+    "SELECT id,slug,legacy_source_url,legacy_published_at,legacy_redirect_verified,status,image_key,legacy_cover_url FROM blog_posts WHERE legacy_source_url IS NOT NULL ORDER BY legacy_published_at DESC LIMIT 1000"
+  ).all<{id:string;slug:string;legacy_source_url:string;legacy_published_at:string;legacy_redirect_verified:number;status:string;image_key:string|null;legacy_cover_url:string|null}>();
   return result.results||[];
 }
