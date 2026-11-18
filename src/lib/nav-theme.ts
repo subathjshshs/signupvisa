@@ -1,12 +1,10 @@
 /**
- * Small, DOM-independent helpers used by SIGNUP's section-aware navigation.
- * Theme naming describes the NAVBAR surface, not the section behind it:
- * - light: white navbar over a dark/black background
- * - navy: dark-blue navbar over a light/white background
- * - frosted: translucent pale-blue navbar over a blue section
+ * The SIGNUP navbar has ONLY two finishes:
+ * - light: white over a dark/full-bleed section background.
+ * - blue: soft trust-blue over any light or neutral main section.
+ * Child cards, text blocks and their colors are deliberately not inputs.
  */
-export type NavTheme = 'light' | 'navy' | 'frosted';
-
+export type NavTheme = 'light' | 'blue';
 export interface NavColor {r:number;g:number;b:number;alpha:number}
 
 export function parseNavColor(source:string):NavColor|null {
@@ -21,30 +19,28 @@ export function parseNavColor(source:string):NavColor|null {
   if(!match)return null;
   const values=[Number(match[1]),Number(match[2]),Number(match[3])];
   const alpha=match[4]===undefined?1:Number(match[4]);
-  if(values.some(value=>!Number.isFinite(value)||value<0||value>255)||!Number.isFinite(alpha)||alpha<0||alpha>1)return null;
+  if(values.some(v=>!Number.isFinite(v)||v<0||v>255)||!Number.isFinite(alpha)||alpha<0||alpha>1)return null;
   return {r:values[0],g:values[1],b:values[2],alpha};
 }
-
 export function navThemeForRGB(color:Pick<NavColor,'r'|'g'|'b'>):NavTheme {
-  const {r,g,b}=color;
-  const max=Math.max(r,g,b),min=Math.min(r,g,b);
-  const brightness=.2126*r+.7152*g+.0722*b;
-  // A visibly blue surface gets frosted glass, including SIGNUP's blue gradients.
-  // Very dark navy/near-black backgrounds get a crisp white bar for contrast.
-  if(b>r*1.12 && b>g*1.06 && max>=76 && max-min>=34 && r<185)return 'frosted';
-  return brightness<128?'light':'navy';
+  const brightness=.2126*color.r+.7152*color.g+.0722*color.b;
+  return brightness<137?'light':'blue';
 }
 export function navThemeForCSSColor(source:string):NavTheme|null {
   const color=parseNavColor(source);
-  return color && color.alpha>=.65 ? navThemeForRGB(color) : null;
+  return color&&color.alpha>=.7?navThemeForRGB(color):null;
 }
 export function navThemeForGradient(source:string):NavTheme|null {
   if(!/gradient\(/i.test(source))return null;
   const tokens=source.match(/#[0-9a-f]{3,6}\b|rgba?\([^)]*\)/gi)||[];
-  const colors=tokens.map(parseNavColor).filter((color):color is NavColor=>Boolean(color&&color.alpha>=.5));
+  const colors=tokens.map(parseNavColor).filter((color):color is NavColor=>Boolean(color&&color.alpha>=.7));
   if(!colors.length)return null;
-  const mean=colors.reduce((sum,color)=>({
-    r:sum.r+color.r,g:sum.g+color.g,b:sum.b+color.b
-  }),{r:0,g:0,b:0});
+  const mean=colors.reduce((sum,color)=>({r:sum.r+color.r,g:sum.g+color.g,b:sum.b+color.b}),{r:0,g:0,b:0});
   return navThemeForRGB({r:mean.r/colors.length,g:mean.g/colors.length,b:mean.b/colors.length});
+}
+export function themeForMainSurface(explicit:string|null|undefined,background:string,gradient:string):NavTheme|null {
+  if(explicit==='dark')return 'light';
+  if(explicit==='light'||explicit==='blue')return 'blue';
+  // Only the MAIN SECTION's background is passed here, never child/text colors.
+  return navThemeForGradient(gradient)||navThemeForCSSColor(background);
 }
