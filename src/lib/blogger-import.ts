@@ -125,14 +125,25 @@ async function boundedResponse(res:Response,limit:number){
 }
 export async function fetchBloggerBatch(startIndex:number, fetcher:typeof fetch=fetch){
   if(!Number.isInteger(startIndex)||startIndex<1||startIndex>MAX_IMPORT_POSTS)throw new PartnerError(400,'Invalid Blogger feed position.');
-  const url='https://www.blogger.com/feeds/'+BLOGGER_ID+'/posts/default?alt=json&max-results='+IMPORT_BATCH_SIZE+'&start-index='+startIndex;
-  let response:Response;
-  try{response=await fetcher(url,{headers:{Accept:'application/json'},redirect:'follow',signal:AbortSignal.timeout(8500)});}
-  catch{throw new PartnerError(502,'Blogger feed could not be reached. Try again later.');}
-  if(!response.ok)throw new PartnerError(502,'Blogger feed returned HTTP '+response.status+'.');
-  let json:any;
-  try{json=JSON.parse(new TextDecoder().decode(await boundedResponse(response,7000000)));}
-  catch{throw new PartnerError(502,'Blogger feed response could not be read safely.');}
+  const query='?alt=json&max-results='+IMPORT_BATCH_SIZE+'&start-index='+startIndex;
+  const sources=[
+    'https://www.blogger.com/feeds/'+BLOGGER_ID+'/posts/default'+query,
+    BLOG_ORIGIN+'/feeds/posts/default'+query
+  ];
+  let json:any=null;
+  for(const url of sources){
+    try{
+      const response=await fetcher(url,{
+        headers:{Accept:'application/json'},redirect:'follow',signal:AbortSignal.timeout(8500)
+      });
+      if(!response.ok)continue;
+      const data=JSON.parse(new TextDecoder().decode(await boundedResponse(response,7000000)));
+      if(!data?.feed)continue;
+      json=data;
+      break;
+    }catch{ /* Try the second official SIGNUP Blogger feed address. */ }
+  }
+  if(!json)throw new PartnerError(502,'The public Blogger feed could not be read. Check that it is enabled and try again.');
   const entries=Array.isArray(json?.feed?.entry)?json.feed.entry:[];
   const total=Number(json?.feed?.openSearch$totalResults?.$t||0);
   return {posts:parseBloggerEntries(json),entryCount:entries.length,total};
