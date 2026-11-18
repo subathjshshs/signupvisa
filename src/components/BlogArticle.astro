@@ -63,16 +63,18 @@ const relatedPosts=related.filter(item=>item.id!==post.id).slice(0,3);
       <aside class="signup-story-aside">
         <div class="signup-story-aside-inner">
           {outline.length>0 && <nav class="signup-story-toc" aria-label="On this page">
-            <h2>In this guide</h2>
-            {outline.slice(0,16).map(item=><a href={'#'+item.id} class:list={['signup-story-toc-link',{'sub':item.level===3}]}>{item.text}</a>)}
+            <div class="signup-story-toc-heading"><span>ON THIS PAGE</span><small id="signup-story-section-count">{outline.length} sections</small></div>
+            <div class="signup-story-toc-links">
+              {outline.slice(0,16).map((item,index)=><a href={'#'+item.id} data-story-section={item.id} aria-current={index===0?'location':undefined} class:list={['signup-story-toc-link',{'sub':item.level===3}]}><span class="signup-story-toc-marker" aria-hidden="true"></span><span>{item.text}</span></a>)}
+            </div>
           </nav>}
           <div class="signup-story-side-links"><a href="/blog/">← All study guides</a><a href="/destinations/">Explore destinations ↗</a></div>
         </div>
       </aside>
       <div class="signup-story-body">
         {outline.length>0 && <details class="signup-story-mobile-toc">
-          <summary>In this guide <span aria-hidden="true">⌄</span></summary>
-          <nav aria-label="Jump to a section">{outline.slice(0,16).map(item=><a href={'#'+item.id}>{item.text}</a>)}</nav>
+          <summary><span>In this guide <small>Jump to any section</small></span><span aria-hidden="true">⌄</span></summary>
+          <nav aria-label="Jump to a section">{outline.slice(0,16).map((item,index)=><a data-story-mobile-section={item.id} aria-current={index===0?'location':undefined} href={'#'+item.id}>{item.text}</a>)}</nav>
         </details>}
         <div class="signup-story-prose" id="signup-story-prose" set:html={html} />
         <section class="signup-story-assessment" aria-labelledby="signup-story-cta-title">
@@ -123,6 +125,47 @@ const relatedPosts=related.filter(item=>item.id!==post.id).slice(0,3);
     window.addEventListener('resize',requestUpdate,{passive:true});
     update();
   }
+  // Scroll-spy: highlight the section currently being read, without changing the URL.
+  // The sidebar itself is sticky (not its inner child) so it travels the full article.
+  const prose=document.getElementById('signup-story-prose');
+  const tocLinks=Array.from(document.querySelectorAll<HTMLAnchorElement>('.signup-story-toc-link[data-story-section]'));
+  const mobileLinks=Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-story-mobile-section]'));
+  if(prose && tocLinks.length){
+    const headings=Array.from(prose.querySelectorAll<HTMLElement>('h2[id],h3[id]'));
+    let activeId='';
+    let updatePending=false;
+    const syncSection=()=>{
+      updatePending=false;
+      if(!headings.length)return;
+      const topThreshold=Math.min(185,window.innerHeight*.29);
+      let current=headings[0].id;
+      for(const heading of headings){
+        if(heading.getBoundingClientRect().top <= topThreshold)current=heading.id;
+        else break;
+      }
+      if(current!==activeId){
+        activeId=current;
+        for(const link of [...tocLinks,...mobileLinks]){
+          if((link.dataset.storySection||link.dataset.storyMobileSection)===current)
+            link.setAttribute('aria-current','location');
+          else link.removeAttribute('aria-current');
+        }
+        const highlighted=tocLinks.find(link=>link.dataset.storySection===current);
+        const sidebar=document.querySelector<HTMLElement>('.signup-story-aside');
+        if(highlighted && sidebar && sidebar.scrollHeight>sidebar.clientHeight){
+          const sideRect=sidebar.getBoundingClientRect();
+          const linkRect=highlighted.getBoundingClientRect();
+          if(linkRect.top<sideRect.top+25)sidebar.scrollTop+=linkRect.top-sideRect.top-45;
+          else if(linkRect.bottom>sideRect.bottom-25)sidebar.scrollTop+=linkRect.bottom-sideRect.bottom+45;
+        }
+      }
+    };
+    const schedule=()=>{if(!updatePending){updatePending=true;window.requestAnimationFrame(syncSection);}};
+    window.addEventListener('scroll',schedule,{passive:true});
+    window.addEventListener('resize',schedule,{passive:true});
+    window.addEventListener('hashchange',schedule);
+    schedule();
+  }
   document.querySelectorAll<HTMLAnchorElement>('.signup-story-mobile-toc nav a').forEach(link=>{
     link.addEventListener('click',()=>{const details=link.closest('details');if(details)details.open=false;});
   });
@@ -165,13 +208,20 @@ const relatedPosts=related.filter(item=>item.id!==post.id).slice(0,3);
   .signup-story-cover-plain>span{font-size:clamp(27px,4vw,50px);font-weight:710;letter-spacing:-.04em}
   .signup-story-cover-plain>small{font-size:10px;letter-spacing:.2em;color:#c4dcf7}
   .signup-story-reading{display:grid;grid-template-columns:218px minmax(0,745px);justify-content:center;align-items:start;gap:clamp(38px,5.5vw,90px);padding:48px 0 0}
-  .signup-story-aside-inner{position:sticky;top:104px;max-height:calc(100vh - 120px);overflow:auto;scrollbar-width:thin}
-  .signup-story-toc{display:flex;flex-direction:column;gap:2px}
-  .signup-story-toc h2{font-size:12px;color:#143356;margin:0 0 17px;letter-spacing:.075em;text-transform:uppercase}
-  .signup-story-toc-link{border-left:2px solid #dce5f1;padding:9px 0 9px 13px;text-decoration:none;font-size:12px;line-height:1.42;color:#62748d}
-  .signup-story-toc-link:hover{border-left-color:#1e61b8;color:#164b94;background:#f6f9fc}
-  .signup-story-toc-link.sub{padding-left:25px;font-size:11px}
-  .signup-story-side-links{display:flex;flex-direction:column;gap:13px;padding-top:23px;margin-top:20px;border-top:1px solid #e6edf5}
+  .signup-story-aside{position:sticky;top:100px;align-self:start;max-height:calc(100vh - 118px);min-height:0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+  .signup-story-aside-inner{position:static;max-height:none;overflow:visible;padding:17px 14px 15px 3px;border:1px solid #e3eaf4;border-radius:15px;background:linear-gradient(180deg,#fff,#fbfdff);box-shadow:0 8px 28px rgba(19,57,108,.035)}
+  .signup-story-toc{display:flex;flex-direction:column;gap:13px}
+  .signup-story-toc-heading{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:3px 8px 1px 14px;color:#284c79}
+  .signup-story-toc-heading>span{font-size:10px;font-weight:800;letter-spacing:.13em}
+  .signup-story-toc-heading small{font-size:10px;color:#8493a8;white-space:nowrap}
+  .signup-story-toc-links{display:flex;flex-direction:column;gap:3px}
+  .signup-story-toc-link{position:relative;display:flex;align-items:stretch;gap:12px;padding:9px 8px 9px 15px;text-decoration:none;font-size:12px;line-height:1.48;color:#64778d;border-radius:0 9px 9px 0;transition:background .18s,color .18s}
+  .signup-story-toc-marker{width:2px;flex:0 0 2px;background:#dce6f2;border-radius:3px;transition:background .2s}
+  .signup-story-toc-link:hover{color:#164d9b;background:#f3f7fe}
+  .signup-story-toc-link[aria-current="location"]{background:linear-gradient(90deg,#edf4fe,#f7faff);color:#174e9d;font-weight:780}
+  .signup-story-toc-link[aria-current="location"] .signup-story-toc-marker{background:#2675e1;box-shadow:0 0 0 1px rgba(38,117,225,.1)}
+  .signup-story-toc-link.sub{padding-left:28px;font-size:11px}
+  .signup-story-side-links{display:flex;flex-direction:column;gap:13px;padding:18px 9px 3px 15px;margin-top:12px;border-top:1px solid #e6edf5}
   .signup-story-side-links a{font-size:12px;font-weight:640;color:#275c9b;text-decoration:none}
   .signup-story-side-links a:hover{text-decoration:underline}
   .signup-story-body{min-width:0}
@@ -243,7 +293,10 @@ const relatedPosts=related.filter(item=>item.id!==post.id).slice(0,3);
     .signup-story-reading{display:block;padding:29px 0 0}
     .signup-story-aside{display:none}
     .signup-story-mobile-toc{display:block;background:#f6f9fd;border:1px solid #dce6f3;border-radius:11px;margin-bottom:26px}
-    .signup-story-mobile-toc summary{display:flex;justify-content:space-between;cursor:pointer;padding:13px 16px;color:#214d86;font-size:13px;font-weight:700}
+    .signup-story-mobile-toc summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:14px 16px;color:#214d86;font-size:13px;font-weight:750}
+    .signup-story-mobile-toc summary>span:first-child{display:flex;flex-direction:column;gap:3px}
+    .signup-story-mobile-toc summary small{font-size:11px;color:#7c8b9f;font-weight:500}
+    .signup-story-mobile-toc nav a[aria-current="location"]{font-weight:750;color:#1c5eab}
     .signup-story-mobile-toc nav{display:flex;flex-direction:column;gap:0;padding:0 15px 13px}
     .signup-story-mobile-toc nav a{padding:9px 3px;text-decoration:none;color:#4c688b;font-size:12px}
     .signup-story-prose{font-size:15px;line-height:1.85}
