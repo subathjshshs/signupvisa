@@ -241,6 +241,8 @@ function formatDate(value: string) {
   </script>
 <script>
     const initLatestBlogSlider = () => {
+      // The dedicated archive page uses a responsive article grid, not a mobile slider.
+      if (document.querySelector('[data-blog-archive]')) return;
       const slider = document.getElementById('latest-blog-slider');
       const track = document.getElementById('latest-blog-slider-track');
       if (!slider || !track) return;
