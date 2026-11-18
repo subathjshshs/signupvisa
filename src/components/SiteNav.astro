@@ -220,8 +220,10 @@ const active = (url: string) => url === '/' ? currentPath === '/' : currentPath.
     const scheduleHoverClose = () => {
       cancelHoverClose();
       hoverCloseTimer = window.setTimeout(() => {
-        // Don't dismiss a menu while navigating its links by keyboard.
-        if (!header.contains(document.activeElement) || document.activeElement === document.body) closeDesktop();
+        // Keep the menu while a keyboard user is focused inside its links,
+        // but do close after a pointer leaves even if the trigger retained focus.
+        const focusedInMenu = desktopPanels.some(panel => !panel.hidden && panel.contains(document.activeElement));
+        if (!focusedInMenu) closeDesktop();
         hoverCloseTimer = undefined;
       }, 210);
     };
