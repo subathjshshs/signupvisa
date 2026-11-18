@@ -76,6 +76,7 @@ const relatedPosts=related.filter(item=>item.id!==post.id).slice(0,3);
           <summary><span>In this guide <small>Jump to any section</small></span><span aria-hidden="true">⌄</span></summary>
           <nav aria-label="Jump to a section">{outline.slice(0,16).map((item,index)=><a data-story-mobile-section={item.id} aria-current={index===0?'location':undefined} href={'#'+item.id}>{item.text}</a>)}</nav>
         </details>}
+        {post.excerpt && <div class="signup-story-key-answer" aria-label="Guide overview"><span>AT A GLANCE</span><p>{post.excerpt}</p></div>}
         <div class="signup-story-prose" id="signup-story-prose" set:html={html} />
         <section class="signup-story-assessment" aria-labelledby="signup-story-cta-title">
           <div class="signup-story-assessment-copy">
@@ -311,4 +312,49 @@ const relatedPosts=related.filter(item=>item.id!==post.id).slice(0,3);
     .signup-story-related-head{align-items:start;flex-direction:column}
   }
   @media(prefers-reduced-motion:reduce){.signup-story-related-card img{transition:none}}
+
+  /* SIGNUP editorial article visual system: reader-first, light canvas, navy ink. */
+  .signup-story{background:linear-gradient(180deg,#fafcff 0%,#fff 430px);color:#17263e}
+  .signup-story-shell{max-width:1130px}
+  .signup-story-crumb{padding-top:22px;gap:0}
+  .signup-story-crumb a,.signup-story-crumb>span:last-child{padding:6px 11px;border:1px solid #e4eaf3;background:#fff;font-size:11px}
+  .signup-story-crumb a:first-child{border-radius:99px 0 0 99px}
+  .signup-story-crumb>span:last-child{border-radius:0 99px 99px 0;background:#f5f8fc;color:#7b8a9d;max-width:72vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .signup-story-crumb>span[aria-hidden]{padding:7px 4px;border:0;color:#a1aec1}
+  .signup-story-heading{grid-template-columns:minmax(0,1fr) 260px;gap:40px;padding:39px 0 35px}
+  .signup-story-heading h1{font-size:clamp(37px,4.65vw,58px);line-height:1.11;letter-spacing:-.048em;color:#111f36}
+  .signup-story-deck{color:#5d6e85;font-size:clamp(15px,1.55vw,18px);max-width:720px}
+  .signup-story-intro-aside{background:linear-gradient(160deg,#f7faff,#e9f2ff);border-color:#d9e6f8;box-shadow:0 8px 24px rgba(24,72,140,.045);padding:23px}
+  .signup-story-intro-aside h2{font-size:21px}
+  .signup-story-intro-aside>a{background:linear-gradient(115deg,#164d99,#2b6bd3);box-shadow:0 6px 17px rgba(28,86,166,.17)}
+  .signup-story-cover{border-radius:17px;box-shadow:0 15px 45px rgba(15,44,82,.1)}
+  .signup-story-reading{grid-template-columns:230px minmax(0,715px);gap:clamp(34px,5vw,70px);padding-top:46px}
+  .signup-story-key-answer{position:relative;border:1px solid #dce8f7;border-left:3px solid #2472da;padding:21px 23px 20px;border-radius:0 13px 13px 0;background:linear-gradient(110deg,#f3f8ff,#fff);margin:0 0 30px}
+  .signup-story-key-answer>span{display:block;font-size:10px;font-weight:800;letter-spacing:.14em;color:#1c65b2;margin-bottom:10px}
+  .signup-story-key-answer p{font-size:15px;line-height:1.8;color:#284362;margin:0}
+  .signup-story-prose{font-size:16px;line-height:1.94;color:#324258}
+  .signup-story-prose :global(>p:first-child){font-size:17px}
+  .signup-story-prose :global(h2){color:#16263d;font-size:clamp(24px,2.3vw,29px)}
+  .signup-story-prose :global(h3){color:#1a3758;font-size:21px}
+  .signup-story-prose :global(h2+ p){margin-top:0}
+  .signup-story-prose :global(ul),.signup-story-prose :global(ol){background:#f8fafd;border:1px solid #edf1f7;border-radius:12px;padding:16px 20px 16px 40px}
+  .signup-story-prose :global(li){padding:2px 0;margin:5px 0;line-height:1.8}
+  .signup-story-prose :global(blockquote){border-radius:10px;border-left-width:3px;background:#f4f8fe}
+  .signup-story-assessment{background:radial-gradient(ellipse at 100% 0%,#315ed5 0%,transparent 68%),linear-gradient(120deg,#102b58,#17499e);box-shadow:0 14px 37px rgba(22,70,141,.16)}
+  .signup-story-related{margin-top:65px}
+  .signup-story-related-card{box-shadow:0 4px 18px rgba(14,55,105,.04);transition:box-shadow .2s,transform .2s}
+  .signup-story-related-card:hover{box-shadow:0 12px 25px rgba(14,55,105,.1);transform:translateY(-2px)}
+  @media(max-width:900px){.signup-story-heading{grid-template-columns:minmax(0,1fr) 215px;gap:23px}.signup-story-reading{grid-template-columns:205px minmax(0,1fr);gap:28px}}
+  @media(max-width:720px){
+    .signup-story-heading{padding-top:29px}
+    .signup-story-heading h1{font-size:clamp(33px,8.8vw,46px)}
+    .signup-story-intro-aside{display:none}
+    .signup-story-reading{display:block;padding-top:27px}
+    .signup-story-key-answer{padding:18px;margin:0 0 23px}
+    .signup-story-key-answer p{font-size:13px}
+    .signup-story-prose{font-size:15px;line-height:1.87}
+    .signup-story-prose :global(ul),.signup-story-prose :global(ol){padding:13px 16px 13px 32px}
+    .signup-story-related-card:hover{transform:none}
+  }
+
 </style>
