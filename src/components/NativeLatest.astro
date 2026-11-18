@@ -1,0 +1,91 @@
+---
+import { env } from 'cloudflare:workers';
+import { listBlogPosts } from '../lib/native-blog';
+import type { PartnerEnv } from '../lib/partner-admin';
+
+const posts = await listBlogPosts(env as PartnerEnv, false, 3);
+function formattedDate(value: string) {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? '' : new Intl.DateTimeFormat('en', { day:'numeric', month:'short', year:'numeric' }).format(date);
+}
+---
+<section class="signup-home-native" aria-labelledby="signup-home-native-title" data-latest-articles>
+  <div class="signup-home-native-inner">
+    <div class="signup-home-native-heading">
+      <div>
+        <span class="signup-home-native-eyebrow"><span aria-hidden="true"></span> THE SIGNUP JOURNAL</span>
+        <h2 id="signup-home-native-title">Fresh insights for your <em>next step.</em></h2>
+        <p>Practical admission, destination and student visa guidance from SIGNUP, written for students planning to study abroad.</p>
+      </div>
+      <a class="signup-home-native-all" href="/blog/">Explore all guides <span aria-hidden="true">↗</span></a>
+    </div>
+    {posts.length ? (
+      <div class="signup-home-native-grid">
+        {posts.map((post) => (
+          <article class="signup-home-native-card">
+            <a class="signup-home-native-cover" href={'/blog/'+post.slug+'/'} aria-label={'Read '+post.title}>
+              {post.image_key ? (
+                <img src={'/blog-images/'+post.id+'/'} alt="" decoding="async" loading="lazy" />
+              ) : (
+                <span class="signup-home-native-placeholder" aria-hidden="true">SIGNUP <small>STUDY GUIDES</small></span>
+              )}
+            </a>
+            <div class="signup-home-native-card-body">
+              <div class="signup-home-native-meta">
+                <span class="signup-home-native-category">{post.category}</span>
+                <time datetime={post.published_at||post.created_at}>{formattedDate(post.published_at||post.created_at)}</time>
+              </div>
+              <h3><a href={'/blog/'+post.slug+'/'}>{post.title}</a></h3>
+              {post.excerpt && <p>{post.excerpt}</p>}
+              <a class="signup-home-native-read" href={'/blog/'+post.slug+'/'}>Read article <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <div class="signup-home-native-empty">
+        <div><h3>Explore our study abroad resources</h3><p>Our native article collection is being prepared. Visit the SIGNUP Blog for available guides and updates.</p></div>
+        <a href="/blog/">Explore study guides <span aria-hidden="true">↗</span></a>
+      </div>
+    )}
+  </div>
+</section>
+<style>
+.signup-home-native{padding:70px 22px 84px;background:linear-gradient(180deg,#f6f9fe,#fff);border-top:1px solid #e4ebf5}
+.signup-home-native-inner{max-width:1180px;margin:0 auto}
+.signup-home-native-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:28px}
+.signup-home-native-heading>div{max-width:750px}
+.signup-home-native-eyebrow{display:inline-flex;align-items:center;gap:10px;color:#2761aa;letter-spacing:.15em;font-size:11px;font-weight:760}
+.signup-home-native-eyebrow>span{width:18px;height:2px;background:#3675d0}
+.signup-home-native-heading h2{font-size:clamp(30px,3.5vw,44px);letter-spacing:-.045em;font-weight:740;line-height:1.16;color:#182c4a;margin:11px 0 0}
+.signup-home-native-heading h2 em{font-style:normal;color:#2464b8}
+.signup-home-native-heading p{color:#64758c;font-size:14px;line-height:1.7;max-width:650px;margin:12px 0 0}
+.signup-home-native-all{display:inline-flex;align-items:center;gap:13px;padding:12px 18px;border:1px solid #cddced;border-radius:999px;background:#fff;color:#2057a0;white-space:nowrap;text-decoration:none;font-size:13px;font-weight:720;transition:background .2s,border-color .2s}
+.signup-home-native-all:hover{background:#eaf3ff;border-color:#afc9ea}
+.signup-home-native-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px}
+.signup-home-native-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:#fff;border:1px solid #e0e8f3;border-radius:17px;box-shadow:0 7px 23px rgba(15,54,105,.055);transition:transform .2s,box-shadow .2s}
+.signup-home-native-card:hover{transform:translateY(-3px);box-shadow:0 13px 30px rgba(15,54,105,.1)}
+.signup-home-native-cover{display:block;aspect-ratio:16/9;overflow:hidden;background:#123d78}
+.signup-home-native-cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.signup-home-native-card:hover img{transform:scale(1.035)}
+.signup-home-native-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:100%;background:linear-gradient(130deg,#0d2c59,#245caa);color:#fff;font-weight:780;font-size:25px;letter-spacing:.08em}
+.signup-home-native-placeholder small{font-size:10px;color:#d0e3fb;font-weight:550;letter-spacing:.2em}
+.signup-home-native-card-body{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:20px}
+.signup-home-native-meta{display:flex;justify-content:space-between;align-items:center;gap:9px;width:100%}
+.signup-home-native-category{display:inline-flex;padding:6px 10px;background:#eaf2ff;border-radius:5px;color:#235da6;font-size:11px;font-weight:700}
+.signup-home-native-meta time{font-size:11px;color:#8593a7}
+.signup-home-native-card h3{margin:14px 0 0;font-size:19px;line-height:1.34;letter-spacing:-.025em;font-weight:720;color:#183052}
+.signup-home-native-card h3 a{text-decoration:none;color:inherit}
+.signup-home-native-card h3 a:hover{color:#1c5fae}
+.signup-home-native-card-body>p{margin:10px 0 0;font-size:13px;color:#66768c;line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.signup-home-native-read{margin-top:auto;padding-top:23px;text-decoration:none;color:#1b5ca9;font-weight:720;font-size:12px}
+.signup-home-native-read span{margin-left:5px}
+.signup-home-native-empty{display:flex;align-items:center;justify-content:space-between;gap:26px;padding:30px;border:1px solid #dee8f3;background:#fff;border-radius:17px}
+.signup-home-native-empty h3{margin:0;color:#183152;font-size:22px}
+.signup-home-native-empty p{margin:9px 0 0;color:#697a90;font-size:13px;line-height:1.6}
+.signup-home-native-empty a{flex:none;color:#195aa7;font-size:13px;font-weight:700;text-decoration:none}
+.signup-home-native a:focus-visible{outline:3px solid #70a3e4;outline-offset:3px}
+@media(max-width:850px){.signup-home-native-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.signup-home-native{padding:47px 18px 56px}.signup-home-native-heading{flex-direction:column;align-items:flex-start;gap:18px}.signup-home-native-heading h2{font-size:32px}.signup-home-native-heading p{font-size:13px}.signup-home-native-grid{grid-template-columns:1fr;gap:16px}.signup-home-native-empty{flex-direction:column;align-items:flex-start;padding:22px}}
+@media(prefers-reduced-motion:reduce){.signup-home-native-card,.signup-home-native-cover img,.signup-home-native-all{transition:none}}
+</style>

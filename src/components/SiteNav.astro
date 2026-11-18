@@ -53,9 +53,14 @@ const active = (url: string) => url === '/' ? currentPath === '/' : currentPath.
   </div>
 
   <div class="signup-dropdown" id="signup-menu-destinations" data-signup-panel="destinations" hidden>
-    <div class="signup-dropdown-heading"><span>Study destinations</span><a href="/destinations/">View all destinations ↗</a></div>
+    <div class="signup-dropdown-heading"><span>Study destinations</span><span class="signup-dropdown-intro">Explore every pathway</span></div>
     <div class="signup-destination-grid">
       {destinationLinks.map((destination) => <a class="signup-destination" href={destination.href}><span class="signup-country-flag" aria-hidden="true">{destination.flag}</span><span><strong>{destination.label}</strong><small>{destination.detail}</small></span><span class="signup-item-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>)}
+      <a class="signup-destination signup-destination-all" href="/destinations/">
+        <span class="signup-country-flag signup-country-all-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c-3 3-4.2 6-4.2 9s1.2 6 4.2 9M12 3c3 3 4.2 6 4.2 9s-1.2 6-4.2 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        <span><strong>All destinations</strong><small>Explore every study pathway</small></span>
+        <span class="signup-item-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
     </div>
     <div class="signup-dropdown-foot">Explore study opportunities with profile-focused admission guidance from SIGNUP.</div>
   </div>
@@ -133,6 +138,10 @@ const active = (url: string) => url === '/' ? currentPath === '/' : currentPath.
   @keyframes signup-menu-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
   .signup-dropdown-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 750; color: #1c2d49; font-size: 13px; margin-bottom: 14px; }
   .signup-dropdown-heading a { color: #155baf; text-decoration: none; font-size: 12px; }
+  .signup-dropdown-intro { color: #73849c; font-size: 11px; font-weight: 550; }
+  .signup-destination-all { background: #f3f7fe; border: 1px solid #e2ebf9; }
+  .signup-country-all-icon { color: #1e5ba8; background: #e5effd; }
+  .signup-country-all-icon svg { width: 22px; height: 22px; }
   .signup-destination-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 7px; }
   .signup-destination { display: flex; align-items: center; gap: 11px; padding: 14px 11px; border-radius: 15px; color: #14223d; text-decoration: none; min-width: 0; transition: background .2s,transform .2s,box-shadow .2s; }
   .signup-destination:hover,.signup-simple-item:hover { background: linear-gradient(180deg,#f5f9ff,#ecf4ff); transform: translateY(-1px); box-shadow: inset 0 0 0 1px rgba(27,98,191,.1); }
@@ -191,13 +200,59 @@ const active = (url: string) => url === '/' ? currentPath === '/' : currentPath.
       if (mobilePanel) mobilePanel.hidden = true;
     };
     const closeAll = () => { closeDesktop(); closeMobile(); };
-    desktopToggles.forEach((button) => button.addEventListener('click', () => {
-      const nextOpen = button.getAttribute('aria-expanded') !== 'true';
-      closeAll();
-      if (!nextOpen) return;
-      button.setAttribute('aria-expanded','true');
+    // Hover opens desktop menus; click remains available for keyboard and touch input.
+    // A short closing delay bridges the small gap between a trigger and its dropdown.
+    const canHoverMenus = () => window.matchMedia('(min-width: 1081px) and (hover: hover) and (pointer: fine)').matches;
+    let hoverCloseTimer: number | undefined;
+    const cancelHoverClose = () => {
+      if (hoverCloseTimer !== undefined) {
+        window.clearTimeout(hoverCloseTimer);
+        hoverCloseTimer = undefined;
+      }
+    };
+    const openDesktop = (button: HTMLButtonElement) => {
+      cancelHoverClose();
+      closeDesktop();
+      button.setAttribute('aria-expanded', 'true');
       const panel = desktopPanels.find((item) => item.dataset.signupPanel === button.dataset.signupToggle);
       if (panel) panel.hidden = false;
+    };
+    const scheduleHoverClose = () => {
+      cancelHoverClose();
+      hoverCloseTimer = window.setTimeout(() => {
+        // Keep the menu while a keyboard user is focused inside its links,
+        // but do close after a pointer leaves even if the trigger retained focus.
+        const focusedInMenu = desktopPanels.some(panel => !panel.hidden && panel.contains(document.activeElement));
+        if (!focusedInMenu) closeDesktop();
+        hoverCloseTimer = undefined;
+      }, 210);
+    };
+    desktopToggles.forEach((button) => {
+      button.addEventListener('pointerenter', (event) => {
+        if (canHoverMenus() && event.pointerType === 'mouse') openDesktop(button);
+      });
+      button.addEventListener('pointerleave', (event) => {
+        if (canHoverMenus() && event.pointerType === 'mouse') scheduleHoverClose();
+      });
+    });
+    desktopPanels.forEach((panel) => {
+      panel.addEventListener('pointerenter', (event) => {
+        if (canHoverMenus() && event.pointerType === 'mouse') cancelHoverClose();
+      });
+      panel.addEventListener('pointerleave', (event) => {
+        if (canHoverMenus() && event.pointerType === 'mouse') scheduleHoverClose();
+      });
+    });
+    desktopToggles.forEach((button) => button.addEventListener('click', (event) => {
+      // Pointer users already opened this menu by hovering; don't close it on click.
+      if (canHoverMenus() && event.detail > 0) {
+        openDesktop(button);
+        return;
+      }
+      const nextOpen = button.getAttribute('aria-expanded') !== 'true';
+      cancelHoverClose();
+      closeAll();
+      if (nextOpen) openDesktop(button);
     }));
     mobileToggle?.addEventListener('click', () => {
       const nextOpen = mobileToggle.getAttribute('aria-expanded') !== 'true';
@@ -211,8 +266,18 @@ const active = (url: string) => url === '/' ? currentPath === '/' : currentPath.
       const target = document.getElementById(button.getAttribute('aria-controls') || '');
       if (target) target.hidden = !nextOpen;
     }));
-    document.addEventListener('pointerdown', (event) => { if (!header.contains(event.target as Node)) closeAll(); });
-    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') { const focused = header.contains(document.activeElement); closeAll(); if (focused) mobileToggle?.focus(); } });
+    document.addEventListener('pointerdown', (event) => { if (!header.contains(event.target as Node)) { cancelHoverClose(); closeAll(); } });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        const focused = header.contains(document.activeElement);
+        cancelHoverClose();
+        closeAll();
+        if (focused) {
+          const trigger = desktopToggles.find((button) => button.getAttribute('aria-controls') === (document.activeElement as HTMLElement)?.closest('[data-signup-panel]')?.id);
+          (trigger || mobileToggle || desktopToggles[0])?.focus();
+        }
+      }
+    });
     window.addEventListener('resize', () => { if (window.innerWidth > 1080) closeMobile(); else closeDesktop(); }, { passive: true });
     let ticking = false;
     const updateScrollState = () => { header.classList.toggle('is-scrolled', window.scrollY > 52); ticking = false; };

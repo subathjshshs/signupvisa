@@ -1,6 +1,6 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import BloggerLatest from '../components/BloggerLatest.astro';
+import NativeLatest from '../components/NativeLatest.astro';
 import PartnerLogos from '../components/PartnerLogos.astro';
 import { destinations } from '../data/destinations';
 import { getSiteSettings } from '../data/site-config';
@@ -595,7 +595,7 @@ const process = [
 
   <!-- BLOG -->
   <section data-latest-articles>
-    <BloggerLatest limit={3} heading="Latest Articles" />
+    <NativeLatest />
   </section>
 
   <!-- FINAL CTA -->

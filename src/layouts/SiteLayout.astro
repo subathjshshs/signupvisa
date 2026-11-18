@@ -29,7 +29,7 @@ const legacyCanonical = (() => {
 })();
 const canonicalUrl = legacyCanonical || new URL(normalizedPath, siteUrl).toString();
 const isHome = normalizedPath === '/';
-const showQuickContact = normalizedPath === '/contact/';
+
 const ogImage = new URL(socialImage, siteUrl).toString();
 const logoUrl = new URL('/images/logo/signupvisaweb%20logo.svg', siteUrl).toString();
 const sameAs = [settings.facebook_url, settings.instagram_url, settings.linkedin_url].filter(Boolean);
@@ -125,7 +125,7 @@ const webpageSchema = {
     <SiteNav settings={settings} />
     <slot />
     <SiteFooter settings={settings} />
-    {showQuickContact && <QuickContact />}
+    <QuickContact />
   </body>
 </html>
 
