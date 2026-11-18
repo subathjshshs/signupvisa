@@ -2,12 +2,14 @@
 import { env } from 'cloudflare:workers';
 import { requirePartnerAdmin, adminFailure, PartnerError, type PartnerEnv } from '../../../lib/partner-admin';
 import { ensureBlogSchema, listBlogPosts, BLOG_CATEGORIES, type BlogPost } from '../../../lib/native-blog';
-let email='', posts:BlogPost[]=[], editing:BlogPost|undefined;
+import { listLegacyMappings } from '../../../lib/blogger-import';
+let email='', posts:BlogPost[]=[], editing:BlogPost|undefined, importedCount=0;
 try{
   email=await requirePartnerAdmin(Astro.request,env as PartnerEnv);
   if(!(env as PartnerEnv).DB||!(env as PartnerEnv).PARTNER_LOGOS)throw new PartnerError(503,'D1 database or private R2 storage is unavailable.');
   await ensureBlogSchema((env as PartnerEnv).DB!);
   posts=await listBlogPosts(env as PartnerEnv,true);
+  importedCount=(await listLegacyMappings(env as PartnerEnv)).length;
   const id=Astro.url.searchParams.get('edit');
   editing=posts.find(post=>post.id===id);
   if(id&&!editing)throw new PartnerError(404,'Article not found.');
@@ -26,6 +28,20 @@ Astro.response.headers.set('Referrer-Policy','same-origin');
   <div class="page-head"><div><p class="kicker">STAFF PUBLISHING</p><h1>Blog manager</h1><p>Write and publish articles on signupvisa.com without changing website code.</p></div><a class="secondary" href="/blog/" target="_blank" rel="noopener noreferrer">View blog ↗</a></div>
   <p class="account">Signed in as {email}</p>
   {Astro.url.searchParams.get('saved')==='1' && <p class="notice" role="status">Article saved. You can preview, edit or publish it below.</p>}
+  <section class="import-panel" aria-labelledby="import-title">
+    <div class="import-head"><div>
+      <p class="kicker">BLOGGER ARCHIVE MIGRATION</p>
+      <h2 id="import-title">Bring your older articles into SIGNUP</h2>
+      <p>Import previously published Blogger posts as <strong>private drafts</strong>. Original articles stay live on Blogger, while we preserve their URLs and dates for a planned SEO migration.</p>
+    </div><a class="secondary" href="/admin/blog/mappings.csv/">Download old-to-new URL map</a></div>
+    <p class="import-stat"><strong>{importedCount}</strong> Blogger articles already imported. Repeating the import skips duplicates.</p>
+    <div class="import-controls">
+      <button type="button" id="blogger-import-start" class="primary-btn">Import all available Blogger posts as drafts</button>
+      <span id="blogger-import-status" role="status" aria-live="polite">Nothing will be published automatically.</span>
+    </div>
+    <p class="import-note">This imports from the public Blogger feed, up to 600 posts in small batches. Posts without accessible feed content are not modified. Original HTML is backed up privately; review formatting, photos and time-sensitive information before publication. Old URL redirects are <strong>not</strong> activated here.</p>
+  </section>
+
   <section class="editor" id="editor">
     <div class="section-head"><h2>{editing?'Edit article':'Create article'}</h2>{editing && <a class="secondary" href="/admin/blog/">New article</a>}</div>
     <form method="post" action="/admin/blog/manage/" enctype="multipart/form-data">
@@ -38,6 +54,13 @@ Astro.response.headers.set('Referrer-Policy','same-origin');
         <label>Featured image <input type="file" name="cover" accept="image/png,image/jpeg,image/webp"/><small>PNG, JPG or WebP, up to 2 MB. Landscape image recommended.</small></label>
         <label class="wide">Summary <textarea name="excerpt" rows="3" maxlength="320" placeholder="Briefly explain what students will learn from this article.">{editing?.excerpt||''}</textarea></label>
       </div>
+      {editing?.legacy_source_url && <div class="import-origin">
+        <strong>Imported from Blogger</strong>
+        <p>Original published date: {editing.legacy_published_at ? new Date(editing.legacy_published_at).toLocaleDateString('en-GB') : 'Unknown'}.
+          Review formatting and image placement before publishing. The original Blogger URL remains the canonical version until redirects are verified.</p>
+        <div><a href={editing.legacy_source_url} target="_blank" rel="noopener noreferrer">Original article ↗</a>
+          <a href={'/admin/blog/legacy/'+editing.id+'/'}>Download original HTML backup</a></div>
+      </div>}
       {editing?.image_key && <div class="existing-cover"><img src={'/admin/blog/image/'+editing.id+'/'} alt="Existing article cover" width="250" height="140"/><span>Current cover photo. Upload another only if you want to replace it.</span></div>}
       <div class="article-tools"><strong>Article content</strong><div class="toolbar" role="group" aria-label="Markdown formatting">
         <button type="button" data-insert="heading">Heading</button>
@@ -63,7 +86,7 @@ Astro.response.headers.set('Referrer-Policy','same-origin');
     <div class="section-head"><h2 id="article-list-title">All articles ({posts.length})</h2><span>{posts.filter(p=>p.status==='published').length} published</span></div>
     {posts.length ? <div class="entries">{posts.map(post=><article class="entry">
       <div><h3>{post.title}</h3><p>{post.category} · Updated {new Date(post.updated_at).toLocaleDateString('en-GB')} · <span class:list={['status',{published:post.status==='published'}]}>{post.status}</span></p></div>
-      <div class="entry-links"><a href={'/admin/blog/?edit='+post.id+'#editor'}>Edit</a><a href={'/admin/blog/preview/'+post.id+'/'} target="_blank" rel="noopener noreferrer">Preview ↗</a>{post.status==='published'&&<a href={'/blog/'+post.slug+'/'} target="_blank" rel="noopener noreferrer">View live ↗</a>}</div>
+      <div class="entry-links"><a href={'/admin/blog/?edit='+post.id+'#editor'}>Edit</a><a href={'/admin/blog/preview/'+post.id+'/'} target="_blank" rel="noopener noreferrer">Preview ↗</a>{post.legacy_source_url&&<a href={post.legacy_source_url} target="_blank" rel="noopener noreferrer">Blogger source ↗</a>}{post.status==='published'&&<a href={'/blog/'+post.slug+'/'} target="_blank" rel="noopener noreferrer">View live ↗</a>}</div>
     </article>)}</div> : <p class="empty">No articles yet. Create your first draft above.</p>}
   </section>
 </main>
@@ -76,6 +99,30 @@ Astro.response.headers.set('Referrer-Policy','same-origin');
     slug.addEventListener('input',()=>{edited=Boolean(slug.value.trim());});
     title.addEventListener('input',()=>{if(!edited)slug.value=title.value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,100);});
   }
+  const importButton=document.getElementById('blogger-import-start') as HTMLButtonElement|null;
+  const importStatus=document.getElementById('blogger-import-status');
+  importButton?.addEventListener('click',async()=>{
+    if(!importStatus)return;
+    importButton.disabled=true;
+    let start=1,imported=0,skipped=0,mediaIssues=0,batches=0;
+    try{
+      while(start<=600){
+        importStatus.textContent='Importing posts: feed position '+start+'… ('+imported+' drafts saved)';
+        const body=new URLSearchParams({start_index:String(start)});
+        const response=await fetch('/admin/blog/import/',{method:'POST',body,credentials:'same-origin'});
+        if(!response.ok)throw new Error((await response.text()).slice(0,300));
+        const result=await response.json() as {imported:number;skipped:number;imagesSkipped:number;failures:string[];nextIndex:number;hasMore:boolean;processed:number;};
+        imported+=result.imported;skipped+=result.skipped;mediaIssues+=result.imagesSkipped;batches++;
+        if(result.failures.length)importStatus.textContent='Some posts need manual review. Last batch: '+result.failures.join('; ').slice(0,140);
+        if(!result.hasMore||result.processed===0)break;
+        if(result.nextIndex<=start)throw new Error('Blogger pagination did not advance.');
+        start=result.nextIndex;
+      }
+      importStatus.textContent='Finished: '+imported+' new drafts, '+skipped+' duplicates skipped, '+mediaIssues+' covers to check. Reload this page to review and edit.';
+    }catch(error){
+      importStatus.textContent='Import stopped at feed position '+start+' after '+imported+' saved drafts: '+(error instanceof Error?error.message:'Unexpected error')+'. You can retry safely.';
+    }finally{importButton.disabled=false;}
+  });
   document.querySelectorAll<HTMLButtonElement>('[data-insert]').forEach(button=>button.addEventListener('click',()=>{
     if(!body)return;
     const a=body.selectionStart,b=body.selectionEnd,selected=body.value.slice(a,b);
@@ -98,7 +145,20 @@ Astro.response.headers.set('Referrer-Policy','same-origin');
   .page-head h1{font-size:34px;line-height:1.15;letter-spacing:-.04em;margin:4px 0}
   .page-head p{margin:7px 0;color:#63758f}.kicker{font-size:11px;font-weight:750;letter-spacing:.09em;color:#1856a7!important}
   .account{color:#6f7d90;font-size:12px}.notice{background:#edf8f0;padding:12px 16px;border:1px solid #bfe2c8;color:#205d37;border-radius:9px}
-  .editor,.article-list{margin-top:27px;padding:28px;background:#fff;border:1px solid #e0e8f2;border-radius:18px}
+  .editor,.article-list,.import-panel{margin-top:27px;padding:28px;background:#fff;border:1px solid #e0e8f2;border-radius:18px}
+  .import-panel{background:#f4f8ff;border-color:#d5e3f5}
+  .import-head{display:flex;align-items:start;justify-content:space-between;gap:22px}
+  .import-head h2{margin:7px 0 9px;font-size:24px;letter-spacing:-.027em}
+  .import-head p:not(.kicker){margin:0;max-width:660px;color:#5f7088;font-size:13px;line-height:1.7}
+  .import-stat{margin:18px 0 12px;color:#2a476e;font-size:13px}
+  .import-controls{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+  .import-controls button:disabled{opacity:.55;cursor:wait}
+  .import-controls span{font-size:12px;color:#586e8d;max-width:580px}
+  .import-note{font-size:12px;color:#65778f;line-height:1.65;margin:14px 0 0}
+  .import-origin{padding:15px;margin:15px 0;border:1px solid #d3e4f5;border-radius:10px;background:#f5faff}
+  .import-origin p{font-size:12px;line-height:1.65;margin:5px 0;color:#596f8c}
+  .import-origin>div{display:flex;gap:17px;font-size:12px}
+  @media(max-width:720px){.import-head{flex-direction:column}.import-controls{align-items:stretch;flex-direction:column}.import-controls button{width:100%}}
   h2{font-size:23px;letter-spacing:-.025em;margin:0 0 20px}.section-head h2{margin:0}
   .section-head{margin-bottom:19px}.section-head span{font-size:12px;color:#64748b}
   .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px}
