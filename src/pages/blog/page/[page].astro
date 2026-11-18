@@ -1,0 +1,22 @@
+---
+import BlogArchive from '../../../components/BlogArchive.astro';
+import { env } from 'cloudflare:workers';
+import { listPublishedBlogPage } from '../../../lib/native-blog';
+import { parseBlogArchiveFilters, BLOG_PAGE_SIZE } from '../../../lib/blog-pagination';
+import type { PartnerEnv } from '../../../lib/partner-admin';
+
+// Real, crawlable page URLs: /blog/page/2/, /blog/page/3/, etc.
+const value=Astro.params.page||'';
+if(!/^[1-9]\d*$/.test(value) || Number(value)<2 || !Number.isSafeInteger(Number(value))){
+  return new Response('Page not found',{status:404});
+}
+const filters=parseBlogArchiveFilters(Astro.url.searchParams,Number(value));
+const listing=await listPublishedBlogPage(env as PartnerEnv,{
+  ...filters,pageSize:BLOG_PAGE_SIZE
+});
+if(filters.page>listing.totalPages){
+  return new Response('Page not found',{status:404});
+}
+Astro.response.headers.set('Cache-Control','no-store');
+---
+<BlogArchive filters={filters} listing={listing}/>
