@@ -187,6 +187,32 @@ export async function saveBlogPost(env:BlogEnv,form:FormData){
   if(newKey&&existing?.image_key)await env.PARTNER_LOGOS.delete(existing.image_key).catch(()=>{});
   return id;
 }
+/**
+ * Permanently delete a draft or published SIGNUP article.
+ * D1 is the authoritative public status: remove its row first so a failed R2
+ * cleanup can never leave a public article pointing to a missing cover.
+ * All deletions are staff-only via the authenticated route calling this helper.
+ */
+export async function deleteBlogPost(env:BlogEnv,id:string){
+  if(!env.DB||!env.PARTNER_LOGOS)throw new PartnerError(503,'D1 database or private R2 storage is unavailable.');
+  if(!/^[a-f0-9-]{36}$/i.test(id))throw new PartnerError(400,'Invalid article ID.');
+  const post=await blogPostById(env,id);
+  if(!post)throw new PartnerError(404,'Article not found or already deleted.');
+  const result=await env.DB.prepare('DELETE FROM blog_posts WHERE id = ?').bind(id).run();
+  if(result.meta?.changes===0)throw new PartnerError(404,'Article not found or already deleted.');
+  // Only remove keys owned by this exact blog article; never touch partner logos
+  // or another post's R2 objects.
+  const ownedKeys:string[]=[];
+  if(post.image_key?.startsWith('blog/images/'+id+'/'))ownedKeys.push(post.image_key);
+  if(post.legacy_html_key==='blog/imports/source-html/'+id+'.html')ownedKeys.push(post.legacy_html_key);
+  let cleanupFailed=false;
+  for(const key of new Set(ownedKeys)){
+    try{await env.PARTNER_LOGOS.delete(key);}
+    catch{cleanupFailed=true;} // Private orphaned storage is safer than a broken public post.
+  }
+  return {status:post.status,cleanupFailed};
+}
+
 export async function serveBlogCover(env:BlogEnv,id:string,allowDraft=false){
   if(!env.PARTNER_LOGOS)return new Response('Not found',{status:404});
   const post=await blogPostById(env,id);
