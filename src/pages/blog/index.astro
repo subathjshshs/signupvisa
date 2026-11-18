@@ -22,23 +22,23 @@ const nativePosts = await listBlogPosts(env as PartnerEnv, false, 18);
         <div class="signup-journal-top-grid">
           <div class="signup-journal-hero-copy">
             <div class="signup-journal-eyebrow"><span class="signup-journal-mark" aria-hidden="true"></span> THE SIGNUP JOURNAL</div>
-            <h1>Good decisions start with <em>good information.</em></h1>
-            <p>Real guidance for Bangladeshi students exploring university admission, scholarships and study abroad. Research your options, understand the process and move forward with clarity.</p>
+            <h1>Read before <em>you apply.</em></h1>
+            <p>Clear, practical guides for Bangladeshi students and families — from admissions and scholarships to visas, costs and life abroad.</p>
             <div class="signup-journal-hero-actions">
-              <a class="signup-journal-hero-primary" href="#latest-blog-heading">Explore study guides <span aria-hidden="true">↓</span></a>
+              <a class="signup-journal-hero-primary" href="#signup-journal-discover">Explore guides <span aria-hidden="true">↓</span></a>
               <a class="signup-journal-hero-secondary" href={assessmentURL} target="_blank" rel="noopener noreferrer">Free profile assessment <span aria-hidden="true">↗</span></a>
             </div>
           </div>
           <aside class="signup-journal-hero-side" aria-label="Topics covered">
-            <div class="signup-journal-hero-side-top"><span>01 / STUDY SMARTER</span><span aria-hidden="true">✦</span></div>
-            <p>Explore the opportunities. Understand the details. <strong>Choose your next step with confidence.</strong></p>
-            <div class="signup-journal-hero-side-bottom"><span>ADMISSIONS</span><span>DESTINATIONS</span><span>STUDENT VISAS</span></div>
+            <div class="signup-journal-hero-side-top"><span>EXPLORE WITH CONFIDENCE</span><span aria-hidden="true">✦</span></div>
+            <p>Make more informed decisions about <strong>where to study, what to apply for, and how to prepare.</strong></p>
+            <div class="signup-journal-hero-side-bottom"><span>UNIVERSITIES</span><span>APPLICATIONS</span><span>STUDENT VISAS</span></div>
           </aside>
         </div>
       </div>
     </header>
 
-    <div class="signup-journal-container signup-journal-main">
+    <div class="signup-journal-container signup-journal-main" id="signup-journal-discover">
       <div class="signup-journal-tools" aria-label="Browse recent articles">
         <div>
           <h2>Find the guide you need</h2>
@@ -301,6 +301,66 @@ const nativePosts = await listBlogPosts(env as PartnerEnv, false, 18);
     .signup-journal #latest-blog-slider-track>article:first-child h3{font-size:24px}
     .signup-journal-cta-inner{padding-top:39px;padding-bottom:43px}
     .signup-journal-cta a{font-size:12px}
+  }
+
+
+  /* Light editorial edition: clean cards and generous breathing room inspired by good reading products. */
+  .signup-journal{background:linear-gradient(#fbfcff,#fff 35%);color:#15243e}
+  .signup-journal-top{background:radial-gradient(ellipse at 92% 12%,rgba(205,228,255,.45) 0%,transparent 49%),linear-gradient(120deg,#fff,#f5f9ff);color:#152743;border-bottom:1px solid #e1eaf6;padding-bottom:69px}
+  .signup-journal-top:after{box-shadow:0 0 0 95px rgba(51,117,202,.018),0 0 0 185px rgba(51,117,202,.012);border-color:rgba(39,113,208,.07)}
+  .signup-journal-breadcrumb{color:#798aa2;margin-bottom:49px}
+  .signup-journal-breadcrumb a{color:#255da6}
+  .signup-journal-eyebrow{color:#3568aa;font-size:10px}
+  .signup-journal-mark{background:#2569be}
+  .signup-journal-top h1{color:#16233c;font-size:clamp(46px,5.9vw,77px);line-height:1.05;max-width:750px}
+  .signup-journal-top h1 em{color:#1d50a1}
+  .signup-journal-top .signup-journal-hero-copy>p{color:#62718a;font-size:clamp(14px,1.5vw,17px);line-height:1.79;max-width:670px}
+  .signup-journal-hero-actions a{border-radius:10px}
+  .signup-journal-hero-primary{background:linear-gradient(115deg,#174b98,#2464bd);color:#fff;box-shadow:0 10px 19px rgba(30,88,170,.11)}
+  .signup-journal-hero-primary:hover{background:#124282}
+  .signup-journal-hero-secondary{color:#1e559d;border-color:#b9cfe9!important;background:#fff}
+  .signup-journal-hero-secondary:hover{background:#edf5ff}
+  .signup-journal-hero-side{background:linear-gradient(153deg,#f7fbff,#eaf2fd);border:1px solid #d9e6f7;box-shadow:0 15px 32px rgba(23,72,130,.045)}
+  .signup-journal-hero-side-top{color:#4675af}
+  .signup-journal-hero-side-top span:last-child{color:#2b6ac0}
+  .signup-journal-hero-side>p{color:#263c5a;font-size:clamp(19px,2.15vw,26px)}
+  .signup-journal-hero-side>p strong{color:#235a9d}
+  .signup-journal-hero-side-bottom span{color:#54739a;border-color:#cadbf0;background:#fff}
+  .signup-journal-main{padding-top:44px}
+  .signup-journal-tools{align-items:center;justify-content:space-between;padding:21px 23px;border:1px solid #e0e9f4;background:#fff;border-radius:16px;box-shadow:0 7px 22px rgba(15,57,110,.035)}
+  .signup-journal-tools h2{font-size:15px;margin-bottom:10px}
+  .signup-journal-topics button{min-height:34px;padding:7px 12px;font-size:11px}
+  .signup-journal-search{min-height:43px;box-shadow:none}
+  .signup-journal-results{margin-top:20px}
+  .signup-journal #latest-blog-slider-track>article:first-child{border-radius:20px!important;background:#fff!important;box-shadow:0 12px 29px rgba(17,52,100,.055)!important}
+  .signup-journal #latest-blog-slider-track>article:first-child>div:last-child{justify-content:center;align-items:flex-start}
+  .signup-journal #latest-blog-slider-track>article:first-child>a:first-child img{transition:transform .32s}
+  .signup-journal #latest-blog-slider-track>article:first-child:hover>a:first-child img{transform:scale(1.02)}
+  .signup-journal #latest-blog-slider-track>article h3{color:#1a2a44}
+  .signup-native-grid{gap:19px}
+  .signup-native-card{transition:transform .22s,box-shadow .22s}
+  .signup-native-card:hover{transform:translateY(-2px)}
+  .signup-native-image img{transition:transform .3s}
+  .signup-native-card:hover .signup-native-image img{transform:scale(1.03)}
+  .signup-native-card-body h3 a:hover{color:#1d5eae}
+  .signup-journal #latest-blog-slider-track>article .signup-journal-category,.signup-native-card .signup-journal-category{padding:5px 9px;font-size:10px;background:#f2f7fd;color:#2361a8}
+  .signup-journal-archive{background:#f8fafd;border-color:#e6edf6}
+  .signup-journal-cta{background:radial-gradient(circle at 100% 0%,#245bc1,transparent 55%),linear-gradient(112deg,#0e2953,#1b4899)}
+  .signup-journal-cta a{border:1px solid #daeaff}
+  @media(max-width:900px){.signup-journal-tools{flex-direction:column;align-items:stretch;gap:18px}.signup-journal-hero-side{max-width:none}}
+  @media(max-width:650px){
+    .signup-journal-top{padding-bottom:42px}
+    .signup-journal-breadcrumb{margin-bottom:33px}
+    .signup-journal-top h1{font-size:clamp(42px,11vw,55px)}
+    .signup-journal-main{padding-top:23px}
+    .signup-journal-tools{padding:17px 15px;border-radius:13px}
+    .signup-journal-hero-actions{flex-wrap:wrap}
+    .signup-journal-hero-actions a{font-size:12px;min-height:43px}
+    .signup-native-card:hover{transform:none}
+    .signup-journal #latest-blog-slider-track>article:first-child{border-radius:15px!important}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .signup-native-card,.signup-native-image img,.signup-journal #latest-blog-slider-track>article:first-child>a:first-child img{transition:none}
   }
 
 </style>
