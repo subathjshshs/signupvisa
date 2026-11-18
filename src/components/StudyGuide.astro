@@ -13,11 +13,12 @@ interface Props {
   lead: string;
   image: string;
   imageAlt: string;
+  imageSize: { width: number; height: number };
   links: { id: string; label: string }[];
   secondary: { href: string; label: string };
 }
 
-const { title, description, path, parent, label, eyebrow, heading, lead, image, imageAlt, links, secondary } = Astro.props;
+const { title, description, path, parent, label, eyebrow, heading, lead, image, imageAlt, imageSize, links, secondary } = Astro.props;
 const origin = 'https://signupvisa.com';
 const breadcrumbs = {
   '@context': 'https://schema.org',
@@ -56,7 +57,7 @@ const breadcrumbs = {
               <a href={secondary.href} class="inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-400 px-5 py-3 text-center font-bold hover:bg-white/10">{secondary.label}</a>
             </div>
           </div>
-          <img src={image} alt={imageAlt} fetchpriority="high" decoding="async" width="960" height="600" class="aspect-[8/5] w-full rounded-2xl object-cover ring-1 ring-white/20" />
+          <img src={image} alt={imageAlt} fetchpriority="high" decoding="async" width={imageSize.width} height={imageSize.height} class="aspect-[8/5] w-full rounded-2xl object-cover ring-1 ring-white/20" />
         </div>
       </div>
     </header>
@@ -69,6 +70,7 @@ const breadcrumbs = {
       </ul>
     </nav>
 
+    {Astro.slots.has('expanded-guide') ? <slot name="expanded-guide" /> : (
     <div class="mx-auto max-w-7xl space-y-10 px-5 py-9 sm:space-y-14 sm:px-8 sm:py-12 lg:px-12">
       <slot />
       <section aria-labelledby="guide-enquiry-heading" class="rounded-2xl bg-[#0c192e] p-6 text-white sm:p-9 lg:flex lg:items-center lg:justify-between lg:gap-8">
@@ -79,6 +81,7 @@ const breadcrumbs = {
         <a href="/contact/#enquiry" class="mt-5 inline-flex min-h-12 w-full shrink-0 items-center justify-center rounded-xl bg-white px-5 py-3 text-center font-bold text-[#0c192e] hover:bg-sky-100 sm:w-auto lg:mt-0">Request a free assessment <span class="ml-2" aria-hidden="true">→</span></a>
       </section>
     </div>
+    )}
   </main>
 </SiteLayout>
 
@@ -91,6 +94,6 @@ const breadcrumbs = {
   }
 
   main :global(section[id]) {
-    scroll-margin-top: 12rem;
+    scroll-margin-top: clamp(7rem, 14vw, 12rem);
   }
 </style>
