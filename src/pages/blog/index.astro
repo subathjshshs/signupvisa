@@ -2,19 +2,237 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import BloggerLatest from '../../components/BloggerLatest.astro';
 import { getSiteSettings } from '../../data/site-config';
-
 const settings = getSiteSettings();
+const topics = ['All guides', 'Cyprus', 'Malaysia', 'Admissions', 'Student visa', 'Scholarships', 'Planning'];
 ---
-<SiteLayout title="Study Abroad & Visa Blog" description="Practical study-abroad, admissions and student visa information from SIGNUP, with useful guidance for students preparing for their next stage." settings={settings}>
-  <section class="relative overflow-hidden bg-brand-ink py-16 text-white sm:py-24">
-    <div class="absolute -right-40 -top-40 h-[30rem] w-[30rem] rounded-full bg-brand-blue/20 blur-3xl"></div>
-    <div class="relative mx-auto max-w-5xl px-5 text-center sm:px-8">
-      <span class="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[.16em] text-white/80">SIGNUP Blog</span>
-      <h1 class="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl">Study abroad insights & updates</h1>
-      <p class="mx-auto mt-5 max-w-2xl text-base leading-7 text-white/70 sm:text-lg">Practical information to help students explore destinations, understand admissions and prepare for student visa pathways, with useful guidance for the next stage of their study journey.</p>
-      <a href="https://blog.signupvisa.com/" target="_blank" rel="noopener noreferrer" class="mt-8 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Open SIGNUP Blog ↗</a>
-    </div>
-  </section>
+<SiteLayout
+  title="Study Abroad Guides for Bangladeshi Students"
+  description="Explore SIGNUP's practical guides to university admission, studying abroad from Bangladesh, scholarships, student visas and preparing your next steps."
+  settings={settings}
+>
+  <main class="signup-journal" data-blog-archive>
+    <header class="signup-journal-top">
+      <div class="signup-journal-container">
+        <nav class="signup-journal-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Blog</span></nav>
+        <div class="signup-journal-top-grid">
+          <h1>Study abroad, <span>explained clearly.</span></h1>
+          <p>Admission requirements, student visas, scholarships and practical advice for Bangladeshi students and their families. Find the information you need before applying.</p>
+        </div>
+      </div>
+    </header>
 
-  <BloggerLatest limit={6} heading="Latest study-abroad & visa articles" compact={true} />
+    <div class="signup-journal-container signup-journal-main">
+      <div class="signup-journal-tools" aria-label="Browse recent articles">
+        <div>
+          <h2>Browse by topic</h2>
+          <div class="signup-journal-topics" role="group" aria-label="Filter articles by topic">
+            {topics.map((topic, index) => <button type="button" data-topic={topic} aria-pressed={index === 0 ? 'true' : 'false'}>{topic}</button>)}
+          </div>
+        </div>
+        <label class="signup-journal-search">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="signup-journal-visually-hidden">Search recent guides</span>
+          <input type="search" id="signup-journal-query" placeholder="Search recent guides" autocomplete="off" />
+        </label>
+      </div>
+      <p class="signup-journal-results" id="signup-journal-results" role="status" aria-live="polite"></p>
+
+      <BloggerLatest limit={12} heading="Latest study guides" compact={true} />
+
+      <div class="signup-journal-no-results" id="signup-journal-no-results" hidden>
+        <h3>No matching guides found</h3>
+        <p>Try another topic or a different search term.</p>
+        <button type="button" id="signup-journal-reset">Show all recent guides</button>
+      </div>
+
+      <div class="signup-journal-archive">
+        <p>Looking for an older article? Our existing Blogger archive remains available while we prepare the new publishing system.</p>
+        <a href="https://blog.signupvisa.com/" target="_blank" rel="noopener noreferrer">Visit the full archive <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+
+    <aside class="signup-journal-cta" aria-label="Student assessment">
+      <div class="signup-journal-container signup-journal-cta-inner">
+        <div>
+          <h2>Need advice on your own study plans?</h2>
+          <p>Tell our team about your academic background and interests. We can help you understand suitable pathways and application steps.</p>
+        </div>
+        <a href="/contact/#enquiry">Get a free assessment <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+  </main>
 </SiteLayout>
+
+<style is:global>
+  .signup-journal{background:#fff;color:#14243e}
+  .signup-journal-container{width:min(100% - 44px,1180px);margin:0 auto}
+  .signup-journal-top{padding:51px 0 40px;border-bottom:1px solid #e3eaf4}
+  .signup-journal-breadcrumb{display:flex;align-items:center;gap:11px;margin-bottom:39px;font-size:12px;color:#7b899a}
+  .signup-journal-breadcrumb a{color:#2058a4;text-decoration:none}
+  .signup-journal-breadcrumb a:hover{text-decoration:underline}
+  .signup-journal-top-grid{display:grid;grid-template-columns:1.13fr .87fr;gap:44px;align-items:end}
+  .signup-journal h1{margin:0;max-width:790px;font-size:clamp(36px,5.4vw,67px);font-weight:710;line-height:1.09;letter-spacing:-.053em;text-wrap:balance}
+  .signup-journal h1 span{color:#2056a9}
+  .signup-journal-top-grid>p{margin:0 0 4px;max-width:430px;color:#566780;font-size:15px;line-height:1.74}
+  .signup-journal-main{padding:34px 0 72px}
+  .signup-journal-tools{display:flex;align-items:end;justify-content:space-between;gap:24px}
+  .signup-journal-tools h2{font-size:14px;font-weight:690;margin:0 0 12px;letter-spacing:-.01em}
+  .signup-journal-topics{display:flex;flex-wrap:wrap;gap:8px}
+  .signup-journal-topics button{min-height:37px;padding:8px 13px;border:1px solid #dbe5f2;border-radius:999px;background:#fff;color:#4b5d79;font-size:12px;font-weight:630;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+  .signup-journal-topics button:hover{color:#205bb1;border-color:#a6c2e5}
+  .signup-journal-topics button[aria-pressed=true]{color:#fff;background:#194d9d;border-color:#194d9d}
+  .signup-journal-topics button[hidden]{display:none!important}
+  .signup-journal-search{display:flex;align-items:center;gap:8px;width:242px;min-height:43px;padding:0 13px;flex:none;color:#697b96;border:1px solid #d4e0ee;border-radius:10px}
+  .signup-journal-search:focus-within{border-color:#1b5bac;box-shadow:0 0 0 3px #eaf2fc}
+  .signup-journal-search svg{width:17px;height:17px;flex:none}
+  .signup-journal-search input{min-width:0;width:100%;border:0;outline:none;background:transparent;font-size:13px;color:#152e51}
+  .signup-journal-search input::placeholder{color:#8592a5}
+  .signup-journal-visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .signup-journal-results{margin:13px 0 0;min-height:14px;color:#7788a0;font-size:12px}
+  /* Listing overrides apply only to this blog page: homepage latest posts remain untouched. */
+  .signup-journal #latest-blog-heading{font-size:clamp(28px,3vw,38px);font-weight:730;line-height:1.13;letter-spacing:-.034em}
+  .signup-journal #latest-blog-content{margin-top:24px}
+  .signup-journal #latest-blog-slider{overflow:visible!important}
+  .signup-journal #latest-blog-slider-track{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;transform:none!important}
+  .signup-journal #latest-blog-slider-track>article{width:auto!important;min-width:0;flex:none;border-radius:16px;box-shadow:0 5px 18px rgba(13,42,87,.045);transition:border-color .2s,box-shadow .2s,transform .2s}
+  .signup-journal #latest-blog-slider-track>article:hover{border-color:#adc9ec;box-shadow:0 10px 24px rgba(18,58,106,.10);transform:translateY(-2px)}
+  .signup-journal #latest-blog-slider-track>article[hidden]{display:none!important}
+  .signup-journal #latest-blog-slider-track>article>a:first-child{display:block;overflow:hidden;aspect-ratio:16/9;background:#122e52}
+  .signup-journal #latest-blog-slider-track>article>a:first-child img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+  .signup-journal #latest-blog-slider-track>article>div:last-child{padding:18px;min-width:0}
+  .signup-journal #latest-blog-slider-track>article h3{font-size:17px;font-weight:710;line-height:1.4;letter-spacing:-.02em;margin-top:11px}
+  .signup-journal #latest-blog-slider-track>article p{font-size:13px;line-height:1.65;margin-top:9px}
+  .signup-journal #latest-blog-slider-track>article time{font-size:11px;letter-spacing:0;text-transform:none}
+  .signup-journal #latest-blog-slider-track>article .signup-journal-category{display:inline-flex;align-items:center;width:fit-content;padding:5px 9px;margin-bottom:9px;border-radius:5px;background:#eaf1fb;color:#2258a1;font-size:11px;font-weight:700;line-height:1.3}
+  .signup-journal #latest-blog-slider-track>article>a:focus-visible,.signup-journal a:focus-visible,.signup-journal button:focus-visible{outline:3px solid #6a9de4;outline-offset:3px}
+  .signup-journal #latest-blog-slider-track>article:first-child{grid-column:1/-1;display:grid;grid-template-columns:1.05fr .95fr;min-height:332px;background:#f7f9fd;border-color:#d7e3f1;box-shadow:none}
+  .signup-journal #latest-blog-slider-track>article:first-child>a:first-child{aspect-ratio:auto;min-height:330px}
+  .signup-journal #latest-blog-slider-track>article:first-child>div:last-child{justify-content:center;align-items:flex-start;padding:clamp(24px,4vw,42px)}
+  .signup-journal #latest-blog-slider-track>article:first-child h3{font-size:clamp(25px,2.8vw,38px);font-weight:725;line-height:1.22;letter-spacing:-.036em;margin-top:13px}
+  .signup-journal #latest-blog-slider-track>article:first-child p{font-size:14px;line-height:1.75;margin-top:15px}
+  .signup-journal #latest-blog-slider-track>article:first-child .signup-journal-category{margin-bottom:15px}
+  .signup-journal #latest-blog-slider-track>article:first-child time{margin-top:0}
+  .signup-journal #latest-blog-slider-track>article:first-child .group\/read{font-size:14px}
+  .signup-journal section:has(#latest-blog-heading){border:0;background:transparent;padding:0}
+  .signup-journal section:has(#latest-blog-heading)>div{padding:0;max-width:none}
+  .signup-journal section:has(#latest-blog-heading)>div>div:first-child{margin-top:28px}
+  .signup-journal section:has(#latest-blog-heading)>div>div:first-child>div>p{display:none}
+  .signup-journal section:has(#latest-blog-heading)>div>div:first-child>a{display:none}
+  .signup-journal-no-results{margin:22px 0;padding:38px 20px;text-align:center;background:#f7f9fd;border:1px solid #e3ebf6;border-radius:15px}
+  .signup-journal-no-results[hidden]{display:none}
+  .signup-journal-no-results h3{font-size:19px;margin:0}
+  .signup-journal-no-results p{margin:7px 0 0;color:#68788f;font-size:13px}
+  .signup-journal-no-results button{border:1px solid #bad1ee;border-radius:99px;padding:11px 18px;margin-top:18px;background:#fff;color:#1c57a7;font-size:13px;font-weight:700;cursor:pointer}
+  .signup-journal-archive{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:29px;padding:22px 25px;background:#f7f9fc;border:1px solid #e5ecf5;border-radius:14px}
+  .signup-journal-archive p{margin:0;max-width:650px;color:#68778d;font-size:13px;line-height:1.6}
+  .signup-journal-archive a{white-space:nowrap;color:#1956a6;font-size:13px;font-weight:700;text-decoration:none}
+  .signup-journal-archive a:hover{text-decoration:underline}
+  .signup-journal-cta{background:#0c2b57}
+  .signup-journal-cta-inner{display:flex;align-items:center;justify-content:space-between;gap:35px;padding:39px 0 42px}
+  .signup-journal-cta h2{margin:0;color:#fff;font-size:clamp(25px,3vw,34px);line-height:1.15;letter-spacing:-.035em}
+  .signup-journal-cta p{margin:11px 0 0;max-width:620px;color:#cadaed;font-size:13px;line-height:1.7}
+  .signup-journal-cta a{display:inline-flex;align-items:center;gap:18px;flex:none;border-radius:99px;padding:14px 18px;color:#103970;background:#fff;text-decoration:none;font-size:13px;font-weight:700}
+  .signup-journal-cta a:hover{background:#e7f1ff}
+  @media(max-width:900px){.signup-journal-top-grid{grid-template-columns:1fr;gap:16px}.signup-journal-tools{flex-direction:column;align-items:stretch}.signup-journal-search{width:100%}.signup-journal #latest-blog-slider-track{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:650px){
+    .signup-journal-container{width:min(100% - 36px,540px)}
+    .signup-journal-top{padding:30px 0 27px}
+    .signup-journal-breadcrumb{margin-bottom:26px}
+    .signup-journal h1{font-size:clamp(35px,9.3vw,48px)}
+    .signup-journal-top-grid>p{font-size:13px;line-height:1.7}
+    .signup-journal-main{padding:26px 0 48px}
+    .signup-journal-topics{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:1px 1px 5px}
+    .signup-journal-topics::-webkit-scrollbar{display:none}
+    .signup-journal-topics button{white-space:nowrap;flex:none}
+    .signup-journal #latest-blog-slider-track{grid-template-columns:1fr;gap:15px}
+    .signup-journal #latest-blog-slider-track>article:first-child{grid-template-columns:1fr;min-height:0}
+    .signup-journal #latest-blog-slider-track>article:first-child>a:first-child{min-height:0;aspect-ratio:16/9}
+    .signup-journal #latest-blog-slider-track>article:first-child>div:last-child{padding:21px;align-items:stretch}
+    .signup-journal #latest-blog-slider-track>article:first-child h3{font-size:24px}
+    .signup-journal #latest-blog-slider-track>article:first-child p{font-size:13px;margin-top:10px}
+    .signup-journal #latest-blog-slider-track>article>div:last-child{padding:18px}
+    .signup-journal-archive{flex-direction:column;align-items:flex-start;padding:20px}
+    .signup-journal-cta-inner{flex-direction:column;align-items:stretch;gap:21px}
+    .signup-journal-cta a{align-self:flex-start}
+  }
+  @media(prefers-reduced-motion:reduce){.signup-journal-topics button,.signup-journal #latest-blog-slider-track>article{transition:none}}
+</style>
+
+<script>
+  const initSignupJournal = () => {
+    const root=document.querySelector<HTMLElement>('[data-blog-archive]');
+    if(!root||root.dataset.initialized==='true')return;
+    root.dataset.initialized='true';
+    const filterButtons=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-topic]'));
+    const search=root.querySelector<HTMLInputElement>('#signup-journal-query');
+    const results=root.querySelector<HTMLElement>('#signup-journal-results');
+    const empty=root.querySelector<HTMLElement>('#signup-journal-no-results');
+    const reset=root.querySelector<HTMLButtonElement>('#signup-journal-reset');
+    const feed=root.querySelector('#latest-blog-slider-track');
+    if(!search||!results||!empty||!feed)return;
+    let active='All guides';
+    function topic(title:string, excerpt:string){
+      const t=title.toLowerCase(),both=(title+' '+excerpt).toLowerCase();
+      if(/\bcyprus\b|uclan|auc(y)?|lefke/i.test(t))return 'Cyprus';
+      if(/\bmalaysia\b|perdana|segi|inti\b/i.test(t))return 'Malaysia';
+      if(/\bscholarship|funding|grant\b/i.test(both))return 'Scholarships';
+      if(/\bvisa|immigration|embassy|interview\b/i.test(t))return 'Student visa';
+      if(/\badmission|application|university|college|intake\b/i.test(t))return 'Admissions';
+      return 'Planning';
+    }
+    function list(){return Array.from(feed.querySelectorAll<HTMLElement>('article'))}
+    function apply(){
+      const items=list();
+      const q=search!.value.trim().toLocaleLowerCase();
+      let shown=0;
+      for(const item of items){
+        const match=(active==='All guides'||item.dataset.journalTopic===active)
+          &&(!q||(item.dataset.journalSearch||'').includes(q));
+        item.hidden=!match;
+        if(match)shown++;
+      }
+      empty!.hidden=shown>0||items.length===0;
+      results!.textContent=items.length?(shown===items.length?'Showing '+shown+' recent guides':'Showing '+shown+' of '+items.length+' recent guides'):'';
+    }
+    function decorate(){
+      const items=list();
+      const categories=new Set<string>();
+      for(const item of items){
+        const heading=item.querySelector('h3');
+        const title=heading?.textContent?.trim()||'';
+        const excerpt=item.querySelector('p')?.textContent?.trim()||'';
+        const category=topic(title,excerpt);
+        categories.add(category);
+        item.dataset.journalTopic=category;
+        item.dataset.journalSearch=(title+' '+excerpt).toLowerCase();
+        const body=item.querySelector('div.flex-1');
+        if(body&&!body.querySelector('.signup-journal-category')){
+          const chip=document.createElement('span');
+          chip.className='signup-journal-category';
+          chip.textContent=category;
+          body.insertBefore(chip,body.firstChild);
+        }
+      }
+      for(const btn of filterButtons){
+        btn.hidden=btn.dataset.topic!=='All guides'&&!categories.has(btn.dataset.topic||'');
+        btn.setAttribute('aria-pressed',String(active===btn.dataset.topic));
+      }
+      apply();
+    }
+    filterButtons.forEach(btn=>btn.addEventListener('click',()=>{
+      active=btn.dataset.topic||'All guides';
+      filterButtons.forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));
+      apply();
+    }));
+    search.addEventListener('input',apply);
+    reset?.addEventListener('click',()=>{
+      active='All guides';search.value='';
+      filterButtons.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.topic==='All guides')));
+      apply();search.focus();
+    });
+    window.addEventListener('signup:blog-ready',()=>decorate());
+    decorate();
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initSignupJournal,{once:true});
+  else initSignupJournal();
+</script>
