@@ -45,9 +45,9 @@ function detectImage(bytes:Uint8Array):string {
 const IMAGE_LIMIT=2_000_000;
 const TIMEOUT=8_000;
 export async function fetchTrustedBloggerCover(
-  raw:string,fetcher:typeof fetch=fetch
+  raw:string,fetcher:typeof fetch=fetch,resize=true
 ):Promise<{bytes:Uint8Array;type:string}>{
-  let current=highResolutionBloggerImageURL(raw);
+  let current=resize?highResolutionBloggerImageURL(raw):trustedBloggerImageURL(raw);
   if(!current)throw new Error('Unsupported or missing Blogger image URL');
   // Revalidate each redirect hop. Never follow to an untrusted host or an internal IP.
   for(let hops=0;hops<4;hops++){
@@ -86,7 +86,7 @@ type MissingCover={
   id:string;slug:string;legacy_cover_url:string|null;legacy_html_key:string|null;
 };
 export interface CoverRepairResult{
-  attempted:number;recovered:number;failed:number;remaining:number;
+  attempted:number;recovered:number;failed:number;remaining:number;nextCursor:string;hasMore:boolean;
   failures:Array<{slug:string;reason:string}>;
 }
 export async function getMissingCoverCount(env:PartnerEnv):Promise<number>{
@@ -99,18 +99,20 @@ export async function getMissingCoverCount(env:PartnerEnv):Promise<number>{
   }catch{return 0;}
 }
 export async function repairMissingBloggerCovers(
-  env:PartnerEnv,limit=3,fetcher:typeof fetch=fetch
+  env:PartnerEnv,limit=3,after='',fetcher:typeof fetch=fetch
 ):Promise<CoverRepairResult>{
   if(!env.DB||!env.PARTNER_LOGOS)throw new PartnerError(503,'Blog database or image storage unavailable');
   await ensureBlogSchema(env.DB);
   const count=Math.max(1,Math.min(5,Math.floor(limit)));
-  // Cursor-based repair: each batch retries up to 3 rows. Client sends last seen ID.
+  if(after && !/^[0-9a-f-]{36}$/i.test(after))throw new PartnerError(400,'Invalid repair cursor.');
+  // Cursor-based repair: failures are skipped within this run, but can be retried on the next run.
   const rows=await env.DB.prepare(
-    "SELECT id,slug,legacy_cover_url,legacy_html_key FROM blog_posts WHERE legacy_source_url IS NOT NULL AND image_key IS NULL ORDER BY id LIMIT ?"
-  ).bind(count).all<MissingCover>();
-  const result:CoverRepairResult={attempted:0,recovered:0,failed:0,remaining:0,failures:[]};
+    "SELECT id,slug,legacy_cover_url,legacy_html_key FROM blog_posts WHERE legacy_source_url IS NOT NULL AND image_key IS NULL AND id > ? ORDER BY id LIMIT ?"
+  ).bind(after,count).all<MissingCover>();
+  const result:CoverRepairResult={attempted:0,recovered:0,failed:0,remaining:0,nextCursor:after,hasMore:false,failures:[]};
   for(const row of rows.results||[]){
     result.attempted++;
+    result.nextCursor=row.id;
     try{
       let cover=row.legacy_cover_url||'';
       if(!trustedBloggerImageURL(cover) && row.legacy_html_key?.startsWith('blog/imports/source-html/')){
@@ -127,7 +129,7 @@ export async function repairMissingBloggerCovers(
         // If a transformed URL fails, try the original thumbnail URL once.
         const normal=trustedBloggerImageURL(cover);
         if(normal===highResolutionBloggerImageURL(cover))throw error;
-        image=await fetchTrustedBloggerCover(normal,fetcher);
+        image=await fetchTrustedBloggerCover(normal,fetcher,false);
       }
       const key='blog/images/'+row.id+'/recovered-'+crypto.randomUUID();
       await env.PARTNER_LOGOS.put(key,image.bytes,{httpMetadata:{contentType:image.type}});
@@ -150,5 +152,9 @@ export async function repairMissingBloggerCovers(
     }
   }
   result.remaining=await getMissingCoverCount(env);
+  const next=await env.DB.prepare(
+    "SELECT id FROM blog_posts WHERE legacy_source_url IS NOT NULL AND image_key IS NULL AND id > ? LIMIT 1"
+  ).bind(result.nextCursor).first<{id:string}>();
+  result.hasMore=Boolean(next);
   return result;
 }
