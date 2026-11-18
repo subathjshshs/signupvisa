@@ -28,7 +28,7 @@ const aboutLinks = [
 ];
 const active = (url: string) => url === '/' ? currentPath === '/' : currentPath.startsWith(url);
 ---
-<header class:list={['signup-header', { 'signup-header-home': onHome }]} data-signup-header>
+<header class:list={['signup-header', { 'signup-header-home': onHome }]} data-signup-header data-nav-theme={onHome ? 'light' : 'navy'}>
   <div class="signup-nav-shell">
     <a class="signup-nav-logo" href="/" aria-label={`${companyName} home`}>
       <span class="signup-nav-logo-desktop"><img src="/images/logo/signupvisaweb logo.svg" width="220" height="220" alt={companyName} decoding="async" fetchpriority="high" /></span>
@@ -104,8 +104,60 @@ const active = (url: string) => url === '/' ? currentPath === '/' : currentPath.
   .signup-header { position: sticky; top: 0; z-index: 60; padding: 16px clamp(12px, 2.25vw, 38px) 0; transition: padding .32s ease; }
   .signup-header-home { position: fixed; inset: 0 0 auto; }
   .signup-nav-shell { position: relative; isolation: isolate; height: 72px; width: 100%; max-width: 1600px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 0 9px 0 21px; background: linear-gradient(180deg,rgba(255,255,255,.995),rgba(248,250,253,.985)); border: 1px solid rgba(224,232,243,.96); border-radius: 100px; box-shadow: 0 10px 34px rgba(11,34,67,.13),inset 0 1px 0 rgba(255,255,255,.92); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); transition: height .32s ease,border-radius .32s ease,box-shadow .32s ease,background .32s ease; }
-  .signup-nav-shell::after { content: ''; position: absolute; inset: 1px; z-index: -1; border-radius: inherit; background: linear-gradient(110deg,transparent 25%,rgba(210,229,251,.13) 48%,transparent 68%); background-size: 250% 100%; background-position: 110% center; pointer-events: none; transition: background-position .7s ease; }
-  .signup-nav-shell:hover::after { background-position: -70% center; }
+  /* Two liquid-fill layers transition the floating bar between distinct contrast modes. */
+  .signup-nav-shell::before,.signup-nav-shell::after {
+    content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1;
+    pointer-events: none; clip-path: circle(0% at 85% 105%);
+    transition: clip-path .48s cubic-bezier(.19,.76,.25,1);
+  }
+  .signup-nav-shell::before { background: linear-gradient(112deg,#142f5d 0%,#1b4d95 57%,#2057b5 100%); }
+  .signup-nav-shell::after { background: linear-gradient(117deg,rgba(238,247,255,.92),rgba(209,229,253,.87)); }
+  .signup-header[data-nav-theme="navy"] .signup-nav-shell::before,
+  .signup-header[data-nav-theme="frosted"] .signup-nav-shell::after { clip-path: circle(175% at 85% 105%); }
+  .signup-header[data-nav-theme="navy"] .signup-nav-shell {
+    border-color: rgba(121,165,227,.37);
+    box-shadow: 0 13px 34px rgba(12,42,88,.2),inset 0 1px 0 rgba(255,255,255,.16);
+  }
+  .signup-header[data-nav-theme="frosted"] .signup-nav-shell {
+    background: rgba(244,250,255,.82);
+    border-color: rgba(184,214,248,.88);
+    box-shadow: 0 12px 33px rgba(12,51,110,.16),inset 0 1px 0 rgba(255,255,255,.85);
+  }
+  .signup-header[data-nav-theme="navy"] .signup-nav-link,
+  .signup-header[data-nav-theme="navy"] .signup-nav-trigger,
+  .signup-header[data-nav-theme="navy"] .signup-nav-email { color: #f3f8ff; }
+  .signup-header[data-nav-theme="navy"] .signup-nav-chevron { color: #d3e3fa; }
+  .signup-header[data-nav-theme="navy"] .signup-nav-link:hover,
+  .signup-header[data-nav-theme="navy"] .signup-nav-trigger:hover,
+  .signup-header[data-nav-theme="navy"] .signup-nav-link.is-current,
+  .signup-header[data-nav-theme="navy"] .signup-nav-trigger.is-current,
+  .signup-header[data-nav-theme="navy"] .signup-nav-trigger[aria-expanded=true] {
+    color: #fff; background: rgba(255,255,255,.15);
+  }
+  .signup-header[data-nav-theme="navy"] .signup-nav-trigger[aria-expanded=true] .signup-nav-chevron { color: #fff; }
+  .signup-header[data-nav-theme="navy"] .signup-nav-cta {
+    background: #f9fbff; color: #174481; box-shadow: 0 5px 15px rgba(5,22,51,.14);
+  }
+  .signup-header[data-nav-theme="navy"] .signup-nav-cta:hover { background: #eaf3ff; }
+  .signup-header[data-nav-theme="navy"] .signup-nav-logo-desktop img {
+    border-color: rgba(255,255,255,.9); box-shadow: 0 0 0 2px rgba(255,255,255,.9);
+  }
+  .signup-header[data-nav-theme="navy"] .signup-nav-logo-mobile-badge { border-color: rgba(255,255,255,.95); }
+  .signup-header[data-nav-theme="navy"] .signup-nav-email:hover { color: #cce3ff; }
+  .signup-header[data-nav-theme="frosted"] .signup-nav-link,
+  .signup-header[data-nav-theme="frosted"] .signup-nav-trigger,
+  .signup-header[data-nav-theme="frosted"] .signup-nav-email { color: #173962; }
+  .signup-header[data-nav-theme="frosted"] .signup-nav-link:hover,
+  .signup-header[data-nav-theme="frosted"] .signup-nav-trigger:hover,
+  .signup-header[data-nav-theme="frosted"] .signup-nav-link.is-current,
+  .signup-header[data-nav-theme="frosted"] .signup-nav-trigger.is-current,
+  .signup-header[data-nav-theme="frosted"] .signup-nav-trigger[aria-expanded=true] { color: #1554a4; background: rgba(25,90,175,.095); }
+  .signup-header .signup-nav-link,.signup-header .signup-nav-trigger,.signup-header .signup-nav-email,
+  .signup-header .signup-nav-chevron,.signup-header .signup-nav-cta { transition: color .37s ease,background-color .37s ease,box-shadow .37s ease; }
+  @supports not (clip-path: circle(150% at 80% 100%)) {
+    .signup-header[data-nav-theme="navy"] .signup-nav-shell { background: #183e7b; }
+    .signup-header[data-nav-theme="frosted"] .signup-nav-shell { background: #e2efff; }
+  }
   .signup-header.is-scrolled { padding: 0; }
   .signup-header.is-scrolled .signup-nav-shell { max-width: none; height: 63px; border-radius: 0 0 18px 18px; box-shadow: 0 9px 27px rgba(11,34,67,.15),inset 0 1px 0 #fff; }
   .signup-nav-logo { display: flex; flex: 0 0 auto; align-items: center; min-width: 0; }
@@ -180,10 +232,12 @@ const active = (url: string) => url === '/' ? currentPath === '/' : currentPath.
     .signup-mobile-cta { justify-content: space-between; margin: 9px 5px 2px; }
   }
   @media (max-width: 400px) { .signup-mobile-submenu { grid-template-columns: 1fr; } .signup-nav-logo-mobile-badge { width: 43px; height: 43px; } }
-  @media (prefers-reduced-motion: reduce) { .signup-header,.signup-nav-shell,.signup-nav-shell::after,.signup-mobile-trigger span,.signup-nav-chevron,.signup-destination,.signup-simple-item,.signup-dropdown,.signup-mobile-panel,.signup-nav-cta,.signup-mobile-cta,.signup-item-arrow { animation: none !important; transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .signup-header,.signup-nav-shell,.signup-nav-shell::before,.signup-nav-shell::after,.signup-mobile-trigger span,.signup-nav-chevron,.signup-destination,.signup-simple-item,.signup-dropdown,.signup-mobile-panel,.signup-nav-cta,.signup-mobile-cta,.signup-item-arrow { animation: none !important; transition: none !important; } }
 </style>
 
 <script>
+  import { navThemeForCSSColor, navThemeForGradient, type NavTheme } from '../lib/nav-theme';
+
   const header = document.querySelector<HTMLElement>('[data-signup-header]');
   if (header) {
     const desktopToggles = Array.from(header.querySelectorAll<HTMLButtonElement>('[data-signup-toggle]'));
@@ -279,9 +333,59 @@ const active = (url: string) => url === '/' ? currentPath === '/' : currentPath.
       }
     });
     window.addEventListener('resize', () => { if (window.innerWidth > 1080) closeMobile(); else closeDesktop(); }, { passive: true });
+    const shell = header.querySelector<HTMLElement>('.signup-nav-shell');
+    const surfaceModes: Record<string,NavTheme> = {
+      dark:'light',light:'navy',blue:'frosted',
+      white:'navy',navy:'navy',frosted:'frosted'
+    };
+    const backgroundAt = (element:HTMLElement): NavTheme|null => {
+      // Explicit section tokens are more reliable for photo and multi-stop gradient heroes.
+      const tagged = element.closest<HTMLElement>('[data-nav-surface]');
+      const explicit = tagged?.dataset.navSurface;
+      if (explicit && surfaceModes[explicit]) return surfaceModes[explicit];
+      let node:HTMLElement|null = element;
+      for (let depth=0;node && depth<16;depth++,node=node.parentElement) {
+        const style = window.getComputedStyle(node);
+        const gradient = navThemeForGradient(style.backgroundImage);
+        if (gradient) return gradient;
+        const solid = navThemeForCSSColor(style.backgroundColor);
+        if (solid) return solid;
+      }
+      return null;
+    };
+    const syncNavbarTheme = () => {
+      if (!shell || !document.elementsFromPoint) return;
+      const rect = shell.getBoundingClientRect();
+      if (rect.width<20 || !window.innerHeight) return;
+      // Sample the visible section directly beneath the floating bar. This works
+      // for fixed home headers and sticky inner-page headers without pixel sampling.
+      const y=Math.min(window.innerHeight-2,Math.max(1,rect.bottom+9));
+      const samples=[.22,.5,.78];
+      const votes:Record<NavTheme,number>={light:0,navy:0,frosted:0};
+      for(const ratio of samples){
+        const x=Math.max(1,Math.min(window.innerWidth-2,rect.left+rect.width*ratio));
+        const stacked=document.elementsFromPoint(x,y);
+        for(const element of stacked){
+          if(header.contains(element))continue;
+          const theme=backgroundAt(element as HTMLElement);
+          if(theme){votes[theme]++;break;}
+        }
+      }
+      const current = (header.dataset.navTheme || 'light') as NavTheme;
+      const order:NavTheme[]=['light','navy','frosted'];
+      const theme=order.reduce((best,next)=>votes[next]>votes[best]?next:best,current);
+      if (votes[theme]>0 && header.dataset.navTheme!==theme)header.dataset.navTheme=theme;
+    };
     let ticking = false;
-    const updateScrollState = () => { header.classList.toggle('is-scrolled', window.scrollY > 52); ticking = false; };
-    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(updateScrollState); } }, { passive: true });
+    const updateScrollState = () => {
+      header.classList.toggle('is-scrolled',window.scrollY > 52);
+      syncNavbarTheme();
+      ticking=false;
+    };
+    const scheduleUpdate=()=>{if(!ticking){ticking=true;window.requestAnimationFrame(updateScrollState);}};
+    window.addEventListener('scroll',scheduleUpdate,{passive:true});
+    window.addEventListener('resize',scheduleUpdate,{passive:true});
+    window.addEventListener('load',scheduleUpdate,{once:true});
     updateScrollState();
   }
 </script>
