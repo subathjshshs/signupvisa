@@ -74,12 +74,14 @@ const lastVisible = Math.min(listing.page * listing.pageSize, listing.total);
       {nativePosts.length > 0 && <section class="signup-native-blog" aria-labelledby="native-blog-heading">
         <div class="signup-native-head"><div><span class="signup-journal-label">PUBLISHED BY SIGNUP</span><h2 id="native-blog-heading">Study guides for your next step.</h2><p>Browse our published articles on admissions, destinations and planning your overseas education.</p></div></div>
         <div class="signup-native-grid">
-          {nativePosts.map((post) => <article class="signup-native-card" data-journal-topic={post.category} data-journal-search={(post.title+' '+post.excerpt).toLowerCase()}>
+          {nativePosts.map((post, index) => <article class:list={['signup-native-card', {'signup-native-feature': index === 0}]} data-journal-topic={post.category} data-journal-search={(post.title+' '+post.excerpt).toLowerCase()}>
             <a class="signup-native-image" href={'/blog/'+post.slug+'/'} aria-label={'Read '+post.title}>
               {post.image_key ? <img src={'/blog-images/'+post.id+'/'} alt="" loading="lazy" decoding="async" /> :
                 <span>Study guides <small>SIGNUP Visa &amp; Migration</small></span>}
             </a>
-            <div class="signup-native-card-body"><span class="signup-journal-category">{post.category}</span>
+            <div class="signup-native-card-body">
+              {index === 0 && <span class="signup-native-feature-kicker">LATEST GUIDE</span>}
+              <span class="signup-journal-category">{post.category}</span>
               <h3><a href={'/blog/'+post.slug+'/'}>{post.title}</a></h3>
               <p>{post.excerpt}</p>
               <div class="signup-native-card-foot"><time datetime={post.published_at||post.created_at}>{new Date(post.published_at||post.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</time>
@@ -427,6 +429,127 @@ const lastVisible = Math.min(listing.page * listing.pageSize, listing.total);
     .signup-journal-pagination{gap:9px}
     .signup-journal-pagination a{min-width:34px;min-height:35px;padding:7px}
     .signup-journal-pagination .signup-journal-page-direction{min-width:0;font-size:12px;padding:7px 9px}
+  }
+
+  /* One editorial landscape feature + a balanced three-column archive.
+     Applies to the first published guide on EVERY page, including filtered pages. */
+  .signup-journal .signup-native-grid > .signup-native-feature{
+    grid-column:1 / -1;
+    display:grid;
+    grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);
+    min-height:330px;
+    background:#f7faff!important;
+    box-shadow:none!important;
+    border-color:#d9e5f3!important;
+  }
+  .signup-journal .signup-native-grid > .signup-native-feature:hover{
+    transform:none;
+    border-color:#afc9e8!important;
+    box-shadow:0 8px 28px rgba(25,62,107,.075)!important;
+  }
+  .signup-native-feature > .signup-native-image{
+    display:block;
+    width:100%;
+    height:100%;
+    min-height:330px;
+    aspect-ratio:auto;
+    background:#173b6e;
+  }
+  .signup-native-feature > .signup-native-image img{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+  .signup-native-feature > .signup-native-image span{
+    min-height:330px;
+    height:100%;
+  }
+  .signup-native-feature > .signup-native-card-body{
+    justify-content:center;
+    align-items:flex-start;
+    min-width:0;
+    padding:clamp(26px,3.7vw,47px);
+  }
+  .signup-native-feature-kicker{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    margin-bottom:17px;
+    color:#1c64b5;
+    font-size:10px;
+    font-weight:790;
+    letter-spacing:.145em;
+  }
+  .signup-native-feature-kicker::before{
+    content:'';
+    width:19px;
+    height:2px;
+    background:#1770e8;
+  }
+  .signup-journal .signup-native-feature .signup-journal-category{
+    padding:6px 10px;
+    font-size:11px;
+    color:#225eaa;
+  }
+  .signup-journal .signup-native-feature .signup-native-card-body h3{
+    margin:16px 0 0;
+    max-width:590px;
+    font-family:"Aptos Display","Segoe UI Variable Display","Helvetica Neue",ui-sans-serif,system-ui,sans-serif;
+    font-size:clamp(25px,2.75vw,35px);
+    font-weight:735;
+    line-height:1.21;
+    letter-spacing:-.036em;
+  }
+  .signup-journal .signup-native-feature .signup-native-card-body > p{
+    max-width:510px;
+    margin:14px 0 24px;
+    color:#566c85;
+    font-size:14px;
+    line-height:1.78;
+    display:-webkit-box;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:3;
+    overflow:hidden;
+  }
+  .signup-native-feature .signup-native-card-foot{
+    max-width:100%;
+    margin-top:8px;
+    padding-top:16px;
+    border-top:1px solid #dce6f3;
+    font-size:12px;
+  }
+  .signup-native-feature .signup-native-card-foot a{font-weight:770}
+  @media(max-width:900px){
+    .signup-journal .signup-native-grid > .signup-native-feature{min-height:280px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .signup-native-feature > .signup-native-image,
+    .signup-native-feature > .signup-native-image span{min-height:280px}
+    .signup-native-feature > .signup-native-card-body{padding:25px}
+    .signup-journal .signup-native-feature .signup-native-card-body h3{font-size:clamp(23px,3.2vw,29px)}
+  }
+  @media(max-width:650px){
+    .signup-journal .signup-native-grid > .signup-native-feature{
+      display:flex;
+      flex-direction:column;
+      min-height:0;
+    }
+    .signup-native-feature > .signup-native-image{
+      height:auto;
+      min-height:0;
+      aspect-ratio:16 / 9;
+    }
+    .signup-native-feature > .signup-native-image img,
+    .signup-native-feature > .signup-native-image span{height:100%;min-height:0}
+    .signup-native-feature > .signup-native-card-body{
+      padding:22px;
+      width:100%;
+    }
+    .signup-native-feature-kicker{margin-bottom:13px}
+    .signup-journal .signup-native-feature .signup-native-card-body h3{font-size:clamp(23px,6.1vw,28px)}
+    .signup-journal .signup-native-feature .signup-native-card-body > p{
+      font-size:13px;
+      margin:12px 0 17px;
+    }
   }
 </style>
 
