@@ -1,7 +1,10 @@
 ---
-import SiteLayout from '../../layouts/SiteLayout.astro';
-import { getSiteSettings } from '../../data/site-config';
+import StudyGuide from '../../components/StudyGuide.astro';
+import { DESTINATION_IMAGES } from '../../lib/images';
 import '../../styles/cyprus.css';
+export const prerender = true;
+const feesSource = 'https://www.uclancyprus.ac.cy/study/admissions/fees-scholarships/';
+const migrationSource = 'https://www.gov.cy/mip-md/en/documents/students/';
 const englishSource = 'https://highereducation.ac.cy/en/spoudes-cyprus/gnosi-anglikis-glossa';
 const admissionSource = 'https://highereducation.ac.cy/index.php/en/citizens-info-student-admission';
 const workSource = 'https://www.gov.cy/mip-md/en/documents/economic-activities-by-students/';
@@ -28,37 +31,23 @@ const questions = [
   { q: 'Is this guide about the Republic of Cyprus or Northern Cyprus?', a: 'This guide covers the Republic of Cyprus. Institutions and immigration arrangements in Northern Cyprus follow a different system. Check the location, programme recognition and relevant authorities for any offer before making a decision.' },
   { q: 'Does an offer letter guarantee a student visa?', a: 'No. An education provider decides admission, while the competent authorities decide entry and residence permission. SIGNUP helps you prepare and understand the process; admission, visas, scholarships and jobs are not guaranteed.', source: '/professional-scope/', label: 'Understand SIGNUP’s professional scope' },
 ];
-const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://signupvisa.com/' },
-  { '@type': 'ListItem', position: 2, name: 'Destinations', item: 'https://signupvisa.com/destinations/' },
-  { '@type': 'ListItem', position: 3, name: 'Study in Cyprus', item: 'https://signupvisa.com/destinations/cyprus/' },
-] };
 ---
-<SiteLayout title="Study in Cyprus from Bangladesh: Costs & Requirements" description="Plan your Cyprus studies with SIGNUP: compare study routes, IELTS and PTE requirements, programme examples, costs and application steps for Bangladeshi students." settings={getSiteSettings()} socialImage="/images/destinations/cyprus/cyprus.webp" socialImageAlt="Cyprus study destination">
-  <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />
-  <a class="cy-skip" href="#cyprus-main">Skip to Cyprus guide</a>
-  <main id="cyprus-main" class="cy-page" tabindex="-1">
-    <section class="cy-hero" aria-labelledby="cy-title">
-      <div class="cy-wrap">
-        <nav class="cy-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/destinations/">Destinations</a><span aria-hidden="true">/</span><span aria-current="page">Cyprus</span></nav>
-        <div class="cy-hero-grid">
-          <div class="cy-hero-copy">
-            <p class="cy-eyebrow">Study in the Republic of Cyprus</p>
-            <h1 id="cy-title">Study in Cyprus<br /><span>from Bangladesh</span></h1>
-            <p class="cy-lead">Find a study route that fits your education, English level and budget. Explore the details with SIGNUP, with practical admission and student visa guidance.</p>
-            <div class="cy-actions"><a class="cy-button cy-button-light" href="/contact/#enquiry">Discuss my Cyprus options <span aria-hidden="true">↗</span></a><a class="cy-hero-link" href="#overview">Explore the guide <span aria-hidden="true">↓</span></a></div>
-            <div class="cy-hero-meta"><span>For Bangladeshi students</span><span>Sources checked <time datetime="2026-10-28">28 Oct 2026</time></span></div>
-          </div>
-          <figure class="cy-hero-visual">
-            <img src="/images/destinations/cyprus/cyprus.webp" width="1920" height="1342" alt="Cyprus flag beside the sea at sunset" fetchpriority="high" decoding="async" />
-            <figcaption>Republic of Cyprus</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <nav class="cy-jump" aria-label="Cyprus guide sections"><div class="cy-wrap cy-jump-inner">{sections.map(([id, label]) => <a href={`#${id}`} data-section-link={id}>{label}</a>)}</div></nav>
-
+<StudyGuide
+  title="Study in Cyprus from Bangladesh: Costs & Requirements"
+  description="Compare Cyprus study options, English requirements, tuition and entry steps for Bangladeshi students. Estimate your budget and get a free assessment."
+  path="/destinations/cyprus/"
+  parent={{ name: 'Destinations', path: '/destinations/' }}
+  label="Cyprus"
+  eyebrow="Republic of Cyprus"
+  heading="Study in Cyprus from Bangladesh"
+  lead="Compare routes based on your qualifications, English results and budget. Use the first-year budget planner and document checklist to prepare for your application."
+  image={DESTINATION_IMAGES.cyprus}
+  imageAlt="Cyprus flag beside the sea at sunset"
+  imageSize={{ width: 1920, height: 1342 }}
+  secondary={{ href: '#application-checklist', label: 'Open the document checklist' }}
+  links={sections.map(([id, label]) => ({ id, label }))}
+>
+  <div slot="expanded-guide" class="cy-page">
     <section id="overview" class="cy-section cy-wrap" aria-labelledby="overview-title">
       <div class="cy-section-head"><div><h2 id="overview-title">Planning your studies in Cyprus</h2></div><p>Choose a recognised programme, meet its entry criteria, plan your full budget, then prepare admission and immigration together.</p></div>
       <div class="cy-grid cy-grid-four">
@@ -90,7 +79,7 @@ const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList'
     </section>
 
     <section id="costs" class="cy-section cy-tint" aria-labelledby="costs-title"><div class="cy-wrap">
-      <div class="cy-section-head"><div><h2 id="costs-title">Tuition fees and living costs</h2></div><p>Start with a written tuition quote. Add accommodation, everyday expenses and one-off costs to understand what your first year could involve.</p></div>
+      <div class="cy-section-head"><div><h2 id="costs-title">Tuition fees and living costs</h2></div><p>Start with a written tuition quote. Add accommodation, everyday expenses and one-off costs to understand what your first year could involve. <a href={feesSource}>Check UCLan Cyprus fees and scholarships</a> for one institution’s published costs.</p></div>
       <div class="cy-budget-layout">
         <div class="cy-cost-cards">{[['01','Tuition & college charges','Check annual tuition, registration, any foundation fee, deposits and refund terms.'],['02','Monthly living expenses','Include rent, utilities, food, local transport and everyday spending.'],['03','Travel & other costs','Include flights, insurance, documents, permit fees and an emergency reserve.']].map(([n,title,text]) => <article class="cy-cost-card"><div><h3>{title}</h3><p>{text}</p></div></article>)}<p class="cy-note">The Atlantis diploma above lists €5,800 annual tuition as one specific example. It is not an all-inclusive price or a Cyprus-wide average.</p></div>
         <div class="cy-card cy-calculator" data-budget-calculator>
@@ -111,52 +100,20 @@ const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList'
     <section id="application" class="cy-section cy-wrap" aria-labelledby="application-title">
       <div class="cy-section-head"><div><h2 id="application-title">How to apply from Bangladesh</h2></div><p>Use this as your planning sequence. Your institution and the competent authorities confirm the checklist and deadlines for your case.</p></div>
       <div class="cy-application-grid"><ol class="cy-steps">{steps.map((step,i) => <li><span class="cy-step-number" aria-hidden="true">{String(i+1).padStart(2,'0')}</span><details class="cy-step-detail"><summary><span><strong>{step.title}</strong><span class="cy-step-description">{step.text}</span></span><span class="cy-plus" aria-hidden="true">+</span></summary><div class="cy-answer"><p>{step.detail}</p>{i===4 && <a class="cy-text-link" href={admissionSource}>Official entry &amp; residence guidance ↗</a>}</div></details></li>)}</ol>
-      <aside class="cy-card cy-checklist"><h3>Your starting document list</h3><ul>{['Valid passport','SSC/HSC or equivalent certificates and transcripts','Degree records, if applying for postgraduate study','English-language test results','Preferred course and intake','Your estimated budget and funding plan'].map(item => <li><span aria-hidden="true">✓</span>{item}</li>)}</ul><p class="cy-fine">This is a consultation checklist. Entry and residence applications may require additional financial, medical, police-clearance and certified documents.</p><a href="/services/student-visa/" class="cy-text-link">Explore student visa support →</a></aside></div>
+      <aside class="cy-card cy-checklist"><h3 id="application-checklist" tabindex="-1">Your starting document checklist</h3><p>Tick off what you have ready before speaking with the team.</p><ul>{['Valid passport','SSC/HSC or equivalent certificates and transcripts','Degree records, if applying for postgraduate study','English-language test results','Preferred course and intake','Your estimated budget and funding plan'].map(item => <li><label class="flex min-h-11 w-full cursor-pointer items-start gap-3 py-2"><input type="checkbox" class="mt-1 size-5 shrink-0 accent-[#174884]" /><span>{item}</span></label></li>)}</ul><p class="cy-fine">This is a consultation checklist. Entry and residence applications may require additional financial, medical, police-clearance and certified documents.</p><a href="/services/student-visa/" class="cy-text-link">Explore student visa support →</a></aside></div>
     </section>
 
     <section id="questions" class="cy-section cy-tint" aria-labelledby="questions-title"><div class="cy-wrap cy-faq-layout"><div><h2 id="questions-title">Frequently asked questions</h2><p>Open the questions relevant to your plans. For a profile-specific answer, speak with our team.</p><a class="cy-button cy-button-outline" href="/contact/#enquiry">Ask about my situation <span aria-hidden="true">↗</span></a></div><div class="cy-faq-list">{questions.map(item => <details class="cy-accordion"><summary><span>{item.q}</span><span class="cy-plus" aria-hidden="true">+</span></summary><div class="cy-answer"><p>{item.a}</p>{item.source && <a class="cy-text-link" href={item.source}>{item.label} <span aria-hidden="true">↗</span></a>}</div></details>)}</div></div></section>
 
-    <section class="cy-section cy-wrap" aria-labelledby="support-title"><div class="cy-support"><div><h2 id="support-title">Speak with SIGNUP about studying in Cyprus</h2><p>Tell us what you have studied, your English results and your intended budget. We can help you compare options and organise the next steps.</p><div class="cy-actions"><a class="cy-button cy-button-light" href="/contact/#enquiry">Start my Cyprus enquiry <span aria-hidden="true">↗</span></a><a class="cy-hero-link" href="/about/our-team/">Meet our team →</a></div></div><ul class="cy-support-list">{[['Profile guidance','Connect your background with suitable study options.'],['Admission preparation','Organise course choices and supporting documents.'],['Student visa guidance','Understand the relevant entry and residence steps.'],['Pre-departure support','Prepare for travel, accommodation and arrival.']].map(([title,text]) => <li><span aria-hidden="true">✓</span><div><h3>{title}</h3><p>{text}</p></div></li>)}</ul></div>
-      <details class="cy-accordion cy-sources"><summary><span>Sources &amp; information review <small>Checked 28 October 2026</small></span><span class="cy-plus" aria-hidden="true">+</span></summary><div class="cy-answer"><p>This guide draws on the official sources below. Requirements, fees and availability can change; confirm the current information for your programme and applicant category before applying or paying.</p><ul><li><a href={englishSource}>Cyprus Department of Higher Education — English-language criteria</a></li><li><a href={admissionSource}>Cyprus Department of Higher Education — admission, entry and residence</a></li><li><a href={workSource}>Migration Department — economic activities by students</a></li><li><a href={incSource}>InterNapa College — BA Hospitality &amp; Tourism Management</a></li><li><a href={atlantisSource}>Atlantis College — Hospitality &amp; Tourism Management diploma</a></li><li><a href="https://www.dipae.ac.cy/index.php/en/">CYQAA — programme accreditation</a></li></ul><p>For questions about SIGNUP’s role, see our <a href="/professional-scope/">professional scope</a> or <a href="mailto:info@signupvisa.com">contact the team</a>.</p></div></details>
+    <section class="cy-section cy-wrap" aria-labelledby="support-title"><div class="cy-support"><div><h2 id="support-title">Speak with SIGNUP about studying in Cyprus</h2><p>Tell us what you have studied, your English results and your intended budget. We can help you compare options and organise the next steps.</p><div class="cy-actions"><a class="cy-button cy-button-light" href="/contact/#enquiry">Start my Cyprus enquiry <span aria-hidden="true">↗</span></a><a class="cy-hero-link" href="/locations/moulvibazar/">Visit our Moulvibazar office →</a></div></div><ul class="cy-support-list">{[['Profile guidance','Connect your background with suitable study options.'],['Admission preparation','Organise course choices and supporting documents.'],['Student visa guidance','Understand the relevant entry and residence steps.'],['Pre-departure support','Prepare for travel, accommodation and arrival.']].map(([title,text]) => <li><span aria-hidden="true">✓</span><div><h3>{title}</h3><p>{text}</p></div></li>)}</ul></div>
+      <details class="cy-accordion cy-sources"><summary><span>Sources &amp; information review <small>Checked 28 October 2026</small></span><span class="cy-plus" aria-hidden="true">+</span></summary><div class="cy-answer"><p>This guide draws on the official sources below. Requirements, fees and availability can change; confirm the current information for your programme and applicant category before applying or paying.</p><ul><li><a href={englishSource}>Cyprus Department of Higher Education — English-language criteria</a></li><li><a href={admissionSource}>Cyprus Department of Higher Education — admission, entry and residence</a></li><li><a href={migrationSource}>Migration Department — entry and residence for students</a></li><li><a href={feesSource}>UCLan Cyprus — fees and scholarships</a></li><li><a href={workSource}>Migration Department — economic activities by students</a></li><li><a href={incSource}>InterNapa College — BA Hospitality &amp; Tourism Management</a></li><li><a href={atlantisSource}>Atlantis College — Hospitality &amp; Tourism Management diploma</a></li><li><a href="https://www.dipae.ac.cy/index.php/en/">CYQAA — programme accreditation</a></li></ul><p>For questions about SIGNUP’s role, see our <a href="/professional-scope/">professional scope</a> or <a href="mailto:info@signupvisa.com">contact the team</a>.</p></div></details>
     </section>
-  </main>
-</SiteLayout>
+  </div>
+</StudyGuide>
 
 <script>
   const page = document.querySelector<HTMLElement>('.cy-page');
   if (page) {
-    const header = document.querySelector<HTMLElement>('body > header');
-    const setHeaderHeight = () => page.style.setProperty('--cy-header-height', `${header?.getBoundingClientRect().height || 102}px`);
-    setHeaderHeight();
-    if (header && 'ResizeObserver' in window) new ResizeObserver(setHeaderHeight).observe(header);
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    page.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach(link => {
-      link.addEventListener('click', event => {
-        const target = document.getElementById(link.hash.slice(1));
-        if (!target || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        history.pushState(null, '', link.hash);
-        target.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'start' });
-        target.setAttribute('tabindex', '-1');
-        target.focus({ preventScroll: true });
-      });
-    });
-    const navLinks = [...page.querySelectorAll<HTMLAnchorElement>('[data-section-link]')];
-    const updateActive = () => {
-      const offset = (header?.getBoundingClientRect().height || 102) + 100;
-      let active = '';
-      navLinks.forEach(link => {
-        const section = document.getElementById(link.dataset.sectionLink || '');
-        if (section && section.getBoundingClientRect().top <= offset) active = section.id;
-      });
-      navLinks.forEach(link => {
-        if (link.dataset.sectionLink === active) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      });
-    };
-    let scheduled = false;
-    window.addEventListener('scroll', () => { if (!scheduled) { scheduled = true; requestAnimationFrame(() => {updateActive();scheduled=false;}); } }, { passive: true });
-    updateActive();
     const calculator = page.querySelector<HTMLElement>('[data-budget-calculator]');
     if (calculator) {
       const inputs = [...calculator.querySelectorAll<HTMLInputElement>('input')];
