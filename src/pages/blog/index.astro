@@ -366,52 +366,60 @@ const nativePosts = await listBlogPosts(env as PartnerEnv, false, 18);
 </style>
 
 <script>
+  import { inferLegacyGuideTopic, matchesBlogArchiveGuide } from '../../lib/blog-archive-filter';
+
   const initSignupJournal = () => {
     const root=document.querySelector<HTMLElement>('[data-blog-archive]');
     if(!root||root.dataset.initialized==='true')return;
-    root.dataset.initialized='true';
-    const filterButtons=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-topic]'));
+    const buttons=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-topic]'));
     const search=root.querySelector<HTMLInputElement>('#signup-journal-query');
     const results=root.querySelector<HTMLElement>('#signup-journal-results');
     const empty=root.querySelector<HTMLElement>('#signup-journal-no-results');
     const reset=root.querySelector<HTMLButtonElement>('#signup-journal-reset');
-    const feed=root.querySelector('#latest-blog-slider-track');
-    if(!search||!results||!empty||!feed)return;
+    if(!search||!results||!empty)return;
+
+    // The legacy Blogger cards are inserted asynchronously. Never make local
+    // SIGNUP article search depend on their network request or feed container.
+    root.dataset.initialized='true';
     let active='All guides';
-    function topic(title:string, excerpt:string){
-      const t=title.toLowerCase(),both=(title+' '+excerpt).toLowerCase();
-      if(/\bcyprus\b|uclan|auc(y)?|lefke/i.test(t))return 'Cyprus';
-      if(/\bmalaysia\b|perdana|segi|inti\b/i.test(t))return 'Malaysia';
-      if(/\bscholarship|funding|grant\b/i.test(both))return 'Scholarships';
-      if(/\bvisa|immigration|embassy|interview\b/i.test(t))return 'Student visa';
-      if(/\badmission|application|university|college|intake\b/i.test(t))return 'Admissions';
-      return 'Planning';
-    }
-    function list(){return [...Array.from(feed.querySelectorAll<HTMLElement>('article')), ...Array.from(root!.querySelectorAll<HTMLElement>('.signup-native-card'))];}
-    function apply(){
-      const items=list();
-      const q=search!.value.trim().toLocaleLowerCase();
+    const cards=()=>Array.from(root.querySelectorAll<HTMLElement>(
+      '.signup-native-card, #latest-blog-slider-track article'
+    ));
+
+    const describe=()=>{
+      const items=cards();
       let shown=0;
       for(const item of items){
-        const match=(active==='All guides'||item.dataset.journalTopic===active)
-          &&(!q||(item.dataset.journalSearch||'').includes(q));
-        item.hidden=!match;
-        if(match)shown++;
+        const category=item.dataset.journalTopic||'Other';
+        const searchable=item.dataset.journalSearch||'';
+        const visible=matchesBlogArchiveGuide(category,searchable,active,search!.value);
+        item.hidden=!visible;
+        if(visible)shown++;
       }
-      empty!.hidden=shown>0||items.length===0;
-      results!.textContent=items.length?(shown===items.length?'Showing '+shown+' recent guides':'Showing '+shown+' of '+items.length+' recent guides'):'';
-    }
-    function decorate(){
-      const items=list();
-      const categories=new Set<string>();
-      for(const item of items){
-        const heading=item.querySelector('h3');
-        const title=heading?.textContent?.trim()||'';
+      empty!.hidden=shown!==0 || items.length===0;
+      const searching=active!=='All guides'||search!.value.trim().length>0;
+      results!.textContent=items.length===0
+        ? 'No published guides are currently available.'
+        : searching
+          ? shown+' matching '+(shown===1?'guide':'guides')+' · '+items.length+' available'
+          : items.length+' study guides available';
+    };
+
+    const decorate=()=>{
+      for(const item of cards()){
+        if(item.classList.contains('signup-native-card')){
+          // Native articles are categorised by editors at publication.
+          const title=item.querySelector('h3')?.textContent?.trim()||'';
+          const excerpt=item.querySelector('.signup-native-card-body>p')?.textContent?.trim()||'';
+          item.dataset.journalSearch=(title+' '+excerpt).trim();
+          continue;
+        }
+        // Imported Blogger cards have no saved category in the legacy feed.
+        const title=item.querySelector('h3')?.textContent?.trim()||'';
         const excerpt=item.querySelector('p')?.textContent?.trim()||'';
-        const category=item.dataset.journalTopic||topic(title,excerpt);
-        categories.add(category);
+        const category=inferLegacyGuideTopic(title,excerpt);
         item.dataset.journalTopic=category;
-        item.dataset.journalSearch=(title+' '+excerpt).toLowerCase();
+        item.dataset.journalSearch=(title+' '+excerpt).trim();
         const body=item.querySelector('div.flex-1');
         if(body&&!body.querySelector('.signup-journal-category')){
           const chip=document.createElement('span');
@@ -420,24 +428,26 @@ const nativePosts = await listBlogPosts(env as PartnerEnv, false, 18);
           body.insertBefore(chip,body.firstChild);
         }
       }
-      for(const btn of filterButtons){
-        btn.hidden=btn.dataset.topic!=='All guides'&&!categories.has(btn.dataset.topic||'');
-        btn.setAttribute('aria-pressed',String(active===btn.dataset.topic));
-      }
-      apply();
-    }
-    filterButtons.forEach(btn=>btn.addEventListener('click',()=>{
-      active=btn.dataset.topic||'All guides';
-      filterButtons.forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));
-      apply();
+      describe();
+    };
+
+    buttons.forEach(button=>button.addEventListener('click',()=>{
+      active=button.dataset.topic||'All guides';
+      buttons.forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
+      describe();
     }));
-    search.addEventListener('input',apply);
+    search.addEventListener('input',describe);
+    search.addEventListener('search',describe);
     reset?.addEventListener('click',()=>{
-      active='All guides';search.value='';
-      filterButtons.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.topic==='All guides')));
-      apply();search.focus();
+      active='All guides';
+      search.value='';
+      buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.topic==='All guides')));
+      describe();
+      search.focus();
     });
-    window.addEventListener('signup:blog-ready',()=>decorate());
+
+    window.addEventListener('signup:blog-ready',decorate);
+    // First paint works with D1 posts even if Blogger hasn't loaded or fails.
     decorate();
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initSignupJournal,{once:true});
