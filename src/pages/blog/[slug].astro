@@ -9,15 +9,16 @@ const post=await getBlogPost(env as PartnerEnv,Astro.params.slug||'');
 if(!post)return new Response('Article not found',{status:404,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}});
 Astro.response.headers.set('Cache-Control','no-store');
 const settings=getSiteSettings();
+const legacyCanonical=post.legacy_source_url && !post.legacy_redirect_verified ? post.legacy_source_url : undefined;
 const schema={
   '@context':'https://schema.org','@type':'BlogPosting',
   headline:post.title,datePublished:post.published_at||post.created_at,dateModified:post.updated_at,
   description:post.meta_description||post.excerpt,
   author:{'@type':'Organization',name:post.author},publisher:{'@id':'https://signupvisa.com/#organization'},
-  mainEntityOfPage:'https://signupvisa.com/blog/'+post.slug+'/'
+  mainEntityOfPage:legacyCanonical||'https://signupvisa.com/blog/'+post.slug+'/'
 };
 ---
-<SiteLayout title={post.meta_title||post.title} description={post.meta_description||post.excerpt} settings={settings} socialImage={post.image_key?'/blog-images/'+post.id+'/':undefined}>
+<SiteLayout title={post.meta_title||post.title} description={post.meta_description||post.excerpt} settings={settings} socialImage={post.image_key?'/blog-images/'+post.id+'/':undefined} canonicalOverride={legacyCanonical}>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   <BlogArticle post={post}/>
 </SiteLayout>
