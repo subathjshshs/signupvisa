@@ -35,6 +35,10 @@ Astro.response.headers.set('Referrer-Policy','same-origin');
   <div class="page-head"><div><p class="kicker">STAFF PUBLISHING</p><h1>Blog manager</h1><p>Write and publish articles on signupvisa.com without changing website code.</p></div><a class="secondary" href="/blog/" target="_blank" rel="noopener noreferrer">View blog ↗</a></div>
   <p class="account">Signed in as {email}</p>
   {Astro.url.searchParams.get('saved')==='1' && <p class="notice" role="status">Article saved. You can preview, edit or publish it below.</p>}
+  {Astro.url.searchParams.get('deleted')==='1' && <p class="notice" role="status">
+    {Astro.url.searchParams.get('was')==='published'?'Published article deleted. Its SIGNUP URL is no longer available.':'Draft permanently deleted.'}
+    {Astro.url.searchParams.get('cleanup')==='pending'?' Some private media could not be cleaned up; the article has still been removed from the database.':''}
+  </p>}
   <section class="import-panel" aria-labelledby="import-title">
     <div class="import-head"><div>
       <p class="kicker">BLOGGER ARCHIVE MIGRATION</p>
@@ -97,12 +101,19 @@ Astro.response.headers.set('Referrer-Policy','same-origin');
       </div>
       <p class="warning">Publishing makes the article and its image publicly visible. Check requirements, costs, source links and dates before publishing. Changes appear on the next page load.</p>
     </form>
+    {editing && <div class="editor-delete-action">
+      <div>
+        <strong>Remove this article</strong>
+        <p>{editing.status==='published'?'If you only want to hide it, use “Unpublish & save draft” above. Permanent deletion removes its SIGNUP URL.':'This draft can be permanently removed from the SIGNUP blog manager.'}</p>
+      </div>
+      <button type="button" class="delete-action" data-delete-article data-blog-id={editing.id} data-blog-title={editing.title} data-blog-status={editing.status}>Delete {editing.status==='published'?'published article':'draft'}</button>
+    </div>}
   </section>
   <section class="article-list" aria-labelledby="article-list-title">
     <div class="section-head"><h2 id="article-list-title">All articles ({totalArticles})</h2><span>Page {articlePage} · {posts.length} shown</span></div>
     {posts.length ? <div class="entries">{posts.map(post=><article class="entry">
       <div><h3>{post.title}</h3><p>{post.category} · Updated {new Date(post.updated_at).toLocaleDateString('en-GB')} · <span class:list={['status',{published:post.status==='published'}]}>{post.status}</span></p></div>
-      <div class="entry-links"><a href={'/admin/blog/?edit='+post.id+'#editor'}>Edit</a><a href={'/admin/blog/preview/'+post.id+'/'} target="_blank" rel="noopener noreferrer">Preview ↗</a>{post.legacy_source_url&&<a href={post.legacy_source_url} target="_blank" rel="noopener noreferrer">Blogger source ↗</a>}{post.status==='published'&&<a href={'/blog/'+post.slug+'/'} target="_blank" rel="noopener noreferrer">View live ↗</a>}</div>
+      <div class="entry-links"><a href={'/admin/blog/?edit='+post.id+'#editor'}>Edit</a><a href={'/admin/blog/preview/'+post.id+'/'} target="_blank" rel="noopener noreferrer">Preview ↗</a>{post.legacy_source_url&&<a href={post.legacy_source_url} target="_blank" rel="noopener noreferrer">Blogger source ↗</a>}{post.status==='published'&&<a href={'/blog/'+post.slug+'/'} target="_blank" rel="noopener noreferrer">View live ↗</a>}<button type="button" class="delete-action delete-action-inline" data-delete-article data-blog-id={post.id} data-blog-title={post.title} data-blog-status={post.status}>Delete</button></div>
     </article>)}</div> : <p class="empty">{totalArticles ? 'No articles on this page. Choose an earlier page.' : 'No articles yet. Create your first draft above.'}</p>}
     {totalArticles>pageSize && <nav class="blog-admin-pages" aria-label="Article list pages">
       {articlePage>1&&<a href={'/admin/blog/?page='+(articlePage-1)+'#article-list-title'}>← Previous</a>}
@@ -111,6 +122,23 @@ Astro.response.headers.set('Referrer-Policy','same-origin');
     </nav>}
   </section>
 </main>
+<dialog id="blog-delete-dialog" class="delete-dialog" aria-labelledby="blog-delete-heading" aria-describedby="blog-delete-warning">
+  <form id="blog-delete-form" method="post" action="/admin/blog/delete/">
+    <input type="hidden" name="id" id="blog-delete-id"/>
+    <div class="delete-dialog-top">
+      <span class="delete-dialog-kicker">PERMANENT REMOVAL</span>
+      <h2 id="blog-delete-heading">Delete this article?</h2>
+      <p id="blog-delete-name" class="delete-dialog-title"></p>
+      <p id="blog-delete-warning" class="delete-dialog-warning"></p>
+    </div>
+    <label class="delete-dialog-label" for="blog-delete-confirm">Type <strong>DELETE</strong> to confirm.</label>
+    <input id="blog-delete-confirm" name="confirmation" required pattern="DELETE" autocomplete="off" spellcheck="false" placeholder="DELETE" maxlength="6" />
+    <div class="delete-dialog-actions">
+      <button type="button" class="secondary-btn" id="blog-delete-cancel">Cancel</button>
+      <button type="submit" id="blog-delete-submit" class="delete-submit" disabled>Delete permanently</button>
+    </div>
+  </form>
+</dialog>
 <script>
   const title=document.getElementById('blog-title') as HTMLInputElement|null;
   const slug=document.getElementById('blog-slug') as HTMLInputElement|null;
@@ -192,6 +220,43 @@ Astro.response.headers.set('Referrer-Policy','same-origin');
       repairStatus.textContent='Repair stopped after '+attempted+' checked and '+recovered+' recovered: '+(error instanceof Error?error.message:'Unknown error')+'. You can safely retry.';
     }finally{repairButton.disabled=false;}
   });
+  const deleteDialog=document.querySelector<HTMLDialogElement>('#blog-delete-dialog');
+  const deleteForm=document.querySelector<HTMLFormElement>('#blog-delete-form');
+  const deleteId=document.querySelector<HTMLInputElement>('#blog-delete-id');
+  const deleteName=document.querySelector<HTMLElement>('#blog-delete-name');
+  const deleteWarning=document.querySelector<HTMLElement>('#blog-delete-warning');
+  const deleteConfirm=document.querySelector<HTMLInputElement>('#blog-delete-confirm');
+  const deleteSubmit=document.querySelector<HTMLButtonElement>('#blog-delete-submit');
+  const deleteCancel=document.querySelector<HTMLButtonElement>('#blog-delete-cancel');
+  document.querySelectorAll<HTMLButtonElement>('[data-delete-article]').forEach(button=>button.addEventListener('click',()=>{
+    if(!deleteDialog||!deleteForm||!deleteId||!deleteName||!deleteWarning||!deleteConfirm||!deleteSubmit)return;
+    const id=button.dataset.blogId||'';
+    if(!/^[a-f0-9-]{36}$/i.test(id))return;
+    const published=button.dataset.blogStatus==='published';
+    deleteForm.reset();
+    deleteId.value=id;
+    deleteName.textContent=button.dataset.blogTitle||'Untitled article';
+    deleteWarning.textContent=published
+      ? 'This published article will immediately disappear from the SIGNUP Blog and its URL will return 404. External links and search traffic may be affected. If you only need to hide it, cancel and use “Unpublish & save draft” instead.'
+      : 'This draft, its saved content and its private uploaded files will be permanently removed from SIGNUP. This cannot be undone.';
+    deleteSubmit.disabled=true;
+    deleteDialog.showModal();
+    deleteConfirm.focus();
+  }));
+  deleteConfirm?.addEventListener('input',()=>{
+    if(deleteSubmit)deleteSubmit.disabled=deleteConfirm.value!=='DELETE';
+  });
+  deleteCancel?.addEventListener('click',()=>deleteDialog?.close());
+  deleteForm?.addEventListener('submit',event=>{
+    if(deleteConfirm?.value!=='DELETE'){
+      event.preventDefault();
+      deleteConfirm?.focus();
+    }else if(deleteSubmit){
+      deleteSubmit.disabled=true;
+      deleteSubmit.textContent='Deleting…';
+    }
+  });
+
   document.querySelectorAll<HTMLButtonElement>('[data-insert]').forEach(button=>button.addEventListener('click',()=>{
     if(!body)return;
     const a=body.selectionStart,b=body.selectionEnd,selected=body.value.slice(a,b);
@@ -262,5 +327,43 @@ Astro.response.headers.set('Referrer-Policy','same-origin');
   .entry h3{margin:0;font-size:16px}.entry p{margin:5px 0;color:#6c7b91;font-size:12px}.entry-links{display:flex;gap:13px;white-space:nowrap;font-size:12px}
   .status{font-weight:700;text-transform:capitalize}.status.published{color:#16834b}
   .empty{padding:35px;text-align:center;background:#f7f9fc;color:#61728a;border-radius:12px}
+  .entry-links{align-items:center;flex-wrap:wrap}
+  .delete-action{
+    display:inline-flex;justify-content:center;align-items:center;
+    padding:9px 13px;border:1px solid #dcb4b4;border-radius:7px;
+    background:#fff;color:#a22f32;font-size:12px;font-weight:720;
+    cursor:pointer;transition:background-color .15s,border-color .15s;
+  }
+  .delete-action:hover{background:#fff4f3;border-color:#c87575}
+  .delete-action-inline{border:0;background:transparent;padding:4px 2px;text-decoration:underline;text-underline-offset:3px}
+  .delete-action-inline:hover{background:transparent;color:#7c1e22}
+  .editor-delete-action{
+    display:flex;align-items:center;justify-content:space-between;gap:22px;
+    margin-top:23px;padding-top:21px;border-top:1px solid #e6ebf2
+  }
+  .editor-delete-action strong{display:block;font-size:13px;color:#283f59}
+  .editor-delete-action p{margin:5px 0 0;max-width:640px;font-size:12px;color:#77849a;line-height:1.6}
+  .editor-delete-action button{flex:none}
+  .delete-dialog{
+    width:min(440px,calc(100vw - 30px));max-height:calc(100dvh - 40px);
+    overflow-y:auto;padding:26px;border:1px solid #e1e6ee;border-radius:14px;
+    background:#fff;color:#18304b;box-shadow:0 25px 80px rgba(6,25,57,.28)
+  }
+  .delete-dialog::backdrop{background:rgba(9,26,52,.58)}
+  .delete-dialog-kicker{font-size:10px;font-weight:800;letter-spacing:.13em;color:#b34746}
+  .delete-dialog h2{margin:9px 0 9px;color:#142c49;font-size:25px;letter-spacing:-.035em}
+  .delete-dialog-title{margin:0;font-size:14px;font-weight:730;overflow-wrap:anywhere}
+  .delete-dialog-warning{margin:16px 0 20px;color:#65768e;font-size:13px;line-height:1.7}
+  .delete-dialog-label{display:block;margin-bottom:7px;color:#314861;font-size:13px}
+  .delete-dialog input{background:#fff;border:1px solid #aebbd0;border-radius:7px}
+  .delete-dialog-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:24px}
+  .delete-submit{
+    min-height:41px;padding:10px 15px;background:#a82f35;border:1px solid #a82f35;
+    color:#fff;border-radius:8px;font-size:13px;font-weight:740;cursor:pointer
+  }
+  .delete-submit:hover:not(:disabled){background:#852329}
+  .delete-submit:disabled{opacity:.45;cursor:not-allowed}
+  .delete-dialog button:focus-visible,.delete-action:focus-visible{outline:3px solid #7badeb;outline-offset:2px}
+  @media(max-width:720px){.editor-delete-action{align-items:flex-start;flex-direction:column;gap:14px}}
   @media(max-width:720px){.page-head,.section-head,.entry{align-items:flex-start;flex-direction:column}.fields{grid-template-columns:1fr}.fields .wide{grid-column:auto}.editor,.article-list{padding:19px}.top{padding:13px 18px}.entry-links{white-space:normal;flex-wrap:wrap}}
 </style>
