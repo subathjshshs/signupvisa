@@ -32,7 +32,7 @@ export const GET: APIRoute = async ({ site }) => {
   const publishedArticles = await listBlogPosts(env as PartnerEnv,false,200);
   const paths = [
     ...staticRoutes,
-    ...publishedArticles.map((post) => '/blog/'+post.slug+'/'),
+    ...publishedArticles.filter((post) => !post.legacy_source_url || post.legacy_redirect_verified === 1).map((post) => '/blog/'+post.slug+'/'),
     ...locations.map((location) => `/locations/${location.slug}/`),
     ...services.map((service) => `/services/${service.slug}/`),
     ...destinations.map((destination) => `/destinations/${destination.slug}/`),

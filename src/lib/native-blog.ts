@@ -4,6 +4,8 @@ export interface BlogPost {
   id:string;slug:string;title:string;excerpt:string;body_markdown:string;category:string;
   author:string;meta_title:string;meta_description:string;status:'draft'|'published';
   image_key:string|null;image_type:string|null;created_at:string;updated_at:string;published_at:string|null;
+  legacy_source_url?:string|null; legacy_source_id?:string|null; legacy_published_at?:string|null;
+  legacy_cover_url?:string|null; legacy_html_key?:string|null; legacy_redirect_verified?:number;
 }
 export const BLOG_CATEGORIES=['Cyprus','Malaysia','Admissions','Student visa','Scholarships','Planning','Student life','Other'] as const;
 export function slugifyBlogTitle(value:string){
@@ -58,6 +60,18 @@ export async function validateBlogImage(file:File){
 export async function ensureBlogSchema(db:D1Database){
   await db.prepare("CREATE TABLE IF NOT EXISTS blog_posts (id TEXT PRIMARY KEY,slug TEXT NOT NULL UNIQUE,title TEXT NOT NULL,excerpt TEXT NOT NULL DEFAULT '',body_markdown TEXT NOT NULL DEFAULT '',category TEXT NOT NULL,author TEXT NOT NULL,meta_title TEXT NOT NULL DEFAULT '',meta_description TEXT NOT NULL DEFAULT '',status TEXT NOT NULL DEFAULT 'draft' CHECK(status IN ('draft','published')),image_key TEXT,image_type TEXT,created_at TEXT NOT NULL,updated_at TEXT NOT NULL,published_at TEXT)").run();
   await db.prepare("CREATE INDEX IF NOT EXISTS idx_blog_posts_published ON blog_posts(status,published_at DESC)").run();
+  // Existing installs already have blog_posts. Add only missing columns, never reset data.
+  const columns = await db.prepare("PRAGMA table_info(blog_posts)").all<{name:string}>();
+  const found = new Set((columns.results||[]).map(column=>column.name));
+  const additions:Record<string,string> = {
+    legacy_source_url:'TEXT',legacy_source_id:'TEXT',legacy_published_at:'TEXT',
+    legacy_cover_url:'TEXT',legacy_html_key:'TEXT',
+    legacy_redirect_verified:'INTEGER NOT NULL DEFAULT 0'
+  };
+  for(const [name,type] of Object.entries(additions)) {
+    if(!found.has(name)) await db.prepare('ALTER TABLE blog_posts ADD COLUMN '+name+' '+type).run();
+  }
+  await db.prepare("CREATE UNIQUE INDEX IF NOT EXISTS idx_blog_posts_legacy_source ON blog_posts(legacy_source_url)").run();
 }
 export async function listBlogPosts(env:BlogEnv,includeDrafts=false,limit=100):Promise<BlogPost[]>{
   if(!env.DB)return [];
@@ -113,7 +127,7 @@ export async function saveBlogPost(env:BlogEnv,form:FormData){
     imageKey=newKey;imageType=image.type;
   }
   const now=new Date().toISOString();
-  const publishedAt=value.status==='published'?(existing?.published_at||now):null;
+  const publishedAt=value.status==='published'?(existing?.published_at||existing?.legacy_published_at||now):null;
   try{
     if(existing)await env.DB.prepare("UPDATE blog_posts SET slug=?,title=?,excerpt=?,body_markdown=?,category=?,author=?,meta_title=?,meta_description=?,status=?,image_key=?,image_type=?,updated_at=?,published_at=? WHERE id=?")
       .bind(value.slug,value.title,value.excerpt,value.body_markdown,value.category,value.author,value.meta_title,value.meta_description,value.status,imageKey,imageType,now,publishedAt,id).run();

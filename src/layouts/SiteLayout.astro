@@ -11,13 +11,23 @@ interface Props {
   noindex?: boolean;
   socialImage?: string;
   socialImageAlt?: string;
+  canonicalOverride?: string;
 }
-const { title, description = 'Student-Focused International Education', settings = {}, noindex = false, socialImage = '/images/hero/homebanner.webp', socialImageAlt } = Astro.props;
+const { title, description = 'Student-Focused International Education', settings = {}, noindex = false, socialImage = '/images/hero/homebanner.webp', socialImageAlt, canonicalOverride } = Astro.props;
 const companyName = settings.company_name || 'SIGNUP Visa & Migration';
 const pageTitle = title.includes(companyName) ? title : `${title} | ${companyName}`;
 const siteUrl = 'https://signupvisa.com';
 const normalizedPath = Astro.url.pathname === '/' ? '/' : `/${Astro.url.pathname.split('/').filter(Boolean).join('/')}/`;
-const canonicalUrl = new URL(normalizedPath, siteUrl).toString();
+const legacyCanonical = (() => {
+  if (!canonicalOverride) return null;
+  try {
+    const url = new URL(canonicalOverride);
+    return url.origin === 'https://blog.signupvisa.com' &&
+      /^\/\d{4}\/\d{2}\/[^/]+\.html$/i.test(url.pathname) &&
+      !url.search && !url.hash ? url.toString() : null;
+  } catch { return null; }
+})();
+const canonicalUrl = legacyCanonical || new URL(normalizedPath, siteUrl).toString();
 const isHome = normalizedPath === '/';
 const showQuickContact = normalizedPath === '/contact/';
 const ogImage = new URL(socialImage, siteUrl).toString();

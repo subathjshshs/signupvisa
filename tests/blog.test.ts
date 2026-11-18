@@ -40,3 +40,58 @@ test('cover validation checks file signature and byte limit, not just file exten
   await assert.rejects(validateBlogImage(new File([png],'cover.jpg',{type:'image/jpeg'})));
   await assert.rejects(validateBlogImage(new File([new Uint8Array(2000001)],'cover.png',{type:'image/png'})));
 });
+
+import {validLegacyURL,parseBloggerEntries,stripLegacyHTML,convertBloggerHTMLToMarkdown,fetchBloggerBatch,IMPORT_BATCH_SIZE} from '../src/lib/blogger-import';
+test('Blogger import accepts only canonical posts from the company subdomain',()=>{
+  assert.equal(validLegacyURL('https://blog.signupvisa.com/2026/11/cyprus-study-guide.html'),true);
+  for(const url of [
+    'https://evil.example/2026/11/cyprus-study-guide.html',
+    'http://blog.signupvisa.com/2026/11/cyprus-study-guide.html',
+    'https://blog.signupvisa.com.evil.example/2026/11/cyprus-study-guide.html',
+    'https://blog.signupvisa.com/admin/logout',
+    'javascript:alert(1)'
+  ])assert.equal(validLegacyURL(url),false);
+});
+const bloggerItem={
+  id:{$t:'tag:blogger.com,1999:blog-7169.post-123'},
+  link:[{rel:'alternate',href:'https://blog.signupvisa.com/2026/11/cyprus-study-guide.html'}],
+  title:{$t:'Study in Cyprus Admission Guide'},
+  published:{$t:'2026-11-01T09:00:00+06:00'},
+  author:[{name:{$t:'SIGNUP Editorial Team'}}],
+  category:[{term:'Cyprus'}],
+  content:{$t:'<h2>Requirements</h2><p>See <a href="https://example.edu/admissions">official admissions</a>.</p><ul><li>Passport</li><li>Transcript</li></ul><img src="https://blogger.googleusercontent.com/img/sample" alt="Campus"><script>alert(1)</script>'},
+  'media$thumbnail':{url:'https://blogger.googleusercontent.com/img/sample'}
+};
+test('Blogger parser preserves original URL, date, category and source HTML',()=>{
+  const posts=parseBloggerEntries({feed:{entry:[bloggerItem,{...bloggerItem,link:[{rel:'alternate',href:'https://bad.example/2026/11/copy.html'}]}]}});
+  assert.equal(posts.length,1);
+  assert.equal(posts[0].source_url,'https://blog.signupvisa.com/2026/11/cyprus-study-guide.html');
+  assert.equal(posts[0].published_at,'2026-11-01T03:00:00.000Z');
+  assert.equal(posts[0].category,'Cyprus');
+  assert.ok(posts[0].body_html.includes('<h2>Requirements</h2>'));
+});
+test('Blogger draft conversion retains useful headings, sources and image references but removes executable HTML',()=>{
+  const source=bloggerItem.content.$t;
+  const markdown=convertBloggerHTMLToMarkdown(source);
+  assert.ok(markdown.includes('# Requirements'));
+  assert.ok(markdown.includes('[official admissions](https://example.edu/admissions)'));
+  assert.ok(markdown.includes('- Passport'));
+  assert.ok(markdown.includes('[Image: Campus](https://blogger.googleusercontent.com/img/sample)'));
+  assert.ok(!markdown.includes('<script>'));
+  assert.ok(!markdown.includes('alert(1)'));
+  assert.ok(stripLegacyHTML('<p>Fees &amp; costs</p>').includes('Fees & costs'));
+});
+test('Blogger pagination uses fixed trusted feed endpoint and a small safe batch',async()=>{
+  let requested='';
+  const fetcher=async (input:RequestInfo|URL)=>{
+    requested=String(input);
+    return new Response(JSON.stringify({feed:{entry:[bloggerItem],'openSearch$totalResults':{$t:'37'}}}),{headers:{'content-type':'application/json'}});
+  };
+  const page=await fetchBloggerBatch(1,fetcher as typeof fetch);
+  assert.equal(page.posts.length,1);
+  assert.equal(page.total,37);
+  assert.ok(requested.startsWith('https://www.blogger.com/feeds/7169008174680734865/posts/default?'));
+  assert.ok(requested.includes('max-results='+IMPORT_BATCH_SIZE));
+  await assert.rejects(fetchBloggerBatch(0,fetcher as typeof fetch));
+  await assert.rejects(fetchBloggerBatch(601,fetcher as typeof fetch));
+});
