@@ -30,6 +30,7 @@ const imageSrc=post.image_key?(preview?'/admin/blog/image/':'/blog-images/')+pos
       </aside>
       <div class="signup-article-content">
         <div class="signup-article-prose" set:html={html} />
+        {post.legacy_source_url && !post.legacy_redirect_verified && <p class="signup-article-original">Originally published on the SIGNUP Blogger archive. <a href={post.legacy_source_url} target="_blank" rel="noopener noreferrer">View original article ↗</a></p>}
         <div class="signup-article-disclaimer">Admission, fees and visa requirements can change. Check official institution and government sources before making decisions. SIGNUP provides guidance; admission and visa decisions are made by the relevant authorities.</div>
         <div class="signup-article-cta">
           <div><h2>Need guidance for your own profile?</h2><p>Share your background, goals and preferred destination with our admissions team.</p></div>
@@ -66,6 +67,8 @@ const imageSrc=post.image_key?(preview?'/admin/blog/image/':'/blog-images/')+pos
   .signup-article-prose :global(li){margin:8px 0}
   .signup-article-prose :global(a){color:#1d5bb0;text-underline-offset:3px}
   .signup-article-prose :global(blockquote){padding:13px 20px;margin:24px 0;border-left:3px solid #2766bf;background:#f2f7fe;color:#34577e}
+  .signup-article-original{margin-top:30px;font-size:12px;color:#62748e}
+  .signup-article-original a{color:#2058a8;text-decoration:underline;text-underline-offset:3px}
   .signup-article-disclaimer{border-top:1px solid #e0e7f1;margin-top:40px;padding-top:16px;color:#708098;font-size:12px;line-height:1.7}
   .signup-article-cta{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-top:28px;padding:26px;border-radius:17px;background:#0f3265;color:#fff}
   .signup-article-cta h2{font-size:23px;line-height:1.25;margin:0;color:#fff}
