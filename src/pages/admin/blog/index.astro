@@ -1,0 +1,124 @@
+---
+import { env } from 'cloudflare:workers';
+import { requirePartnerAdmin, adminFailure, PartnerError, type PartnerEnv } from '../../../lib/partner-admin';
+import { ensureBlogSchema, listBlogPosts, BLOG_CATEGORIES, type BlogPost } from '../../../lib/native-blog';
+let email='', posts:BlogPost[]=[], editing:BlogPost|undefined;
+try{
+  email=await requirePartnerAdmin(Astro.request,env as PartnerEnv);
+  if(!(env as PartnerEnv).DB||!(env as PartnerEnv).PARTNER_LOGOS)throw new PartnerError(503,'D1 database or private R2 storage is unavailable.');
+  await ensureBlogSchema((env as PartnerEnv).DB!);
+  posts=await listBlogPosts(env as PartnerEnv,true);
+  const id=Astro.url.searchParams.get('edit');
+  editing=posts.find(post=>post.id===id);
+  if(id&&!editing)throw new PartnerError(404,'Article not found.');
+}catch(error){return adminFailure(error);}
+Astro.response.headers.set('Cache-Control','no-store');
+Astro.response.headers.set('X-Robots-Tag','noindex,nofollow');
+Astro.response.headers.set('X-Frame-Options','DENY');
+Astro.response.headers.set('Referrer-Policy','same-origin');
+---
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>Blog manager | SIGNUP staff</title></head>
+<body>
+<header class="top"><div><a href="/admin/blog/">SIGNUP <span>Blog manager</span></a></div><div><a href="/admin/partners/">Partner logos</a><a href="/cdn-cgi/access/logout">Sign out</a></div></header>
+<main>
+  <div class="page-head"><div><p class="kicker">STAFF PUBLISHING</p><h1>Blog manager</h1><p>Write and publish articles on signupvisa.com without changing website code.</p></div><a class="secondary" href="/blog/" target="_blank" rel="noopener noreferrer">View blog ↗</a></div>
+  <p class="account">Signed in as {email}</p>
+  {Astro.url.searchParams.get('saved')==='1' && <p class="notice" role="status">Article saved. You can preview, edit or publish it below.</p>}
+  <section class="editor" id="editor">
+    <div class="section-head"><h2>{editing?'Edit article':'Create article'}</h2>{editing && <a class="secondary" href="/admin/blog/">New article</a>}</div>
+    <form method="post" action="/admin/blog/manage/" enctype="multipart/form-data">
+      <input type="hidden" name="id" value={editing?.id||''}/>
+      <div class="fields">
+        <label class="wide">Article title <input name="title" id="blog-title" required maxlength="160" minlength="8" value={editing?.title||''} placeholder="Study in Cyprus: Admission and Costs Guide"/></label>
+        <label>URL slug (English, editable) <input name="slug" id="blog-slug" maxlength="100" value={editing?.slug||''} placeholder="study-in-cyprus-admission-guide"/><small>After publishing, avoid changing this URL so existing links continue working.</small></label>
+        <label>Category <select name="category" required>{BLOG_CATEGORIES.map(category=><option value={category} selected={editing?.category===category}>{category}</option>)}</select></label>
+        <label>Author <input name="author" maxlength="120" required value={editing?.author||'SIGNUP Editorial Team'}/></label>
+        <label>Featured image <input type="file" name="cover" accept="image/png,image/jpeg,image/webp"/><small>PNG, JPG or WebP, up to 2 MB. Landscape image recommended.</small></label>
+        <label class="wide">Summary <textarea name="excerpt" rows="3" maxlength="320" placeholder="Briefly explain what students will learn from this article.">{editing?.excerpt||''}</textarea></label>
+      </div>
+      {editing?.image_key && <div class="existing-cover"><img src={'/admin/blog/image/'+editing.id+'/'} alt="Existing article cover" width="250" height="140"/><span>Current cover photo. Upload another only if you want to replace it.</span></div>}
+      <div class="article-tools"><strong>Article content</strong><div class="toolbar" role="group" aria-label="Markdown formatting">
+        <button type="button" data-insert="heading">Heading</button>
+        <button type="button" data-insert="bold">Bold</button>
+        <button type="button" data-insert="list">List</button>
+        <button type="button" data-insert="link">Link</button>
+      </div></div>
+      <textarea class="article-body" id="blog-body" name="body_markdown" rows="18" maxlength="60000" spellcheck="true" placeholder="## Overview&#10;&#10;Write your article in short paragraphs.&#10;&#10;## Requirements&#10;&#10;- One useful point&#10;- Another useful point">{editing?.body_markdown||''}</textarea>
+      <p class="editor-help">Formatting: ## heading, **bold**, - bullet, 1. numbered list, [link text](https://official-source.example). HTML and embedded scripts are not supported. After saving, open Preview to review the article as students will see it.</p>
+      <div class="fields seo-fields">
+        <label>SEO title (optional) <input name="meta_title" maxlength="160" value={editing?.meta_title||''} placeholder="Leave blank to use the article title"/></label>
+        <label>SEO description (optional) <textarea name="meta_description" rows="3" maxlength="160" placeholder="Leave blank to use the summary">{editing?.meta_description||''}</textarea></label>
+      </div>
+      <div class="actions">
+        <button type="submit" name="status" value="draft" class="secondary-btn">{editing?.status==='published'?'Unpublish & save draft':'Save draft'}</button>
+        <button type="submit" name="status" value="published" class="primary-btn">{editing?.status==='published'?'Update published article':'Publish article'}</button>
+        {editing && <a class="secondary" href={'/admin/blog/preview/'+editing.id+'/'} target="_blank" rel="noopener noreferrer">Preview article ↗</a>}
+      </div>
+      <p class="warning">Publishing makes the article and its image publicly visible. Check requirements, costs, source links and dates before publishing. Changes appear on the next page load.</p>
+    </form>
+  </section>
+  <section class="article-list" aria-labelledby="article-list-title">
+    <div class="section-head"><h2 id="article-list-title">All articles ({posts.length})</h2><span>{posts.filter(p=>p.status==='published').length} published</span></div>
+    {posts.length ? <div class="entries">{posts.map(post=><article class="entry">
+      <div><h3>{post.title}</h3><p>{post.category} · Updated {new Date(post.updated_at).toLocaleDateString('en-GB')} · <span class:list={['status',{published:post.status==='published'}]}>{post.status}</span></p></div>
+      <div class="entry-links"><a href={'/admin/blog/?edit='+post.id+'#editor'}>Edit</a><a href={'/admin/blog/preview/'+post.id+'/'} target="_blank" rel="noopener noreferrer">Preview ↗</a>{post.status==='published'&&<a href={'/blog/'+post.slug+'/'} target="_blank" rel="noopener noreferrer">View live ↗</a>}</div>
+    </article>)}</div> : <p class="empty">No articles yet. Create your first draft above.</p>}
+  </section>
+</main>
+<script>
+  const title=document.getElementById('blog-title') as HTMLInputElement|null;
+  const slug=document.getElementById('blog-slug') as HTMLInputElement|null;
+  const body=document.getElementById('blog-body') as HTMLTextAreaElement|null;
+  if(title&&slug){
+    let edited=Boolean(slug.value.trim());
+    slug.addEventListener('input',()=>{edited=Boolean(slug.value.trim());});
+    title.addEventListener('input',()=>{if(!edited)slug.value=title.value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,100);});
+  }
+  document.querySelectorAll<HTMLButtonElement>('[data-insert]').forEach(button=>button.addEventListener('click',()=>{
+    if(!body)return;
+    const a=body.selectionStart,b=body.selectionEnd,selected=body.value.slice(a,b);
+    const type=button.dataset.insert;
+    const insert=type==='heading'?'## '+(selected||'Section title'):type==='bold'?'**'+(selected||'important text')+'**':type==='list'?'- '+(selected||'List item'):'['+(selected||'Link text')+'](https://)';
+    body.setRangeText(insert,a,b,'select');body.focus();
+  }));
+</script>
+</body></html>
+<style>
+  :global(*){box-sizing:border-box}
+  :global(body){margin:0;background:#f5f7fa;color:#13243e;font:15px/1.55 system-ui,-apple-system,sans-serif}
+  :global(a){color:#1b559f;text-underline-offset:3px}
+  :global(button),:global(input),:global(textarea),:global(select){font:inherit}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px max(20px,calc((100vw - 1100px)/2));background:#fff;border-bottom:1px solid #e2e9f2}
+  .top a{text-decoration:none;font-weight:750}.top span{font-size:11px;font-weight:400;color:#687b97;display:block}
+  .top>div:last-child{display:flex;gap:18px;font-size:13px}
+  main{max-width:1140px;margin:0 auto;padding:36px 20px 75px}
+  .page-head,.section-head{display:flex;justify-content:space-between;align-items:center;gap:17px}
+  .page-head h1{font-size:34px;line-height:1.15;letter-spacing:-.04em;margin:4px 0}
+  .page-head p{margin:7px 0;color:#63758f}.kicker{font-size:11px;font-weight:750;letter-spacing:.09em;color:#1856a7!important}
+  .account{color:#6f7d90;font-size:12px}.notice{background:#edf8f0;padding:12px 16px;border:1px solid #bfe2c8;color:#205d37;border-radius:9px}
+  .editor,.article-list{margin-top:27px;padding:28px;background:#fff;border:1px solid #e0e8f2;border-radius:18px}
+  h2{font-size:23px;letter-spacing:-.025em;margin:0 0 20px}.section-head h2{margin:0}
+  .section-head{margin-bottom:19px}.section-head span{font-size:12px;color:#64748b}
+  .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px}
+  .fields label{font-size:13px;font-weight:700;display:grid;gap:6px}.fields .wide{grid-column:1/-1}
+  input,select,textarea{display:block;width:100%;background:#fff;border:1px solid #cad6e8;border-radius:9px;padding:11px 12px;color:#1b2c48;outline-offset:3px}
+  .fields small{font-size:11px;font-weight:400;color:#74839a}
+  .article-tools{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:27px 0 8px}
+  .toolbar{display:flex;gap:5px;flex-wrap:wrap}.toolbar button,.secondary,.secondary-btn{font-size:12px;border:1px solid #cddbed;border-radius:8px;padding:9px 13px;color:#1a4d98;background:#fff;text-decoration:none;cursor:pointer}
+  .article-body{min-height:350px;resize:vertical;font:14px/1.75 ui-monospace,Consolas,monospace}
+  .editor-help{margin:9px 0;color:#738299;font-size:12px;line-height:1.7}
+  .seo-fields{margin-top:26px}
+  .existing-cover{display:flex;align-items:center;gap:15px;margin:18px 0}.existing-cover img{max-height:120px;width:auto;max-width:170px;object-fit:contain;border-radius:7px}.existing-cover span{font-size:12px;color:#677990}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:25px}
+  .actions button{cursor:pointer;font-weight:700}
+  .primary-btn{background:#1c4fa4;color:#fff;border:1px solid #1c4fa4;border-radius:9px;padding:11px 17px}
+  .secondary-btn{padding:11px 16px}
+  .warning{font-size:12px;color:#687a93;line-height:1.7}
+  .entry{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 0;border-bottom:1px solid #e7edf5}.entry:last-child{border:0}
+  .entry h3{margin:0;font-size:16px}.entry p{margin:5px 0;color:#6c7b91;font-size:12px}.entry-links{display:flex;gap:13px;white-space:nowrap;font-size:12px}
+  .status{font-weight:700;text-transform:capitalize}.status.published{color:#16834b}
+  .empty{padding:35px;text-align:center;background:#f7f9fc;color:#61728a;border-radius:12px}
+  @media(max-width:720px){.page-head,.section-head,.entry{align-items:flex-start;flex-direction:column}.fields{grid-template-columns:1fr}.fields .wide{grid-column:auto}.editor,.article-list{padding:19px}.top{padding:13px 18px}.entry-links{white-space:normal;flex-wrap:wrap}}
+</style>
