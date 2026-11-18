@@ -1,17 +1,22 @@
 ---
 import { env } from 'cloudflare:workers';
 import { requirePartnerAdmin, adminFailure, PartnerError, type PartnerEnv } from '../../../lib/partner-admin';
-import { ensureBlogSchema, listBlogPosts, BLOG_CATEGORIES, type BlogPost } from '../../../lib/native-blog';
+import { ensureBlogSchema, blogPostById, BLOG_CATEGORIES, type BlogPost } from '../../../lib/native-blog';
 import { listLegacyMappings } from '../../../lib/blogger-import';
-let email='', posts:BlogPost[]=[], editing:BlogPost|undefined, importedCount=0;
+let email='', posts:BlogPost[]=[], editing:BlogPost|undefined, importedCount=0, totalArticles=0;
+const articlePage=Math.max(1,Math.min(100,Math.trunc(Number(Astro.url.searchParams.get('page'))||1)));
+const pageSize=40;
 try{
   email=await requirePartnerAdmin(Astro.request,env as PartnerEnv);
   if(!(env as PartnerEnv).DB||!(env as PartnerEnv).PARTNER_LOGOS)throw new PartnerError(503,'D1 database or private R2 storage is unavailable.');
   await ensureBlogSchema((env as PartnerEnv).DB!);
-  posts=await listBlogPosts(env as PartnerEnv,true);
+  const allCount=await (env as PartnerEnv).DB!.prepare('SELECT COUNT(*) AS n FROM blog_posts').first<{n:number}>();
+  totalArticles=allCount?.n||0;
+  const rows=await (env as PartnerEnv).DB!.prepare('SELECT * FROM blog_posts ORDER BY updated_at DESC LIMIT ? OFFSET ?').bind(pageSize,(articlePage-1)*pageSize).all<BlogPost>();
+  posts=rows.results||[];
   importedCount=(await listLegacyMappings(env as PartnerEnv)).length;
   const id=Astro.url.searchParams.get('edit');
-  editing=posts.find(post=>post.id===id);
+  editing=id?(await blogPostById(env as PartnerEnv,id))||undefined:undefined;
   if(id&&!editing)throw new PartnerError(404,'Article not found.');
 }catch(error){return adminFailure(error);}
 Astro.response.headers.set('Cache-Control','no-store');
@@ -83,11 +88,16 @@ Astro.response.headers.set('Referrer-Policy','same-origin');
     </form>
   </section>
   <section class="article-list" aria-labelledby="article-list-title">
-    <div class="section-head"><h2 id="article-list-title">All articles ({posts.length})</h2><span>{posts.filter(p=>p.status==='published').length} published</span></div>
+    <div class="section-head"><h2 id="article-list-title">All articles ({totalArticles})</h2><span>Page {articlePage} · {posts.length} shown</span></div>
     {posts.length ? <div class="entries">{posts.map(post=><article class="entry">
       <div><h3>{post.title}</h3><p>{post.category} · Updated {new Date(post.updated_at).toLocaleDateString('en-GB')} · <span class:list={['status',{published:post.status==='published'}]}>{post.status}</span></p></div>
       <div class="entry-links"><a href={'/admin/blog/?edit='+post.id+'#editor'}>Edit</a><a href={'/admin/blog/preview/'+post.id+'/'} target="_blank" rel="noopener noreferrer">Preview ↗</a>{post.legacy_source_url&&<a href={post.legacy_source_url} target="_blank" rel="noopener noreferrer">Blogger source ↗</a>}{post.status==='published'&&<a href={'/blog/'+post.slug+'/'} target="_blank" rel="noopener noreferrer">View live ↗</a>}</div>
-    </article>)}</div> : <p class="empty">No articles yet. Create your first draft above.</p>}
+    </article>)}</div> : <p class="empty">{totalArticles ? 'No articles on this page. Choose an earlier page.' : 'No articles yet. Create your first draft above.'}</p>}
+    {totalArticles>pageSize && <nav class="blog-admin-pages" aria-label="Article list pages">
+      {articlePage>1&&<a href={'/admin/blog/?page='+(articlePage-1)+'#article-list-title'}>← Previous</a>}
+      <span>Page {articlePage} of {Math.ceil(totalArticles/pageSize)}</span>
+      {articlePage*pageSize<totalArticles&&<a href={'/admin/blog/?page='+(articlePage+1)+'#article-list-title'}>Next →</a>}
+    </nav>}
   </section>
 </main>
 <script>
@@ -176,6 +186,9 @@ Astro.response.headers.set('Referrer-Policy','same-origin');
   .primary-btn{background:#1c4fa4;color:#fff;border:1px solid #1c4fa4;border-radius:9px;padding:11px 17px}
   .secondary-btn{padding:11px 16px}
   .warning{font-size:12px;color:#687a93;line-height:1.7}
+  .blog-admin-pages{display:flex;justify-content:center;align-items:center;gap:20px;padding:20px 0 0;font-size:13px}
+  .blog-admin-pages a{font-weight:700}
+  .blog-admin-pages span{color:#657790}
   .entry{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 0;border-bottom:1px solid #e7edf5}.entry:last-child{border:0}
   .entry h3{margin:0;font-size:16px}.entry p{margin:5px 0;color:#6c7b91;font-size:12px}.entry-links{display:flex;gap:13px;white-space:nowrap;font-size:12px}
   .status{font-weight:700;text-transform:capitalize}.status.published{color:#16834b}
