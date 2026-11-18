@@ -95,3 +95,40 @@ test('Blogger pagination uses fixed trusted feed endpoint and a small safe batch
   await assert.rejects(fetchBloggerBatch(0,fetcher as typeof fetch));
   await assert.rejects(fetchBloggerBatch(601,fetcher as typeof fetch));
 });
+
+
+import {trustedBloggerImageURL,highResolutionBloggerImageURL,extractCoverFromLegacyHTML,fetchTrustedBloggerCover} from '../src/lib/blog-cover-repair';
+
+test('image recovery only fetches trusted Blogger image hosts',()=>{
+  assert.ok(trustedBloggerImageURL('https://blogger.googleusercontent.com/img/b/example/s72-c/photo.jpg'));
+  assert.ok(trustedBloggerImageURL('https://1.bp.blogspot.com/-example/image.jpg'));
+  assert.ok(trustedBloggerImageURL('https://lh3.googleusercontent.com/test'));
+  for(const bad of [
+    'http://blogger.googleusercontent.com/unsafe',
+    'https://blogger.googleusercontent.com.evil.test/test',
+    'https://localhost/image.jpg',
+    'https://127.0.0.1/test',
+    'https://evil.test/cropped.jpg',
+    'https://user:password@blogger.googleusercontent.com/path'
+  ])assert.equal(trustedBloggerImageURL(bad),'');
+  assert.ok(highResolutionBloggerImageURL('https://blogger.googleusercontent.com/img/b/example/s72-c/photo.jpg').includes('/s1200/'));
+});
+test('cover extraction prefers original Blogger-hosted image from HTML',()=>{
+  const html='<img src="https://evil.test/skip.jpg"><img data-src="https://blogger.googleusercontent.com/img/b/photo/s72-c/image.jpg" alt="Campus">';
+  assert.ok(extractCoverFromLegacyHTML(html).includes('blogger.googleusercontent.com'));
+  assert.equal(extractCoverFromLegacyHTML('<img src="https://evil.test/photo.jpg">'),'');
+});
+test('cover fetch handles vetted Google redirects and checks real file bytes',async()=>{
+  const image=new Uint8Array([255,216,255,10,20,30]);
+  let requests=0;
+  const fetcher=async (input:RequestInfo|URL)=>{
+    requests++;
+    if(requests===1)return Response.redirect('https://lh3.googleusercontent.com/photo.jpg',302);
+    return new Response(image,{status:200,headers:{'Content-Type':'image/jpeg'}});
+  };
+  const output=await fetchTrustedBloggerCover('https://blogger.googleusercontent.com/img/photo/s72-c/name.jpg',fetcher as typeof fetch);
+  assert.equal(output.type,'image/jpeg');
+  assert.equal(requests,2);
+  await assert.rejects(fetchTrustedBloggerCover('https://blogger.googleusercontent.com/img/photo',async()=>Response.redirect('https://evil.test/private',302)));
+  await assert.rejects(fetchTrustedBloggerCover('https://blogger.googleusercontent.com/img/photo',async()=>new Response('<svg/>',{status:200})));
+});

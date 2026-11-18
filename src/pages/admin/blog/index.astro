@@ -3,7 +3,8 @@ import { env } from 'cloudflare:workers';
 import { requirePartnerAdmin, adminFailure, PartnerError, type PartnerEnv } from '../../../lib/partner-admin';
 import { ensureBlogSchema, blogPostById, BLOG_CATEGORIES, type BlogPost } from '../../../lib/native-blog';
 import { listLegacyMappings } from '../../../lib/blogger-import';
-let email='', posts:BlogPost[]=[], editing:BlogPost|undefined, importedCount=0, totalArticles=0;
+import { getMissingCoverCount } from '../../../lib/blog-cover-repair';
+let email='', posts:BlogPost[]=[], editing:BlogPost|undefined, importedCount=0, totalArticles=0, missingCovers=0;
 const articlePage=Math.max(1,Math.min(100,Math.trunc(Number(Astro.url.searchParams.get('page'))||1)));
 const pageSize=40;
 try{
@@ -15,6 +16,7 @@ try{
   const rows=await (env as PartnerEnv).DB!.prepare('SELECT * FROM blog_posts ORDER BY updated_at DESC LIMIT ? OFFSET ?').bind(pageSize,(articlePage-1)*pageSize).all<BlogPost>();
   posts=rows.results||[];
   importedCount=(await listLegacyMappings(env as PartnerEnv)).length;
+  missingCovers=await getMissingCoverCount(env as PartnerEnv);
   const id=Astro.url.searchParams.get('edit');
   editing=id?(await blogPostById(env as PartnerEnv,id))||undefined:undefined;
   if(id&&!editing)throw new PartnerError(404,'Article not found.');
@@ -44,6 +46,15 @@ Astro.response.headers.set('Referrer-Policy','same-origin');
       <button type="button" id="blogger-import-start" class="primary-btn">Import all available Blogger posts as drafts</button>
       <span id="blogger-import-status" role="status" aria-live="polite">Nothing will be published automatically.</span>
     </div>
+    <div class="repair-controls">
+      <div>
+        <h3>Recover missing featured images</h3>
+        <p><strong id="blog-repair-missing">{missingCovers}</strong> imported articles have no featured image. Retry their saved Blogger images without reimporting articles or changing publication status.</p>
+      </div>
+      <button type="button" class="secondary-btn" id="blog-repair-start" disabled={missingCovers===0}>Repair missing covers</button>
+    </div>
+    <p class="repair-status" id="blog-repair-status" role="status" aria-live="polite">Only missing covers will be checked. Uploaded images will not be replaced.</p>
+    <div id="blog-repair-failures" class="repair-failures" hidden></div>
     <p class="import-note">This imports from the public Blogger feed, up to 600 posts in small batches. Posts without accessible feed content are not modified. Original HTML is backed up privately; review formatting, photos and time-sensitive information before publication. Old URL redirects are <strong>not</strong> activated here.</p>
   </section>
 
@@ -133,6 +144,54 @@ Astro.response.headers.set('Referrer-Policy','same-origin');
       importStatus.textContent='Import stopped at feed position '+start+' after '+imported+' saved drafts: '+(error instanceof Error?error.message:'Unexpected error')+'. You can retry safely.';
     }finally{importButton.disabled=false;}
   });
+  const repairButton=document.getElementById('blog-repair-start') as HTMLButtonElement|null;
+  const repairStatus=document.getElementById('blog-repair-status');
+  const repairMissing=document.getElementById('blog-repair-missing');
+  const repairFailures=document.getElementById('blog-repair-failures');
+  repairButton?.addEventListener('click',async()=>{
+    if(!repairStatus)return;
+    repairButton.disabled=true;
+    let after='',attempted=0,recovered=0,failed=0,remaining=0;
+    const failures:Array<{slug:string;reason:string}>=[];
+    try{
+      for(let batch=0;batch<250;batch++){
+        repairStatus.textContent='Checking image '+(attempted+1)+' and onward. '+recovered+' recovered so far…';
+        const response=await fetch('/admin/blog/repair-covers/',{
+          method:'POST',body:new URLSearchParams({after}),credentials:'same-origin'
+        });
+        if(!response.ok)throw new Error('Image repair request failed (HTTP '+response.status+').');
+        const result=await response.json() as {
+          attempted:number;recovered:number;failed:number;remaining:number;
+          nextCursor:string;hasMore:boolean;failures:Array<{slug:string;reason:string}>;
+        };
+        attempted+=result.attempted;recovered+=result.recovered;failed+=result.failed;
+        remaining=result.remaining;failures.push(...result.failures);
+        if(repairMissing)repairMissing.textContent=String(remaining);
+        if(!result.hasMore||result.attempted===0)break;
+        if(result.nextCursor===after)throw new Error('Repair pagination did not advance.');
+        after=result.nextCursor;
+      }
+      repairStatus.textContent='Checked '+attempted+' covers: '+recovered+' recovered, '+failed+' unsuccessful. '+remaining+' still missing. Reload to see recovered images.';
+      if(repairFailures){
+        repairFailures.replaceChildren();
+        if(failures.length){
+          const title=document.createElement('strong');
+          title.textContent='Covers requiring manual review ('+failures.length+')';
+          repairFailures.appendChild(title);
+          const list=document.createElement('ul');
+          for(const item of failures.slice(0,60)){
+            const li=document.createElement('li');
+            li.textContent=item.slug+': '+item.reason;
+            list.appendChild(li);
+          }
+          repairFailures.appendChild(list);
+          repairFailures.hidden=false;
+        }else repairFailures.hidden=true;
+      }
+    }catch(error){
+      repairStatus.textContent='Repair stopped after '+attempted+' checked and '+recovered+' recovered: '+(error instanceof Error?error.message:'Unknown error')+'. You can safely retry.';
+    }finally{repairButton.disabled=false;}
+  });
   document.querySelectorAll<HTMLButtonElement>('[data-insert]').forEach(button=>button.addEventListener('click',()=>{
     if(!body)return;
     const a=body.selectionStart,b=body.selectionEnd,selected=body.value.slice(a,b);
@@ -165,6 +224,16 @@ Astro.response.headers.set('Referrer-Policy','same-origin');
   .import-controls button:disabled{opacity:.55;cursor:wait}
   .import-controls span{font-size:12px;color:#586e8d;max-width:580px}
   .import-note{font-size:12px;color:#65778f;line-height:1.65;margin:14px 0 0}
+  .repair-controls{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:22px;padding-top:19px;border-top:1px solid #d2e1f1}
+  .repair-controls h3{margin:0 0 6px;font-size:16px;color:#19375d}
+  .repair-controls p,.repair-status{margin:0;color:#607590;font-size:12px;line-height:1.65}
+  .repair-controls .secondary-btn{flex:none;cursor:pointer}
+  .repair-controls .secondary-btn:disabled{opacity:.55;cursor:not-allowed}
+  .repair-status{margin-top:11px}
+  .repair-failures{padding:14px;margin-top:12px;border:1px solid #e6d1b3;background:#fffaf1;border-radius:9px;font-size:12px;color:#67502b}
+  .repair-failures[hidden]{display:none}
+  .repair-failures ul{max-height:220px;overflow-y:auto;padding-left:18px}
+  @media(max-width:720px){.repair-controls{flex-direction:column;align-items:stretch}}
   .import-origin{padding:15px;margin:15px 0;border:1px solid #d3e4f5;border-radius:10px;background:#f5faff}
   .import-origin p{font-size:12px;line-height:1.65;margin:5px 0;color:#596f8c}
   .import-origin>div{display:flex;gap:17px;font-size:12px}
