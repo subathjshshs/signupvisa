@@ -2,6 +2,7 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import FormVerification from '../components/FormVerification.astro';
 import { getSiteSettings } from '../data/site-config';
+import { partnershipRoles } from '../data/partnership-roles';
 
 const settings = getSiteSettings();
 ---
@@ -11,127 +12,163 @@ const settings = getSiteSettings();
   description="Partner with SIGNUP Visa & Migration through student referrals, recruitment, institutional collaboration, education services and strategic international education partnerships."
   settings={settings}
 >
-  <section class="relative overflow-hidden bg-brand-ink text-white">
-    <div class="absolute inset-0">
-      <img
-        src="/images/hero/Partnership.webp"
-        alt=""
-        class="h-full w-full object-cover opacity-35"
-        loading="eager"
-        fetchpriority="high"
-        onerror="this.style.display='none'"
-      />
-      <div class="absolute inset-0 bg-[linear-gradient(100deg,rgba(7,20,38,.98)_0%,rgba(7,20,38,.88)_48%,rgba(7,20,38,.48)_100%)]"></div>
+  <section class="partner-intro relative overflow-hidden bg-brand-ink text-white" data-nav-surface="dark">
+    <div class="absolute inset-0" aria-hidden="true">
+      <img src="/images/hero/Partnership.webp" alt="" class="h-full w-full object-cover opacity-30" loading="eager" fetchpriority="high" onerror="this.style.display='none'" />
+      <div class="absolute inset-0 bg-[linear-gradient(105deg,rgba(9,27,54,.98)_0%,rgba(11,41,79,.94)_52%,rgba(16,54,108,.78)_100%)]"></div>
     </div>
-    <div class="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24 lg:px-10 lg:py-28">
+    <div class="partner-wrap relative grid gap-9 px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-24 lg:grid-cols-[1.25fr_.75fr] lg:items-center lg:gap-16 lg:px-10 lg:pb-24 lg:pt-28">
       <div class="max-w-3xl">
-        <span class="inline-flex rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[.16em] text-white/80">Partnerships</span>
-        <h1 class="mt-5 text-4xl font-black tracking-tight sm:text-6xl">Build opportunities together.</h1>
-        <p class="mt-5 max-w-2xl text-base leading-7 text-white/72 sm:text-lg sm:leading-8">
-          SIGNUP works with universities, colleges, education agencies, referral partners, educators,
-          language centres, visa professionals and other legitimate organisations connected to international education.
+        <p class="partner-eyebrow partner-eyebrow-light"><span aria-hidden="true"></span> SIGNUP PARTNER NETWORK</p>
+        <h1 class="partner-hero-title mt-5 text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">Build a stronger future <span>through partnership.</span></h1>
+        <p class="mt-5 max-w-2xl text-[15px] leading-7 text-white/80 sm:text-lg sm:leading-8">
+          Whether you teach, recruit, study at university or represent an institution, explore practical ways to connect students with international education opportunities.
         </p>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href="#application" class="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-sm font-extrabold text-brand-ink transition hover:-translate-y-0.5">Start a partnership conversation →</a>
-          <a href="mailto:partners@signupvisa.com" class="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/5 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-white/10">partners@signupvisa.com</a>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a class="partner-button partner-button-light" href="#partner-types">Find your partnership type <span aria-hidden="true">↘</span></a>
+          <a class="partner-button partner-button-outline" href="#application">Apply to become a partner <span aria-hidden="true">↗</span></a>
         </div>
+        <p class="mt-5 text-xs leading-6 text-white/55">Straightforward first enquiry · Personal follow-up · Terms agreed before collaboration</p>
+      </div>
+      <aside class="partner-intro-card" aria-label="Partnership opportunities at a glance">
+        <div class="flex items-center justify-between gap-4">
+          <span class="text-[11px] font-bold tracking-[.15em] text-white/65">WAYS WE WORK TOGETHER</span>
+          <span class="partner-intro-spark" aria-hidden="true">✦</span>
+        </div>
+        <div class="partner-intro-card-list mt-6">
+          <div><span class="partner-intro-index">01</span><span><strong>Student referrals</strong><small>Connect interested applicants to our team</small></span></div>
+          <div><span class="partner-intro-index">02</span><span><strong>Education collaboration</strong><small>Work across admissions and student pathways</small></span></div>
+          <div><span class="partner-intro-index">03</span><span><strong>Institutional partnerships</strong><small>Explore authorised recruitment relationships</small></span></div>
+        </div>
+        <div class="mt-6 border-t border-white/15 pt-5 text-xs leading-6 text-white/65">Every collaboration is reviewed individually. Referral rewards apply only where agreed and earned under the relevant terms.</div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="partner-types" class="partner-role-section scroll-mt-24" data-nav-surface="light" aria-labelledby="partner-roles-title">
+    <div class="partner-wrap px-5 py-14 sm:px-8 sm:py-20 lg:px-10">
+      <div class="partner-section-heading">
+        <div>
+          <p class="partner-eyebrow"><span aria-hidden="true"></span> FIND YOUR OPPORTUNITY</p>
+          <h2 id="partner-roles-title">Where do you fit in?</h2>
+          <p>Choose the option that best describes you. Open a card to see what you can do with SIGNUP, what support is available and how to start.</p>
+        </div>
+        <a href="#application" class="partner-text-link">Already know your role? Apply now <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="partner-role-grid mt-9">
+        {partnershipRoles.map((role, index) => (
+          <details class="partner-role-card" name="signup-role" id={'partner-role-'+index}>
+            <summary>
+              <span class="partner-role-index" aria-hidden="true">{String(index+1).padStart(2,'0')}</span>
+              <span class="partner-role-summary-text">
+                <span class="partner-role-audience">{role.audience}</span>
+                <strong>{role.title}</strong>
+                <span class="partner-role-teaser">{role.summary}</span>
+              </span>
+              <span class="partner-role-toggle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </span>
+            </summary>
+            <div class="partner-role-detail">
+              <div class="partner-role-detail-columns">
+                <div><span class="partner-role-detail-label">How you can work with us</span><p>{role.role}</p></div>
+                <div><span class="partner-role-detail-label">What this can offer</span><p>{role.benefit}</p></div>
+              </div>
+              <p class="partner-role-example"><strong>For example:</strong> {role.example}</p>
+              <p class="partner-role-note">{role.note}</p>
+              <a href="#application" class="partner-role-apply" data-apply-partner={role.value}>Apply as {role.title} <span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+        ))}
+      </div>
+      <div class="partner-campus-card mt-7">
+        <div class="partner-campus-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="m3 12 13-7 13 7-13 7L3 12Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 16v6c4 3 10 3 14 0v-6M28.5 13v8" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="partner-campus-copy">
+          <span>UNIVERSITY STUDENTS ARE WELCOME</span>
+          <h3>Know classmates planning to study abroad?</h3>
+          <p>Join through our Referral / Marketing Partner category to discuss eligible student referrals. If you're considering studying abroad yourself, you can also request standard academic profile guidance.</p>
+        </div>
+        <a href="#application" data-apply-partner="Referral / Marketing Partner" class="partner-campus-action">Explore campus referrals <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
 
-  <section class="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:px-10">
-    <div class="max-w-2xl">
-      <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Who can partner with us?</p>
-      <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Different organisations. One shared goal.</h2>
-      <p class="mt-4 text-sm leading-7 text-brand-muted">We welcome partnership conversations where there is a clear, professional connection to international education, student recruitment or related support.</p>
-    </div>
-    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {[
-        ['01','Universities & Colleges','Institutional representation, student recruitment and admissions collaboration.'],
-        ['02','Education Agencies','Student recruitment, referral, application and destination collaboration.'],
-        ['03','Referral & Marketing Partners','Connect eligible students and prospective applicants with the right support.'],
-        ['04','Language Centres & Educators','IELTS, PTE, English-language training and student pathway collaboration.'],
-        ['05','Visa & Immigration Partners','Professional cooperation around student visa and application support.'],
-        ['06','Corporate & Institutional','Training, events, professional education and strategic cooperation.'],
-        ['07','Regional Partners','Local networks, outreach and market development in relevant regions.'],
-        ['08','Other Legitimate Partners','If your work is relevant to international education, tell us what you have in mind.'],
-      ].map(([number,title,text]) => (
-        <article class="rounded-3xl border border-brand-line bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-brand-blue hover:shadow-lg">
-          <span class="font-mono text-xs font-bold text-brand-accent-text">{number}</span>
-          <h3 class="mt-6 text-lg font-bold">{title}</h3>
-          <p class="mt-2 text-sm leading-6 text-brand-muted">{text}</p>
-        </article>
-      ))}
+  <section class="partner-how-section" data-nav-surface="light" aria-labelledby="partner-process-title">
+    <div class="partner-wrap px-5 py-14 sm:px-8 sm:py-18 lg:px-10">
+      <div class="partner-section-heading">
+        <div>
+          <p class="partner-eyebrow"><span aria-hidden="true"></span> SIMPLE NEXT STEPS</p>
+          <h2 id="partner-process-title">From an introduction to collaboration.</h2>
+          <p>No lengthy proposal is required for your first enquiry. We'll discuss the details together.</p>
+        </div>
+      </div>
+      <ol class="partner-process-grid mt-8">
+        {[
+          ['01','Choose your role','Find the partnership category that describes your work or network.'],
+          ['02','Introduce yourself','Send your name, WhatsApp number and a few basic details.'],
+          ['03','Discuss the fit','Our team reviews the enquiry and explains potential opportunities and terms.'],
+          ['04','Agree & begin','If suitable, complete the relevant checks and agreement before collaboration starts.']
+        ].map(([number, heading, description]) => (
+          <li><span class="partner-process-number">{number}</span><h3>{heading}</h3><p>{description}</p></li>
+        ))}
+      </ol>
     </div>
   </section>
 
-  <section class="bg-brand-surface">
-    <div class="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:px-10">
-      <div class="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-start">
+  <section class="partner-faq-section" data-nav-surface="light" aria-labelledby="partner-faq-title">
+    <div class="partner-wrap px-5 py-14 sm:px-8 sm:py-18 lg:px-10">
+      <div class="partner-faq-layout">
         <div>
-          <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Partnership opportunities</p>
-          <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Ways we can work together.</h2>
-          <p class="mt-4 max-w-md text-sm leading-7 text-brand-muted">Partnerships are discussed according to the partner's role, market, capability and proposed collaboration.</p>
+          <p class="partner-eyebrow"><span aria-hidden="true"></span> GOOD TO KNOW</p>
+          <h2 id="partner-faq-title">A few questions, answered.</h2>
+          <p>Clarity matters before you recommend SIGNUP to another student.</p>
         </div>
-        <div class="grid gap-3 sm:grid-cols-2">
-          {['Student referrals','Student recruitment','University / college representation','Admission support','Student visa collaboration','Joint marketing','Events & seminars','Regional representation','Strategic partnership'].map((item, index) => (
-            <div class="flex items-center gap-3 rounded-2xl border border-brand-line bg-white px-4 py-4 text-sm font-bold">
-              <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-accent-bg text-xs text-brand-blue">{String(index + 1).padStart(2,'0')}</span>
-              {item}
-            </div>
+        <div class="partner-faq-items">
+          {[
+            ['Can I apply as an individual, not a company?','Yes. University students, instructors and independent referrers can choose Referral / Marketing Partner or Teacher / IELTS / PTE Instructor, whichever fits their role.'],
+            ['How are referral commissions decided?','Commission is not automatic. Eligibility, rates, qualifying outcomes and payment terms are defined by the approved partnership agreement.'],
+            ['Do I need a proposal or documents to make an enquiry?','No. Start with the short form. We may request verification documents or a formal proposal later, depending on the partnership type.'],
+            ['Can an education agency collaborate as a sub-agent?','This can be discussed where the relevant university or college permits sub-agent arrangements. No representation is confirmed without appropriate approval and an agreement.']
+          ].map(([question, answer]) => (
+            <details><summary>{question}<span class="partner-faq-plus" aria-hidden="true">+</span></summary><p>{answer}</p></details>
           ))}
         </div>
       </div>
     </div>
   </section>
 
-  <section class="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:px-10">
-    <div class="grid gap-4 md:grid-cols-5">
-      {[
-        ['01','Enquire','Introduce yourself and tell us how you would like to work together.'],
-        ['02','Review','Our team reviews the information provided.'],
-        ['03','Discuss','We contact suitable applicants to understand the opportunity.'],
-        ['04','Agree','Where appropriate, we share a proposal, terms and agreement.'],
-        ['05','Onboard','After verification and agreement, the partnership can begin.'],
-      ].map(([number,title,text]) => (
-        <div class="rounded-3xl border border-brand-line bg-white p-5">
-          <span class="font-mono text-xs font-bold text-brand-accent-text">{number}</span>
-          <h3 class="mt-5 text-lg font-bold">{title}</h3>
-          <p class="mt-2 text-sm leading-6 text-brand-muted">{text}</p>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <section id="application" class="scroll-mt-24 bg-brand-ink text-white">
+  <section id="application" class="partner-application scroll-mt-24 bg-brand-ink text-white" data-nav-surface="dark">
     <div class="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:px-10">
-      <div class="grid gap-10 lg:grid-cols-[.7fr_1.3fr]">
+      <div class="grid gap-10 lg:grid-cols-[.68fr_1.32fr] lg:gap-14">
         <div class="lg:sticky lg:top-28 lg:self-start">
-          <p class="text-xs font-bold uppercase tracking-[.18em] text-white/50">Partnership enquiry</p>
-          <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Let’s start a partnership conversation.</h2>
+          <p class="partner-eyebrow partner-eyebrow-light"><span aria-hidden="true"></span> PARTNER APPLICATION</p>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Your next partnership begins here.</h2>
           <p class="mt-4 text-sm leading-7 text-white/65">
-            Share your contact details and a short introduction. We’ll follow up on WhatsApp to discuss
-            the opportunity. Company profiles, documents and detailed proposals can come later.
+            Share the essentials, choose your role and let our team review the fit. We’ll contact suitable enquiries to discuss the details, and any formal agreement comes later.
           </p>
-          <div class="mt-7 rounded-3xl border border-white/10 bg-white/[.05] p-5">
+          <div class="partner-form-side-note mt-7 rounded-3xl border border-white/15 bg-white/[.065] p-5">
             <p class="text-xs font-bold uppercase tracking-[.16em] text-white/45">Partnership team</p>
             <a href="mailto:partners@signupvisa.com" class="mt-2 block font-bold text-white hover:text-brand-accent">partners@signupvisa.com</a>
           </div>
         </div>
 
         <div>
-          <form id="partnership-form" class="rounded-[2rem] bg-white p-5 text-brand-ink shadow-2xl sm:p-8">
-            <h3 class="text-2xl font-black">Introduce yourself.</h3>
-            <p class="mt-2 text-sm leading-6 text-brand-muted">Just the essentials for our first conversation. Fields marked * are required.</p>
+          <form id="partnership-form" class="partner-form rounded-[1.6rem] bg-white p-5 text-brand-ink shadow-2xl sm:p-8">
+            <h3 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Tell us a little about yourself.</h3>
+            <p class="mt-2 text-sm leading-6 text-brand-muted">This usually takes only a few minutes. Fields marked * are required.</p>
             <div class="mt-6 grid gap-4 sm:grid-cols-2">
               <div class="sm:col-span-2">
                 <label for="partner_type" class="mb-1.5 block text-sm font-bold">Partner type <span aria-hidden="true">*</span></label>
                 <select id="partner_type" name="partner_type" required class="w-full rounded-2xl border border-brand-line bg-brand-surface px-4 py-3 text-sm outline-none transition focus:border-brand-blue focus:bg-white">
                   <option value="">Choose your partner type</option>
-                  {['University / College', 'Education Agency', 'Referral / Marketing Partner', 'Language Centre', 'Teacher / IELTS / PTE Instructor', 'Corporate / Institutional', 'Other'].map((type) => (
-                    <option value={type}>{type === 'Other' ? 'Other — please specify' : type}</option>
+                  {partnershipRoles.map((role) => (
+                    <option value={role.value} data-role-brief={role.summary}>{role.value === 'Other' ? 'Other — please specify' : role.title}</option>
                   ))}
                 </select>
+                <p id="partner-type-hint" class="partner-form-role-hint mt-2 text-xs leading-5 text-brand-muted" aria-live="polite">Choose the role that best describes you. Not sure? Select Other and tell us.</p>
               </div>
               <div id="partner-type-other-field" class="hidden sm:col-span-2">
                 <label for="partner_type_other" class="mb-1.5 block text-sm font-bold">Please describe your partner type <span aria-hidden="true">*</span></label>
@@ -176,7 +213,8 @@ const settings = getSiteSettings();
                 <span>I confirm that these details are accurate. Read our <a href="/privacy/" class="font-bold text-brand-blue underline">Privacy Policy</a>.</span>
               </label>
             </div>
-            <button id="submit-partnership" type="submit" class="mt-6 w-full rounded-full bg-gradient-brand px-7 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-brand-blue/20 transition hover:-translate-y-0.5 disabled:opacity-60">Send Partnership Enquiry →</button>
+            <button id="submit-partnership" type="submit" class="partner-submit mt-6 w-full rounded-full bg-gradient-brand px-7 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-brand-blue/20 transition hover:-translate-y-0.5 disabled:opacity-60">Send Partnership Enquiry →</button>
+            <p class="partner-form-privacy mt-3 text-center text-xs text-brand-muted">Your details are used to review and respond to this enquiry. Submitting an enquiry does not create a partnership agreement.</p>
             <p id="form-status" class="mt-4 min-h-5 text-sm" role="status" aria-live="polite"></p>
           </form>
 
@@ -213,11 +251,22 @@ const settings = getSiteSettings();
       const otherInput = form.querySelector<HTMLInputElement>('#partner_type_other')!;
       const submit = form.querySelector<HTMLButtonElement>('#submit-partnership')!;
       const status = form.querySelector<HTMLElement>('#form-status')!;
+      const partnerHint=form.querySelector<HTMLElement>('#partner-type-hint');
+      const applyRoleLinks=document.querySelectorAll<HTMLAnchorElement>('[data-apply-partner]');
+      applyRoleLinks.forEach(link=>link.addEventListener('click',()=>{
+        const role=link.dataset.applyPartner;
+        if(!role||!Array.from(type.options).some(option=>option.value===role))return;
+        type.value=role;
+        type.dispatchEvent(new Event('change',{bubbles:true}));
+      }));
+
       const syncOther = () => {
         const isOther = type.value === 'Other';
         otherField.classList.toggle('hidden', !isOther);
         otherInput.disabled = !isOther;
         otherInput.required = isOther;
+        const option=type.selectedOptions[0];
+        if(partnerHint)partnerHint.textContent=option?.dataset.roleBrief || 'Choose the role that best describes you. Not sure? Select Other and tell us.';
       };
       type.addEventListener('change', syncOther);
       syncOther();
@@ -256,4 +305,122 @@ const settings = getSiteSettings();
       });
     }
   </script>
+
+  <style>
+    .partner-wrap{max-width:1280px;margin:0 auto}
+    .partner-intro{isolation:isolate}
+    .partner-eyebrow{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:790;letter-spacing:.17em;color:#2863af}
+    .partner-eyebrow>span{width:20px;height:2px;flex:none;background:#3276ce}
+    .partner-eyebrow-light{color:#bed8f7}
+    .partner-eyebrow-light>span{background:#9bc7ff}
+    .partner-hero-title{line-height:1.07;letter-spacing:-.055em;text-wrap:balance;max-width:830px}
+    .partner-hero-title>span{color:#b9d9ff}
+    .partner-button{display:inline-flex;align-items:center;justify-content:center;gap:19px;min-height:49px;padding:12px 20px;border-radius:999px;font-size:13px;font-weight:760;text-decoration:none;transition:transform .2s,background-color .2s}
+    .partner-button:hover{transform:translateY(-2px)}
+    .partner-button-light{background:#fff;color:#174b8d}
+    .partner-button-light:hover{background:#edf5ff}
+    .partner-button-outline{color:#fff;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.07)}
+    .partner-button-outline:hover{background:rgba(255,255,255,.14)}
+    .partner-intro-card{padding:26px;border:1px solid rgba(210,232,255,.28);background:linear-gradient(155deg,rgba(255,255,255,.15),rgba(255,255,255,.055));backdrop-filter:blur(10px);border-radius:23px;box-shadow:0 18px 44px rgba(0,0,0,.09)}
+    .partner-intro-spark{font-size:20px;color:#b6d9ff}
+    .partner-intro-card-list{display:grid;gap:8px}
+    .partner-intro-card-list>div{display:flex;align-items:flex-start;gap:15px;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.13)}
+    .partner-intro-card-list>div:last-child{border-bottom:0}
+    .partner-intro-index{font-size:12px;color:#91c4ff;font-weight:790}
+    .partner-intro-card-list strong{display:block;color:#fff;font-size:14px;font-weight:700}
+    .partner-intro-card-list small{display:block;color:#c5d7ed;font-size:12px;line-height:1.6;margin-top:3px}
+    .partner-role-section{background:radial-gradient(ellipse at 100% 0%,#edf4ff 0%,transparent 48%),linear-gradient(180deg,#fbfdff,#fff)}
+    .partner-section-heading{display:flex;align-items:end;justify-content:space-between;gap:26px}
+    .partner-section-heading h2,.partner-faq-layout h2{margin:13px 0 0;font-size:clamp(30px,3.3vw,44px);line-height:1.14;letter-spacing:-.045em;font-weight:780;color:#152a4a}
+    .partner-section-heading>div>p:last-child,.partner-faq-layout>div>p:last-child{max-width:670px;margin:14px 0 0;color:#66788f;font-size:14px;line-height:1.75}
+    .partner-text-link{flex:none;text-decoration:none;color:#1b59ac;font-size:13px;font-weight:740;margin-bottom:5px}
+    .partner-text-link:hover{text-decoration:underline}
+    .partner-role-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+    .partner-role-card{min-width:0;overflow:hidden;border:1px solid #dce6f3;background:#fff;border-radius:19px;box-shadow:0 7px 25px rgba(11,48,100,.045);transition:border-color .2s,box-shadow .2s}
+    .partner-role-card:hover{border-color:#b9d2ef;box-shadow:0 11px 29px rgba(11,48,100,.075)}
+    .partner-role-card[open]{border-color:#a7c6ed;box-shadow:0 12px 32px rgba(14,64,133,.09)}
+    .partner-role-card summary{display:flex;align-items:center;gap:17px;padding:22px 20px;cursor:pointer;list-style:none}
+    .partner-role-card summary::-webkit-details-marker{display:none}
+    .partner-role-index{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:12px;background:#edf4ff;color:#2360ad;font-size:12px;font-weight:800}
+    .partner-role-card[open] .partner-role-index{background:#1d55a8;color:#fff}
+    .partner-role-summary-text{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+    .partner-role-audience{font-size:10px;letter-spacing:.085em;font-weight:740;color:#3d72b2}
+    .partner-role-summary-text strong{color:#162d4e;font-weight:770;font-size:17px;line-height:1.3;letter-spacing:-.02em}
+    .partner-role-teaser{font-size:12px;line-height:1.65;color:#708098}
+    .partner-role-toggle{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:50%;background:#f2f6fd;color:#285da0}
+    .partner-role-toggle svg{width:16px;height:16px;transition:transform .23s}
+    .partner-role-card[open] .partner-role-toggle{background:#e5effe}
+    .partner-role-card[open] .partner-role-toggle svg{transform:rotate(45deg)}
+    .partner-role-detail{padding:0 22px 23px;border-top:1px solid #ebf0f7}
+    .partner-role-detail-columns{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-top:20px}
+    .partner-role-detail-label{font-size:11px;font-weight:770;color:#1855a0;letter-spacing:.015em}
+    .partner-role-detail-columns p{margin:8px 0 0;font-size:12px;line-height:1.75;color:#4f627c}
+    .partner-role-example{margin:18px 0 0;padding:12px 14px;border-radius:10px;background:#f3f7fc;color:#536883;font-size:12px;line-height:1.7}
+    .partner-role-example strong{color:#214e88}
+    .partner-role-note{margin:15px 0 0;font-size:11px;color:#7a899d;line-height:1.65}
+    .partner-role-apply{display:inline-flex;align-items:center;gap:16px;margin-top:19px;padding:12px 16px;border-radius:10px;color:#fff;background:linear-gradient(120deg,#164b95,#2566bf);text-decoration:none;font-size:12px;font-weight:760;transition:filter .2s}
+    .partner-role-apply:hover{filter:brightness(1.08)}
+    .partner-campus-card{display:flex;align-items:center;gap:22px;padding:24px;border:1px solid #d5e4f7;background:linear-gradient(115deg,#edf5ff,#f9fbff);border-radius:20px}
+    .partner-campus-icon{display:grid;place-items:center;flex:none;width:57px;height:57px;background:#dcecff;color:#245b9f;border-radius:16px}
+    .partner-campus-icon svg{width:31px;height:31px}
+    .partner-campus-copy{flex:1}
+    .partner-campus-copy>span{color:#3369aa;font-size:10px;font-weight:760;letter-spacing:.12em}
+    .partner-campus-copy h3{font-size:21px;letter-spacing:-.03em;color:#183458;font-weight:760;margin:6px 0 5px}
+    .partner-campus-copy p{font-size:12px;line-height:1.7;color:#627792;margin:0}
+    .partner-campus-action{display:inline-flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid #bcd3ef;background:#fff;border-radius:999px;color:#1b56a4;font-size:12px;font-weight:750;text-decoration:none;white-space:nowrap}
+    .partner-campus-action:hover{background:#f7fbff}
+    .partner-how-section{background:#f5f8fd;border-top:1px solid #e9eef7;border-bottom:1px solid #e9eef7}
+    .partner-process-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;list-style:none;padding:0}
+    .partner-process-grid li{padding:23px 20px;border:1px solid #e3eaf4;background:#fff;border-radius:16px}
+    .partner-process-number{display:grid;place-items:center;width:37px;height:37px;background:#e8f1ff;border-radius:50%;font-size:12px;font-weight:800;color:#1e5daf}
+    .partner-process-grid h3{margin:20px 0 7px;font-size:17px;color:#162f53;font-weight:770;letter-spacing:-.015em}
+    .partner-process-grid p{margin:0;color:#6e7e95;font-size:12px;line-height:1.7}
+    .partner-faq-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+    .partner-faq-items{display:grid;gap:10px}
+    .partner-faq-items details{background:#fff;border:1px solid #e1e8f2;border-radius:13px;overflow:hidden}
+    .partner-faq-items details[open]{border-color:#bbd3ef}
+    .partner-faq-items summary{display:flex;justify-content:space-between;align-items:center;gap:13px;list-style:none;cursor:pointer;padding:17px 18px;color:#1c3354;font-size:14px;font-weight:720}
+    .partner-faq-items summary::-webkit-details-marker{display:none}
+    .partner-faq-plus{display:grid;place-items:center;width:26px;height:26px;flex:none;border-radius:50%;background:#edf4ff;color:#2661ae;font-size:18px;font-weight:500;transition:transform .2s}
+    .partner-faq-items details[open] .partner-faq-plus{transform:rotate(45deg)}
+    .partner-faq-items details>p{padding:0 18px 18px;margin:0;color:#667991;font-size:13px;line-height:1.75}
+    .partner-application{background:radial-gradient(ellipse at 0% 0%,#1b437c 0%,transparent 50%),#0e2545}
+    .partner-form{box-shadow:0 22px 64px rgba(0,12,32,.2)}
+    .partner-form-role-hint{padding:10px 12px;background:#f3f8fe;border:1px solid #dbe9f9;border-radius:9px}
+    .partner-form input:not([type="checkbox"]):focus,.partner-form select:focus,.partner-form textarea:focus{box-shadow:0 0 0 3px rgba(50,112,202,.12)}
+    .partner-form-privacy{line-height:1.65}
+    .partner-role-card summary:focus-visible,.partner-faq-items summary:focus-visible,.partner-intro a:focus-visible,.partner-role-section a:focus-visible{outline:3px solid #78a7e6;outline-offset:3px}
+    @media(max-width:1000px){.partner-faq-layout{gap:35px}.partner-campus-card{align-items:start;flex-wrap:wrap}.partner-campus-action{margin-left:79px}}
+    @media(max-width:760px){
+      .partner-intro-card{padding:20px}
+      .partner-section-heading{align-items:start;flex-direction:column;gap:16px}
+      .partner-text-link{margin:0}
+      .partner-role-grid{grid-template-columns:1fr;gap:12px}
+      .partner-role-card summary{padding:17px 14px;gap:12px}
+      .partner-role-summary-text strong{font-size:16px}
+      .partner-role-teaser{font-size:12px}
+      .partner-role-detail{padding:0 15px 19px}
+      .partner-role-detail-columns{grid-template-columns:1fr;gap:15px}
+      .partner-campus-card{padding:20px;gap:15px}
+      .partner-campus-icon{width:45px;height:45px}
+      .partner-campus-icon svg{width:26px;height:26px}
+      .partner-campus-copy{min-width:0;flex-basis:calc(100% - 64px)}
+      .partner-campus-copy h3{font-size:18px}
+      .partner-campus-action{margin:0;width:100%;justify-content:center}
+      .partner-process-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+      .partner-process-grid li{padding:18px 15px}
+      .partner-faq-layout{grid-template-columns:1fr;gap:25px}
+    }
+    @media(max-width:430px){
+      .partner-process-grid{grid-template-columns:1fr}
+      .partner-role-summary-text strong{font-size:15px}
+      .partner-role-audience{font-size:9px}
+      .partner-role-index{width:37px;height:37px}
+      .partner-role-toggle{width:29px;height:29px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .partner-button,.partner-role-card,.partner-role-toggle svg,.partner-faq-plus,.partner-role-apply{transition:none}
+    }
+  </style>
+
 </SiteLayout>
