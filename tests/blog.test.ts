@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {blogFields,slugifyBlogTitle,validateBlogImage,renderBlogMarkdown} from '../src/lib/native-blog';
+import {blogFields,saveBlogPost,slugifyBlogTitle,validateBlogImage,renderBlogMarkdown} from '../src/lib/native-blog';
 function form(){
   const f=new FormData();
   f.set('title','Study in Cyprus from Bangladesh');
@@ -131,4 +131,27 @@ test('cover fetch handles vetted Google redirects and checks real file bytes',as
   assert.equal(requests,2);
   await assert.rejects(fetchTrustedBloggerCover('https://blogger.googleusercontent.com/img/photo',async()=>Response.redirect('https://evil.test/private',302)));
   await assert.rejects(fetchTrustedBloggerCover('https://blogger.googleusercontent.com/img/photo',async()=>new Response('<svg/>',{status:200})));
+});
+
+test('staff saves cannot publish, replace, or unpublish an already published article',async()=>{
+ const draft=form();
+ const id='12345678-1234-1234-1234-123456789abc';
+ let writes=0;
+ const env={
+   DB:{prepare(){return {
+     bind(){return this;},
+     async first(){return {id,status:'published'};},
+     async run(){writes++;return {meta:{changes:1}};}
+   };}},
+   PARTNER_LOGOS:{}
+ } as unknown as Parameters<typeof saveBlogPost>[0];
+ draft.set('status','published');
+ await assert.rejects(saveBlogPost(env,draft,true),{status:403});
+ draft.set('status','draft');
+ draft.set('id',id);
+ await assert.rejects(saveBlogPost(env,draft,true),{status:403});
+ assert.equal(writes,0);
+ draft.delete('id');
+ await saveBlogPost(env,draft,true);
+ assert.equal(writes,1);
 });

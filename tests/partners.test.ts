@@ -33,3 +33,36 @@ test('create hidden, edit, publish, public logo, hide and delete lifecycle',asyn
  const removal=new FormData();removal.set('action','delete');removal.set('id',row.id);await assert.rejects(managePartner(removal,m.env));removal.set('confirm_delete','1');await managePartner(removal,m.env);assert.equal(m.rows.size,0);assert.equal(m.objects.size,0);
 });
 test('database failure removes newly uploaded object; unavailable setup does not mutate',async()=>{const m=mock();m.fail();const f=form();f.set('logo',new File([png],'logo.png',{type:'image/png'}));await assert.rejects(managePartner(f,m.env));assert.equal(m.objects.size,0);await assert.rejects(managePartner(f,{}));});
+
+test('role separation preserves legacy access until a verified master subset is configured',()=>{
+ const approved={...settings,PARTNER_ADMIN_EMAILS:'owner@example.com, staff@example.com'};
+ assert.deepEqual(adminSettings(approved).masterEmails,['owner@example.com','staff@example.com']);
+ const separated=adminSettings({...approved,PARTNER_ADMIN_MASTER_EMAILS:' OWNER@EXAMPLE.COM '});
+ assert.deepEqual(separated.masterEmails,['owner@example.com']);
+ assert.equal(separated.rolesConfigured,true);
+ assert.throws(()=>adminSettings({...approved,PARTNER_ADMIN_MASTER_EMAILS:''}));
+ assert.throws(()=>adminSettings({...approved,PARTNER_ADMIN_MASTER_EMAILS:'other@example.com'}));
+});
+test('staff can add hidden institutions but cannot edit or remove published institutions',async()=>{
+ const m=mock();
+ const f=form();
+ f.set('logo',new File([png],'logo.png',{type:'image/png'}));
+ f.set('published','1');
+ await assert.rejects(managePartner(f,m.env,true),{status:403});
+ assert.equal(m.objects.size,0);
+ f.delete('published');
+ const id=await managePartner(f,m.env,true);
+ assert.equal(m.rows.get(id).published,0);
+ const edit=form();
+ edit.set('id',id);
+ edit.set('name','Updated draft name');
+ await managePartner(edit,m.env,true);
+ assert.equal(m.rows.get(id).name,'Updated draft name');
+ edit.set('published','1');
+ await managePartner(edit,m.env);
+ edit.delete('published');
+ await assert.rejects(managePartner(edit,m.env,true),{status:403});
+ edit.set('action','delete');
+ await assert.rejects(managePartner(edit,m.env,true),{status:403});
+ assert.equal(m.rows.get(id).published,1);
+});

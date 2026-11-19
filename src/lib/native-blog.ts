@@ -159,11 +159,13 @@ export function renderBlogMarkdown(source:string){
   }
   closeP();closeList();return out.join('\n');
 }
-export async function saveBlogPost(env:BlogEnv,form:FormData){
+export async function saveBlogPost(env:BlogEnv,form:FormData,draftOnly=false){
   if(!env.DB||!env.PARTNER_LOGOS)throw new PartnerError(503,'D1 database or private R2 storage is unavailable.');
   const value=blogFields(form);
+  if(draftOnly && value.status!=='draft')throw new PartnerError(403,'Staff can save drafts. Publishing requires a master admin.');
   const existing=value.id?await blogPostById(env,value.id):null;
   if(value.id&&!existing)throw new PartnerError(404,'Article not found.');
+  if(draftOnly && existing?.status==='published')throw new PartnerError(403,'Published articles require a master admin.');
   const id=existing?.id||crypto.randomUUID();
   const file=form.get('cover');let newKey:string|null=null;
   let imageKey=existing?.image_key||null,imageType=existing?.image_type||null;
@@ -172,11 +174,15 @@ export async function saveBlogPost(env:BlogEnv,form:FormData){
     await env.PARTNER_LOGOS.put(newKey,image.bytes,{httpMetadata:{contentType:image.type}});
     imageKey=newKey;imageType=image.type;
   }
-  const now=new Date().toISOString();
+  const previousTime=existing ? Date.parse(existing.updated_at) : 0;
+  const now=new Date(Math.max(Date.now(), (previousTime || 0) + 1)).toISOString();
   const publishedAt=value.status==='published'?(existing?.published_at||existing?.legacy_published_at||now):null;
   try{
-    if(existing)await env.DB.prepare("UPDATE blog_posts SET slug=?,title=?,excerpt=?,body_markdown=?,category=?,author=?,meta_title=?,meta_description=?,status=?,image_key=?,image_type=?,updated_at=?,published_at=? WHERE id=?")
-      .bind(value.slug,value.title,value.excerpt,value.body_markdown,value.category,value.author,value.meta_title,value.meta_description,value.status,imageKey,imageType,now,publishedAt,id).run();
+    if(existing){
+      const result=await env.DB.prepare("UPDATE blog_posts SET slug=?,title=?,excerpt=?,body_markdown=?,category=?,author=?,meta_title=?,meta_description=?,status=?,image_key=?,image_type=?,updated_at=?,published_at=? WHERE id=? AND updated_at=? AND status=?")
+        .bind(value.slug,value.title,value.excerpt,value.body_markdown,value.category,value.author,value.meta_title,value.meta_description,value.status,imageKey,imageType,now,publishedAt,id,existing.updated_at,existing.status).run();
+      if(result.meta?.changes===0)throw new PartnerError(409,'This article changed while you were editing. Reload it and try again.');
+    }
     else await env.DB.prepare("INSERT INTO blog_posts(id,slug,title,excerpt,body_markdown,category,author,meta_title,meta_description,status,image_key,image_type,created_at,updated_at,published_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
       .bind(id,value.slug,value.title,value.excerpt,value.body_markdown,value.category,value.author,value.meta_title,value.meta_description,value.status,imageKey,imageType,now,now,publishedAt).run();
   }catch(error){

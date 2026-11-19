@@ -1,0 +1,135 @@
+---
+import { env } from 'cloudflare:workers';
+import { adminFailure, adminSettings, requireAdminAccount, type PartnerEnv } from '../../lib/partner-admin';
+import { recentAdminActivity } from '../../lib/admin-activity';
+
+export const prerender = false;
+
+const bindings = env as PartnerEnv;
+let account;
+try {
+  account = await requireAdminAccount(Astro.request, bindings);
+} catch (error) {
+  return adminFailure(error);
+}
+const isMaster = account.role === 'master';
+const settings = isMaster ? adminSettings(bindings) : null;
+const activity = isMaster ? await recentAdminActivity(bindings) : null;
+const time = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Dhaka', dateStyle: 'medium', timeStyle: 'short',
+});
+const actionLabels: Record<string, string> = {
+  'article.published': 'Published or updated an article',
+  'article.draft_saved': 'Saved an article draft',
+  'article.deleted': 'Deleted an article',
+  'blog.import_batch': 'Imported a batch from Blogger',
+  'blog.cover_repair_batch': 'Checked a batch of article covers',
+  'institution.save': 'Saved a partner institution',
+  'institution.visibility': 'Changed logo visibility',
+  'institution.delete': 'Removed a partner institution',
+};
+Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+Astro.response.headers.set('X-Frame-Options', 'DENY');
+Astro.response.headers.set('Referrer-Policy', 'same-origin');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>SIGNUP Admin</title>
+  </head>
+  <body>
+    <header>
+      <div class="wrap header-inner">
+        <a class="wordmark" href="/admin/" aria-current="page">SIGNUP Admin</a>
+        <nav aria-label="Admin navigation">
+          <a href="/admin/blog/">Blog</a>
+          <a href="/admin/partners/">Partner institutions</a>
+          <a href="/cdn-cgi/access/logout">Sign out</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero" aria-labelledby="dashboard">
+        <div>
+          <h1 id="dashboard">Website dashboard</h1>
+          <p>Manage study guides and partner institutions from one place.</p>
+        </div>
+        <p class="account"><strong>{isMaster ? 'Master admin' : 'Staff'}</strong><span>{account.email}</span></p>
+      </section>
+
+      <section class="modules" aria-label="Website management">
+        <article>
+          <h2>Blog</h2>
+          <p>{isMaster ? 'Review drafts, publish guides and manage the Blogger archive.' : 'Write, edit and preview drafts for a master admin to publish.'}</p>
+          <a class="button" href="/admin/blog/">Open blog manager <span aria-hidden="true">→</span></a>
+        </article>
+        <article>
+          <h2>Partner institutions</h2>
+          <p>{isMaster ? 'Review institution details, manage logos and control what appears on the site.' : 'Prepare hidden institution records and upload logos for a master admin to publish.'}</p>
+          <a class="button" href="/admin/partners/">Open partner manager <span aria-hidden="true">→</span></a>
+        </article>
+      </section>
+
+      {isMaster && settings && (
+        <div class="management">
+          <section aria-labelledby="staff-access">
+            <h2 id="staff-access">Staff access</h2>
+            <p>Approved accounts and their current roles. Update access in Cloudflare Access and the Worker settings.</p>
+            {!settings.rolesConfigured && <p class="notice">Role separation is awaiting setup. Every currently approved account retains master access.</p>}
+            <ul class="people">
+              {settings.emails.map(email => <li><span>{email}</span><strong>{settings.masterEmails.includes(email) ? 'Master admin' : 'Staff'}</strong></li>)}
+            </ul>
+          </section>
+          <section aria-labelledby="recent-activity">
+            <h2 id="recent-activity">Recent activity</h2>
+            {activity === null ? <p class="notice">Activity storage is unavailable. Check the D1 binding and activity migration.</p> :
+              activity.length === 0 ? <p>Saved changes will appear here.</p> : (
+                <ol class="activity">
+                  {activity.map(item => (
+                    <li>
+                      <strong>{actionLabels[item.action] ?? item.action}</strong>
+                      <span>{item.actor_email} · <time datetime={item.occurred_at}>{time.format(new Date(item.occurred_at))}</time></span>
+                    </li>
+                  ))}
+                </ol>
+              )}
+          </section>
+        </div>
+      )}
+    </main>
+  </body>
+</html>
+<style>
+  :global(body) { margin:0;background:#f3f7fc;color:#132b4b;font:16px/1.55 system-ui,sans-serif }
+  * { box-sizing:border-box }
+  .wrap { width:min(1120px,calc(100% - 36px));margin-inline:auto }
+  header { background:#fff;border-bottom:1px solid #dce8f6 }
+  .header-inner,nav { display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px }
+  .header-inner { justify-content:space-between;padding-block:10px }
+  a { color:#1853a6;text-underline-offset:4px }
+  header a { display:inline-flex;align-items:center;min-height:44px }
+  .wordmark { font-weight:820;color:#122b4d;text-decoration:none }
+  main { padding-block:clamp(19px,5vw,49px) 52px }
+  .hero { display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:clamp(19px,5vw,43px);border-radius:22px;background:radial-gradient(ellipse at 100% 0%,#326ba9,transparent 74%),#142e54;color:#fff }
+  h1 { margin:0;font-size:clamp(29px,5vw,48px);letter-spacing:-.045em;line-height:1.15 }
+  h2 { margin:0;font-size:clamp(19px,3vw,24px);letter-spacing:-.025em }
+  p { margin:5px 0;color:#435c78 }
+  .hero p { color:#e7f1fd }
+  .account { display:grid;gap:2px;min-width:0;max-width:100%;overflow-wrap:anywhere;padding:10px 13px;border-radius:12px;background:#ffffff16;font-size:.88rem }
+  .modules,.management { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px }
+  .modules article,.management section { background:#fff;border:1px solid #dce8f6;border-radius:17px;padding:clamp(15px,3vw,24px);min-width:0 }
+  .button { display:inline-flex;min-height:44px;align-items:center;gap:9px;background:#eaf3ff;border:1px solid #cbdff7;border-radius:10px;padding:7px 12px;margin-top:10px;font-weight:720;text-decoration:none }
+  .button:hover { background:#dbeeff }
+  a:focus-visible { outline:3px solid #558ee0;outline-offset:3px }
+  .notice { margin-top:10px;padding:9px 11px;border-radius:9px;background:#fff4da;color:#624e22 }
+  .people,.activity { list-style:none;padding:0;margin:12px 0 0 }
+  .people li,.activity li { border-top:1px solid #e1ebf6;padding-block:8px;overflow-wrap:anywhere }
+  .people li { display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px }
+  .activity li { display:grid;gap:2px }
+  .activity li span { color:#526a86;font-size:.86rem }
+  @media(max-width:720px) { .modules,.management { grid-template-columns:minmax(0,1fr) } }
+</style>
