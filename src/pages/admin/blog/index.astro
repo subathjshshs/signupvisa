@@ -1,25 +1,30 @@
 ---
 import { env } from 'cloudflare:workers';
-import { requirePartnerAdmin, adminFailure, PartnerError, type PartnerEnv } from '../../../lib/partner-admin';
+import { requireAdminAccount, adminFailure, PartnerError, type PartnerEnv } from '../../../lib/partner-admin';
 import { ensureBlogSchema, blogPostById, BLOG_CATEGORIES, type BlogPost } from '../../../lib/native-blog';
 import { listLegacyMappings } from '../../../lib/blogger-import';
 import { getMissingCoverCount } from '../../../lib/blog-cover-repair';
-let email='', posts:BlogPost[]=[], editing:BlogPost|undefined, importedCount=0, totalArticles=0, missingCovers=0;
+let email = '', isMaster = false, posts:BlogPost[]=[], editing:BlogPost|undefined, importedCount=0, totalArticles=0, missingCovers=0;
 const articlePage=Math.max(1,Math.min(100,Math.trunc(Number(Astro.url.searchParams.get('page'))||1)));
 const pageSize=40;
 try{
-  email=await requirePartnerAdmin(Astro.request,env as PartnerEnv);
+  const account = await requireAdminAccount(Astro.request,env as PartnerEnv);
+  email = account.email;
+  isMaster = account.role === 'master';
   if(!(env as PartnerEnv).DB||!(env as PartnerEnv).PARTNER_LOGOS)throw new PartnerError(503,'D1 database or private R2 storage is unavailable.');
   await ensureBlogSchema((env as PartnerEnv).DB!);
   const allCount=await (env as PartnerEnv).DB!.prepare('SELECT COUNT(*) AS n FROM blog_posts').first<{n:number}>();
   totalArticles=allCount?.n||0;
   const rows=await (env as PartnerEnv).DB!.prepare('SELECT * FROM blog_posts ORDER BY updated_at DESC LIMIT ? OFFSET ?').bind(pageSize,(articlePage-1)*pageSize).all<BlogPost>();
   posts=rows.results||[];
-  importedCount=(await listLegacyMappings(env as PartnerEnv)).length;
-  missingCovers=await getMissingCoverCount(env as PartnerEnv);
+  if (isMaster) {
+    importedCount=(await listLegacyMappings(env as PartnerEnv)).length;
+    missingCovers=await getMissingCoverCount(env as PartnerEnv);
+  }
   const id=Astro.url.searchParams.get('edit');
   editing=id?(await blogPostById(env as PartnerEnv,id))||undefined:undefined;
   if(id&&!editing)throw new PartnerError(404,'Article not found.');
+  if (!isMaster && editing?.status === 'published') throw new PartnerError(403, 'Published articles require a master admin.');
 }catch(error){return adminFailure(error);}
 Astro.response.headers.set('Cache-Control','no-store');
 Astro.response.headers.set('X-Robots-Tag','noindex,nofollow');
@@ -30,16 +35,17 @@ Astro.response.headers.set('Referrer-Policy','same-origin');
 <html lang="en">
 <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>Blog manager | SIGNUP staff</title></head>
 <body>
-<header class="top"><div><a href="/admin/blog/">SIGNUP <span>Blog manager</span></a></div><div><a href="/admin/partners/">Partner logos</a><a href="/cdn-cgi/access/logout">Sign out</a></div></header>
+<header class="top"><div><a href="/admin/">SIGNUP <span>Admin dashboard</span></a></div><div><a href="/admin/partners/">Partner logos</a><a href="/cdn-cgi/access/logout">Sign out</a></div></header>
 <main>
   <div class="page-head"><div><p class="kicker">STAFF PUBLISHING</p><h1>Blog manager</h1><p>Write and publish articles on signupvisa.com without changing website code.</p></div><a class="secondary" href="/blog/" target="_blank" rel="noopener noreferrer">View blog ↗</a></div>
-  <p class="account">Signed in as {email}</p>
-  {Astro.url.searchParams.get('saved')==='1' && <p class="notice" role="status">Article saved. You can preview, edit or publish it below.</p>}
+  <p class="account">Signed in as {email} · {isMaster ? "Master admin" : "Staff"}</p>
+  {!isMaster && <p class="notice">You can create and edit drafts. Ask a master admin to publish when a draft is ready.</p>}
+  {Astro.url.searchParams.get('saved')==='1' && <p class="notice" role="status">Article saved. {isMaster ? "You can preview, edit or publish it below." : "You can preview or edit the draft below."}</p>}
   {Astro.url.searchParams.get('deleted')==='1' && <p class="notice" role="status">
     {Astro.url.searchParams.get('was')==='published'?'Published article deleted. Its SIGNUP URL is no longer available.':'Draft permanently deleted.'}
     {Astro.url.searchParams.get('cleanup')==='pending'?' Some private media could not be cleaned up; the article has still been removed from the database.':''}
   </p>}
-  <section class="import-panel" aria-labelledby="import-title">
+  {isMaster && <section class="import-panel" aria-labelledby="import-title">
     <div class="import-head"><div>
       <p class="kicker">BLOGGER ARCHIVE MIGRATION</p>
       <h2 id="import-title">Bring your older articles into SIGNUP</h2>
@@ -60,7 +66,7 @@ Astro.response.headers.set('Referrer-Policy','same-origin');
     <p class="repair-status" id="blog-repair-status" role="status" aria-live="polite">Only missing covers will be checked. Uploaded images will not be replaced.</p>
     <div id="blog-repair-failures" class="repair-failures" hidden></div>
     <p class="import-note">This imports from the public Blogger feed, up to 600 posts in small batches. Posts without accessible feed content are not modified. Original HTML is backed up privately; review formatting, photos and time-sensitive information before publication. Old URL redirects are <strong>not</strong> activated here.</p>
-  </section>
+  </section>}
 
   <section class="editor" id="editor">
     <div class="section-head"><h2>{editing?'Edit article':'Create article'}</h2>{editing && <a class="secondary" href="/admin/blog/">New article</a>}</div>
@@ -79,7 +85,7 @@ Astro.response.headers.set('Referrer-Policy','same-origin');
         <p>Original published date: {editing.legacy_published_at ? new Date(editing.legacy_published_at).toLocaleDateString('en-GB') : 'Unknown'}.
           Review formatting and image placement before publishing. The original Blogger URL remains the canonical version until redirects are verified.</p>
         <div><a href={editing.legacy_source_url} target="_blank" rel="noopener noreferrer">Original article ↗</a>
-          <a href={'/admin/blog/legacy/'+editing.id+'/'}>Download original HTML backup</a></div>
+          {isMaster && <a href={'/admin/blog/legacy/'+editing.id+'/'}>Download original HTML backup</a>}</div>
       </div>}
       {editing?.image_key && <div class="existing-cover"><img src={'/admin/blog/image/'+editing.id+'/'} alt="Existing article cover" width="250" height="140"/><span>Current cover photo. Upload another only if you want to replace it.</span></div>}
       <div class="article-tools"><strong>Article content</strong><div class="toolbar" role="group" aria-label="Markdown formatting">
@@ -96,12 +102,12 @@ Astro.response.headers.set('Referrer-Policy','same-origin');
       </div>
       <div class="actions">
         <button type="submit" name="status" value="draft" class="secondary-btn">{editing?.status==='published'?'Unpublish & save draft':'Save draft'}</button>
-        <button type="submit" name="status" value="published" class="primary-btn">{editing?.status==='published'?'Update published article':'Publish article'}</button>
+        {isMaster && <button type="submit" name="status" value="published" class="primary-btn">{editing?.status==='published'?'Update published article':'Publish article'}</button>}
         {editing && <a class="secondary" href={'/admin/blog/preview/'+editing.id+'/'} target="_blank" rel="noopener noreferrer">Preview article ↗</a>}
       </div>
       <p class="warning">Publishing makes the article and its image publicly visible. Check requirements, costs, source links and dates before publishing. Changes appear on the next page load.</p>
     </form>
-    {editing && <div class="editor-delete-action">
+    {isMaster && editing && <div class="editor-delete-action">
       <div>
         <strong>Remove this article</strong>
         <p>{editing.status==='published'?'If you only want to hide it, use “Unpublish & save draft” above. Permanent deletion removes its SIGNUP URL.':'This draft can be permanently removed from the SIGNUP blog manager.'}</p>
@@ -113,7 +119,7 @@ Astro.response.headers.set('Referrer-Policy','same-origin');
     <div class="section-head"><h2 id="article-list-title">All articles ({totalArticles})</h2><span>Page {articlePage} · {posts.length} shown</span></div>
     {posts.length ? <div class="entries">{posts.map(post=><article class="entry">
       <div><h3>{post.title}</h3><p>{post.category} · Updated {new Date(post.updated_at).toLocaleDateString('en-GB')} · <span class:list={['status',{published:post.status==='published'}]}>{post.status}</span></p></div>
-      <div class="entry-links"><a href={'/admin/blog/?edit='+post.id+'#editor'}>Edit</a><a href={'/admin/blog/preview/'+post.id+'/'} target="_blank" rel="noopener noreferrer">Preview ↗</a>{post.legacy_source_url&&<a href={post.legacy_source_url} target="_blank" rel="noopener noreferrer">Blogger source ↗</a>}{post.status==='published'&&<a href={'/blog/'+post.slug+'/'} target="_blank" rel="noopener noreferrer">View live ↗</a>}<button type="button" class="delete-action delete-action-inline" data-delete-article data-blog-id={post.id} data-blog-title={post.title} data-blog-status={post.status}>Delete</button></div>
+      <div class="entry-links">{(isMaster || post.status === 'draft') && <a href={'/admin/blog/?edit='+post.id+'#editor'}>Edit</a>}<a href={'/admin/blog/preview/'+post.id+'/'} target="_blank" rel="noopener noreferrer">Preview ↗</a>{post.legacy_source_url&&<a href={post.legacy_source_url} target="_blank" rel="noopener noreferrer">Blogger source ↗</a>}{post.status==='published'&&<a href={'/blog/'+post.slug+'/'} target="_blank" rel="noopener noreferrer">View live ↗</a>}{isMaster && <button type="button" class="delete-action delete-action-inline" data-delete-article data-blog-id={post.id} data-blog-title={post.title} data-blog-status={post.status}>Delete</button>}</div>
     </article>)}</div> : <p class="empty">{totalArticles ? 'No articles on this page. Choose an earlier page.' : 'No articles yet. Create your first draft above.'}</p>}
     {totalArticles>pageSize && <nav class="blog-admin-pages" aria-label="Article list pages">
       {articlePage>1&&<a href={'/admin/blog/?page='+(articlePage-1)+'#article-list-title'}>← Previous</a>}
@@ -122,7 +128,7 @@ Astro.response.headers.set('Referrer-Policy','same-origin');
     </nav>}
   </section>
 </main>
-<dialog id="blog-delete-dialog" class="delete-dialog" aria-labelledby="blog-delete-heading" aria-describedby="blog-delete-warning">
+{isMaster && <dialog id="blog-delete-dialog" class="delete-dialog" aria-labelledby="blog-delete-heading" aria-describedby="blog-delete-warning">
   <form id="blog-delete-form" method="post" action="/admin/blog/delete/">
     <input type="hidden" name="id" id="blog-delete-id"/>
     <div class="delete-dialog-top">
@@ -138,7 +144,7 @@ Astro.response.headers.set('Referrer-Policy','same-origin');
       <button type="submit" id="blog-delete-submit" class="delete-submit" disabled>Delete permanently</button>
     </div>
   </form>
-</dialog>
+</dialog>}
 <script>
   const title=document.getElementById('blog-title') as HTMLInputElement|null;
   const slug=document.getElementById('blog-slug') as HTMLInputElement|null;

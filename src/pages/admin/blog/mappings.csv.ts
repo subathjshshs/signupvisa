@@ -1,12 +1,12 @@
 import type {APIRoute} from 'astro';
 import {env} from 'cloudflare:workers';
-import {requirePartnerAdmin,adminFailure,type PartnerEnv} from '../../../lib/partner-admin';
+import {requireAdminAccount,adminFailure,type PartnerEnv} from '../../../lib/partner-admin';
 import {ensureBlogSchema} from '../../../lib/native-blog';
 import {listLegacyMappings} from '../../../lib/blogger-import';
 function escapeCSV(value:unknown){return '"'+String(value??'').replace(/"/g,'""')+'"';}
 export const GET:APIRoute=async ({request})=>{
   try{
-    await requirePartnerAdmin(request,env as PartnerEnv);
+    await requireAdminAccount(request,env as PartnerEnv,'master');
     if(!(env as PartnerEnv).DB)throw Error('Blog database unavailable.');
     await ensureBlogSchema((env as PartnerEnv).DB!);
     const rows=await listLegacyMappings(env as PartnerEnv);

@@ -1,15 +1,18 @@
 ---
 import { env } from 'cloudflare:workers';
-import { requirePartnerAdmin, adminFailure, PartnerError, type PartnerEnv } from '../../../lib/partner-admin';
+import { requireAdminAccount, adminFailure, PartnerError, type PartnerEnv } from '../../../lib/partner-admin';
 import { listPartners, type Partner } from '../../../lib/partners';
-let email = '', partners: Partner[] = [], editing: Partner | undefined;
+let email = '', isMaster = false, partners: Partner[] = [], editing: Partner | undefined;
 try {
-  email = await requirePartnerAdmin(Astro.request,env as PartnerEnv);
+  const account = await requireAdminAccount(Astro.request,env as PartnerEnv);
+  email = account.email;
+  isMaster = account.role === 'master';
   if (!(env as PartnerEnv).DB || !(env as PartnerEnv).PARTNER_LOGOS) throw new PartnerError(503,'Logo storage has not been configured.');
   partners = await listPartners(env as PartnerEnv,false);
   const edit = Astro.url.searchParams.get('edit');
   editing = partners.find(item=>item.id===edit);
   if (edit && !editing) throw new PartnerError(404,'Institution not found.');
+  if (!isMaster && editing?.published === 1) throw new PartnerError(403, 'Published institutions require a master admin.');
 } catch(error) { return adminFailure(error); }
 Astro.response.headers.set('Cache-Control','no-store');
 Astro.response.headers.set('X-Robots-Tag','noindex, nofollow');
@@ -18,10 +21,11 @@ Astro.response.headers.set('Referrer-Policy','same-origin');
 ---
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>Partner institutions | SIGNUP staff</title></head><body>
-  <header><a href="/admin/partners/">SIGNUP <span>Institution management</span></a><a href="/cdn-cgi/access/logout">Sign out</a></header>
+  <header><a href="/admin/">SIGNUP <span>Admin dashboard</span></a><a href="/cdn-cgi/access/logout">Sign out</a></header>
   <main>
     <div class="page-heading"><div><h1>Partner institutions</h1><p>Add the institutions you are authorised to display. Published logos appear on the main Destinations page.</p></div><a class="button secondary" href="/destinations/" target="_blank" rel="noopener">View Destinations ↗</a></div>
-    <p class="account">Signed in as {email}</p>
+    <p class="account">Signed in as {email} · {isMaster ? "Master admin" : "Staff"}</p>
+    {!isMaster && <p class="notice">You can create and edit hidden institutions. Ask a master admin to publish when a logo is ready.</p>}
     {Astro.url.searchParams.get('saved')==='1' && <p class="notice" role="status">Your changes have been saved.</p>}
     <section class="editor" aria-labelledby="editor-title">
       <h2 id="editor-title">{editing ? `Edit ${editing.name}` : 'Add an institution'}</h2>
@@ -35,7 +39,7 @@ Astro.response.headers.set('Referrer-Policy','same-origin');
         </div>
         <label class="upload">{editing ? 'Replace logo (optional)' : 'Institution logo'}<input name="logo" type="file" accept="image/png,image/jpeg,image/webp" required={!editing} aria-describedby="logo-help"/><small id="logo-help">PNG, JPG or WebP, up to 1 MB. Use the original logo on a transparent or white background. Give the image some space around its edges.</small></label>
         {editing && <div class="current-logo"><img src={`/admin/partners/logo/${editing.id}/`} alt={`${editing.name} current logo`} width="160" height="80"/><span>Current logo</span></div>}
-        <label class="check"><input type="checkbox" name="published" value="1" checked={editing?.published===1}/><span>Publish this logo on the Destinations page</span></label>
+        {isMaster && <label class="check"><input type="checkbox" name="published" value="1" checked={editing?.published===1}/><span>Publish this logo on the Destinations page</span></label>}
         <p class="hint">Leave this unticked to save the institution as hidden. Publish only logos you have permission to use.</p>
         <div class="actions"><button type="submit">{editing ? 'Save changes' : 'Save institution'}</button>{editing && <a class="button secondary" href="/admin/partners/">Cancel editing</a>}</div>
       </form>
@@ -43,8 +47,8 @@ Astro.response.headers.set('Referrer-Policy','same-origin');
     <section aria-labelledby="list-title"><div class="list-heading"><h2 id="list-title">Your institutions <span>({partners.length})</span></h2><p>{partners.filter(p=>p.published===1).length} published</p></div>
       {partners.length===0 ? <p class="empty">No institutions have been added yet. Upload your first logo using the form above.</p> : <div class="institutions">{partners.map(partner=><article class="institution">
         <div class="identity"><img src={`/admin/partners/logo/${partner.id}/`} alt={`${partner.name} logo`} width="160" height="80" loading="lazy"/><div><h3>{partner.name}</h3><p>{partner.country} · Order {partner.sort_order}</p><a href={partner.website} target="_blank" rel="noopener noreferrer">Official website ↗</a><p class:list={['status',{published:partner.published===1}]}>{partner.published ? 'Published' : 'Hidden'}</p></div></div>
-        <div class="row-actions"><a class="button secondary" href={`/admin/partners/?edit=${partner.id}#editor-title`}>Edit</a><form method="post" action="/admin/partners/manage/"><input type="hidden" name="action" value="visibility"/><input type="hidden" name="id" value={partner.id}/><input type="hidden" name="published" value={partner.published?'0':'1'}/><button class="secondary" type="submit">{partner.published?'Hide logo':'Publish logo'}</button></form>
-        <details class="remove"><summary>Remove</summary><form method="post" action="/admin/partners/manage/"><input type="hidden" name="action" value="delete"/><input type="hidden" name="id" value={partner.id}/><label class="check"><input name="confirm_delete" value="1" type="checkbox" required/><span>Remove {partner.name} and its logo permanently</span></label><button class="danger" type="submit">Delete institution</button></form></details></div>
+        <div class="row-actions">{(isMaster || partner.published === 0) && <a class="button secondary" href={`/admin/partners/?edit=${partner.id}#editor-title`}>Edit</a>}{isMaster && <form method="post" action="/admin/partners/manage/"><input type="hidden" name="action" value="visibility"/><input type="hidden" name="id" value={partner.id}/><input type="hidden" name="published" value={partner.published?'0':'1'}/><button class="secondary" type="submit">{partner.published?'Hide logo':'Publish logo'}</button></form>}
+        {isMaster && <details class="remove"><summary>Remove</summary><form method="post" action="/admin/partners/manage/"><input type="hidden" name="action" value="delete"/><input type="hidden" name="id" value={partner.id}/><label class="check"><input name="confirm_delete" value="1" type="checkbox" required/><span>Remove {partner.name} and its logo permanently</span></label><button class="danger" type="submit">Delete institution</button></form></details>}</div>
       </article>)}</div>}
     </section>
   </main>

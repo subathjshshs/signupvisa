@@ -1,10 +1,10 @@
 import type {APIRoute} from 'astro';
 import {env} from 'cloudflare:workers';
-import {requirePartnerAdmin,adminFailure,PartnerError,type PartnerEnv} from '../../../../lib/partner-admin';
+import {requireAdminAccount,adminFailure,PartnerError,type PartnerEnv} from '../../../../lib/partner-admin';
 import {blogPostById} from '../../../../lib/native-blog';
 export const GET:APIRoute=async ({request,params})=>{
   try{
-    await requirePartnerAdmin(request,env as PartnerEnv);
+    await requireAdminAccount(request,env as PartnerEnv,'master');
     const db=env as PartnerEnv;
     const post=await blogPostById(db,params.id||'');
     if(!post?.legacy_html_key || !db.PARTNER_LOGOS ||
