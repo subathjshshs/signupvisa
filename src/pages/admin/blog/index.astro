@@ -1,5 +1,6 @@
 ---
 import { env } from 'cloudflare:workers';
+import AdminEditorHeader from '../../../components/AdminEditorHeader.astro';
 import { requireAdminAccount, adminFailure, PartnerError, type PartnerEnv } from '../../../lib/partner-admin';
 import { ensureBlogSchema, blogPostById, BLOG_CATEGORIES, type BlogPost } from '../../../lib/native-blog';
 import { listLegacyMappings } from '../../../lib/blogger-import';
@@ -35,38 +36,15 @@ Astro.response.headers.set('Referrer-Policy','same-origin');
 <html lang="en">
 <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>Blog manager | SIGNUP staff</title></head>
 <body>
-<header class="top"><div><a href="/admin/">SIGNUP <span>Admin dashboard</span></a></div><div><a href="/admin/partners/">Partner logos</a><a href="/cdn-cgi/access/logout">Sign out</a></div></header>
 <main>
-  <div class="page-head"><div><p class="kicker">STAFF PUBLISHING</p><h1>Blog manager</h1><p>Write and publish articles on signupvisa.com without changing website code.</p></div><a class="secondary" href="/blog/" target="_blank" rel="noopener noreferrer">View blog ↗</a></div>
-  <p class="account">Signed in as {email} · {isMaster ? "Master admin" : "Staff"}</p>
+  <AdminEditorHeader section="blog" email={email} isMaster={isMaster} />
   {!isMaster && <p class="notice">You can create and edit drafts. Ask a master admin to publish when a draft is ready.</p>}
   {Astro.url.searchParams.get('saved')==='1' && <p class="notice" role="status">Article saved. {isMaster ? "You can preview, edit or publish it below." : "You can preview or edit the draft below."}</p>}
   {Astro.url.searchParams.get('deleted')==='1' && <p class="notice" role="status">
     {Astro.url.searchParams.get('was')==='published'?'Published article deleted. Its SIGNUP URL is no longer available.':'Draft permanently deleted.'}
     {Astro.url.searchParams.get('cleanup')==='pending'?' Some private media could not be cleaned up; the article has still been removed from the database.':''}
   </p>}
-  {isMaster && <section class="import-panel" aria-labelledby="import-title">
-    <div class="import-head"><div>
-      <p class="kicker">BLOGGER ARCHIVE MIGRATION</p>
-      <h2 id="import-title">Bring your older articles into SIGNUP</h2>
-      <p>Import previously published Blogger posts as <strong>private drafts</strong>. Original articles stay live on Blogger, while we preserve their URLs and dates for a planned SEO migration.</p>
-    </div><a class="secondary" href="/admin/blog/mappings.csv/">Download old-to-new URL map</a></div>
-    <p class="import-stat"><strong>{importedCount}</strong> Blogger articles already imported. Repeating the import skips duplicates.</p>
-    <div class="import-controls">
-      <button type="button" id="blogger-import-start" class="primary-btn">Import all available Blogger posts as drafts</button>
-      <span id="blogger-import-status" role="status" aria-live="polite">Nothing will be published automatically.</span>
-    </div>
-    <div class="repair-controls">
-      <div>
-        <h3>Recover missing featured images</h3>
-        <p><strong id="blog-repair-missing">{missingCovers}</strong> imported articles have no featured image. Retry their saved Blogger images without reimporting articles or changing publication status.</p>
-      </div>
-      <button type="button" class="secondary-btn" id="blog-repair-start" disabled={missingCovers===0}>Repair missing covers</button>
-    </div>
-    <p class="repair-status" id="blog-repair-status" role="status" aria-live="polite">Only missing covers will be checked. Uploaded images will not be replaced.</p>
-    <div id="blog-repair-failures" class="repair-failures" hidden></div>
-    <p class="import-note">This imports from the public Blogger feed, up to 600 posts in small batches. Posts without accessible feed content are not modified. Original HTML is backed up privately; review formatting, photos and time-sensitive information before publication. Old URL redirects are <strong>not</strong> activated here.</p>
-  </section>}
+
 
   <section class="editor" id="editor">
     <div class="section-head"><h2>{editing?'Edit article':'Create article'}</h2>{editing && <a class="secondary" href="/admin/blog/">New article</a>}</div>
@@ -127,6 +105,28 @@ Astro.response.headers.set('Referrer-Policy','same-origin');
       {articlePage*pageSize<totalArticles&&<a href={'/admin/blog/?page='+(articlePage+1)+'#article-list-title'}>Next →</a>}
     </nav>}
   </section>
+  {isMaster && <section class="import-panel" aria-labelledby="import-title">
+    <div class="import-head"><div>
+      <p class="kicker">BLOGGER ARCHIVE MIGRATION</p>
+      <h2 id="import-title">Bring your older articles into SIGNUP</h2>
+      <p>Import previously published Blogger posts as <strong>private drafts</strong>. Original articles stay live on Blogger, while we preserve their URLs and dates for a planned SEO migration.</p>
+    </div><a class="secondary" href="/admin/blog/mappings.csv/">Download old-to-new URL map</a></div>
+    <p class="import-stat"><strong>{importedCount}</strong> Blogger articles already imported. Repeating the import skips duplicates.</p>
+    <div class="import-controls">
+      <button type="button" id="blogger-import-start" class="primary-btn">Import all available Blogger posts as drafts</button>
+      <span id="blogger-import-status" role="status" aria-live="polite">Nothing will be published automatically.</span>
+    </div>
+    <div class="repair-controls">
+      <div>
+        <h3>Recover missing featured images</h3>
+        <p><strong id="blog-repair-missing">{missingCovers}</strong> imported articles have no featured image. Retry their saved Blogger images without reimporting articles or changing publication status.</p>
+      </div>
+      <button type="button" class="secondary-btn" id="blog-repair-start" disabled={missingCovers===0}>Repair missing covers</button>
+    </div>
+    <p class="repair-status" id="blog-repair-status" role="status" aria-live="polite">Only missing covers will be checked. Uploaded images will not be replaced.</p>
+    <div id="blog-repair-failures" class="repair-failures" hidden></div>
+    <p class="import-note">This imports from the public Blogger feed, up to 600 posts in small batches. Posts without accessible feed content are not modified. Original HTML is backed up privately; review formatting, photos and time-sensitive information before publication. Old URL redirects are <strong>not</strong> activated here.</p>
+  </section>}
 </main>
 {isMaster && <dialog id="blog-delete-dialog" class="delete-dialog" aria-labelledby="blog-delete-heading" aria-describedby="blog-delete-warning">
   <form id="blog-delete-form" method="post" action="/admin/blog/delete/">
@@ -277,14 +277,10 @@ Astro.response.headers.set('Referrer-Policy','same-origin');
   :global(body){margin:0;background:#f5f7fa;color:#13243e;font:15px/1.55 system-ui,-apple-system,sans-serif}
   :global(a){color:#1b559f;text-underline-offset:3px}
   :global(button),:global(input),:global(textarea),:global(select){font:inherit}
-  .top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px max(20px,calc((100vw - 1100px)/2));background:#fff;border-bottom:1px solid #e2e9f2}
-  .top a{text-decoration:none;font-weight:750}.top span{font-size:11px;font-weight:400;color:#687b97;display:block}
-  .top>div:last-child{display:flex;gap:18px;font-size:13px}
   main{max-width:1140px;margin:0 auto;padding:36px 20px 75px}
-  .page-head,.section-head{display:flex;justify-content:space-between;align-items:center;gap:17px}
-  .page-head h1{font-size:34px;line-height:1.15;letter-spacing:-.04em;margin:4px 0}
-  .page-head p{margin:7px 0;color:#63758f}.kicker{font-size:11px;font-weight:750;letter-spacing:.09em;color:#1856a7!important}
-  .account{color:#6f7d90;font-size:12px}.notice{background:#edf8f0;padding:12px 16px;border:1px solid #bfe2c8;color:#205d37;border-radius:9px}
+  .section-head{display:flex;justify-content:space-between;align-items:center;gap:17px}
+  .kicker{font-size:11px;font-weight:750;letter-spacing:.09em;color:#1856a7!important}
+  .notice{background:#edf8f0;padding:12px 16px;border:1px solid #bfe2c8;color:#205d37;border-radius:9px}
   .editor,.article-list,.import-panel{margin-top:27px;padding:28px;background:#fff;border:1px solid #e0e8f2;border-radius:18px}
   .import-panel{background:#f4f8ff;border-color:#d5e3f5}
   .import-head{display:flex;align-items:start;justify-content:space-between;gap:22px}
@@ -371,5 +367,23 @@ Astro.response.headers.set('Referrer-Policy','same-origin');
   .delete-submit:disabled{opacity:.45;cursor:not-allowed}
   .delete-dialog button:focus-visible,.delete-action:focus-visible{outline:3px solid #7badeb;outline-offset:2px}
   @media(max-width:720px){.editor-delete-action{align-items:flex-start;flex-direction:column;gap:14px}}
-  @media(max-width:720px){.page-head,.section-head,.entry{align-items:flex-start;flex-direction:column}.fields{grid-template-columns:1fr}.fields .wide{grid-column:auto}.editor,.article-list{padding:19px}.top{padding:13px 18px}.entry-links{white-space:normal;flex-wrap:wrap}}
+  @media(max-width:720px){.section-head,.entry{align-items:flex-start;flex-direction:column}.fields{grid-template-columns:1fr}.fields .wide{grid-column:auto}.editor,.article-list{padding:19px}.entry-links{white-space:normal;flex-wrap:wrap}}
+
+  :global(body){background:#f3f7fc}
+  main{padding-top:clamp(14px,3vw,30px)}
+  .notice{margin-block:14px 0}
+  .editor,.article-list,.import-panel,.institution{border-color:#dce8f5;border-radius:18px;box-shadow:0 8px 22px #1a42730b}
+  .editor,.article-list,.import-panel{scroll-margin-top:18px}
+  h2[id]{scroll-margin-top:20px}
+  
+  .entry{padding:14px;border:1px solid #dce8f5;border-radius:12px;background:#f8fbff}
+  .entry:last-child{border:1px solid #dce8f5}
+  .entry + .entry{margin-top:9px}
+  .entry h3{overflow-wrap:anywhere}
+  .entry-links a,.entry-links button{min-height:40px;display:inline-flex;align-items:center}
+  .status{display:inline-flex;padding:2px 7px;border-radius:999px;background:#e8effa;color:#284c78}
+  .status.published{background:#e1f4e9;color:#195835}
+  .article-body{min-height:clamp(240px,50vh,350px)}
+  .fields input[type=file]{background:#f2f7ff}
+  
 </style>

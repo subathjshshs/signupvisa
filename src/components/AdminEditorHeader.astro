@@ -1,0 +1,49 @@
+---
+interface Props {
+  section: 'blog' | 'partners';
+  email: string;
+  isMaster: boolean;
+}
+const { section, email, isMaster } = Astro.props;
+const blog = section === 'blog';
+---
+<div class="admin-heading">
+  <div class="admin-bar">
+    <a class="admin-home" href="/admin/">SIGNUP <span>Admin dashboard</span></a>
+    <nav aria-label="Admin navigation">
+      <a href="/admin/blog/" aria-current={blog ? 'page' : undefined}>Blog manager</a>
+      <a href="/admin/partners/" aria-current={blog ? undefined : 'page'}>Partner institutions</a>
+      <a href="/cdn-cgi/access/logout">Sign out</a>
+    </nav>
+  </div>
+  <div class="admin-hero">
+    <div>
+      <h1>{blog ? 'Blog manager' : 'Partner institutions'}</h1>
+      <p>{blog ? 'Write and manage study guides for signupvisa.com.' : 'Manage institution details and the logos displayed on signupvisa.com.'}</p>
+      <a href={blog ? '/blog/' : '/destinations/'} target="_blank" rel="noopener noreferrer">{blog ? 'View public blog' : 'View destinations'} <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="admin-account"><strong>{isMaster ? 'Master admin' : 'Staff'}</strong><span>{email}</span></div>
+  </div>
+  <nav class="admin-jump" aria-label="On this page">
+    <a href={blog ? '#editor' : '#editor-title'}>{blog ? 'Article editor' : 'Institution editor'}</a>
+    <a href={blog ? '#article-list-title' : '#list-title'}>{blog ? 'Article library' : 'Logo library'}</a>
+    {blog && isMaster && <a href="#import-title">Blogger tools</a>}
+  </nav>
+</div>
+<style>
+  .admin-bar,.admin-bar nav,.admin-jump{display:flex;flex-wrap:wrap;align-items:center;gap:5px 16px}
+  .admin-bar{justify-content:space-between;padding:0 0 14px}
+  .admin-bar a,.admin-jump a{display:inline-flex;align-items:center;min-height:44px;padding:5px 9px;border-radius:9px;text-decoration:none;font-size:.84rem;font-weight:720;color:#204d86}
+  .admin-bar a:hover,.admin-jump a:hover,.admin-bar [aria-current]{background:#e6f1ff}
+  .admin-bar .admin-home{font-size:.96rem;padding-left:0;gap:8px;color:#142c4c}
+  .admin-home span{color:#526984;font-size:.8rem;font-weight:550}
+  .admin-hero{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 22px;padding:clamp(18px,4.5vw,40px);border-radius:21px;background:radial-gradient(ellipse at 96% 0%,#316bab,transparent 72%),#152f55;color:#fff}
+  h1{margin:0;font-size:clamp(29px,5vw,45px);line-height:1.15;letter-spacing:-.04em}
+  p{margin:7px 0;color:#e0edff}
+  .admin-hero a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#fff;font-size:.86rem;text-underline-offset:4px}
+  .admin-account{display:grid;gap:2px;max-width:100%;padding:9px 13px;border-radius:12px;background:#ffffff19;overflow-wrap:anywhere;font-size:.86rem}
+  .admin-account span{color:#eef5ff}
+  .admin-jump{margin-top:10px;gap:5px 7px}
+  .admin-jump a{background:#fff;border:1px solid #dce8f5}
+  a:focus-visible{outline:3px solid #5c96dd;outline-offset:3px}
+</style>
