@@ -112,12 +112,12 @@ const active = (url: string) => url === '/' ? currentPath === '/' : currentPath.
     clip-path: polygon(0 110%,16% 106%,32% 109%,48% 103%,64% 108%,80% 105%,100% 110%,100% 110%,0 110%);
     transition: clip-path .72s cubic-bezier(.22,.82,.24,1);
   }
-  .signup-nav-shell::before { background: #f3f7fc; }
+  .signup-nav-shell::before { background: #e4effc; }
   .signup-header[data-nav-theme="blue"] .signup-nav-shell::before {
     clip-path: polygon(0 -10%,16% -7%,32% -9%,48% -5%,64% -8%,80% -6%,100% -10%,100% 110%,0 110%);
   }
   .signup-header[data-nav-theme="blue"] .signup-nav-shell {
-    border-color: #d9e5f2;
+    border-color: #caddf3;
     box-shadow: 0 8px 24px rgba(23,74,141,.10),inset 0 1px 0 rgba(255,255,255,.8);
   }
   .signup-header[data-nav-theme="blue"] .signup-nav-link,
@@ -128,7 +128,7 @@ const active = (url: string) => url === '/' ? currentPath === '/' : currentPath.
   .signup-header[data-nav-theme="blue"] .signup-nav-link.is-current,
   .signup-header[data-nav-theme="blue"] .signup-nav-trigger.is-current,
   .signup-header[data-nav-theme="blue"] .signup-nav-trigger[aria-expanded=true] {
-    color: #0c4696; background: #e4effc;
+    color: #0c4696; background: #d5e6f9;
   }
   .signup-header .signup-nav-link,.signup-header .signup-nav-trigger,
   .signup-header .signup-nav-email,.signup-header .signup-nav-chevron,
@@ -136,7 +136,7 @@ const active = (url: string) => url === '/' ? currentPath === '/' : currentPath.
     transition: color .4s ease,background-color .4s ease,box-shadow .4s ease;
   }
   @supports not (clip-path: polygon(0 0,100% 0,100% 100%,0 100%)) {
-    .signup-header[data-nav-theme="blue"] .signup-nav-shell { background: #f3f7fc; }
+    .signup-header[data-nav-theme="blue"] .signup-nav-shell { background: #e4effc; }
     .signup-nav-shell::before { display: none; }
   }
   .signup-header.is-scrolled { padding: 0; }
