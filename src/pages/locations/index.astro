@@ -1,30 +1,134 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import LocationCard from '../../components/LocationCard.astro';
-import LocationActions from '../../components/LocationActions.astro';
-import { locations } from '../../data/locations';
+import { assessmentUrl, bookingUrl, locations } from '../../data/locations';
 import { getSiteSettings } from '../../data/site-config';
-import '../../styles/locations.css';
-const groups = ['International', 'Bangladesh'];
+import { OFFICE_MOULVIBAZAR } from '../../lib/images';
+import '../../styles/location-directory.css';
+
+const office = locations.find(location => location.office);
+const groups = [
+  { id: 'bangladesh', title: 'Bangladesh contacts', description: 'Start online with the contact for your district.', locations: locations.filter(location => location.group === 'Bangladesh' && !location.office) },
+  { id: 'international', title: 'International contacts', description: 'Connect with SIGNUP for Cyprus or Australia enquiries.', locations: locations.filter(location => location.group === 'International') },
+];
 ---
 <SiteLayout title="Our Locations | SIGNUP Visa & Migration" description="Find SIGNUP contacts in Cyprus, Australia and nine Bangladesh locations. Connect by phone or email, book a meeting or request a free student profile assessment." settings={getSiteSettings()}>
-  <main class="l-page">
-    <header class="l-hero"><div class="l-wrap">
-      <nav class="l-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Our locations</span></nav>
-      <div class="l-hero-grid"><div>
-      <span class="l-eyebrow">OUR LOCATIONS · YOUR NEXT STEP</span>
-      <h1>Wherever you are.<br /><span>A clearer way forward.</span></h1>
-      <p>Find your location. Speak to our team. Plan your study-abroad journey with clear, personal guidance.</p>
-      </div><aside class="l-hero-aside"><span class="l-kicker">ONE CONVERSATION TO START</span><h2>Your study plans.<br />Our personal guidance.</h2><p>From your first question to application preparation, connect with the team that can help.</p><a class="l-button l-light" href="/contact/#enquiry">Talk to SIGNUP <span aria-hidden="true">↗</span></a></aside></div>
-      <nav class="l-jumps" aria-label="Location groups"><a href="#international">International <span>02</span></a><a href="#bangladesh">Bangladesh <span>09</span></a></nav>
-    </div></header>
-    <div class="l-wrap l-content">
-      {groups.map(group => <section class="l-section" id={group.toLowerCase()} aria-labelledby={`${group}-heading`}>
-        <div class="l-section-heading"><div><span class="l-kicker">{group === 'International' ? 'BEYOND BANGLADESH' : 'ACROSS BANGLADESH'}</span><h2 id={`${group}-heading`}>{group}</h2></div><p>{group === 'International' ? 'Cyprus and Australia contacts' : 'One team, nine location contacts'}</p></div>
-        <div class:list={['l-grid', { 'l-international': group === 'International' }]}>{locations.filter(l => l.group === group).map(location => <LocationCard location={location} />)}</div>
-      </section>)}
-      <aside class="l-note">These are location contacts for reaching our team. Contact us before arranging an in-person visit to confirm availability and meeting details.</aside>
-      <section class="l-cta" aria-labelledby="start-heading"><div><span class="l-kicker">WHEREVER YOU ARE</span><h2 id="start-heading">Your next chapter<br /><span>starts with a conversation.</span></h2><p>Tell us about your qualifications and goals, or choose a time to talk.</p></div><LocationActions /></section>
+  <main class="ld">
+    <header class="ld-hero">
+      <div class="ld-wrap">
+        <nav class="ld-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Locations</span></nav>
+        <div class="ld-directory-hero">
+          <div>
+            <h1>Find your <span>SIGNUP contact.</span></h1>
+            <p>Start online from your district, connect with an international contact or arrange a visit to our Moulvibazar office.</p>
+            <a href="#find-location" class="ld-button ld-light">Find a location <span aria-hidden="true">↓</span></a>
+          </div>
+          <nav class="ld-shortcuts" aria-label="Location groups">
+            {office && <a href="#moulvibazar-office"><strong>Moulvibazar office</strong><span>Plan an in-person visit</span><i aria-hidden="true">↘</i></a>}
+            <a href="#bangladesh"><strong>Bangladesh contacts</strong><span>Speak with us online</span><i aria-hidden="true">↘</i></a>
+            <a href="#international"><strong>International contacts</strong><span>Cyprus and Australia</span><i aria-hidden="true">↘</i></a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <div class="ld-wrap ld-content" id="find-location" data-location-directory>
+      <div class="ld-directory-title">
+        <h2>Browse locations</h2>
+        <div class="ld-search" data-location-search hidden>
+          <label for="location-query">Search by location name</label>
+          <input type="search" id="location-query" placeholder="Example: Dhaka" autocomplete="off" />
+        </div>
+      </div>
+      <p class="ld-results" data-location-status aria-live="polite"></p>
+
+      {office?.office && (
+        <section id="moulvibazar-office" class="ld-office" aria-labelledby="office-heading" data-location-group>
+          <div class="ld-office-card" data-location-name={office.name}>
+            <div class="ld-office-copy">
+              <span class="ld-tag">Office visits by arrangement</span>
+              <h2 id="office-heading">Moulvibazar office</h2>
+              <p>{office.office.streetAddress}, {office.office.locality} {office.office.postalCode}</p>
+              <a class="ld-button ld-primary" href={`/locations/${office.slug}/`}>View office and directions <span aria-hidden="true">↗</span></a>
+            </div>
+            <img class="ld-office-photo" src={OFFICE_MOULVIBAZAR} alt="SIGNUP Visa & Migration’s Moulvibazar office" loading="lazy" decoding="async" />
+          </div>
+        </section>
+      )}
+
+      {groups.map(group => (
+        <section id={group.id} aria-labelledby={group.id + '-heading'} data-location-group>
+          <div class="ld-section-heading"><h2 id={group.id + '-heading'}>{group.title}</h2><p>{group.description}</p></div>
+          <ul class="ld-location-grid">
+            {group.locations.map(location => (
+              <li data-location-name={location.name}>
+                <a class="ld-location-card" href={`/locations/${location.slug}/`}>
+                  <span class="ld-card-mark" aria-hidden="true">↗</span>
+                  <strong>{location.name}</strong>
+                  <span>{location.group === 'Bangladesh' ? 'Online consultation' : 'International contact'}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+
+      <div class="ld-panel" data-location-empty hidden>
+        <h2>No matching locations</h2>
+        <p>Try another location name or clear the search to see every contact.</p>
+        <button class="ld-button ld-outline" type="button" data-location-clear>Clear search</button>
+      </div>
+
+      <aside class="ld-cta">
+        <div><h2>Start with a profile assessment</h2><p>Tell us what you want to study, your qualifications and your preferred destination.</p></div>
+        <div class="ld-actions">
+          <a class="ld-button ld-primary" href={assessmentUrl} target="_blank" rel="noopener noreferrer">Get a free assessment <span aria-hidden="true">↗</span></a>
+          <a class="ld-button ld-outline" href={bookingUrl} target="_blank" rel="noopener noreferrer">Book a meeting <span aria-hidden="true">↗</span></a>
+          <a class="ld-button ld-outline" href="/contact/">General enquiry</a>
+        </div>
+      </aside>
     </div>
   </main>
 </SiteLayout>
+<script>
+  const directory = document.querySelector('[data-location-directory]');
+  const search = directory?.querySelector<HTMLElement>('[data-location-search]');
+  const query = search?.querySelector<HTMLInputElement>('input');
+  const status = directory?.querySelector<HTMLElement>('[data-location-status]');
+  const empty = directory?.querySelector<HTMLElement>('[data-location-empty]');
+  if (directory && search && query && status && empty) {
+    const groups = Array.from(directory.querySelectorAll<HTMLElement>('[data-location-group]'), group => ({
+      group,
+      cards: Array.from(group.querySelectorAll<HTMLElement>('[data-location-name]')),
+    }));
+    const update = () => {
+      const value = query.value.trim().toLowerCase();
+      let matches = 0;
+      for (const { group, cards } of groups) {
+        for (const card of cards) {
+          card.hidden = !(card.dataset.locationName ?? '').toLowerCase().includes(value);
+          if (!card.hidden) matches++;
+        }
+        group.hidden = cards.every(card => card.hidden);
+      }
+      empty.hidden = matches !== 0;
+      status.textContent = value ? `${matches} ${matches === 1 ? 'location' : 'locations'} found` : '';
+    };
+    search.hidden = false;
+    query.addEventListener('input', update);
+    empty.querySelector('button')?.addEventListener('click', () => {
+      query.value = '';
+      update();
+      query.focus();
+    });
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('.ld-shortcuts a')) {
+      link.addEventListener('click', () => {
+        const group = document.getElementById(link.hash.slice(1));
+        if (group?.hidden) {
+          query.value = '';
+          update();
+        }
+      });
+    }
+    update();
+  }
+</script>
