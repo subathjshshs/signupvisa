@@ -42,7 +42,7 @@ const steps = studentGuide?.steps ?? [
 <SiteLayout title={studentGuide?.title || location.seoTitle} description={studentGuide?.description || location.seoDescription} settings={getSiteSettings()}>
   <main class="ld">
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
-    <header class="ld-hero">
+    <header class="ld-hero" data-nav-surface="dark">
       <div class="ld-wrap">
         <nav class="ld-crumb" aria-label="Breadcrumb">
           <a href="/">Home</a><span aria-hidden="true">/</span><a href="/locations/">Locations</a><span aria-hidden="true">/</span><span aria-current="page">{location.name}</span>
