@@ -1,14 +1,18 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import LocalStudentPlan from '../../components/LocalStudentPlan.astro';
 import { localStudentGuides } from '../../data/local-student-guides';
-import { assessmentUrl } from '../../data/locations';
-import LocationActions from '../../components/LocationActions.astro';
-import { locations } from '../../data/locations';
+import { assessmentUrl, bookingUrl, locations, type Location } from '../../data/locations';
 import { getSiteSettings } from '../../data/site-config';
-import '../../styles/locations.css';
+import { DESTINATION_IMAGES } from '../../lib/images';
+import '../../styles/location-directory.css';
+
 export const prerender = true;
-export function getStaticPaths() { return locations.filter(location => location.slug !== 'moulvibazar').map(location => ({ params: { slug: location.slug }, props: { location } })); }
+export function getStaticPaths() {
+  return locations
+    .filter(({ slug, office }) => !office && slug !== 'cyprus')
+    .map(location => ({ params: { slug: location.slug }, props: { location } }));
+}
+interface Props { location: Location }
 const { location } = Astro.props;
 const studentGuide = localStudentGuides[location.slug];
 const standardFaqs = [
@@ -19,32 +23,108 @@ const standardFaqs = [
 ];
 const faqs = studentGuide ? [{ q: studentGuide.question, a: studentGuide.answer }, ...studentGuide.faqs, { q: `How can I contact SIGNUP from ${location.name}?`, a: `Call ${location.phone}, email ${location.email}, or use the meeting booking link on this page.` }] : standardFaqs;
 const breadcrumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://signupvisa.com/' }, { '@type': 'ListItem', position: 2, name: 'Our Locations', item: 'https://signupvisa.com/locations/' }, { '@type': 'ListItem', position: 3, name: location.name, item: `https://signupvisa.com/locations/${location.slug}/` }] };
+const isAustralia = location.slug === 'australia';
+const phoneLabel = isAustralia ? '+61 414 310 417' : '+880 1604 194086';
+const whatsapp = 'https://wa.me/' + location.phone.replace(/\D/g, '');
+const services = [
+  { title: 'Study planning', detail: 'Talk through courses, qualifications and destinations.' },
+  { title: 'Admissions', detail: 'Understand application requirements and documents.' },
+  { title: 'Student visa preparation', detail: 'Organise the documents your intended route may require.' },
+  { title: 'Pre-departure', detail: 'Prepare for travel, accommodation and arrival.' },
+];
+const steps = studentGuide?.steps ?? [
+  { title: 'Share your study profile', text: 'Tell us your qualifications, preferred subject, budget and intended intake.' },
+  { title: 'Discuss your options', text: 'Review course fit, costs and which requirements to confirm.' },
+  { title: 'Get your next steps', text: 'Work out what to prepare and which deadlines matter for your application.' },
+];
 ---
-<SiteLayout title={`${studentGuide?.title || location.seoTitle} | SIGNUP Visa & Migration`} description={studentGuide?.description || location.seoDescription} settings={getSiteSettings()}>
-  <main class="l-page">
+
+<SiteLayout title={studentGuide?.title || location.seoTitle} description={studentGuide?.description || location.seoDescription} settings={getSiteSettings()}>
+  <main class="ld">
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
-    <header class="l-hero"><div class="l-wrap">
-      <nav class="l-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/locations/">Our locations</a><span aria-hidden="true">/</span><span aria-current="page">{location.name}</span></nav>
-      <span class="l-eyebrow">{location.group} · SIGNUP CONTACT</span>
-      <h1>{location.heading}<br /><span>{location.headingLocation}</span></h1><p>{studentGuide?.intro || location.intro}</p>{studentGuide && <><p lang="bn" class="text-sm" style="margin-top:12px">{studentGuide.bangla}</p><div class="l-actions mt-5"><a class="l-button l-primary" href={assessmentUrl} target="_blank" rel="noopener noreferrer">Free profile assessment <span aria-hidden="true">↗</span></a><a class="l-button" href={`https://wa.me/${location.phone.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer">Ask a question on WhatsApp ↗</a></div></>}<a class="l-hero-link" href="#contact-heading">Connect with our team <span aria-hidden="true">↓</span></a>
-    </div></header>
-    <div class="l-wrap l-content">
-      <div class="l-layout">
-        <div>
-          <section class="l-panel" aria-labelledby="support-heading"><span class="l-kicker">YOUR NEXT STEP</span><h2 id="support-heading">{studentGuide?.supportHeading || location.supportHeading}</h2><p>{studentGuide?.supportText || location.supportText}</p>
-            <div class="l-services">{[['01', 'Study planning', 'Academic profile and course guidance.'], ['02', 'Admission support', 'Institution and application preparation.'], ['03', 'Visa preparation', 'Guidance on student visa documents.'], ['04', 'Before you travel', 'Pre-departure planning and next steps.']].map(([number, title, text]) => <div><span>{number}</span><h3>{title}</h3><p>{text}</p></div>)}</div>
-            <a class="l-text-link" href={location.guide}>{location.guideLabel} <span aria-hidden="true">→</span></a>
-          </section>
-          {studentGuide ? <LocalStudentPlan guide={studentGuide} /> : (<section class="l-panel" aria-labelledby="process-heading"><h2 id="process-heading">How to get started</h2><ol class="l-steps"><li><span>01</span><div><h3>Share your profile</h3><p>Tell us your qualifications, study goal and preferred intake.</p></div></li><li><span>02</span><div><h3>Discuss your options</h3><p>Talk through course suitability, costs and documents.</p></div></li><li><span>03</span><div><h3>Agree on next steps</h3><p>Understand the support and requirements before proceeding.</p></div></li></ol></section>)}
+    <header class="ld-hero">
+      <div class="ld-wrap">
+        <nav class="ld-crumb" aria-label="Breadcrumb">
+          <a href="/">Home</a><span aria-hidden="true">/</span><a href="/locations/">Locations</a><span aria-hidden="true">/</span><span aria-current="page">{location.name}</span>
+        </nav>
+        <div class="ld-detail-hero">
+          <div>
+            <span class="ld-hero-label">{isAustralia ? 'International contact' : 'Online consultations'}</span>
+            <h1>{location.heading} <span>{location.headingLocation}</span></h1>
+            <p>{studentGuide?.intro || location.intro}</p>
+            {studentGuide && <p class="ld-bangla" lang="bn">{studentGuide.bangla}</p>}
+            <a class="ld-button ld-light" href={assessmentUrl} target="_blank" rel="noopener noreferrer">Get a free assessment <span aria-hidden="true">↗</span></a>
+          </div>
+          <aside class="ld-contact" aria-labelledby="contact-heading">
+            <h2 id="contact-heading">Contact {location.name}</h2>
+            <p>Start online or by phone. Confirm any in-person arrangements before travelling.</p>
+            <dl>
+              <dt>Phone</dt><dd><a href={`tel:${location.phone}`}>{phoneLabel}</a></dd>
+              <dt>Email</dt><dd><a href={`mailto:${location.email}`}>{location.email}</a></dd>
+            </dl>
+            <div class="ld-actions">
+              <a class="ld-button ld-primary" href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>
+              <a class="ld-button ld-outline" href={bookingUrl} target="_blank" rel="noopener noreferrer">Book a meeting <span aria-hidden="true">↗</span></a>
+            </div>
+          </aside>
         </div>
-        <aside class="l-panel l-contact-panel" aria-labelledby="contact-heading"><div class="l-contact-top"><span class="l-kicker">LET’S TALK</span><span class="l-contact-tag">{location.group}</span></div><h2 id="contact-heading">Contact {location.name}</h2><dl><dt>Email</dt><dd><a href={`mailto:${location.email}`}>{location.email}</a></dd><dt>Phone</dt><dd><a href={`tel:${location.phone}`}>{location.phone === '+61414310417' ? '+61 414 310 417' : '+880 1604 194086'}</a></dd></dl>
-          <a class="l-button" href={`https://wa.me/${location.phone.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer">Chat on WhatsApp <span aria-hidden="true">↗</span></a>
-          <p class="l-small">Start online or by phone. Confirm meeting arrangements before travelling.</p><LocationActions />
-        </aside>
       </div>
-      <section class="l-faq l-panel" aria-labelledby="faq-heading"><div class="l-section-heading"><div><span class="l-kicker">BEFORE WE TALK</span><h2 id="faq-heading">Useful questions</h2></div></div>{faqs.map(faq => <details><summary><span>{faq.q}</span><span class="l-faq-plus" aria-hidden="true">+</span></summary><p>{faq.a}</p></details>)}</section>
-      <section class="l-panel" aria-labelledby="guides-heading"><span class="l-kicker">PLAN YOUR APPLICATION</span><h2 id="guides-heading">Explore study destinations and support</h2><p>Use our destination guides to understand course options and preparation before choosing your next step.</p><div class="l-actions"><a class="l-text-link" href="/destinations/cyprus/">Study in Cyprus from Bangladesh <span aria-hidden="true">→</span></a><a class="l-text-link" href="/destinations/australia/">Explore study in Australia <span aria-hidden="true">→</span></a><a class="l-text-link" href="/services/">Admission and student support <span aria-hidden="true">→</span></a></div></section>
-      <nav class="l-other" aria-label="Other locations"><h2>Find another location</h2><div>{locations.filter(l => l.slug !== location.slug).map(l => <a href={`/locations/${l.slug}/`}>{l.name}</a>)}</div></nav>
+    </header>
+    <div class="ld-subnav">
+      <nav class="ld-wrap" aria-label="On this page">
+        <a href="#support-heading">How we help</a><a href="#process-heading">Getting started</a><a href="#faq-heading">Common questions</a>
+      </nav>
+    </div>
+
+    <div class="ld-wrap ld-content">
+      <section aria-labelledby="support-heading">
+        <div class="ld-section-heading"><h2 id="support-heading">{studentGuide?.supportHeading || location.supportHeading}</h2><p>{studentGuide?.supportText || location.supportText}</p></div>
+        <div class="ld-service-grid">
+          {services.map(({ title, detail }) => (
+            <article class="ld-service"><h3>{title}</h3><p>{detail}</p></article>
+          ))}
+        </div>
+      </section>
+
+      <section class="ld-panel" aria-labelledby="process-heading">
+        <div class="ld-section-heading"><h2 id="process-heading">{studentGuide?.planHeading || 'How to get started'}</h2></div>
+        <ol class="ld-steps">
+          {steps.map((step, i) => <li><span aria-hidden="true">{i + 1}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></li>)}
+        </ol>
+        {studentGuide && <details class="ld-detail"><summary>What to prepare for your assessment</summary><ul>{studentGuide.prepare.map(item => <li>{item}</li>)}</ul></details>}
+      </section>
+
+      <section class:list={['ld-panel', { 'ld-australia-guide': isAustralia }]} aria-labelledby="guides-heading">
+        <div>
+          <h2 id="guides-heading">Explore study destinations and support</h2>
+          <p>Compare courses and see what you may need for admission and student visa preparation.</p>
+          <div class="ld-actions">
+            <a class="ld-button ld-primary" href={location.guide}>{location.guideLabel} <span aria-hidden="true">→</span></a>
+            <a class="ld-button ld-outline" href="/services/">See student services <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="ld-trust"><a href="/destinations/cyprus/">Study in Cyprus</a>{!isAustralia && <> · <a href="/destinations/australia/">Study in Australia</a></>}</p>
+          {studentGuide && <p class="ld-trust"><a href="/about/our-team/">Meet the SIGNUP team</a> · <a href="/professional-scope/">Read our service scope</a> · <a href="/privacy/">Privacy policy</a> · <a href="/complaints/">Give feedback</a></p>}
+        </div>
+        {isAustralia && <img class="ld-guide-image" src={DESTINATION_IMAGES.australia} alt="" loading="lazy" decoding="async" />}
+      </section>
+
+      <section class="ld-faq" aria-labelledby="faq-heading">
+        <div class="ld-section-heading"><h2 id="faq-heading">Common questions</h2></div>
+        {faqs.map(({ q, a }) => <details class="ld-detail"><summary>{q}</summary><p>{a}</p></details>)}
+      </section>
+
+      <aside class="ld-cta">
+        <div><h2>Ready to discuss your study plans?</h2><p>Tell us about your goals or book a time to talk.</p></div>
+        <div class="ld-actions">
+          <a class="ld-button ld-primary" href={bookingUrl} target="_blank" rel="noopener noreferrer">Book a meeting <span aria-hidden="true">↗</span></a>
+          <a class="ld-button ld-outline" href="/contact/">General enquiry <span aria-hidden="true">→</span></a>
+        </div>
+      </aside>
+
+      <nav class="ld-other" aria-label="Other locations">
+        <h2>Find another location</h2>
+        <ul>{locations.filter(item => item.slug !== location.slug).map(item => <li><a href={`/locations/${item.slug}/`}>{item.name}</a></li>)}</ul>
+      </nav>
     </div>
   </main>
 </SiteLayout>
