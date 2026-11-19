@@ -6,7 +6,8 @@ import { assessmentUrl } from '../data/locations';
 interface Props { post: BlogPost; preview?: boolean; related?: BlogPost[] }
 const {post, preview = false, related = []} = Astro.props;
 const rawHtml = renderBlogMarkdown(post.body_markdown);
-const headingSlugs = new Set(['story-start', 'signup-story-prose', 'signup-story-progress-bar', 'signup-story-cta-title', 'signup-story-related-title', 'signup-story-section-count', 'signup-story-font-size']);
+const headingText = (value: string) => value.replace(/<[^>]*>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+const headingSlugs = new Set(['story-start', 'signup-story-prose', 'signup-story-progress-bar', 'signup-story-cta-title', 'signup-story-related-title', 'signup-story-section-count', 'signup-story-font-size', 'signup-story-faq']);
 const outline: {id:string; text:string; level:number}[] = [];
 function slugify(value:string) {
   return value.toLowerCase().replace(/<[^>]*>/g,'').replace(/&[^;]+;/g,' ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70) || 'section';
@@ -17,9 +18,25 @@ const html = rawHtml.replace(/<(h[23])>([\s\S]*?)<\/\1>/g,(_full,tag:string,text
   let id=base, i=2;
   while(headingSlugs.has(id)) id=base+'-'+i++;
   headingSlugs.add(id);
-  outline.push({id,text:text.replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>'),level:Number(tag[1])});
+  outline.push({ id, text: headingText(text), level: Number(tag[1]) });
   return '<'+tag+' id="' + id + '"' +'>'+text+'</'+tag+'>';
 });
+// Read only explicitly authored FAQ sections. Render answers through the same Markdown
+// pipeline as the article, so formatting is consistent and author HTML stays escaped.
+const headings = [...html.matchAll(/<h([234])(?: id="([^"]+)")?>([\s\S]*?)<\/h\1>/g)];
+const faqHeading = headings.findIndex(match => /^(?:faqs?|frequently asked questions|common questions)\b/i.test(headingText(match[3]).trim()));
+const faqItems: { question: string; answer: string }[] = [];
+if (faqHeading >= 0) {
+  const level = Number(headings[faqHeading][1]);
+  for (let i = faqHeading + 1; i < headings.length && faqItems.length < 6; i++) {
+    const heading = headings[i];
+    if (Number(heading[1]) <= level) break;
+    const question = headingText(heading[3]).trim();
+    const start = heading.index! + heading[0].length;
+    const answer = html.slice(start, headings[i + 1]?.index).trim();
+    if (question && answer) faqItems.push({ question, answer });
+  }
+}
 const date=post.published_at||post.legacy_published_at||post.created_at;
 const formatted = new Intl.DateTimeFormat('en',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Dhaka'}).format(new Date(date));
 const words = post.body_markdown.match(/[\p{L}\p{N}\p{M}]+/gu)?.length ?? 0;
@@ -29,29 +46,29 @@ const relatedPosts=related.filter(item=>item.id!==post.id).slice(0,3);
 ---
 <article class="signup-story" id="story-start">
   <div class="signup-story-progress" aria-hidden="true"><span id="signup-story-progress-bar"></span></div>
-  <div class="story-hero" data-nav-surface="dark">
+  <header class="story-hero" data-nav-surface="light">
   <div class="signup-story-shell">
     <nav class="signup-story-crumb" aria-label="Breadcrumb">
       <a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">Study guides</a><span aria-hidden="true">/</span><span>{post.category}</span>
     </nav>
     {preview && <div class="signup-story-preview" role="status">Private preview · {post.status} — this article is not publicly indexed.</div>}
-    <header class="signup-story-heading">
+    <div class="signup-story-heading">
       <div class="signup-story-heading-copy">
         <div class="signup-story-topline"><span class="signup-story-topic">{post.category}</span></div>
         <h1>{post.title}</h1>
         {post.excerpt && <p class="signup-story-deck">{post.excerpt}</p>}
         <div class="signup-story-meta">
           <span class="signup-story-avatar" aria-hidden="true">S</span>
-          <div><strong>{post.author}</strong><span><time datetime={date}>{formatted}</time><span aria-hidden="true"> · </span>{readTime} min read</span></div>
+          <div><strong>{post.author}</strong><span><time datetime={date}>{formatted}</time><span aria-hidden="true"> · </span>{readTime} min read{outline.length > 0 && <> <span aria-hidden="true"> · </span>{outline.length} {outline.length === 1 ? "section" : "sections"}</>}</span></div>
         </div>
-        <a class="story-jump" href="#signup-story-prose">Start reading <span aria-hidden="true">↓</span></a>
+        <div class="story-hero-links">
+          <a class="story-jump" href="#signup-story-prose">Start reading <span aria-hidden="true">↓</span></a>
+          {faqItems.length > 0 && <a class="story-jump" href="#signup-story-faq">Jump to FAQs <span aria-hidden="true">↓</span></a>}
+        </div>
       </div>
-    </header>
-    {cover ? (
-      <figure class="signup-story-cover"><img src={cover} alt="" decoding="async" fetchpriority="high"/></figure>
-    ) : null}
+    </div>
   </div>
-  </div>
+  </header>
   <div class="signup-story-shell">
     <div class="signup-story-reading">
       <aside class="signup-story-aside">
@@ -66,32 +83,45 @@ const relatedPosts=related.filter(item=>item.id!==post.id).slice(0,3);
         </div>
       </aside>
       <div class="signup-story-body">
+        {cover && <figure class="signup-story-cover"><img src={cover} alt="" decoding="async" fetchpriority="high" /></figure>}
         {outline.length>0 && <details class="signup-story-mobile-toc">
           <summary><span>In this guide <small>Jump to any section</small></span><span aria-hidden="true">⌄</span></summary>
           <nav aria-label="Jump to a section">{outline.map((item,index)=><a data-story-mobile-section={item.id} aria-current={index===0?'location':undefined} href={'#'+item.id}>{item.text}</a>)}</nav>
         </details>}
         <div class="signup-story-reader-bar" hidden>
-          <span>Reading settings</span>
+          <span>Text size</span>
           <div class="signup-story-font-controls" role="group" aria-label="Article text size">
-            
             <button type="button" data-story-font="smaller" aria-label="Decrease article text size">A−</button>
             <output id="signup-story-font-size" aria-label="Current article text size" aria-live="polite" aria-atomic="true">Normal</output>
             <button type="button" data-story-font="larger" aria-label="Increase article text size">A+</button>
           </div>
         </div>
         <div class="signup-story-prose" id="signup-story-prose" tabindex="-1" set:html={html} />
-        <section class="signup-story-assessment" aria-labelledby="signup-story-cta-title">
-          <div class="signup-story-assessment-copy">
-            <h2 id="signup-story-cta-title">Talk through your study options</h2>
-            <p>Share your qualifications and goals for a free profile assessment with SIGNUP.</p>
-            <a href={assessmentUrl} target="_blank" rel="noopener noreferrer">Start my free profile assessment <span aria-hidden="true">↗</span></a>
-            <small>No admission or visa outcome is guaranteed.</small>
-          </div>
-        </section>
         {post.legacy_source_url && !post.legacy_redirect_verified && <p class="signup-story-original">This guide was originally published on SIGNUP's Blogger archive. <a href={post.legacy_source_url} rel="noopener noreferrer" target="_blank">View original article ↗</a></p>}
         <p class="signup-story-note">Information may change over time. Confirm current fees, admission criteria, scholarships and visa requirements with official institutions and authorities. SIGNUP offers application guidance; final decisions rest with the relevant institutions and authorities.</p>
         <div class="signup-story-end-links"><a href="/blog/">← Browse more guides</a><a href="#story-start">Back to top ↑</a><a href={assessmentUrl} target="_blank" rel="noopener noreferrer">Assess my profile ↗</a></div>
       </div>
+      <aside class="story-support" aria-label="Article questions and study support">
+        {faqItems.length > 0 && (
+          <section class="story-faq" aria-labelledby="signup-story-faq">
+            <h2 id="signup-story-faq">Frequently asked questions</h2>
+            {faqItems.map(({ question, answer }) => (
+              <details>
+                <summary>{question}</summary>
+                <div class="story-faq-answer" set:html={answer} />
+              </details>
+            ))}
+          </section>
+        )}
+        <section class="signup-story-assessment" aria-labelledby="signup-story-cta-title">
+          <div class="signup-story-assessment-copy">
+            <h2 id="signup-story-cta-title">Talk through your application</h2>
+            <p>Share your qualifications and goals for a free profile assessment with SIGNUP.</p>
+            <a href={assessmentUrl} target="_blank" rel="noopener noreferrer">Get a free profile assessment <span aria-hidden="true">↗</span></a>
+            <small>No admission or visa outcome is guaranteed.</small>
+          </div>
+        </section>
+      </aside>
     </div>
 
     {relatedPosts.length>0 && <section class="signup-story-related" aria-labelledby="signup-story-related-title">
@@ -194,33 +224,27 @@ const relatedPosts=related.filter(item=>item.id!==post.id).slice(0,3);
 
 <style>
   .signup-story{--reader-font:18px;--ink:#152b49;--muted:#465d78;--blue:#1955a8;--line:#d9e7f6;--sticky:clamp(105px,14vw,175px);color:var(--ink);background:#f5f9fe;padding-bottom:clamp(46px,8vw,90px)}
-  .signup-story-shell{width:min(1140px,calc(100% - 48px));margin-inline:auto}
+  .signup-story-shell{width:min(1340px,calc(100% - 48px));margin-inline:auto}
   .signup-story-progress{position:fixed;inset:0 0 auto;height:3px;z-index:100;pointer-events:none}
   .signup-story-progress span{display:block;width:100%;height:100%;background:#3c9cff;transform:scaleX(0);transform-origin:left}
-  .story-hero{background:radial-gradient(ellipse at 85% 0%,#2b63a1,transparent 65%),linear-gradient(120deg,#101f38,#193d6d);color:#fff;padding:14px 0 clamp(24px,5vw,54px)}
-  .signup-story-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;color:#c5ddf7;font-size:.85rem}
+  .story-hero{background:radial-gradient(ellipse at 88% 8%,#d8eaff,transparent 68%),linear-gradient(115deg,#f5f9ff,#eaf4ff);color:var(--ink);border-bottom:1px solid var(--line);padding:12px 0 clamp(16px,3vw,33px)}
+  .signup-story-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;color:#315781;font-size:.85rem}
   .signup-story-crumb a{padding-block:8px;color:inherit;text-decoration:underline;text-underline-offset:4px}
   .signup-story-preview{margin-top:14px;padding:10px 13px;background:#fff4d4;color:#674d14;border-radius:10px;font-size:.88rem}
-  .signup-story-heading{padding-block:clamp(18px,4vw,40px) clamp(16px,3vw,32px)}
+  .signup-story-heading{padding-block:clamp(12px,3vw,28px) 0}
   .signup-story-heading-copy{animation:story-enter .45s ease-out both}
-  .signup-story-topic{display:inline-block;padding:4px 10px;border:1px solid #9dc8f6a0;border-radius:999px;background:#23568d82;color:#e7f3ff;font-weight:720;font-size:.8rem}
-  .signup-story-heading h1{font-size:clamp(2.4rem,6.6vw,4.8rem);line-height:1.035;letter-spacing:-.055em;font-weight:790;margin:13px 0 0;max-width:22ch;text-wrap:balance;overflow-wrap:anywhere}
-  .signup-story-deck{margin:14px 0 0;color:#deebfb;max-width:62ch;font-size:clamp(1rem,2vw,1.2rem);line-height:1.6;overflow-wrap:anywhere}
+  .signup-story-topic{display:inline-block;padding:4px 10px;border:1px solid #c0d9f4;border-radius:999px;background:#fff;color:#204f89;font-weight:720;font-size:.8rem}
+  .signup-story-heading h1{font-size:clamp(2.25rem,5.5vw,4.45rem);line-height:1.035;letter-spacing:-.055em;font-weight:790;margin:13px 0 0;max-width:29ch;text-wrap:balance;overflow-wrap:anywhere}
+  .signup-story-deck{margin:14px 0 0;color:#375674;max-width:68ch;font-size:clamp(1rem,2vw,1.2rem);line-height:1.6;overflow-wrap:anywhere}
   .signup-story-meta{display:flex;align-items:center;gap:11px;margin-top:20px;overflow-wrap:anywhere}
   .signup-story-avatar{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:13px;background:#dcecff;color:#194c8b;font-weight:800}
   .signup-story-meta div{display:grid;gap:2px}
-  .signup-story-meta div>span{font-size:.83rem;color:#ccdef4}
-  .story-jump{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin-top:12px;color:#e1efff;font-weight:720;text-decoration:underline;text-underline-offset:4px}
-  .signup-story-cover{margin:0;border:1px solid #ffffff50;border-radius:20px;overflow:hidden;background:#10284b;box-shadow:0 16px 36px #08172b50}
-  .signup-story-cover img{display:block;width:100%;height:auto;max-height:min(65vh,510px);object-fit:contain}
-  @media(min-width:761px){
-    .signup-story-cover{border:0;border-radius:0;overflow:visible;background:transparent;box-shadow:none}
-    .signup-story-cover img{
-      width:auto;max-width:100%;max-height:min(72vh,640px);margin-inline:auto;
-      border-radius:20px;box-shadow:0 0 0 1px #ffffff50,0 16px 36px #08172b50
-    }
-  }
-  .signup-story-reading{display:grid;grid-template-columns:minmax(0,218px) minmax(0,760px);gap:clamp(20px,4.5vw,60px);justify-content:center;align-items:start;padding-top:clamp(20px,5vw,50px)}
+  .signup-story-meta div>span{font-size:.83rem;color:#3f5874}
+  .story-hero-links{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px}
+  .story-jump{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:#194e90;font-weight:720;text-decoration:underline;text-underline-offset:4px}
+  .signup-story-cover{margin:0 0 17px}
+  .signup-story-cover img{display:block;width:auto;max-width:100%;height:auto;max-height:min(67vh,620px);object-fit:contain;margin-inline:auto;border-radius:13px}
+  .signup-story-reading{display:grid;grid-template-columns:minmax(0,205px) minmax(0,790px);gap:clamp(16px,2.3vw,30px);justify-content:center;align-items:start;padding-top:clamp(20px,5vw,50px)}
   .signup-story-aside{position:sticky;top:var(--sticky);max-height:calc(100dvh - var(--sticky) - 20px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
   .signup-story-aside-inner,.signup-story-body,.signup-story-related-card{border:1px solid var(--line);border-radius:18px;background:#fff}
   .signup-story-aside-inner{padding:12px}
@@ -233,7 +257,7 @@ const relatedPosts=related.filter(item=>item.id!==post.id).slice(0,3);
   .signup-story-toc-link[aria-current],.signup-story-mobile-toc a[aria-current]{font-weight:740}
   .signup-story-side-links{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
   .signup-story-side-links a{color:var(--blue);font-weight:700}
-  .signup-story-body{min-width:0;padding:clamp(18px,4vw,44px)}
+  .signup-story-body{min-width:0;padding:clamp(15px,2.8vw,32px)}
   .signup-story-mobile-toc{display:none}
   .signup-story-reader-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:7px 12px;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.86rem;font-weight:700}
   .signup-story-reader-bar[hidden]{display:none}
@@ -262,8 +286,24 @@ const relatedPosts=related.filter(item=>item.id!==post.id).slice(0,3);
   .signup-story-prose :global(th),.signup-story-prose :global(td){padding:.55em;border:1px solid var(--line);text-align:start}
   .signup-story-prose :global(th){background:#eaf4ff}
   .signup-story-prose :global(pre){max-width:100%;overflow:auto;padding:1em;background:#edf5ff;border-radius:10px}
-  .signup-story-assessment{margin-top:28px;padding:clamp(17px,4vw,29px);border:1px solid #c6ddf6;border-radius:15px;background:linear-gradient(120deg,#dfedff,#f5faff)}
+  .story-support{grid-column:2;min-width:0;display:grid;gap:12px;align-content:start}
+  .story-faq{padding:13px;border:1px solid var(--line);border-radius:15px;background:#fff;overflow-wrap:anywhere}
+  .story-faq h2{font-size:1.02rem;font-weight:780;line-height:1.2;margin:3px 0 10px;scroll-margin-top:var(--sticky)}
+  .story-faq details{border-top:1px solid var(--line)}
+  .story-faq details[open]{background:#f4f9ff}
+  .story-faq summary{min-height:44px;padding:10px 6px;color:#234c7b;cursor:pointer;font-size:.9rem;font-weight:690}
+  .story-faq-answer{padding:0 8px 10px;color:var(--muted);font-size:.9rem;line-height:1.57}
+  .story-faq-answer :global(p){margin:0 0 8px}
+  .story-faq-answer :global(p:last-child){margin-bottom:0}
+  .story-faq-answer :global(ul),.story-faq-answer :global(ol){margin:0 0 8px;padding-inline-start:20px}
+  .story-faq-answer :global(ul){list-style:disc}
+  .story-faq-answer :global(ol){list-style:decimal}
+  .story-faq-answer :global(a){color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+  .story-faq-answer :global(a:focus-visible){outline:3px solid #5d9bef;outline-offset:2px}
+  .signup-story-assessment{padding:clamp(17px,4vw,29px);border:1px solid #c6ddf6;border-radius:15px;background:linear-gradient(120deg,#dfedff,#f5faff)}
   .signup-story-assessment h2,.signup-story-related-head h2{margin:0;font-size:clamp(1.42rem,3vw,2rem);letter-spacing:-.036em;line-height:1.15;font-weight:780}
+  .story-support .signup-story-assessment h2{font-size:clamp(1.18rem,2vw,1.55rem)}
+  .story-support .signup-story-assessment a{font-size:.9rem}
   .signup-story-assessment p{margin:7px 0 12px;color:var(--muted)}
   .signup-story-assessment a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border-radius:9px;background:var(--blue);color:#fff;text-decoration:none;font-weight:720}
   .signup-story-assessment small{display:block;margin-top:7px;color:var(--muted)}
@@ -287,10 +327,16 @@ const relatedPosts=related.filter(item=>item.id!==post.id).slice(0,3);
   .signup-story-related-read{display:inline-flex;align-items:center;gap:5px;min-height:44px;color:var(--blue);font-weight:710;font-size:.88rem}
   .signup-story :is(a,button,summary):focus-visible{outline:3px solid #5d9bef;outline-offset:3px}
   @keyframes story-enter{from{opacity:.65;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+  @media(min-width:1180px){
+    .signup-story-reading{grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,260px)}
+    .story-support{grid-column:3;position:sticky;top:var(--sticky);max-height:calc(100dvh - var(--sticky) - 20px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:4px}
+    .story-support .signup-story-assessment{padding:15px}
+  }
   @media(max-width:760px){
     .signup-story{--reader-font:17px}
     .signup-story-shell{width:calc(100% - 28px)}
     .signup-story-reading{display:block}
+    .story-support{margin-top:14px}
     .signup-story-aside{display:none}
     .signup-story-mobile-toc{display:block;margin-bottom:14px;padding:0 10px;border:1px solid var(--line);border-radius:11px;background:#eff6ff}
     .signup-story-mobile-toc summary{display:flex;align-items:center;justify-content:space-between;min-height:49px;cursor:pointer;font-weight:750;list-style:none}
