@@ -106,25 +106,19 @@ const active = (url: string) => url === '/' ? currentPath === '/' : currentPath.
   .signup-nav-shell { position: relative; isolation: isolate; height: 72px; width: 100%; max-width: 1600px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 0 9px 0 21px; background: linear-gradient(180deg,rgba(255,255,255,.995),rgba(248,250,253,.985)); border: 1px solid rgba(224,232,243,.96); border-radius: 100px; box-shadow: 0 10px 34px rgba(11,34,67,.13),inset 0 1px 0 rgba(255,255,255,.92); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); transition: height .32s ease,border-radius .32s ease,box-shadow .32s ease,background .32s ease; }
   /* Water-fill reveal: one calm, soft-blue surface rises from bottom to top.
      Only the main SECTION theme changes this mask; individual cards/text cannot. */
-  .signup-nav-shell::before,.signup-nav-shell::after {
+  .signup-nav-shell::before {
     content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1;
     pointer-events: none; will-change: clip-path;
     clip-path: polygon(0 110%,16% 106%,32% 109%,48% 103%,64% 108%,80% 105%,100% 110%,100% 110%,0 110%);
     transition: clip-path .72s cubic-bezier(.22,.82,.24,1);
   }
-  .signup-nav-shell::before {
-    background: linear-gradient(108deg,#dcecff 0%,#c9e2ff 37%,#d5e9ff 65%,#e5f2ff 100%);
-  }
-  .signup-nav-shell::after {
-    background: linear-gradient(176deg,rgba(255,255,255,.45),transparent 68%);
-  }
-  .signup-header[data-nav-theme="blue"] .signup-nav-shell::before,
-  .signup-header[data-nav-theme="blue"] .signup-nav-shell::after {
+  .signup-nav-shell::before { background: #f3f7fc; }
+  .signup-header[data-nav-theme="blue"] .signup-nav-shell::before {
     clip-path: polygon(0 -10%,16% -7%,32% -9%,48% -5%,64% -8%,80% -6%,100% -10%,100% 110%,0 110%);
   }
   .signup-header[data-nav-theme="blue"] .signup-nav-shell {
-    border-color: rgba(145,187,237,.78);
-    box-shadow: 0 13px 31px rgba(23,74,141,.16),inset 0 1px 0 rgba(255,255,255,.8);
+    border-color: #d9e5f2;
+    box-shadow: 0 8px 24px rgba(23,74,141,.10),inset 0 1px 0 rgba(255,255,255,.8);
   }
   .signup-header[data-nav-theme="blue"] .signup-nav-link,
   .signup-header[data-nav-theme="blue"] .signup-nav-trigger,
@@ -134,7 +128,7 @@ const active = (url: string) => url === '/' ? currentPath === '/' : currentPath.
   .signup-header[data-nav-theme="blue"] .signup-nav-link.is-current,
   .signup-header[data-nav-theme="blue"] .signup-nav-trigger.is-current,
   .signup-header[data-nav-theme="blue"] .signup-nav-trigger[aria-expanded=true] {
-    color: #0c4696; background: rgba(21,83,172,.10);
+    color: #0c4696; background: #e4effc;
   }
   .signup-header .signup-nav-link,.signup-header .signup-nav-trigger,
   .signup-header .signup-nav-email,.signup-header .signup-nav-chevron,
@@ -142,12 +136,12 @@ const active = (url: string) => url === '/' ? currentPath === '/' : currentPath.
     transition: color .4s ease,background-color .4s ease,box-shadow .4s ease;
   }
   @supports not (clip-path: polygon(0 0,100% 0,100% 100%,0 100%)) {
-    .signup-header[data-nav-theme="blue"] .signup-nav-shell { background: #d9eaff; }
-    .signup-nav-shell::before,.signup-nav-shell::after { display: none; }
+    .signup-header[data-nav-theme="blue"] .signup-nav-shell { background: #f3f7fc; }
+    .signup-nav-shell::before { display: none; }
   }
   .signup-header.is-scrolled { padding: 0; }
   .signup-header.is-scrolled .signup-nav-shell { max-width: none; height: 63px; border-radius: 0 0 18px 18px; box-shadow: 0 9px 27px rgba(11,34,67,.15),inset 0 1px 0 #fff; }
-  .signup-header.is-scrolled[data-nav-theme="blue"] .signup-nav-shell { box-shadow: 0 9px 25px rgba(23,74,141,.17),inset 0 1px 0 rgba(255,255,255,.85); }
+  .signup-header.is-scrolled[data-nav-theme="blue"] .signup-nav-shell { box-shadow: 0 7px 20px rgba(23,74,141,.12),inset 0 1px 0 rgba(255,255,255,.85); }
 
   .signup-nav-logo { display: flex; flex: 0 0 auto; align-items: center; min-width: 0; }
   .signup-nav-logo-desktop { display: inline-flex; align-items: center; }
@@ -221,7 +215,7 @@ const active = (url: string) => url === '/' ? currentPath === '/' : currentPath.
     .signup-mobile-cta { justify-content: space-between; margin: 9px 5px 2px; }
   }
   @media (max-width: 400px) { .signup-mobile-submenu { grid-template-columns: 1fr; } .signup-nav-logo-mobile-badge { width: 43px; height: 43px; } }
-  @media (prefers-reduced-motion: reduce) { .signup-header,.signup-nav-shell,.signup-nav-shell::before,.signup-nav-shell::after,.signup-mobile-trigger span,.signup-nav-chevron,.signup-destination,.signup-simple-item,.signup-dropdown,.signup-mobile-panel,.signup-nav-cta,.signup-mobile-cta,.signup-item-arrow { animation: none !important; transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .signup-header,.signup-nav-shell,.signup-nav-shell::before,.signup-mobile-trigger span,.signup-nav-chevron,.signup-destination,.signup-simple-item,.signup-dropdown,.signup-mobile-panel,.signup-nav-cta,.signup-mobile-cta,.signup-item-arrow { animation: none !important; transition: none !important; } }
 </style>
 
 <script>
@@ -323,13 +317,13 @@ const active = (url: string) => url === '/' ? currentPath === '/' : currentPath.
     });
     window.addEventListener('resize', () => { if (window.innerWidth > 1080) closeMobile(); else closeDesktop(); }, { passive: true });
     const shell = header.querySelector<HTMLElement>('.signup-nav-shell');
-    // Read only the PRIMARY section surface below the navbar, never the background
-    // of text, images, links or cards. Two modes only: light (white) and blue.
+    // Read the primary section or an explicitly marked page hero below the navbar.
     const majorSurfaceForPoint=(target:HTMLElement):NavTheme => {
       const sections:HTMLElement[]=[];
       let main:HTMLElement|null=null;
       for(let node:HTMLElement|null=target;node && node!==document.body;node=node.parentElement){
-        if(node.tagName==='SECTION'||node.tagName==='FOOTER')sections.push(node);
+        const markedHero=node.tagName==='HEADER' && Boolean(node.dataset.navSurface);
+        if(node.tagName==='SECTION'||node.tagName==='FOOTER'||markedHero)sections.push(node);
         else if(node.tagName==='MAIN'&&!main)main=node;
       }
       // Outermost wide section wins: an inner card cannot override its parent.
