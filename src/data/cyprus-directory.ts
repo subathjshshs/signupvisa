@@ -26,7 +26,6 @@ export const northernCyprusInstitutions: CyprusInstitution[] = [
   { name: 'European Leadership University', region: 'Northern Cyprus', type: 'Private university', city: 'Nicosia', website: 'https://elu.edu.tr/' },
   { name: 'European University of Lefke', region: 'Northern Cyprus', type: 'Private university', city: 'Lefke', website: 'https://www.eul.edu.tr/' },
   { name: 'Girne American University', region: 'Northern Cyprus', type: 'Private university', city: 'Kyrenia', website: 'https://www.gau.edu.tr/' },
-  { name: 'International Final University', region: 'Northern Cyprus', type: 'Private university', city: 'Kyrenia', website: 'https://www.final.edu.tr/en/home' },
   { name: 'International Alasia University', region: 'Northern Cyprus', type: 'Private university', city: 'Nicosia', website: 'https://www.iau.edu.tr/' },
   { name: 'İstanbul Technical University – TRNC Campus', region: 'Northern Cyprus', type: 'University campus', city: 'Famagusta', website: 'https://www.itu.edu.tr/' },
   { name: 'Middle East Technical University – Northern Cyprus Campus', region: 'Northern Cyprus', type: 'University campus', city: 'Güzelyurt', website: 'https://ncc.metu.edu.tr/' },
