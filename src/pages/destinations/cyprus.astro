@@ -1,11 +1,11 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import PartnerLogos from '../../components/PartnerLogos.astro';
 import { getSiteSettings } from '../../data/site-config';
 import { DESTINATION_IMAGES } from '../../lib/images';
+import { northernCyprusInstitutions, republicUniversities, republicColleges } from '../../data/cyprus-directory';
+import type { CyprusInstitution } from '../../data/cyprus-directory';
 import '../../styles/cyprus.css';
 
-// Partners are read from the same published Worker data as the homepage.
 export const prerender = false;
 Astro.response.headers.set('Cache-Control', 'no-store');
 
@@ -14,10 +14,11 @@ const origin = 'https://signupvisa.com';
 const assessment = '/contact/?destination=cyprus#enquiry';
 const image = DESTINATION_IMAGES.cyprus;
 const sources = {
-  english: 'https://highereducation.ac.cy/en/spoudes-cyprus/gnosi-anglikis-glossa',
-  fees: 'https://www.uclancyprus.ac.cy/study/admissions/fees-scholarships/',
-  migration: 'https://www.gov.cy/mip-md/en/documents/students/',
-  accreditation: 'https://www.dipae.ac.cy/index.php/en/',
+  republicRegister: 'https://highereducation.ac.cy/en/',
+  northernRegister: 'https://yodak.gov.ct.tr/',
+  republicMigration: 'https://www.gov.cy/mip-md/en/documents/students/',
+  republicAccreditation: 'https://www.dipae.ac.cy/index.php/en/',
+  northernResidence: 'https://permissions.gov.ct.tr/',
 };
 const breadcrumbs = {
   '@context': 'https://schema.org',
@@ -26,31 +27,28 @@ const breadcrumbs = {
     '@type': 'ListItem', position: i + 1, name, item: new URL(url, origin).href,
   })),
 };
-const tabs = [
-  ['programmes', 'Partners'], ['overview', 'Overview'], ['requirements', 'English'],
-  ['costs', 'Budget'], ['application', 'How to apply'], ['questions', 'FAQs'],
+const faqItems = [
+  { q: 'What is the difference between the Republic of Cyprus and Northern Cyprus?', a: 'They have different higher-education registers, institutional frameworks and immigration procedures. Compare the region and exact institution before choosing a course. The admission and entry guidance on this page is separated for that reason.' },
+  { q: 'Can I apply to a Cyprus university after HSC?', a: 'Many institutions consider a recognised secondary-school qualification, but admission depends on your grades, subjects, programme and any additional requirements. The institution must confirm your eligibility.' },
+  { q: 'Can I apply with a Diploma or study gap?', a: 'Possibly. The institution needs to assess your qualification level, subject relevance, transcripts and study history. Credit transfer or advanced standing is never automatic.' },
+  { q: 'Can I study without IELTS?', a: 'Some institutions accept other English tests, their own assessment or an approved prior-medium-of-instruction route. Requirements vary by institution and programme; obtain written confirmation before applying.' },
+  { q: 'Are tuition fees and scholarships the same for every course?', a: 'No. Fees and scholarship conditions can vary by programme, study level, nationality, intake and payment method. Ask for a current written fee offer and check what is included.' },
+  { q: 'Does admission guarantee a visa or entry?', a: 'No. An offer of admission is not a guarantee of entry permission or residence approval. The relevant authorities make immigration decisions under the rules that apply to the chosen region.' },
+  { q: 'Can students work while studying?', a: 'Work eligibility and permitted hours depend on the applicable regional rules, student status and current restrictions. Do not rely on a general claim; confirm your eligibility with the relevant authority before budgeting for employment.' },
 ];
-const routes = [
-  { title: 'English foundation', detail: 'An accredited preparation route for eligible students working toward degree entry.' },
-  { title: 'Diploma or bachelor’s', detail: 'Compare entry after HSC, A levels or an equivalent qualification.' },
-  { title: 'Postgraduate', detail: 'Find graduate programmes that fit your degree and subject background.' },
-];
-const steps = [
-  { title: 'Share your profile', detail: 'Tell us your results, preferred subject and budget.' },
-  { title: 'Compare your options', detail: 'Confirm the programme, intake, fees and English requirements.' },
-  { title: 'Prepare your documents', detail: 'Gather records and follow the institution’s instructions for admission and student entry.' },
-];
-const documents = ['Passport', 'Academic certificates and transcripts', 'English results, if available', 'Preferred course and intake', 'Estimated budget'];
-const questions = [
-  { title: 'Can I apply after HSC?', answer: 'Share your subjects and grades so the institution can assess equivalency and confirm any course-specific requirements.' },
-  { title: 'Can I study in Cyprus without IELTS?', answer: 'The Republic of Cyprus lists alternatives including PTE Academic and TOEFL iBT. Ask your institution which evidence it accepts for your route.', link: sources.english, label: 'Official English criteria' },
-  { title: 'When should I apply?', answer: 'Ask your institution for the international deadline for your chosen intake. Allow time to gather documents and complete any entry-permit steps.' },
-  { title: 'Does admission include permission to travel?', answer: 'The institution decides admission. Confirm entry and residence steps with the institution and the relevant authorities before booking travel.', link: sources.migration, label: 'Official student entry guidance' },
-  { title: 'Which part of Cyprus does this guide cover?', answer: 'The admissions and entry guidance here applies to the Republic of Cyprus. For Northern Cyprus, confirm the institution, programme recognition and applicable entry process separately.' },
-];
+
+function institutionCard(institution: CyprusInstitution, index: number) {
+  return institution;
+}
+const northernFeatured = northernCyprusInstitutions.filter((institution) => institution.representative);
+const northernOther = northernCyprusInstitutions.filter((institution) => !institution.representative);
+const republicPrivate = republicUniversities.filter((institution) => institution.type === 'Private university');
+const republicPublic = republicUniversities.filter((institution) => institution.type === 'Public university');
+const title = 'Study in Cyprus from Bangladesh | Universities, Fees & Admissions';
+const description = 'Explore universities and colleges in the Republic of Cyprus and Northern Cyprus. Compare study options, understand Bangladesh entry requirements and get admissions guidance from SIGNUP Visa & Migration.';
 ---
 
-<SiteLayout title="Study in Cyprus from Bangladesh: Costs & Requirements" description="Compare study routes, English requirements and costs for studying in Cyprus from Bangladesh. Explore SIGNUP’s Cyprus partners and request a free assessment." settings={getSiteSettings()} socialImage={image} socialImageAlt="Cyprus flag beside the sea at sunset">
+<SiteLayout title={title} description={description} settings={getSiteSettings()} socialImage={image} socialImageAlt="Cyprus coastline">
   <main class="cy-page">
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
     <header class="cy-hero">
@@ -62,135 +60,289 @@ const questions = [
         </nav>
         <div class="cy-hero-grid">
           <div class="cy-hero-copy">
-            <p class="cy-kicker">Admissions guidance for Bangladeshi students</p>
+            <p class="cy-kicker">Study destination guide · Bangladesh</p>
             <h1>Study in Cyprus <span>from Bangladesh</span></h1>
-            <p class="cy-lead">Find a course that fits, see what it could cost and get help preparing your application.</p>
+            <p class="cy-lead">Compare universities, colleges, study routes and costs across the Republic of Cyprus and Northern Cyprus—with clear guidance before you apply.</p>
             <div class="cy-actions">
-              <a class="cy-button cy-primary" href={assessment}>Get a free Cyprus assessment <span aria-hidden="true">↗</span></a>
-              <a class="cy-button cy-outline" href="#programmes">Explore partners <span aria-hidden="true">↓</span></a>
+              <a class="cy-button cy-primary" href={assessment}>Check my eligibility <span aria-hidden="true">↗</span></a>
+              <a class="cy-button cy-outline" href="#regions">Explore both regions <span aria-hidden="true">↓</span></a>
             </div>
-            <p class="cy-hero-note">We’ll discuss your course fit, budget and next steps.</p>
+            <p class="cy-hero-note">Your course, academic background and budget should guide the decision—not a one-size-fits-all promise.</p>
           </div>
           <figure class="cy-hero-image">
-            <img src={image} alt="Cyprus flag beside the sea at sunset" width="1920" height="1342" fetchpriority="high" decoding="async" />
+            <img src={image} alt="Cyprus coastline" width="1920" height="1342" fetchpriority="high" decoding="async" />
           </figure>
         </div>
       </div>
     </header>
 
     <nav class="cy-jump" aria-label="On this page">
-      <ul class="cy-wrap">{tabs.map(([id, label]) => <li><a href={'#' + id}>{label}</a></li>)}</ul>
+      <ul class="cy-wrap">
+        <li><a href="#regions">Choose region</a></li>
+        <li><a href="#northern">Northern Cyprus</a></li>
+        <li><a href="#republic">Republic of Cyprus</a></li>
+        <li><a href="#eligibility">Eligibility</a></li>
+        <li><a href="#budget">Budget</a></li>
+        <li><a href="#admissions">Admissions</a></li>
+        <li><a href="#faqs">FAQs</a></li>
+      </ul>
     </nav>
 
     <div class="cy-wrap cy-content">
-      <div id="programmes" class="cy-partner-area">
-        <PartnerLogos cyprusOnly />
-        <p>Check the location and recognition of your exact programme before applying. The English and entry guidance below covers the Republic of Cyprus. <a href={sources.accreditation}>Check programme accreditation</a>.</p>
-      </div>
+      <section id="regions" aria-labelledby="regions-title">
+        <div class="cy-section-head">
+          <p class="cy-eyebrow">Start with the right pathway</p>
+          <h2 id="regions-title">Two regions. Different study and entry processes.</h2>
+          <p>Choose the region first. Institution recognition, admission requirements and immigration procedures are not interchangeable.</p>
+        </div>
+        <div class="cy-region-grid">
+          <a class="cy-region-card" href="#republic">
+            <span class="cy-region-number">01</span>
+            <span class="cy-region-name">Republic of Cyprus</span>
+            <span>Public and private universities, registered colleges and Republic-specific student entry guidance.</span>
+            <strong>Explore Republic institutions <span aria-hidden="true">→</span></strong>
+          </a>
+          <a class="cy-region-card" href="#northern">
+            <span class="cy-region-number">02</span>
+            <span class="cy-region-name">Northern Cyprus</span>
+            <span>YÖDAK-listed institutions, SIGNUP representative universities and a separate student residence process.</span>
+            <strong>Explore Northern institutions <span aria-hidden="true">→</span></strong>
+          </a>
+        </div>
+      </section>
 
-      <section id="overview" aria-labelledby="routes-heading">
-        <div id="pathways" class="cy-section-head"><h2 id="routes-heading">Find your study route</h2></div>
-        <div class="cy-grid-three">
-          {routes.map(({ title, detail }) => (
-            <article class="cy-card cy-route"><h3>{title}</h3><p>{detail}</p></article>
+      <section id="northern" class="cy-directory-section" aria-labelledby="northern-title">
+        <div class="cy-section-head">
+          <p class="cy-eyebrow">Northern Cyprus</p>
+          <h2 id="northern-title">Universities represented by SIGNUP</h2>
+          <p>These three institutions are presented first as official SIGNUP representatives, in the order confirmed by SIGNUP.</p>
+        </div>
+        <div class="cy-representative-grid">
+          {northernFeatured.map((institution, index) => (
+            <article class="cy-institution-card cy-featured">
+              <div class="cy-card-topline"><span>0{index + 1}</span><span class="cy-rep-label">Official SIGNUP Representative</span></div>
+              <h3>{institution.name}</h3>
+              <p class="cy-institution-meta">{institution.type} <span aria-hidden="true">·</span> {institution.city}</p>
+              <p class="cy-institution-copy">Explore available programmes, entry requirements, tuition and scholarship options with SIGNUP admissions guidance.</p>
+              <div class="cy-card-actions">
+                <a href={institution.website} target="_blank" rel="noopener noreferrer">Official university website ↗</a>
+                <a href={assessment + '&institution=' + encodeURIComponent(institution.name)}>Apply through SIGNUP ↗</a>
+              </div>
+            </article>
           ))}
         </div>
+
+        <div class="cy-directory-toolbar">
+          <div><h3>Other Northern Cyprus universities</h3><p>Directory entries for further research. Programme and recognition checks remain essential.</p></div>
+          <label class="cy-search-label" for="cy-northern-search">Search institutions<input id="cy-northern-search" type="search" placeholder="Type a university name or city" data-directory-search="northern" /></label>
+        </div>
+        <div class="cy-institution-grid" data-directory="northern">
+          {northernOther.map((institution) => (
+            <article class="cy-institution-card cy-compact" data-search-text={(institution.name + ' ' + institution.city + ' ' + institution.type).toLowerCase()}>
+              <span class="cy-type-label">{institution.type}</span>
+              <h4>{institution.name}</h4>
+              <p>{institution.city}</p>
+              <a href={institution.website} target="_blank" rel="noopener noreferrer">Official website ↗</a>
+            </article>
+          ))}
+        </div>
+        <p class="cy-source-note">Register reference: <a href={sources.northernRegister} target="_blank" rel="noopener noreferrer">YÖDAK official website</a>. Register listing is not a guarantee of every programme's accreditation or recognition in another country. Verify the exact programme and intended recognition destination.</p>
       </section>
 
-      <section id="requirements" class="cy-split" aria-labelledby="english-heading">
-        <div>
-          <h2 id="english-heading">Check your English level</h2>
-          <p>Compare selected published minimums for the Republic of Cyprus. Confirm the requirements for your chosen institution and programme.</p>
-          <a class="cy-text-link" href={sources.english}>Read the official English criteria <span aria-hidden="true">↗</span></a>
+      <section id="republic" class="cy-directory-section" aria-labelledby="republic-title">
+        <div class="cy-section-head">
+          <p class="cy-eyebrow">Republic of Cyprus</p>
+          <h2 id="republic-title">Universities and colleges</h2>
+          <p>Browse public and private universities separately from registered private colleges and tertiary institutions.</p>
         </div>
-        <div class="cy-card cy-score-panel">
-          <table>
-            <caption>Selected English test minimums</caption>
-            <thead><tr><th scope="col">Test</th><th scope="col">Degree entry</th><th scope="col">Foundation</th></tr></thead>
-            <tbody>{[['IELTS', '5.0', '4.0'], ['PTE Academic', '58', '43'], ['TOEFL iBT', '71', '42']].map(([test, degree, foundation]) => <tr><th scope="row">{test}</th><td>{degree}</td><td>{foundation}</td></tr>)}</tbody>
-          </table>
+        <div class="cy-directory-toolbar">
+          <div><h3>Public universities</h3><p>Three public universities listed by the Republic's higher-education authority.</p></div>
+        </div>
+        <div class="cy-institution-grid cy-public-grid">
+          {republicPublic.map((institution) => (
+            <article class="cy-institution-card cy-compact" data-search-text={(institution.name + ' ' + institution.city).toLowerCase()}>
+              <span class="cy-type-label">Public university</span><h4>{institution.name}</h4><p>{institution.city}</p>
+              <a href={institution.website} target="_blank" rel="noopener noreferrer">Official website ↗</a>
+            </article>
+          ))}
+        </div>
+        <div class="cy-directory-toolbar">
+          <div><h3>Private universities</h3><p>Check programme accreditation, language, admission conditions and fees individually.</p></div>
+          <label class="cy-search-label" for="cy-republic-search">Search institutions<input id="cy-republic-search" type="search" placeholder="Type a university, college or city" data-directory-search="republic" /></label>
+        </div>
+        <div class="cy-institution-grid" data-directory="republic">
+          {republicPrivate.map((institution) => (
+            <article class="cy-institution-card cy-compact" data-search-text={(institution.name + ' ' + institution.city + ' ' + institution.type).toLowerCase()}>
+              <span class="cy-type-label">Private university</span><h4>{institution.name}</h4><p>{institution.city}</p>
+              <a href={institution.website} target="_blank" rel="noopener noreferrer">Official website ↗</a>
+            </article>
+          ))}
+        </div>
+        <div class="cy-directory-toolbar">
+          <div><h3>Private colleges and tertiary institutions</h3><p>Selected institutions from the official register. This is not a complete list of all registered providers.</p></div>
+        </div>
+        <div class="cy-institution-grid" data-directory="republic-colleges">
+          {republicColleges.map((institution) => (
+            <article class="cy-institution-card cy-compact" data-search-text={(institution.name + ' ' + institution.city).toLowerCase()}>
+              <span class="cy-type-label">Private college</span><h4>{institution.name}</h4><p>{institution.city}</p>
+              <a href={institution.website} target="_blank" rel="noopener noreferrer">Official website ↗</a>
+            </article>
+          ))}
+        </div>
+        <p class="cy-source-note">Official references: <a href={sources.republicRegister} target="_blank" rel="noopener noreferrer">Department of Higher Education register</a> and <a href={sources.republicAccreditation} target="_blank" rel="noopener noreferrer">DI.P.A.E. programme accreditation records</a>. A provider's registration does not automatically confirm accreditation of every programme.</p>
+      </section>
+
+      <section id="eligibility" class="cy-eligibility" aria-labelledby="eligibility-title">
+        <div class="cy-section-head">
+          <p class="cy-eyebrow">For Bangladeshi applicants</p>
+          <h2 id="eligibility-title">Which study route may fit your profile?</h2>
+          <p>These are starting points for assessment—not admission guarantees. The institution makes the final academic decision.</p>
+        </div>
+        <div class="cy-eligibility-grid">
+          <article><span>01</span><h3>HSC / A levels</h3><p>Review your grades, subject background and the programme's specific school-leaving requirements.</p></article>
+          <article><span>02</span><h3>Diploma</h3><p>Check whether your diploma is accepted for direct entry, foundation entry or possible credit assessment.</p></article>
+          <article><span>03</span><h3>Bachelor's degree</h3><p>Compare relevant postgraduate programmes, degree classification and subject prerequisites.</p></article>
+          <article><span>04</span><h3>Study gap / previous refusal</h3><p>Prepare a clear, evidence-based explanation and have the full profile reviewed before choosing a route.</p></article>
+        </div>
+        <div class="cy-english-note">
+          <div><h3>English language requirements</h3><p>IELTS, PTE, TOEFL, internal tests and medium-of-instruction evidence are accepted differently by institutions and courses. Ask for written confirmation of the exact test, score and validity requirement for your selected programme.</p></div>
+          <a class="cy-button cy-outline" href={assessment}>Check my English route</a>
         </div>
       </section>
 
-      <section id="costs" class="cy-split cy-budget" aria-labelledby="costs-title">
-        <div>
-          <h2 id="costs-title">Plan your study budget</h2>
-          <p>Start with your tuition quote. Add rent, food and transport, plus one-off costs such as flights, documents and insurance.</p>
-          <a class="cy-text-link" href={sources.fees}>See UCLan Cyprus fees and scholarships <span aria-hidden="true">↗</span></a>
+      <section id="budget" class="cy-budget-section" aria-labelledby="budget-title">
+        <div class="cy-section-head">
+          <p class="cy-eyebrow">Plan before you apply</p>
+          <h2 id="budget-title">Estimate your study budget</h2>
+          <p>Enter the figures from your latest university offer and your own living-cost estimate. This tool does not calculate official proof-of-funds requirements.</p>
         </div>
         <div class="cy-card cy-calculator" data-budget-calculator>
-          <h3>First-year budget planner</h3><p id="budget-help">Add your own estimates in euros.</p>
           <div class="cy-fields">
-            <label for="cy-tuition">Annual tuition (€)<input id="cy-tuition" name="tuition" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="Your college quote" aria-describedby="budget-help" /></label>
-            <label for="cy-living">Monthly living costs (€)<input id="cy-living" name="living" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="Rent + daily expenses" /></label>
-            <label for="cy-other">Other first-year costs (€)<input id="cy-other" name="other" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="Travel, fees + reserve" /></label>
-            <label for="cy-rate">BDT per €1 <span class="cy-optional">(optional)</span><input id="cy-rate" name="rate" type="number" min="0.01" max="10000" step="0.01" inputmode="decimal" placeholder="Your bank’s quoted rate" /></label>
+            <label for="cy-region">Study region<select id="cy-region" name="region"><option value="Republic of Cyprus">Republic of Cyprus</option><option value="Northern Cyprus">Northern Cyprus</option></select></label>
+            <label for="cy-tuition">Annual tuition (€)<input id="cy-tuition" name="tuition" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="Enter your written fee quote" /></label>
+            <label for="cy-deposit">Initial deposit / advance (€)<input id="cy-deposit" name="deposit" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="For upfront cash planning" /></label>
+            <label for="cy-living-months">Living-cost months<input id="cy-living-months" name="months" type="number" min="1" max="36" step="1" value="12" /></label>
+            <label for="cy-living">Monthly living costs (€)<input id="cy-living" name="living" type="number" min="0" max="100000" step="0.01" inputmode="decimal" placeholder="Rent + food + transport" /></label>
+            <label for="cy-other">Other costs (€)<input id="cy-other" name="other" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="Documents, travel, insurance etc." /></label>
+            <label for="cy-rate">BDT per €1 <span class="cy-optional">(optional)</span><input id="cy-rate" name="rate" type="number" min="0.01" max="10000" step="0.01" inputmode="decimal" placeholder="Your bank's rate" /></label>
           </div>
-          <div class="cy-budget-result" role="status" aria-live="polite" aria-atomic="true"><span>Estimated first-year total</span><strong data-total-eur>Enter your estimates</strong><span data-total-bdt>Add an exchange rate to see BDT.</span></div>
-          <p class="cy-fine">Tuition + 12 months of living costs + other costs. This planning total is not a fee quote, visa-funds requirement or live exchange rate.</p>
-          <noscript><p class="cy-note">To calculate manually: annual tuition + (monthly living costs × 12) + other costs. Multiply the euro total by your bank’s BDT-per-euro rate for a BDT estimate.</p></noscript>
-        </div>
-      </section>
-
-      <section id="application" aria-labelledby="application-heading">
-        <div class="cy-section-head"><h2 id="application-heading">How to apply from Bangladesh</h2></div>
-        <div class="cy-application-grid">
-          <ol class="cy-steps">
-            {steps.map(({title, detail}, i) => (
-              <li><span class="cy-step" aria-hidden="true">{i + 1}</span><div><h3>{title}</h3><p>{detail}</p></div></li>
-            ))}
-          </ol>
-          <div id="application-checklist" class="cy-card cy-checklist">
-            <h3>Document checklist</h3>
-            <ul>{documents.map(item => <li><label><input type="checkbox" /><span>{item}</span></label></li>)}</ul>
+          <div class="cy-budget-result" role="status" aria-live="polite" aria-atomic="true">
+            <div><span>Estimated overall budget</span><strong data-total-eur>Enter your estimates</strong></div>
+            <div><span>Estimated BDT equivalent</span><strong data-total-bdt>Enter an exchange rate</strong></div>
+            <div><span>Initial deposit / advance (not added again)</span><strong data-deposit>—</strong></div>
           </div>
+          <p class="cy-fine">Estimated total = annual tuition + monthly living costs × selected months + other costs. The deposit is shown separately because it may already form part of tuition; adding it again could double-count. Excludes any costs you have not entered. Not a university quotation or immigration funds assessment.</p>
         </div>
       </section>
 
-      <section id="questions" class="cy-split cy-faq" aria-labelledby="questions-heading">
-        <div><h2 id="questions-heading">Common questions</h2><p>Start here, then ask us about your own application.</p></div>
-        <div>
-          {questions.map(({title, answer, link, label}) => (
-            <details>
-              <summary>{title}</summary>
-              <p>{answer} {link && <a href={link}>{label}</a>}</p>
-            </details>
-          ))}
+      <section id="admissions" aria-labelledby="admissions-title">
+        <div class="cy-section-head">
+          <p class="cy-eyebrow">Two distinct processes</p>
+          <h2 id="admissions-title">Understand the admission and student-entry steps</h2>
+          <p>Follow the institution's current written instructions and the official rules for the region where you will study.</p>
         </div>
+        <div class="cy-process-grid">
+          <article class="cy-process-card">
+            <span class="cy-process-tag">Republic of Cyprus</span><h3>Republic admission pathway</h3>
+            <ol>
+              <li><strong>Profile review</strong><span>Check academic history, English, course fit and budget.</span></li>
+              <li><strong>Institution application</strong><span>Submit documents and receive an official admission decision.</span></li>
+              <li><strong>Offer and payment</strong><span>Review tuition, deposit, refund conditions and required documents.</span></li>
+              <li><strong>Entry-permit process</strong><span>The higher-education institution coordinates the relevant student entry-permit process with the authorities.</span></li>
+              <li><strong>Travel and post-arrival steps</strong><span>Travel only when authorised; complete the required registration and residence formalities.</span></li>
+            </ol>
+            <a href={sources.republicMigration} target="_blank" rel="noopener noreferrer">Official Republic student guidance ↗</a>
+          </article>
+          <article class="cy-process-card">
+            <span class="cy-process-tag">Northern Cyprus</span><h3>Northern Cyprus admission pathway</h3>
+            <ol>
+              <li><strong>Profile and institution check</strong><span>Confirm the university, exact programme, entry criteria and recognition needs.</span></li>
+              <li><strong>Application and offer</strong><span>Submit the documents required by the university and review the written offer.</span></li>
+              <li><strong>Payment and travel instructions</strong><span>Obtain current nationality-specific entry guidance directly from the university before booking.</span></li>
+              <li><strong>Student registration</strong><span>Follow the university's current registration and student-permit instructions.</span></li>
+              <li><strong>Residence formalities</strong><span>Complete the applicable student residence procedure and keep the required evidence.</span></li>
+            </ol>
+            <a href={sources.northernResidence} target="_blank" rel="noopener noreferrer">Northern Cyprus permissions portal ↗</a>
+          </article>
+        </div>
+        <p class="cy-disclaimer">Immigration rules, document requirements and entry decisions can change. This page is general guidance, not legal advice or a guarantee of admission, visa, entry or residence approval.</p>
       </section>
 
-      <section class="cy-cta" aria-labelledby="support-title">
-        <div><h2 id="support-title">Ready to explore your options?</h2><p>Share your profile. We’ll help you work out what to check and prepare next.</p></div>
+      <section class="cy-support" aria-labelledby="support-title">
+        <div><p class="cy-eyebrow">SIGNUP Visa & Migration</p><h2 id="support-title">Get guidance before choosing your university</h2><p>We can help you review your academic profile, compare suitable institutions, understand the application steps and prepare your documents.</p></div>
         <div class="cy-actions">
-          <a class="cy-button cy-primary" href={assessment}>Start my Cyprus enquiry <span aria-hidden="true">↗</span></a>
-          <a class="cy-button cy-outline" href="/locations/moulvibazar/">Visit our Moulvibazar office</a>
+          <a class="cy-button cy-primary" href={assessment}>Request a free profile assessment ↗</a>
+          <a class="cy-button cy-outline" href="https://wa.me/8801604194086?text=I%20want%20to%20discuss%20studying%20in%20Cyprus" target="_blank" rel="noopener noreferrer">WhatsApp SIGNUP ↗</a>
+        </div>
+      </section>
+
+      <section id="faqs" class="cy-faq-section" aria-labelledby="faqs-title">
+        <div class="cy-section-head"><p class="cy-eyebrow">Frequently asked questions</p><h2 id="faqs-title">Cyprus study questions from Bangladesh</h2></div>
+        <div class="cy-faq-list">
+          {faqItems.map((item) => <details><summary>{item.q}</summary><p>{item.a}</p></details>)}
         </div>
       </section>
     </div>
   </main>
 </SiteLayout>
 
+<script type="application/ld+json" is:inline>
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "What is the difference between the Republic of Cyprus and Northern Cyprus?", "acceptedAnswer": { "@type": "Answer", "text": "They have different higher-education registers, institutional frameworks and immigration procedures. Compare the region and exact institution before choosing a course." } },
+      { "@type": "Question", "name": "Can I apply to a Cyprus university after HSC?", "acceptedAnswer": { "@type": "Answer", "text": "Many institutions consider a recognised secondary-school qualification, but admission depends on grades, subjects, programme and additional requirements." } },
+      { "@type": "Question", "name": "Does admission guarantee a visa or entry?", "acceptedAnswer": { "@type": "Answer", "text": "No. An offer of admission is not a guarantee of entry permission or residence approval. The relevant authorities make immigration decisions." } }
+    ]
+  }
+</script>
+
 <script>
   const page = document.querySelector<HTMLElement>('.cy-page');
   if (page) {
+    page.querySelectorAll<HTMLInputElement>('[data-directory-search]').forEach((input) => {
+      const key = input.dataset.directorySearch;
+      const directory = page.querySelector<HTMLElement>(`[data-directory="${key}"]`);
+      if (!directory) return;
+      const cards = [...directory.querySelectorAll<HTMLElement>('[data-search-text]')];
+      input.addEventListener('input', () => {
+        const query = input.value.trim().toLowerCase();
+        cards.forEach((card) => { card.hidden = !card.dataset.searchText?.includes(query); });
+      });
+    });
+
     const calculator = page.querySelector<HTMLElement>('[data-budget-calculator]');
     if (calculator) {
-      const inputs = [...calculator.querySelectorAll<HTMLInputElement>('input')];
+      const tuition = calculator.querySelector<HTMLInputElement>('#cy-tuition');
+      const deposit = calculator.querySelector<HTMLInputElement>('#cy-deposit');
+      const months = calculator.querySelector<HTMLInputElement>('#cy-living-months');
+      const living = calculator.querySelector<HTMLInputElement>('#cy-living');
+      const other = calculator.querySelector<HTMLInputElement>('#cy-other');
+      const rate = calculator.querySelector<HTMLInputElement>('#cy-rate');
       const euro = calculator.querySelector<HTMLElement>('[data-total-eur]');
       const taka = calculator.querySelector<HTMLElement>('[data-total-bdt]');
+      const depositOutput = calculator.querySelector<HTMLElement>('[data-deposit]');
+      const money = (value: number, currency: string, locale: string) =>
+        new Intl.NumberFormat(locale, { style: 'currency', currency, maximumFractionDigits: 0 }).format(value);
       const update = () => {
-        const [tuition, living, other, rate] = inputs;
-        const valid = inputs.slice(0, 3).every(input => input.value !== '' && input.validity.valid && Number.isFinite(input.valueAsNumber));
-        if (!euro || !taka) return;
-        if (!valid) { euro.textContent = 'Enter all three cost estimates'; taka.textContent = 'Use zero where a cost does not apply.'; return; }
-        const total = tuition.valueAsNumber + living.valueAsNumber * 12 + other.valueAsNumber;
-        euro.textContent = new Intl.NumberFormat('en', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(total);
+        if (!tuition || !deposit || !months || !living || !other || !rate || !euro || !taka || !depositOutput) return;
+        const required = [tuition, months, living, other];
+        const valid = required.every((field) => field.value !== '' && field.validity.valid && Number.isFinite(field.valueAsNumber));
+        depositOutput.textContent = deposit.value !== '' && deposit.validity.valid ? money(deposit.valueAsNumber, 'EUR', 'en') : 'Not entered';
+        if (!valid) {
+          euro.textContent = 'Enter tuition and living-cost estimates';
+          taka.textContent = 'Add a valid exchange rate for BDT';
+          return;
+        }
+        const total = tuition.valueAsNumber + living.valueAsNumber * months.valueAsNumber + other.valueAsNumber;
+        euro.textContent = money(total, 'EUR', 'en');
         taka.textContent = rate.value !== '' && rate.validity.valid && Number.isFinite(rate.valueAsNumber)
-          ? new Intl.NumberFormat('en-BD', { style: 'currency', currency: 'BDT', maximumFractionDigits: 0 }).format(total * rate.valueAsNumber) + ' at your entered rate'
-          : 'Add a valid exchange rate to see BDT.';
+          ? money(total * rate.valueAsNumber, 'BDT', 'en-BD')
+          : 'Add your bank rate';
       };
-      let timer: ReturnType<typeof setTimeout>;
-      inputs.forEach(input => input.addEventListener('input', () => {clearTimeout(timer);timer=setTimeout(update,250);}));
+      [tuition, deposit, months, living, other, rate].forEach((field) => field?.addEventListener('input', update));
+      update();
     }
   }
 </script>
