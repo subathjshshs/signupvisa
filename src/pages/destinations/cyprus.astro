@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import PartnerLogos from '../../components/PartnerLogos.astro';
 import { getSiteSettings } from '../../data/site-config';
 import { DESTINATION_IMAGES } from '../../lib/images';
 import { northernCyprusInstitutions, republicUniversities, republicColleges } from '../../data/cyprus-directory';
@@ -38,6 +39,14 @@ const faqItems = [
 
 const northernFeatured = northernCyprusInstitutions.filter((institution) => institution.representative);
 const northernOther = northernCyprusInstitutions.filter((institution) => !institution.representative);
+const republicFeaturedNames = ['UCLan Cyprus', 'Mesoyios College', 'Internapa College', 'Casa College', 'Atlantis College'];
+const republicFeatured = republicFeaturedNames.map((name) =>
+  [...republicUniversities, ...republicColleges].find((institution) => institution.name.toLowerCase() === name.toLowerCase())
+).filter((institution) => institution !== undefined);
+const republicFeaturedSet = new Set(republicFeatured.map((institution) => institution.name));
+const republicOtherUniversities = republicUniversities.filter((institution) => !republicFeaturedSet.has(institution.name));
+const republicOtherColleges = republicColleges.filter((institution) => !republicFeaturedSet.has(institution.name));
+const whatsappFor = (name: string) => 'https://wa.me/8801604194086?text=' + encodeURIComponent(`Hi SIGNUP, I would like to talk with your consultant about studying at ${name}. Please share the available courses, entry requirements and current fees.`);
 const republicPrivate = republicUniversities.filter((institution) => institution.type === 'Private university');
 const republicPublic = republicUniversities.filter((institution) => institution.type === 'Public university');
 const title = 'Study in Cyprus from Bangladesh | Universities, Fees & Admissions';
@@ -107,85 +116,109 @@ const description = 'Explore universities and colleges in the Republic of Cyprus
         </div>
       </section>
 
-      <section id="northern" class="cy-directory-section" aria-labelledby="northern-title">
-        <div class="cy-section-head">
-          <p class="cy-eyebrow">Northern Cyprus</p>
-          <h2 id="northern-title">Universities represented by SIGNUP</h2>
-          <p>These three institutions are presented first as official SIGNUP representatives, in the order confirmed by SIGNUP.</p>
-        </div>
-        <div class="cy-representative-grid">
-          {northernFeatured.map((institution, index) => (
-            <article class="cy-institution-card cy-featured">
-              <div class="cy-card-topline"><span>0{index + 1}</span><span class="cy-rep-label">Official SIGNUP Representative</span></div>
-              <h3>{institution.name}</h3>
-              <p class="cy-institution-meta">{institution.type} <span aria-hidden="true">·</span> {institution.city}</p>
-              <p class="cy-institution-copy">Explore available programmes, entry requirements, tuition and scholarship options with SIGNUP admissions guidance.</p>
-              <div class="cy-card-actions">
-                <a href={institution.website} target="_blank" rel="noopener noreferrer">Official university website ↗</a>
-                <a href={'/contact/?destination=cyprus&institution=' + encodeURIComponent(institution.name) + '#enquiry'}>Apply through SIGNUP ↗</a>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div class="cy-directory-toolbar">
-          <div><h3>Other Northern Cyprus universities</h3><p>Directory entries for further research. Programme and recognition checks remain essential.</p></div>
-          <label class="cy-search-label" for="cy-northern-search">Search institutions<input id="cy-northern-search" type="search" placeholder="Type a university name or city" data-directory-search="northern" /></label>
-        </div>
-        <div class="cy-institution-grid" data-directory="northern">
-          {northernOther.map((institution) => (
-            <article class="cy-institution-card cy-compact" data-search-text={(institution.name + ' ' + institution.city + ' ' + institution.type).toLowerCase()}>
-              <span class="cy-type-label">{institution.type}</span>
-              <h4>{institution.name}</h4>
-              <p>{institution.city}</p>
-              <a href={institution.website} target="_blank" rel="noopener noreferrer">Official website ↗</a>
-            </article>
-          ))}
-        </div>
-        <p class="cy-source-note">Register reference: <a href={sources.northernRegister} target="_blank" rel="noopener noreferrer">YÖDAK official website</a>. Register listing is not a guarantee of every programme's accreditation or recognition in another country. Verify the exact programme and intended recognition destination.</p>
+      <section class="cy-partner-showcase" aria-label="SIGNUP Cyprus partner institutions">
+        <PartnerLogos cyprusOnly />
       </section>
 
       <section id="republic" class="cy-directory-section" aria-labelledby="republic-title">
         <div class="cy-section-head">
           <p class="cy-eyebrow">Republic of Cyprus</p>
-          <h2 id="republic-title">Universities and colleges</h2>
-          <p>Browse public and private universities separately from registered private colleges and tertiary institutions.</p>
+          <h2 id="republic-title">Our Republic of Cyprus representative institutions</h2>
+          <p>Start with the institutions SIGNUP represents in the Republic of Cyprus. Open any card for details and a direct WhatsApp conversation with our admissions team.</p>
         </div>
-        <div class="cy-directory-toolbar">
-          <div><h3>Public universities</h3><p>Three public universities listed by the Republic's higher-education authority.</p></div>
-        </div>
-        <div class="cy-institution-grid cy-public-grid">
-          {republicPublic.map((institution) => (
-            <article class="cy-institution-card cy-compact" data-search-text={(institution.name + ' ' + institution.city).toLowerCase()}>
-              <span class="cy-type-label">Public university</span><h4>{institution.name}</h4><p>{institution.city}</p>
-              <a href={institution.website} target="_blank" rel="noopener noreferrer">Official website ↗</a>
-            </article>
+        <div class="cy-representative-grid cy-republic-representatives">
+          {republicFeatured.map((institution, index) => (
+            <details class="cy-institution-card cy-representative-card">
+              <summary>
+                <span class="cy-card-index">0{index + 1}</span>
+                <span class="cy-rep-label">Official SIGNUP representative</span>
+                <strong>{institution.name}</strong>
+                <span class="cy-card-meta">{institution.type} <span aria-hidden="true">·</span> {institution.city}</span>
+                <span class="cy-card-expand">View institution details <span aria-hidden="true">＋</span></span>
+              </summary>
+              <div class="cy-card-details">
+                <p>Speak with SIGNUP about programme options, your academic eligibility, current tuition and the application process for {institution.name}.</p>
+                <a class="cy-card-secondary" href={institution.website} target="_blank" rel="noopener noreferrer">Visit official website ↗</a>
+                <a class="cy-whatsapp-cta" href={whatsappFor(institution.name)} target="_blank" rel="noopener noreferrer">Talk with our consultant on WhatsApp <span aria-hidden="true">↗</span></a>
+              </div>
+            </details>
           ))}
         </div>
-        <div class="cy-directory-toolbar">
-          <div><h3>Private universities</h3><p>Check programme accreditation, language, admission conditions and fees individually.</p></div>
-          <label class="cy-search-label" for="cy-republic-search">Search private universities<input id="cy-republic-search" type="search" placeholder="Type a university, college or city" data-directory-search="republic" /></label>
+        <div class="cy-other-directories">
+          <details class="cy-other-group">
+            <summary><span><strong>Other Republic universities</strong><small>Explore public and private universities beyond our representative list.</small></span><span class="cy-other-count">{republicOtherUniversities.length} institutions <b aria-hidden="true">＋</b></span></summary>
+            <div class="cy-other-subgroup">
+              <h3>Public universities</h3>
+              <div class="cy-institution-grid">
+                {republicPublic.map((institution) => (
+                  <details class="cy-institution-card cy-directory-card">
+                    <summary><span class="cy-type-label">{institution.type}</span><strong>{institution.name}</strong><span class="cy-card-meta">{institution.city}</span><span class="cy-card-expand">View details <span aria-hidden="true">＋</span></span></summary>
+                    <div class="cy-card-details"><a class="cy-card-secondary" href={institution.website} target="_blank" rel="noopener noreferrer">Official website ↗</a><a class="cy-whatsapp-cta" href={whatsappFor(institution.name)} target="_blank" rel="noopener noreferrer">Talk with our consultant ↗</a></div>
+                  </details>
+                ))}
+              </div>
+              <h3>Other private universities</h3>
+              <div class="cy-institution-grid">
+                {republicOtherUniversities.filter((institution) => institution.type === 'Private university').map((institution) => (
+                  <details class="cy-institution-card cy-directory-card">
+                    <summary><span class="cy-type-label">{institution.type}</span><strong>{institution.name}</strong><span class="cy-card-meta">{institution.city}</span><span class="cy-card-expand">View details <span aria-hidden="true">＋</span></span></summary>
+                    <div class="cy-card-details"><a class="cy-card-secondary" href={institution.website} target="_blank" rel="noopener noreferrer">Official website ↗</a><a class="cy-whatsapp-cta" href={whatsappFor(institution.name)} target="_blank" rel="noopener noreferrer">Talk with our consultant ↗</a></div>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </details>
+          <details class="cy-other-group">
+            <summary><span><strong>Other Republic colleges</strong><small>Browse the remaining selected colleges and tertiary institutions.</small></span><span class="cy-other-count">{republicOtherColleges.length} institutions <b aria-hidden="true">＋</b></span></summary>
+            <div class="cy-institution-grid cy-other-college-grid">
+              {republicOtherColleges.map((institution) => (
+                <details class="cy-institution-card cy-directory-card">
+                  <summary><span class="cy-type-label">{institution.type}</span><strong>{institution.name}</strong><span class="cy-card-meta">{institution.city}</span><span class="cy-card-expand">View details <span aria-hidden="true">＋</span></span></summary>
+                  <div class="cy-card-details"><a class="cy-card-secondary" href={institution.website} target="_blank" rel="noopener noreferrer">Official website ↗</a><a class="cy-whatsapp-cta" href={whatsappFor(institution.name)} target="_blank" rel="noopener noreferrer">Talk with our consultant ↗</a></div>
+                </details>
+              ))}
+            </div>
+          </details>
         </div>
-        <div class="cy-institution-grid" data-directory="republic">
-          {republicPrivate.map((institution) => (
-            <article class="cy-institution-card cy-compact" data-search-text={(institution.name + ' ' + institution.city + ' ' + institution.type).toLowerCase()}>
-              <span class="cy-type-label">Private university</span><h4>{institution.name}</h4><p>{institution.city}</p>
-              <a href={institution.website} target="_blank" rel="noopener noreferrer">Official website ↗</a>
-            </article>
+        <p class="cy-source-note">Official references: <a href={sources.republicRegister} target="_blank" rel="noopener noreferrer">Department of Higher Education register</a> and <a href={sources.republicAccreditation} target="_blank" rel="noopener noreferrer">DI.P.A.E. programme accreditation records</a>. Provider registration does not automatically confirm accreditation of every programme.</p>
+      </section>
+
+      <section id="northern" class="cy-directory-section" aria-labelledby="northern-title">
+        <div class="cy-section-head">
+          <p class="cy-eyebrow">Northern Cyprus</p>
+          <h2 id="northern-title">Our Northern Cyprus representative universities</h2>
+          <p>These three institutions are shown first in SIGNUP's confirmed order. Open a card to discuss your study plan directly with our consultant.</p>
+        </div>
+        <div class="cy-representative-grid">
+          {northernFeatured.map((institution, index) => (
+            <details class="cy-institution-card cy-representative-card">
+              <summary>
+                <span class="cy-card-index">0{index + 1}</span>
+                <span class="cy-rep-label">Official SIGNUP representative</span>
+                <strong>{institution.name}</strong>
+                <span class="cy-card-meta">{institution.type} <span aria-hidden="true">·</span> {institution.city}</span>
+                <span class="cy-card-expand">View institution details <span aria-hidden="true">＋</span></span>
+              </summary>
+              <div class="cy-card-details">
+                <p>Speak with SIGNUP about programme options, your academic eligibility, current tuition and the application process for {institution.name}.</p>
+                <a class="cy-card-secondary" href={institution.website} target="_blank" rel="noopener noreferrer">Visit official website ↗</a>
+                <a class="cy-whatsapp-cta" href={whatsappFor(institution.name)} target="_blank" rel="noopener noreferrer">Talk with our consultant on WhatsApp <span aria-hidden="true">↗</span></a>
+              </div>
+            </details>
           ))}
         </div>
-        <div class="cy-directory-toolbar">
-          <div><h3>Private colleges and tertiary institutions</h3><p>Selected institutions from the official register. This is not a complete list of all registered providers.</p></div>
-        </div>
-        <div class="cy-institution-grid" data-directory="republic-colleges">
-          {republicColleges.map((institution) => (
-            <article class="cy-institution-card cy-compact" data-search-text={(institution.name + ' ' + institution.city).toLowerCase()}>
-              <span class="cy-type-label">Private college</span><h4>{institution.name}</h4><p>{institution.city}</p>
-              <a href={institution.website} target="_blank" rel="noopener noreferrer">Official website ↗</a>
-            </article>
-          ))}
-        </div>
-        <p class="cy-source-note">Official references: <a href={sources.republicRegister} target="_blank" rel="noopener noreferrer">Department of Higher Education register</a> and <a href={sources.republicAccreditation} target="_blank" rel="noopener noreferrer">DI.P.A.E. programme accreditation records</a>. A provider's registration does not automatically confirm accreditation of every programme.</p>
+        <details class="cy-other-group cy-northern-others">
+          <summary><span><strong>Explore other Northern Cyprus universities</strong><small>All remaining directory entries are kept here to make the page easier to scan.</small></span><span class="cy-other-count">{northernOther.length} institutions <b aria-hidden="true">＋</b></span></summary>
+          <div class="cy-institution-grid">
+            {northernOther.map((institution) => (
+              <details class="cy-institution-card cy-directory-card">
+                <summary><span class="cy-type-label">{institution.type}</span><strong>{institution.name}</strong><span class="cy-card-meta">{institution.city}</span><span class="cy-card-expand">View details <span aria-hidden="true">＋</span></span></summary>
+                <div class="cy-card-details"><a class="cy-card-secondary" href={institution.website} target="_blank" rel="noopener noreferrer">Official website ↗</a><a class="cy-whatsapp-cta" href={whatsappFor(institution.name)} target="_blank" rel="noopener noreferrer">Talk with our consultant ↗</a></div>
+              </details>
+            ))}
+          </div>
+        </details>
+        <p class="cy-source-note">Register reference: <a href={sources.northernRegister} target="_blank" rel="noopener noreferrer">YÖDAK official website</a>. Register listing is not a guarantee of every programme's accreditation or recognition in another country. Verify the exact programme and intended recognition destination.</p>
       </section>
 
       <section id="eligibility" class="cy-eligibility" aria-labelledby="eligibility-title">
