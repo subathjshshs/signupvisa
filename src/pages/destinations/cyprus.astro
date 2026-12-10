@@ -39,7 +39,7 @@ const faqItems = [
 
 const northernFeatured = northernCyprusInstitutions.filter((institution) => institution.representative);
 const northernOther = northernCyprusInstitutions.filter((institution) => !institution.representative);
-const republicFeaturedNames = ['UCLan Cyprus', 'Mesoyios College', 'Internapa College', 'Casa College', 'Atlantis College'];
+const republicFeaturedNames = ['UCLan Cyprus', 'Mesoyios College', 'InterNapa College', 'Casa College', 'Atlantis College'];
 const republicFeatured = republicFeaturedNames.map((name) =>
   [...republicUniversities, ...republicColleges].find((institution) => institution.name.toLowerCase() === name.toLowerCase())
 ).filter((institution) => institution !== undefined);
@@ -180,7 +180,7 @@ const description = 'Explore universities and colleges in the Republic of Cyprus
             </div>
           </details>
         </div>
-        <p class="cy-source-note">Official references: <a href={sources.republicRegister} target="_blank" rel="noopener noreferrer">Department of Higher Education register</a> and <a href={sources.republicAccreditation} target="_blank" rel="noopener noreferrer">DI.P.A.E. programme accreditation records</a>. The Department reports 41 registered private tertiary institutions; campus listings are grouped where they belong to the same provider. Check the current status and accreditation of the exact programme before applying.</p>
+        <p class="cy-source-note">Official references: <a href={sources.republicRegister} target="_blank" rel="noopener noreferrer">Department of Higher Education register</a> and <a href={sources.republicAccreditation} target="_blank" rel="noopener noreferrer">DI.P.A.E. programme accreditation records</a>. The Department reports 41 registered private tertiary institutions, while its public English directory currently displays 37 entries. Multi-campus providers are grouped in these cards. Confirm current registration and the accreditation of your exact programme with the authorities before applying.</p>
       </section>
 
       <section id="northern" class="cy-directory-section" aria-labelledby="northern-title">
