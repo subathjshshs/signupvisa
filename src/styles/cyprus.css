@@ -90,3 +90,53 @@
   .cy-institution-card,.cy-whatsapp-cta,.cy-other-count b{transition:none}
   .cy-whatsapp-cta:hover{transform:none}
 }
+
+/* Royal-blue page refinement and compact admissions pathway */
+.cy-page{--cy-ink:#102b50;--cy-muted:#4d6481;--cy-blue:#1769d2;background:#f5f8fe}
+.cy-hero{background:radial-gradient(ellipse at 84% 14%,#83b8f5 0,transparent 42%),linear-gradient(118deg,#eaf3ff 0%,#dceaff 52%,#f3f7ff 100%);border-bottom-color:#c8dcf7}
+.cy-page h1 span{color:#155bb8}
+.cy-kicker,.cy-eyebrow{color:#155bb8!important}
+.cy-jump{background:#edf4ff;border-bottom-color:#cfdef3}
+.cy-jump a{color:#163d70}
+.cy-content>section{position:relative;padding:clamp(1.15rem,2.7vw,2rem);border:1px solid #d6e5f8;border-radius:22px;background:linear-gradient(145deg,#f0f6ff 0%,#f8fbff 58%,#edf4ff 100%);box-shadow:0 8px 24px rgba(23,78,145,.045)}
+.cy-content>section::before{position:absolute;top:0;left:clamp(1.15rem,2.7vw,2rem);right:clamp(1.15rem,2.7vw,2rem);height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#155bb8,#4b93ed 58%,#a9cdf8);content:""}
+.cy-content>section+section{margin-top:clamp(1.7rem,3.5vw,3rem)}
+.cy-region-card,.cy-institution-card,.cy-other-group,.cy-calculator,.cy-eligibility-grid article{box-shadow:0 6px 20px rgba(21,70,130,.055)}
+.cy-eligibility,.cy-budget-section{background:linear-gradient(145deg,#e8f2ff,#f6faff 60%,#eaf3ff)}
+.cy-process-grid{gap:.8rem}
+.cy-process-card{padding:1rem 1.1rem;border-color:#c8dcf5;border-radius:15px;background:linear-gradient(155deg,#fff 0%,#f6faff 100%);box-shadow:0 5px 16px rgba(20,69,133,.055)}
+.cy-process-tag{margin-bottom:.45rem;color:#fff;background:#1a61bd}
+.cy-process-card h3{font-size:1.05rem}
+.cy-process-card ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem .75rem;margin:.75rem 0}
+.cy-process-card li{grid-template-columns:1.35rem 1fr;column-gap:.4rem;align-content:start;padding:.48rem .5rem;border:1px solid #e0ebf8;border-radius:10px;background:#f5f9ff}
+.cy-process-card li::before{width:1.3rem;height:1.3rem;color:#fff;background:#1c68c7;font-size:.68rem}
+.cy-process-card li strong{font-size:.8rem;line-height:1.25}
+.cy-process-card li span{font-size:.74rem;line-height:1.38}
+.cy-process-card>a{display:inline-flex;margin-top:.25rem;color:#155bb8}
+.cy-disclaimer{margin-top:.7rem!important;padding:.65rem .8rem;border-left-color:#347fd5;background:#eaf3ff;font-size:.76rem}
+.cy-assessment-strip{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:.85rem;padding:.85rem 1rem;border:1px solid #b8d2f3;border-radius:13px;background:linear-gradient(105deg,#e3efff,#f4f8ff 75%)}
+.cy-assessment-strip>div{display:grid;gap:.15rem}
+.cy-assessment-kicker{color:#155bb8;font-size:.68rem;font-weight:850;letter-spacing:.07em;text-transform:uppercase}
+.cy-assessment-strip strong{color:#12365f;font-size:.94rem}
+.cy-assessment-strip small{color:#536b88;font-size:.76rem;line-height:1.4}
+.cy-assessment-link{display:inline-flex;min-height:42px;flex:none;align-items:center;justify-content:center;gap:.45rem;padding:.6rem .9rem;border-radius:9px;background:#155fbe;color:#fff;font-size:.8rem;font-weight:800;text-decoration:none;box-shadow:0 5px 14px rgba(21,95,190,.18)}
+.cy-assessment-link:hover{background:#104d9c}
+.cy-support{background:linear-gradient(120deg,#103a70,#155eb5 68%,#2477d2);box-shadow:0 12px 28px rgba(17,68,130,.15)}
+.cy-support h2,.cy-support p{color:#fff}
+.cy-support .cy-outline{border-color:#a8c8f0;background:rgba(255,255,255,.08)}
+.cy-faq-list details{border-bottom-color:#cdddf1}
+@media(max-width:760px){
+ .cy-content>section{padding:1rem;border-radius:17px}
+ .cy-content>section::before{left:1rem;right:1rem}
+ .cy-process-card ol{grid-template-columns:1fr;gap:.42rem;margin:.65rem 0}
+ .cy-process-card li{grid-template-columns:1.3rem 1fr;padding:.45rem}
+ .cy-process-card li span{font-size:.76rem}
+ .cy-assessment-strip{align-items:stretch;flex-direction:column}
+ .cy-assessment-link{width:100%}
+}
+@media(max-width:640px){
+ .cy-hero{background:radial-gradient(ellipse at 90% 8%,#a5ccf7 0,transparent 38%),linear-gradient(145deg,#eaf3ff,#dfeaff 70%,#f5f8ff)}
+ .cy-content>section+section{margin-top:1.25rem}
+ .cy-process-card{padding:.85rem}
+ .cy-process-card li strong{font-size:.79rem}
+}
