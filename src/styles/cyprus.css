@@ -140,3 +140,21 @@
  .cy-process-card{padding:.85rem}
  .cy-process-card li strong{font-size:.79rem}
 }
+
+
+/* Keep the closing CTA consistent with the site's light, high-contrast service pages.
+   The section selector is intentionally more specific than .cy-content>section. */
+.cy-content>section.cy-support{
+  border-color:#cfe0f6;
+  background:linear-gradient(120deg,#edf5ff 0%,#f7faff 58%,#eaf3ff 100%);
+  box-shadow:0 10px 26px rgba(23,78,145,.07);
+}
+.cy-content>section.cy-support h2{color:#102b50}
+.cy-content>section.cy-support p:not(.cy-eyebrow){color:#536b88}
+.cy-content>section.cy-support .cy-eyebrow{color:#155bb8!important}
+.cy-content>section.cy-support .cy-outline{
+  color:#155bb8;
+  border-color:#b8d1ef;
+  background:#fff;
+}
+.cy-content>section.cy-support .cy-outline:hover{background:#f3f8ff}
