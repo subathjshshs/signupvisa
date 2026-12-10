@@ -3,7 +3,6 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import { getSiteSettings } from '../../data/site-config';
 import { DESTINATION_IMAGES } from '../../lib/images';
 import { northernCyprusInstitutions, republicUniversities, republicColleges } from '../../data/cyprus-directory';
-import type { CyprusInstitution } from '../../data/cyprus-directory';
 import '../../styles/cyprus.css';
 
 export const prerender = false;
@@ -165,7 +164,7 @@ const description = 'Explore universities and colleges in the Republic of Cyprus
         </div>
         <div class="cy-directory-toolbar">
           <div><h3>Private universities</h3><p>Check programme accreditation, language, admission conditions and fees individually.</p></div>
-          <label class="cy-search-label" for="cy-republic-search">Search institutions<input id="cy-republic-search" type="search" placeholder="Type a university, college or city" data-directory-search="republic" /></label>
+          <label class="cy-search-label" for="cy-republic-search">Search private universities<input id="cy-republic-search" type="search" placeholder="Type a university, college or city" data-directory-search="republic" /></label>
         </div>
         <div class="cy-institution-grid" data-directory="republic">
           {republicPrivate.map((institution) => (
