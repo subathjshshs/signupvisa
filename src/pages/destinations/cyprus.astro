@@ -11,7 +11,7 @@ Astro.response.headers.set('Cache-Control', 'no-store');
 
 const path = '/destinations/cyprus/';
 const origin = 'https://signupvisa.com';
-const assessment = '/contact/?destination=cyprus#enquiry';
+const assessment = 'https://docs.google.com/forms/d/e/1FAIpQLSdztqVePZbaawroXkcdmenkhKTgHBF3rCSoECSdcf24Y7i_fQ/viewform';
 const image = DESTINATION_IMAGES.cyprus;
 const sources = {
   republicRegister: 'https://highereducation.ac.cy/en/',
@@ -264,37 +264,43 @@ const description = 'Explore universities and colleges in the Republic of Cyprus
         </div>
       </section>
 
-      <section id="admissions" aria-labelledby="admissions-title">
-        <div class="cy-section-head">
+      <section id="admissions" class="cy-admissions-section" aria-labelledby="admissions-title">
+        <div class="cy-section-head cy-admissions-head">
           <p class="cy-eyebrow">Two distinct processes</p>
-          <h2 id="admissions-title">Understand the admission and student-entry steps</h2>
-          <p>Follow the institution's current written instructions and the official rules for the region where you will study.</p>
+          <h2 id="admissions-title">Admission and student-entry pathways</h2>
+          <p>Choose the region first. Each has a different institutional and immigration process.</p>
         </div>
         <div class="cy-process-grid">
           <article class="cy-process-card">
-            <span class="cy-process-tag">Republic of Cyprus</span><h3>Republic admission pathway</h3>
+            <span class="cy-process-tag">Republic of Cyprus</span>
+            <h3>Republic pathway</h3>
             <ol>
-              <li><strong>Profile review</strong><span>Check academic history, English, course fit and budget.</span></li>
-              <li><strong>Institution application</strong><span>Submit documents and receive an official admission decision.</span></li>
-              <li><strong>Offer and payment</strong><span>Review tuition, deposit, refund conditions and required documents.</span></li>
-              <li><strong>Entry-permit process</strong><span>The higher-education institution coordinates the relevant student entry-permit process with the authorities.</span></li>
-              <li><strong>Travel and post-arrival steps</strong><span>Travel only when authorised; complete the required registration and residence formalities.</span></li>
+              <li><strong>Profile review</strong><span>Academic history, English, course fit and budget.</span></li>
+              <li><strong>Apply to institution</strong><span>Submit documents and receive an official decision.</span></li>
+              <li><strong>Offer and payment</strong><span>Check tuition, deposit, refund terms and documents.</span></li>
+              <li><strong>Entry permit</strong><span>Your institution coordinates the relevant process with authorities.</span></li>
+              <li><strong>Arrival formalities</strong><span>Travel when authorised; complete registration and residence steps.</span></li>
             </ol>
-            <a href={sources.republicMigration} target="_blank" rel="noopener noreferrer">Official Republic student guidance ↗</a>
+            <a href={sources.republicMigration} target="_blank" rel="noopener noreferrer">Official Republic guidance ↗</a>
           </article>
           <article class="cy-process-card">
-            <span class="cy-process-tag">Northern Cyprus</span><h3>Northern Cyprus admission pathway</h3>
+            <span class="cy-process-tag">Northern Cyprus</span>
+            <h3>Northern Cyprus pathway</h3>
             <ol>
-              <li><strong>Profile and institution check</strong><span>Confirm the university, exact programme, entry criteria and recognition needs.</span></li>
-              <li><strong>Application and offer</strong><span>Submit the documents required by the university and review the written offer.</span></li>
-              <li><strong>Payment and travel instructions</strong><span>Obtain current nationality-specific entry guidance directly from the university before booking.</span></li>
-              <li><strong>Student registration</strong><span>Follow the university's current registration and student-permit instructions.</span></li>
-              <li><strong>Residence formalities</strong><span>Complete the applicable student residence procedure and keep the required evidence.</span></li>
+              <li><strong>Profile and course check</strong><span>Confirm university, programme, entry criteria and recognition.</span></li>
+              <li><strong>Apply and receive offer</strong><span>Submit university documents and review the written offer.</span></li>
+              <li><strong>Payment and travel</strong><span>Confirm current nationality-specific entry rules before booking.</span></li>
+              <li><strong>University registration</strong><span>Follow the institution's current registration instructions.</span></li>
+              <li><strong>Student residence</strong><span>Complete the applicable residence procedure and keep evidence.</span></li>
             </ol>
-            <a href={sources.northernResidence} target="_blank" rel="noopener noreferrer">Northern Cyprus permissions portal ↗</a>
+            <a href={sources.northernResidence} target="_blank" rel="noopener noreferrer">Northern Cyprus permissions ↗</a>
           </article>
         </div>
-        <p class="cy-disclaimer">Immigration rules, document requirements and entry decisions can change. This page is general guidance, not legal advice or a guarantee of admission, visa, entry or residence approval.</p>
+        <p class="cy-disclaimer">Rules and entry decisions can change. Admission does not guarantee entry or residence approval.</p>
+        <div class="cy-assessment-strip">
+          <div><span class="cy-assessment-kicker">Not sure which institution fits?</span><strong>Get your profile assessed before you apply.</strong><small>Share your education, grades and study preferences. Our team will review suitable options.</small></div>
+          <a href={assessment} class="cy-assessment-link" target="_blank" rel="noopener noreferrer">Free Profile Assessment <span aria-hidden="true">↗</span></a>
+        </div>
       </section>
 
       <section class="cy-support" aria-labelledby="support-title">
