@@ -37,9 +37,6 @@ const faqItems = [
   { q: 'Can students work while studying?', a: 'Work eligibility and permitted hours depend on the applicable regional rules, student status and current restrictions. Do not rely on a general claim; confirm your eligibility with the relevant authority before budgeting for employment.' },
 ];
 
-function institutionCard(institution: CyprusInstitution, index: number) {
-  return institution;
-}
 const northernFeatured = northernCyprusInstitutions.filter((institution) => institution.representative);
 const northernOther = northernCyprusInstitutions.filter((institution) => !institution.representative);
 const republicPrivate = republicUniversities.filter((institution) => institution.type === 'Private university');
@@ -126,7 +123,7 @@ const description = 'Explore universities and colleges in the Republic of Cyprus
               <p class="cy-institution-copy">Explore available programmes, entry requirements, tuition and scholarship options with SIGNUP admissions guidance.</p>
               <div class="cy-card-actions">
                 <a href={institution.website} target="_blank" rel="noopener noreferrer">Official university website ↗</a>
-                <a href={assessment + '&institution=' + encodeURIComponent(institution.name)}>Apply through SIGNUP ↗</a>
+                <a href={'/contact/?destination=cyprus&institution=' + encodeURIComponent(institution.name) + '#enquiry'}>Apply through SIGNUP ↗</a>
               </div>
             </article>
           ))}
