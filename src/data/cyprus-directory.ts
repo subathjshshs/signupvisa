@@ -59,7 +59,7 @@ export const republicColleges: CyprusInstitution[] = [
   { name: 'CTL Eurocollege', region: 'Republic of Cyprus', type: 'Private college', city: 'Limassol', website: 'https://www.eurocollege.ac.cy/' },
   { name: 'Cyprus College', region: 'Republic of Cyprus', type: 'Private college', city: 'Nicosia / Limassol', website: 'https://www.cycollege.ac.cy/' },
   { name: 'Intercollege', region: 'Republic of Cyprus', type: 'Private college', city: 'Nicosia', website: 'https://www.intercollege.ac.cy/' },
-  { name: 'Internapa College', region: 'Republic of Cyprus', type: 'Private college', city: 'Sotira', website: 'https://www.internapa.com/' },
+  { name: 'InterNapa College', region: 'Republic of Cyprus', type: 'Private college', city: 'Sotira', website: 'https://www.internapa.com/' },
   { name: 'KES College', region: 'Republic of Cyprus', type: 'Private college', city: 'Nicosia', website: 'https://www.kescollege.ac.cy/' },
   { name: 'Larnaca College', region: 'Republic of Cyprus', type: 'Private college', city: 'Larnaca', website: 'https://www.larnacacollege.ac.cy/' },
   { name: 'Mesoyios College', region: 'Republic of Cyprus', type: 'Private college', city: 'Limassol', website: 'https://www.mesoyios.ac.cy/' },
