@@ -228,15 +228,16 @@ const description = 'Explore universities and colleges in the Republic of Cyprus
           <p>These are starting points for assessment—not admission guarantees. The institution makes the final academic decision.</p>
         </div>
         <div class="cy-eligibility-grid">
-          <article><span>01</span><h3>HSC / A levels</h3><p>Review your grades, subject background and the programme's specific school-leaving requirements.</p></article>
-          <article><span>02</span><h3>Diploma</h3><p>Check whether your diploma is accepted for direct entry, foundation entry or possible credit assessment.</p></article>
-          <article><span>03</span><h3>Bachelor's degree</h3><p>Compare relevant postgraduate programmes, degree classification and subject prerequisites.</p></article>
-          <article><span>04</span><h3>Study gap / previous refusal</h3><p>Prepare a clear, evidence-based explanation and have the full profile reviewed before choosing a route.</p></article>
+          <details class="cy-profile-card"><summary><span>01</span><h3>HSC / A levels</h3><b>View entry guidance <i aria-hidden="true">＋</i></b></summary><p>Review your grades, subject background and the programme's specific school-leaving requirements.</p></details>
+          <details class="cy-profile-card"><summary><span>02</span><h3>Diploma</h3><b>View entry guidance <i aria-hidden="true">＋</i></b></summary><p>Check whether your diploma is accepted for direct entry, foundation entry or possible credit assessment.</p></details>
+          <details class="cy-profile-card"><summary><span>03</span><h3>Bachelor's degree</h3><b>View entry guidance <i aria-hidden="true">＋</i></b></summary><p>Compare relevant postgraduate programmes, degree classification and subject prerequisites.</p></details>
+          <details class="cy-profile-card"><summary><span>04</span><h3>Study gap / previous refusal</h3><b>View entry guidance <i aria-hidden="true">＋</i></b></summary><p>Prepare a clear, evidence-based explanation and have the full profile reviewed before choosing a route.</p></details>
         </div>
-        <div class="cy-english-note">
-          <div><h3>English language requirements</h3><p>IELTS, PTE, TOEFL, internal tests and medium-of-instruction evidence are accepted differently by institutions and courses. Ask for written confirmation of the exact test, score and validity requirement for your selected programme.</p></div>
+        <details class="cy-english-note cy-info-accordion">
+          <summary><h3>English language requirements</h3><span>Check accepted tests and evidence <b aria-hidden="true">＋</b></span></summary>
+          <p>IELTS, PTE, TOEFL, internal tests and medium-of-instruction evidence are accepted differently by institutions and courses. Ask for written confirmation of the exact test, score and validity requirement for your selected programme.</p>
           <a class="cy-button cy-outline" href={assessment}>Check my English route</a>
-        </div>
+        </details>
       </section>
 
       <section id="budget" class="cy-budget-section" aria-labelledby="budget-title">
@@ -245,7 +246,7 @@ const description = 'Explore universities and colleges in the Republic of Cyprus
           <h2 id="budget-title">Estimate your study budget</h2>
           <p>Enter the figures from your latest university offer and your own living-cost estimate. This tool does not calculate official proof-of-funds requirements.</p>
         </div>
-        <div class="cy-card cy-calculator" data-budget-calculator>
+        <details class="cy-calculator-toggle"><summary><span><strong>Open the Cyprus budget planner</strong><small>Enter your tuition offer and living-cost estimates to calculate a personal estimate.</small></span><b aria-hidden="true">＋</b></summary><div class="cy-card cy-calculator" data-budget-calculator>
           <div class="cy-fields">
             <label for="cy-region">Study region<select id="cy-region" name="region"><option value="Republic of Cyprus">Republic of Cyprus</option><option value="Northern Cyprus">Northern Cyprus</option></select></label>
             <label for="cy-tuition">Annual tuition (€)<input id="cy-tuition" name="tuition" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="Enter your written fee quote" /></label>
@@ -261,7 +262,7 @@ const description = 'Explore universities and colleges in the Republic of Cyprus
             <div><span>Initial deposit / advance (not added again)</span><strong data-deposit>—</strong></div>
           </div>
           <p class="cy-fine">Estimated total = annual tuition + monthly living costs × selected months + other costs. The deposit is shown separately because it may already form part of tuition; adding it again could double-count. Excludes any costs you have not entered. Not a university quotation or immigration funds assessment.</p>
-        </div>
+        </div></details>
       </section>
 
       <section id="admissions" class="cy-admissions-section" aria-labelledby="admissions-title">
@@ -271,9 +272,8 @@ const description = 'Explore universities and colleges in the Republic of Cyprus
           <p>Choose the region first. Each has a different institutional and immigration process.</p>
         </div>
         <div class="cy-process-grid">
-          <article class="cy-process-card">
-            <span class="cy-process-tag">Republic of Cyprus</span>
-            <h3>Republic pathway</h3>
+          <details class="cy-process-card">
+            <summary><span class="cy-process-tag">Republic of Cyprus</span><h3>Republic pathway</h3><b>View 5 steps <i aria-hidden="true">＋</i></b></summary>
             <ol>
               <li><strong>Profile review</strong><span>Academic history, English, course fit and budget.</span></li>
               <li><strong>Apply to institution</strong><span>Submit documents and receive an official decision.</span></li>
@@ -282,10 +282,9 @@ const description = 'Explore universities and colleges in the Republic of Cyprus
               <li><strong>Arrival formalities</strong><span>Travel when authorised; complete registration and residence steps.</span></li>
             </ol>
             <a href={sources.republicMigration} target="_blank" rel="noopener noreferrer">Official Republic guidance ↗</a>
-          </article>
-          <article class="cy-process-card">
-            <span class="cy-process-tag">Northern Cyprus</span>
-            <h3>Northern Cyprus pathway</h3>
+          </details>
+          <details class="cy-process-card">
+            <summary><span class="cy-process-tag">Northern Cyprus</span><h3>Northern Cyprus pathway</h3><b>View 5 steps <i aria-hidden="true">＋</i></b></summary>
             <ol>
               <li><strong>Profile and course check</strong><span>Confirm university, programme, entry criteria and recognition.</span></li>
               <li><strong>Apply and receive offer</strong><span>Submit university documents and review the written offer.</span></li>
@@ -294,7 +293,7 @@ const description = 'Explore universities and colleges in the Republic of Cyprus
               <li><strong>Student residence</strong><span>Complete the applicable residence procedure and keep evidence.</span></li>
             </ol>
             <a href={sources.northernResidence} target="_blank" rel="noopener noreferrer">Northern Cyprus permissions ↗</a>
-          </article>
+          </details>
         </div>
         <p class="cy-disclaimer">Rules and entry decisions can change. Admission does not guarantee entry or residence approval.</p>
         <div class="cy-assessment-strip">
