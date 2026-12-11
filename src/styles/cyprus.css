@@ -364,3 +364,6 @@
 @media(prefers-reduced-motion:reduce){
   .cy-profile-card>summary i,.cy-info-accordion summary b,.cy-process-card summary i,.cy-calculator-toggle>summary>b{transition:none}
 }
+
+/* Keep the jump links in normal document flow beneath the global sticky header. */
+.cy-jump{position:relative;top:auto;z-index:1;backdrop-filter:none}
