@@ -34,27 +34,42 @@
   color: #fff !important;
 }
 
-/* Light two-column Cyprus hero matching the supplied screenshot. */
+/* Dark, compact, image-free hero matching the supplied three-part screenshot. */
 .cy-page > section:first-of-type {
-  background: #f1f5ff !important;
-  color: #111827 !important;
+  background: linear-gradient(112deg, #0b1220 0%, #111c2d 58%, #0b1220 100%) !important;
+  color: #fff !important;
 }
 .cy-page > section:first-of-type > .mx-auto {
-  padding-top: 22px !important;
-  padding-bottom: 32px !important;
+  padding-top: 24px !important;
+  padding-bottom: 26px !important;
 }
 .cy-page > section:first-of-type .grid {
-  padding-top: 20px !important;
-  gap: 28px !important;
+  padding-top: 18px !important;
+  gap: 24px !important;
 }
 .cy-page > section:first-of-type h1 {
-  color: #111827 !important;
+  color: #fff !important;
 }
 .cy-page > section:first-of-type p {
-  color: #475569 !important;
+  color: rgba(255,255,255,.68) !important;
 }
 .cy-page > section:first-of-type .rounded-2xl {
-  padding: 0 !important;
+  border-color: rgba(255,255,255,.15) !important;
+  background: rgba(255,255,255,.08) !important;
+  padding: 17px !important;
+}
+.cy-page > section:first-of-type .rounded-2xl a {
+  background: rgba(255,255,255,.08) !important;
+  color: rgba(255,255,255,.92) !important;
+  padding: 10px 12px !important;
+}
+.cy-page > section:first-of-type .rounded-2xl a:hover {
+  background: rgba(255,255,255,.16) !important;
+}
+.cy-page > section:first-of-type a {
+  min-height: 32px;
+  padding: 8px 15px !important;
+  font-size: 11px !important;
 }
 
 .cy-page h1 {
