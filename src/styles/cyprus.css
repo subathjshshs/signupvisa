@@ -1,15 +1,420 @@
-/* Cyprus destination page: only what Tailwind utilities cannot express.
-   Layout, colour and typography come from the shared brand system (brand.css). */
-.cy-page summary::marker { content: ""; }
-/* The partner-logo carousel keeps its own component styles; give it the same
-   card treatment as every other surface on this page. */
-.cy-partner-showcase .partner-home {
-  background: #fff;
-  border: 1px solid var(--color-brand-line);
-  border-radius: 2rem;
-  box-shadow: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .cy-page * { transition: none !important; }
+/* Cyprus destination page only. Keep all rules scoped to .cy-page. */
+.cy-page {
+  background: #f5f7fa;
+  color: #111827;
+  scroll-behavior: smooth;
 }
 
+/* A narrower editorial column matches the approved Cyprus page reference. */
+.cy-page .max-w-7xl {
+  max-width: min(880px, calc(100vw - 32px)) !important;
+}
+
+.cy-page > nav {
+  border-color: #e3e8ef !important;
+  background: #fff !important;
+}
+
+.cy-page > nav > ul {
+  max-width: min(900px, calc(100vw - 28px)) !important;
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+}
+
+.cy-page > nav a {
+  border-color: #e1e6ee !important;
+  background: #f8fafc !important;
+  padding: 7px 12px !important;
+  font-size: 11px !important;
+}
+
+.cy-page > nav a:hover,
+.cy-page > nav a:focus-visible {
+  background: #101827 !important;
+  color: #fff !important;
+}
+
+/* Compact, image-free dark hero as shown in the reference. */
+.cy-page > section:first-of-type {
+  background: linear-gradient(112deg, #0b1220 0%, #111c2d 58%, #0b1220 100%) !important;
+}
+
+.cy-page > section:first-of-type > .absolute:first-child {
+  display: none !important;
+}
+
+.cy-page > section:first-of-type > .mx-auto {
+  padding-top: clamp(42px, 5vw, 64px) !important;
+  padding-bottom: clamp(42px, 5vw, 64px) !important;
+}
+
+.cy-page > section:first-of-type .grid {
+  padding-top: 28px !important;
+  gap: 28px !important;
+}
+
+.cy-page h1 {
+  max-width: 650px;
+  font-size: clamp(2.7rem, 5vw, 4rem) !important;
+  line-height: .99 !important;
+  letter-spacing: -.045em !important;
+}
+
+.cy-page > section:first-of-type p {
+  max-width: 620px;
+}
+
+.cy-page > section:first-of-type a {
+  min-height: 36px;
+  padding: 9px 17px !important;
+  font-size: 12px !important;
+}
+
+.cy-page > section:first-of-type .rounded-3xl {
+  border-radius: 16px !important;
+  padding: 17px !important;
+}
+
+.cy-page > section:first-of-type .rounded-3xl a {
+  min-height: 34px;
+  padding: 8px 12px !important;
+}
+
+/* Section rhythm and surfaces. */
+.cy-page > section {
+  padding-bottom: clamp(42px, 5vw, 58px) !important;
+}
+
+.cy-page #regions {
+  padding-top: clamp(42px, 5vw, 58px) !important;
+  padding-bottom: clamp(36px, 4.5vw, 52px) !important;
+}
+
+.cy-page #regions .grid {
+  margin-top: 24px !important;
+  gap: 14px !important;
+}
+
+.cy-page #regions .grid > a {
+  border-radius: 17px !important;
+  padding: 22px !important;
+}
+
+.cy-page #regions .grid > a h3 {
+  margin-top: 9px !important;
+  font-size: 21px !important;
+}
+
+.cy-page #regions .grid > a p {
+  margin-top: 8px !important;
+  line-height: 1.6 !important;
+}
+
+.cy-page #regions .grid > a > span:last-child {
+  margin-top: 15px !important;
+  font-size: 10px !important;
+}
+
+.cy-page #republic,
+.cy-page #northern,
+.cy-page #budget {
+  padding-inline: 16px !important;
+}
+
+.cy-page #republic > .mx-auto,
+.cy-page #northern > .mx-auto,
+.cy-page #budget > .mx-auto {
+  border-radius: 20px !important;
+  padding: clamp(19px, 3vw, 28px) !important;
+}
+
+.cy-page #republic .grid,
+.cy-page #northern .grid {
+  gap: 12px !important;
+  margin-top: 22px !important;
+}
+
+.cy-page #republic .grid > details.rounded-3xl,
+.cy-page #northern .grid > details.rounded-3xl {
+  border-radius: 13px !important;
+  box-shadow: none !important;
+}
+
+.cy-page #republic .grid > details.rounded-3xl > summary,
+.cy-page #northern .grid > details.rounded-3xl > summary {
+  gap: 4px !important;
+  padding: 13px !important;
+}
+
+.cy-page #republic .grid > details.rounded-3xl > summary strong,
+.cy-page #northern .grid > details.rounded-3xl > summary strong {
+  margin-top: 9px !important;
+  font-size: 15px !important;
+}
+
+.cy-page #republic .grid > details.rounded-3xl > summary > span:first-child > span,
+.cy-page #northern .grid > details.rounded-3xl > summary > span:first-child > span {
+  padding: 4px 7px !important;
+  font-size: 8px !important;
+}
+
+.cy-page #republic .grid > details.rounded-3xl > summary > span:last-child,
+.cy-page #northern .grid > details.rounded-3xl > summary > span:last-child {
+  margin-top: 10px !important;
+  font-size: 9px !important;
+}
+
+.cy-page #republic .grid > details.rounded-3xl > div,
+.cy-page #northern .grid > details.rounded-3xl > div {
+  padding: 13px !important;
+}
+
+.cy-page #republic details.rounded-2xl,
+.cy-page #northern details.rounded-2xl {
+  border-radius: 12px !important;
+}
+
+.cy-page #republic details.rounded-2xl > summary,
+.cy-page #northern details.rounded-2xl > summary {
+  padding: 13px !important;
+}
+
+.cy-page #republic details.rounded-2xl > summary strong,
+.cy-page #northern details.rounded-2xl > summary strong {
+  font-size: 13px !important;
+}
+
+.cy-page #republic details.rounded-2xl > summary small,
+.cy-page #northern details.rounded-2xl > summary small {
+  font-size: 11px !important;
+}
+
+/* Eligibility cards and the English-language callout. */
+.cy-page #eligibility {
+  padding-inline: 16px !important;
+}
+
+.cy-page #eligibility > .grid {
+  margin-top: 22px !important;
+  gap: 11px !important;
+}
+
+.cy-page #eligibility article {
+  border-radius: 13px !important;
+  padding: 15px !important;
+}
+
+.cy-page #eligibility article h3 {
+  margin-top: 9px !important;
+  font-size: 15px !important;
+}
+
+.cy-page #eligibility article p {
+  font-size: 11px !important;
+  line-height: 1.55 !important;
+}
+
+.cy-page #eligibility > .grid + .grid {
+  border-radius: 17px !important;
+  padding: 19px !important;
+}
+
+.cy-page #eligibility > .grid + .grid h3 {
+  font-size: 20px !important;
+}
+
+.cy-page #eligibility > .grid + .grid p {
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+}
+
+.cy-page #eligibility > .grid + .grid a {
+  padding: 9px 16px !important;
+  font-size: 11px !important;
+}
+
+/* Budget estimator. The existing calculator behaviour is unchanged. */
+.cy-page #budget > .mx-auto {
+  background: #f7f8fa !important;
+}
+
+.cy-page #budget [data-budget-calculator] {
+  border-radius: 15px !important;
+  padding: 16px !important;
+}
+
+.cy-page #budget [data-budget-calculator] label {
+  gap: 6px !important;
+  font-size: 11px !important;
+}
+
+.cy-page #budget [data-budget-calculator] input,
+.cy-page #budget [data-budget-calculator] select {
+  min-height: 36px;
+  border-radius: 8px !important;
+  padding: 8px 10px !important;
+  font-size: 11px !important;
+}
+
+.cy-page #budget [data-budget-calculator] [role="status"] > div {
+  border-radius: 10px !important;
+  padding: 13px !important;
+}
+
+.cy-page #budget [data-budget-calculator] [role="status"] strong {
+  font-size: 15px !important;
+}
+
+/* Two compact admission pathway cards and numbered steps. */
+.cy-page #admissions {
+  padding-inline: 16px !important;
+}
+
+.cy-page #admissions > .grid {
+  margin-top: 22px !important;
+  gap: 13px !important;
+}
+
+.cy-page #admissions article {
+  border-radius: 16px !important;
+  padding: 17px !important;
+}
+
+.cy-page #admissions article h3 {
+  margin-top: 10px !important;
+  font-size: 20px !important;
+}
+
+.cy-page #admissions article ol {
+  margin-top: 14px !important;
+}
+
+.cy-page #admissions article li {
+  gap: 10px !important;
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+}
+
+.cy-page #admissions article li strong {
+  font-size: 12px !important;
+}
+
+.cy-page #admissions article li span:last-child {
+  font-size: 10px !important;
+  line-height: 1.5 !important;
+}
+
+.cy-page #admissions article > a {
+  margin-top: 10px !important;
+  font-size: 11px !important;
+}
+
+.cy-page #admissions > .bg-brand-warning-bg {
+  border-radius: 10px !important;
+  padding: 12px 15px !important;
+  font-size: 10px !important;
+}
+
+.cy-page #admissions > .flex {
+  border-radius: 15px !important;
+  padding: 16px !important;
+}
+
+.cy-page #admissions > .flex strong {
+  font-size: 16px !important;
+}
+
+.cy-page #admissions > .flex p {
+  font-size: 11px !important;
+}
+
+/* Lower call-to-action and FAQs. */
+.cy-page section[aria-labelledby="support-title"] {
+  padding-inline: 16px !important;
+}
+
+.cy-page section[aria-labelledby="support-title"] > .mx-auto {
+  border-radius: 20px !important;
+  padding: clamp(22px, 3vw, 32px) !important;
+}
+
+.cy-page #faqs {
+  padding-inline: 16px !important;
+  padding-bottom: 64px !important;
+}
+
+.cy-page #faqs > .grid {
+  gap: 26px !important;
+}
+
+.cy-page #faqs > .grid > div:last-child {
+  gap: 8px !important;
+}
+
+.cy-page #faqs details {
+  border-radius: 10px !important;
+}
+
+.cy-page #faqs summary {
+  padding: 12px 14px !important;
+  font-size: 11px !important;
+}
+
+.cy-page #faqs details > p {
+  padding: 12px 14px !important;
+  font-size: 11px !important;
+  line-height: 1.6 !important;
+}
+
+/* Make the target layout adapt cleanly to phones and small tablets. */
+@media (max-width: 767px) {
+  .cy-page .max-w-7xl {
+    max-width: calc(100vw - 24px) !important;
+  }
+
+  .cy-page > nav > ul {
+    max-width: calc(100vw - 16px) !important;
+  }
+
+  .cy-page > section:first-of-type > .mx-auto {
+    padding-top: 38px !important;
+    padding-bottom: 42px !important;
+  }
+
+  .cy-page > section:first-of-type .grid {
+    padding-top: 25px !important;
+  }
+
+  .cy-page h1 {
+    font-size: clamp(2.45rem, 11vw, 3.4rem) !important;
+  }
+
+  .cy-page #regions .grid,
+  .cy-page #republic .grid,
+  .cy-page #northern .grid,
+  .cy-page #admissions > .grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .cy-page #eligibility > .grid:first-of-type {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .cy-page #budget [data-budget-calculator] .grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .cy-page #faqs > .grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cy-page *,
+  .cy-page *::before,
+  .cy-page *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
