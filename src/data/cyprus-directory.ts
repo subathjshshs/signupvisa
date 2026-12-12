@@ -60,7 +60,7 @@ export const republicColleges: CyprusInstitution[] = [
   { name: 'Casa College', region: 'Republic of Cyprus', type: 'Private college', city: 'Nicosia', website: 'https://www.casacollege.com/' },
   { name: 'CBS – College of Business Studies', region: 'Republic of Cyprus', type: 'Private college', city: 'Nicosia', website: 'https://www.cbscy.ac.cy/' },
   { name: 'Church of Cyprus – School of Theology', region: 'Republic of Cyprus', type: 'Private college', city: 'Nicosia', website: 'https://www.theo.ac.cy/' },
-  { name: 'CIM – Cyprus Business School', region: 'Republic of Cyprus', type: 'Private college', city: 'Nicosia / Limassol', website: 'https://cim.ac.cy/' },
+  { name: 'CIM – Cyprus Business School', region: 'Republic of Cyprus', type: 'Private college', city: 'Nicosia / Limassol', website: 'https://cim.ac.cy/', representative: true, note: 'Official SIGNUP Representative' },
   { name: 'City Unity College', region: 'Republic of Cyprus', type: 'Private college', city: 'Nicosia', website: 'https://cityu.ac.cy/' },
   { name: 'College of Tourism and Hotel Management', region: 'Republic of Cyprus', type: 'Private college', city: 'Nicosia', website: 'https://www.cothm.ac.cy/' },
   { name: 'CTL Eurocollege', region: 'Republic of Cyprus', type: 'Private college', city: 'Limassol', website: 'https://www.eurocollege.ac.cy/' },

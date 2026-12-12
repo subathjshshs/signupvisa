@@ -41,7 +41,7 @@ const faqItems = [
 
 const northernFeatured = northernCyprusInstitutions.filter((institution) => institution.representative);
 const northernOther = northernCyprusInstitutions.filter((institution) => !institution.representative);
-const republicFeaturedNames = ['UCLan Cyprus', 'Mesoyios College', 'InterNapa College', 'Casa College', 'Atlantis College'];
+const republicFeaturedNames = ['UCLan Cyprus', 'Mesoyios College', 'InterNapa College', 'Casa College', 'Atlantis College', 'CIM – Cyprus Business School'];
 const republicFeatured = republicFeaturedNames.map((name) =>
   [...republicUniversities, ...republicColleges].find((institution) => institution.name.toLowerCase() === name.toLowerCase())
 ).filter((institution) => institution !== undefined);
