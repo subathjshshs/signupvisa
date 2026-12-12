@@ -34,20 +34,27 @@
   color: #fff !important;
 }
 
-/* Compact, image-free dark hero as shown in the reference. */
+/* Light two-column Cyprus hero matching the supplied screenshot. */
 .cy-page > section:first-of-type {
-  background: linear-gradient(112deg, #0b1220 0%, #111c2d 58%, #0b1220 100%) !important;
+  background: #f1f5ff !important;
+  color: #111827 !important;
 }
-
-/* Keep the Cyprus coastline photo visible beneath the dark hero overlay. */
 .cy-page > section:first-of-type > .mx-auto {
-  padding-top: clamp(42px, 5vw, 64px) !important;
-  padding-bottom: clamp(42px, 5vw, 64px) !important;
+  padding-top: 22px !important;
+  padding-bottom: 32px !important;
 }
-
 .cy-page > section:first-of-type .grid {
-  padding-top: 28px !important;
+  padding-top: 20px !important;
   gap: 28px !important;
+}
+.cy-page > section:first-of-type h1 {
+  color: #111827 !important;
+}
+.cy-page > section:first-of-type p {
+  color: #475569 !important;
+}
+.cy-page > section:first-of-type .rounded-2xl {
+  padding: 0 !important;
 }
 
 .cy-page h1 {

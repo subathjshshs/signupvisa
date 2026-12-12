@@ -58,32 +58,26 @@ const description = 'Explore universities and colleges in the Republic of Cyprus
   <main class="cy-page">
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
 
-    <section class="relative overflow-hidden bg-brand-ink text-white">
-      <div class="absolute inset-0 opacity-40"><img src={image} alt="" class="h-full w-full object-cover" width="1920" height="1342" fetchpriority="high" decoding="async" /></div>
-      <div class="absolute inset-0 bg-gradient-to-r from-brand-ink via-brand-ink/90 to-brand-ink/45"></div>
-      <div class="relative mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
-        <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-sm font-semibold text-white/60">
-          <a href="/" class="transition hover:text-white">Home</a><span aria-hidden="true">/</span>
-          <a href="/destinations/" class="transition hover:text-white">Destinations</a><span aria-hidden="true">/</span>
-          <span aria-current="page" class="text-white">Cyprus</span>
+    <section class="relative overflow-hidden bg-[#f1f5ff] text-brand-ink">
+      <div class="relative mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-10 lg:px-10">
+        <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs font-semibold text-brand-muted">
+          <a href="/" class="transition hover:text-brand-ink">Home</a><span aria-hidden="true">/</span>
+          <a href="/destinations/" class="transition hover:text-brand-ink">Destinations</a><span aria-hidden="true">/</span>
+          <span aria-current="page" class="text-brand-ink">Cyprus</span>
         </nav>
-        <div class="grid items-end gap-10 pt-12 lg:grid-cols-[1fr_.72fr] lg:pt-16">
-          <div>
-            <div class="flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-[.18em] text-white/55"><span class="text-2xl" aria-hidden="true">🇨🇾</span><span>Cyprus</span><span class="h-px w-8 bg-white/20"></span><span>Study destination guide · Bangladesh</span></div>
-            <h1 class="mt-5 max-w-4xl text-4xl font-extrabold leading-[1.03] tracking-[-.035em] sm:text-6xl lg:text-7xl">Study in Cyprus <span class="text-white/55">from Bangladesh</span></h1>
-            <p class="mt-6 max-w-2xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">Compare universities, colleges, study routes and costs across the Republic of Cyprus and Northern Cyprus—with clear guidance before you apply.</p>
-            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a href={assessment} class="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Check my eligibility <span class="ml-2" aria-hidden="true">↗</span></a>
-              <a href="#regions" class="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/10 px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-white/15">Explore both regions <span class="ml-2" aria-hidden="true">↓</span></a>
+        <div class="grid items-center gap-8 pt-6 lg:grid-cols-[1fr_.9fr] lg:gap-12">
+          <div class="py-2">
+            <p class="text-[11px] font-extrabold uppercase tracking-[.18em] text-brand-accent-text">Study destination guide · Bangladesh</p>
+            <h1 class="mt-4 max-w-2xl text-4xl font-extrabold leading-[1.02] tracking-[-.045em] sm:text-5xl lg:text-6xl">Study in Cyprus <span class="block text-brand-blue">from Bangladesh</span></h1>
+            <p class="mt-4 max-w-xl text-sm leading-6 text-brand-muted sm:text-base">Compare universities, colleges, study routes and costs across the Republic of Cyprus and Northern Cyprus—with clear guidance before you apply.</p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href={assessment} class="inline-flex items-center justify-center rounded-lg bg-brand-blue px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5">Check my eligibility <span class="ml-2" aria-hidden="true">↗</span></a>
+              <a href="#regions" class="inline-flex items-center justify-center rounded-lg border border-brand-line bg-white px-5 py-3 text-sm font-bold text-brand-ink transition hover:bg-brand-surface">Explore both regions <span class="ml-2" aria-hidden="true">↓</span></a>
             </div>
-            <p class="mt-6 max-w-xl text-sm leading-6 text-white/55">Your course, academic background and budget should guide the decision—not a one-size-fits-all promise.</p>
+            <p class="mt-4 max-w-xl text-xs leading-5 text-brand-muted">Your course, academic background and budget should guide the decision—not a one-size-fits-all promise.</p>
           </div>
-          <div class="hidden rounded-3xl border border-white/10 bg-white/10 p-6 backdrop-blur-sm lg:block">
-            <p class="text-xs font-bold uppercase tracking-[.16em] text-white/45">Choose your region</p>
-            <div class="mt-5 grid gap-3">
-              <a href="#republic" class="rounded-xl bg-white/[.07] px-4 py-3 text-sm font-semibold text-white/85 transition hover:bg-white/15">01 · Republic of Cyprus <span aria-hidden="true">→</span></a>
-              <a href="#northern" class="rounded-xl bg-white/[.07] px-4 py-3 text-sm font-semibold text-white/85 transition hover:bg-white/15">02 · Northern Cyprus <span aria-hidden="true">→</span></a>
-            </div>
+          <div class="overflow-hidden rounded-2xl shadow-[0_14px_35px_rgba(25,45,75,.14)]">
+            <img src={image} alt="Cyprus coastline at sunset" class="h-[220px] w-full object-cover sm:h-[300px] lg:h-[340px]" width="1200" height="900" fetchpriority="high" decoding="async" />
           </div>
         </div>
       </div>
