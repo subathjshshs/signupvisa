@@ -39,10 +39,7 @@
   background: linear-gradient(112deg, #0b1220 0%, #111c2d 58%, #0b1220 100%) !important;
 }
 
-.cy-page > section:first-of-type > .absolute:first-child {
-  display: none !important;
-}
-
+/* Keep the Cyprus coastline photo visible beneath the dark hero overlay. */
 .cy-page > section:first-of-type > .mx-auto {
   padding-top: clamp(42px, 5vw, 64px) !important;
   padding-bottom: clamp(42px, 5vw, 64px) !important;
