@@ -1,0 +1,14 @@
+---
+import type { CyprusInstitution } from '../data/cyprus-directory';
+interface Props { institution: CyprusInstitution; whatsapp: string; }
+const { institution, whatsapp } = Astro.props;
+---
+<article class="flex flex-col rounded-2xl border border-brand-line bg-white p-5 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg">
+  <p class="text-[11px] font-bold uppercase tracking-[.14em] text-brand-muted">{institution.type}</p>
+  <h4 class="mt-2 text-base font-extrabold leading-snug [overflow-wrap:anywhere]">{institution.name}</h4>
+  <p class="mt-1 text-sm text-brand-muted">{institution.city}</p>
+  <div class="mt-auto flex flex-wrap gap-2 pt-5">
+    <a href={institution.website} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-full border border-brand-line bg-white px-4 py-2 text-xs font-bold text-brand-ink transition hover:bg-brand-surface">Official website ↗</a>
+    <a href={whatsapp} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-full bg-brand-ink px-4 py-2 text-xs font-bold text-white transition hover:-translate-y-0.5">Talk with our consultant ↗</a>
+  </div>
+</article>
