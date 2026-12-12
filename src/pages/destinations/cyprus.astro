@@ -4,6 +4,8 @@ import PartnerLogos from '../../components/PartnerLogos.astro';
 import { getSiteSettings } from '../../data/site-config';
 import { DESTINATION_IMAGES } from '../../lib/images';
 import { northernCyprusInstitutions, republicUniversities, republicColleges } from '../../data/cyprus-directory';
+import CyprusRepCard from '../../components/CyprusRepCard.astro';
+import CyprusInstitutionCard from '../../components/CyprusInstitutionCard.astro';
 import '../../styles/cyprus.css';
 
 export const prerender = false;
@@ -49,274 +51,265 @@ const republicOtherColleges = republicColleges.filter((institution) => !republic
 const whatsappFor = (name: string) => 'https://wa.me/8801604194086?text=' + encodeURIComponent(`Hi SIGNUP, I would like to talk with your consultant about studying at ${name}. Please share the available courses, entry requirements and current fees.`);
 const republicPrivate = republicUniversities.filter((institution) => institution.type === 'Private university');
 const republicPublic = republicUniversities.filter((institution) => institution.type === 'Public university');
-const title = 'Study in Cyprus from Bangladesh | Universities, Fees & Admissions';
+const title = 'Study in Cyprus from Bangladesh | Universities & Admissions';
 const description = 'Explore universities and colleges in the Republic of Cyprus and Northern Cyprus. Compare study options, understand Bangladesh entry requirements and get admissions guidance from SIGNUP Visa & Migration.';
 ---
 
 <SiteLayout title={title} description={description} settings={getSiteSettings()} socialImage={image} socialImageAlt="Cyprus coastline">
   <main class="cy-page">
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
-    <header class="cy-hero">
-      <div class="cy-wrap">
-        <nav class="cy-crumb" aria-label="Breadcrumb">
-          <a href="/">Home</a><span aria-hidden="true">/</span>
-          <a href="/destinations/">Destinations</a><span aria-hidden="true">/</span>
-          <span aria-current="page">Cyprus</span>
+
+    <section class="relative overflow-hidden bg-brand-ink text-white">
+      <div class="absolute inset-0 opacity-40"><img src={image} alt="" class="h-full w-full object-cover" width="1920" height="1342" fetchpriority="high" decoding="async" /></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-brand-ink via-brand-ink/90 to-brand-ink/45"></div>
+      <div class="relative mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
+        <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-sm font-semibold text-white/60">
+          <a href="/" class="transition hover:text-white">Home</a><span aria-hidden="true">/</span>
+          <a href="/destinations/" class="transition hover:text-white">Destinations</a><span aria-hidden="true">/</span>
+          <span aria-current="page" class="text-white">Cyprus</span>
         </nav>
-        <div class="cy-hero-grid">
-          <div class="cy-hero-copy">
-            <p class="cy-kicker">Study destination guide · Bangladesh</p>
-            <h1>Study in Cyprus <span>from Bangladesh</span></h1>
-            <p class="cy-lead">Compare universities, colleges, study routes and costs across the Republic of Cyprus and Northern Cyprus—with clear guidance before you apply.</p>
-            <div class="cy-actions">
-              <a class="cy-button cy-primary" href={assessment}>Check my eligibility <span aria-hidden="true">↗</span></a>
-              <a class="cy-button cy-outline" href="#regions">Explore both regions <span aria-hidden="true">↓</span></a>
+        <div class="grid items-end gap-10 pt-12 lg:grid-cols-[1fr_.72fr] lg:pt-16">
+          <div>
+            <div class="flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-[.18em] text-white/55"><span class="text-2xl" aria-hidden="true">🇨🇾</span><span>Cyprus</span><span class="h-px w-8 bg-white/20"></span><span>Study destination guide · Bangladesh</span></div>
+            <h1 class="mt-5 max-w-4xl text-4xl font-extrabold leading-[1.03] tracking-[-.035em] sm:text-6xl lg:text-7xl">Study in Cyprus <span class="text-white/55">from Bangladesh</span></h1>
+            <p class="mt-6 max-w-2xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">Compare universities, colleges, study routes and costs across the Republic of Cyprus and Northern Cyprus—with clear guidance before you apply.</p>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href={assessment} class="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Check my eligibility <span class="ml-2" aria-hidden="true">↗</span></a>
+              <a href="#regions" class="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/10 px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-white/15">Explore both regions <span class="ml-2" aria-hidden="true">↓</span></a>
             </div>
-            <p class="cy-hero-note">Your course, academic background and budget should guide the decision—not a one-size-fits-all promise.</p>
+            <p class="mt-6 max-w-xl text-sm leading-6 text-white/55">Your course, academic background and budget should guide the decision—not a one-size-fits-all promise.</p>
           </div>
-          <figure class="cy-hero-image">
-            <img src={image} alt="Cyprus coastline" width="1920" height="1342" fetchpriority="high" decoding="async" />
-          </figure>
+          <div class="hidden rounded-3xl border border-white/10 bg-white/10 p-6 backdrop-blur-sm lg:block">
+            <p class="text-xs font-bold uppercase tracking-[.16em] text-white/45">Choose your region</p>
+            <div class="mt-5 grid gap-3">
+              <a href="#republic" class="rounded-xl bg-white/[.07] px-4 py-3 text-sm font-semibold text-white/85 transition hover:bg-white/15">01 · Republic of Cyprus <span aria-hidden="true">→</span></a>
+              <a href="#northern" class="rounded-xl bg-white/[.07] px-4 py-3 text-sm font-semibold text-white/85 transition hover:bg-white/15">02 · Northern Cyprus <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
         </div>
       </div>
-    </header>
+    </section>
 
-    <nav class="cy-jump" aria-label="On this page">
-      <ul class="cy-wrap">
-        <li><a href="#regions">Choose region</a></li>
-        <li><a href="#republic">Republic of Cyprus</a></li>
-        <li><a href="#northern">Northern Cyprus</a></li>
-        <li><a href="#eligibility">Eligibility</a></li>
-        <li><a href="#budget">Budget</a></li>
-        <li><a href="#admissions">Admissions</a></li>
-        <li><a href="#faqs">FAQs</a></li>
+    <nav class="border-b border-brand-line bg-white" aria-label="On this page">
+      <ul class="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-5 py-3 sm:px-8 lg:px-10">
+        {[['#regions', 'Choose region'], ['#republic', 'Republic of Cyprus'], ['#northern', 'Northern Cyprus'], ['#eligibility', 'Eligibility'], ['#budget', 'Budget'], ['#admissions', 'Admissions'], ['#faqs', 'FAQs']].map(([href, label]) => (
+          <li class="shrink-0"><a href={href} class="inline-flex rounded-full border border-brand-line bg-brand-surface px-4 py-2 text-xs font-bold text-brand-ink transition hover:bg-brand-ink hover:text-white">{label}</a></li>
+        ))}
       </ul>
     </nav>
 
-    <div class="cy-wrap cy-content">
-      <section id="regions" aria-labelledby="regions-title">
-        <div class="cy-section-head">
-          <p class="cy-eyebrow">Start with the right pathway</p>
-          <h2 id="regions-title">Two regions. Different study and entry processes.</h2>
-          <p>Choose the region first. Institution recognition, admission requirements and immigration procedures are not interchangeable.</p>
-        </div>
-        <div class="cy-region-grid">
-          <a class="cy-region-card" href="#republic">
-            <span class="cy-region-number">01</span>
-            <span class="cy-region-name">Republic of Cyprus</span>
-            <span>Public and private universities, registered colleges and Republic-specific student entry guidance.</span>
-            <strong>Explore Republic institutions <span aria-hidden="true">→</span></strong>
-          </a>
-          <a class="cy-region-card" href="#northern">
-            <span class="cy-region-number">02</span>
-            <span class="cy-region-name">Northern Cyprus</span>
-            <span>YÖDAK-listed institutions, SIGNUP representative universities and a separate student residence process.</span>
-            <strong>Explore Northern institutions <span aria-hidden="true">→</span></strong>
-          </a>
-        </div>
-      </section>
+    <section id="regions" class="mx-auto max-w-7xl scroll-mt-28 px-5 py-20 sm:px-8 sm:py-24 lg:px-10" aria-labelledby="regions-title">
+      <div class="max-w-3xl">
+        <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Start with the right pathway</p>
+        <h2 id="regions-title" class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Two regions. Different study and entry processes.</h2>
+        <p class="mt-4 text-sm leading-7 text-brand-muted sm:text-base">Choose the region first. Institution recognition, admission requirements and immigration procedures are not interchangeable.</p>
+      </div>
+      <div class="mt-10 grid gap-5 md:grid-cols-2">
+        <a href="#republic" class="group rounded-[2rem] border border-brand-line bg-brand-accent-bg p-8 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <span class="font-mono text-xs font-semibold text-brand-accent-text">01</span>
+          <h3 class="mt-4 text-2xl font-extrabold tracking-tight">Republic of Cyprus</h3>
+          <p class="mt-3 text-sm leading-7 text-brand-muted">Public and private universities, registered colleges and Republic-specific student entry guidance.</p>
+          <span class="mt-6 inline-flex text-xs font-bold uppercase tracking-wider text-brand-accent-text">Explore Republic institutions <span class="ml-1 transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></span>
+        </a>
+        <a href="#northern" class="group rounded-[2rem] border border-brand-line bg-brand-success-bg p-8 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <span class="font-mono text-xs font-semibold text-brand-success-text">02</span>
+          <h3 class="mt-4 text-2xl font-extrabold tracking-tight">Northern Cyprus</h3>
+          <p class="mt-3 text-sm leading-7 text-brand-muted">YÖDAK-listed institutions, SIGNUP representative universities and a separate student residence process.</p>
+          <span class="mt-6 inline-flex text-xs font-bold uppercase tracking-wider text-brand-success-text">Explore Northern institutions <span class="ml-1 transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></span>
+        </a>
+      </div>
+      <p class="mt-5 text-xs leading-6 text-brand-muted"><strong class="text-brand-ink">Terms:</strong> DI.P.A.E. is the Republic’s programme-accreditation agency; YÖDAK is the Northern Cyprus higher-education authority.</p>
+    </section>
 
-      <section class="cy-partner-showcase" aria-label="SIGNUP Cyprus partner institutions">
-        <PartnerLogos cyprusOnly />
-      </section>
+    <section class="cy-partner-showcase px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10" aria-label="SIGNUP Cyprus partner institutions">
+      <div class="mx-auto max-w-7xl"><PartnerLogos cyprusOnly /></div>
+    </section>
 
-      <section id="republic" class="cy-directory-section" aria-labelledby="republic-title">
-        <div class="cy-section-head">
-          <p class="cy-eyebrow">Republic of Cyprus</p>
-          <h2 id="republic-title">Our Republic of Cyprus representative institutions</h2>
-          <p>Start with the institutions SIGNUP represents in the Republic of Cyprus. Open any card for details and a direct WhatsApp conversation with our admissions team.</p>
+    <section id="republic" class="scroll-mt-28 px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10" aria-labelledby="republic-title">
+      <div class="mx-auto max-w-7xl rounded-[2rem] border border-brand-line bg-white p-7 sm:p-10 lg:p-12">
+        <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Republic of Cyprus</p>
+        <h2 id="republic-title" class="mt-3 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">Our Republic of Cyprus representative institutions</h2>
+        <p class="mt-4 max-w-3xl text-sm leading-7 text-brand-muted sm:text-base">Start with the institutions SIGNUP represents in the Republic of Cyprus. Open any card for details and a direct WhatsApp conversation with our admissions team.</p>
+        <div class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {republicFeatured.map((institution, index) => <CyprusRepCard institution={institution} whatsapp={whatsappFor(institution.name)} index={index} />)}
         </div>
-        <div class="cy-representative-grid cy-republic-representatives">
-          {republicFeatured.map((institution, index) => (
-            <details class="cy-institution-card cy-representative-card">
-              <summary>
-                <span class="cy-card-index">0{index + 1}</span>
-                <span class="cy-rep-label">Official SIGNUP representative</span>
-                <strong>{institution.name}</strong>
-                <span class="cy-card-meta">{institution.type} <span aria-hidden="true">·</span> {institution.city}</span>
-                <span class="cy-card-expand">View institution details <span aria-hidden="true">＋</span></span>
-              </summary>
-              <div class="cy-card-details">
-                <p>Speak with SIGNUP about programme options, your academic eligibility, current tuition and the application process for {institution.name}.</p>
-                <a class="cy-card-secondary" href={institution.website} target="_blank" rel="noopener noreferrer">Visit official website ↗</a>
-                <a class="cy-whatsapp-cta" href={whatsappFor(institution.name)} target="_blank" rel="noopener noreferrer">Talk with our consultant on WhatsApp <span aria-hidden="true">↗</span></a>
-              </div>
-            </details>
-          ))}
-        </div>
-        <div class="cy-other-directories">
-          <details class="cy-other-group">
-            <summary><span><strong>Other Republic universities</strong><small>Explore public and private universities beyond our representative list.</small></span><span class="cy-other-count">{republicOtherUniversities.length} institutions <b aria-hidden="true">＋</b></span></summary>
-            <div class="cy-other-subgroup">
-              <h3>Public universities</h3>
-              <div class="cy-institution-grid">
-                {republicPublic.map((institution) => (
-                  <details class="cy-institution-card cy-directory-card">
-                    <summary><span class="cy-type-label">{institution.type}</span><strong>{institution.name}</strong><span class="cy-card-meta">{institution.city}</span><span class="cy-card-expand">View details <span aria-hidden="true">＋</span></span></summary>
-                    <div class="cy-card-details"><a class="cy-card-secondary" href={institution.website} target="_blank" rel="noopener noreferrer">Official website ↗</a><a class="cy-whatsapp-cta" href={whatsappFor(institution.name)} target="_blank" rel="noopener noreferrer">Talk with our consultant ↗</a></div>
-                  </details>
-                ))}
-              </div>
-              <h3>Other private universities</h3>
-              <div class="cy-institution-grid">
-                {republicOtherUniversities.filter((institution) => institution.type === 'Private university').map((institution) => (
-                  <details class="cy-institution-card cy-directory-card">
-                    <summary><span class="cy-type-label">{institution.type}</span><strong>{institution.name}</strong><span class="cy-card-meta">{institution.city}</span><span class="cy-card-expand">View details <span aria-hidden="true">＋</span></span></summary>
-                    <div class="cy-card-details"><a class="cy-card-secondary" href={institution.website} target="_blank" rel="noopener noreferrer">Official website ↗</a><a class="cy-whatsapp-cta" href={whatsappFor(institution.name)} target="_blank" rel="noopener noreferrer">Talk with our consultant ↗</a></div>
-                  </details>
-                ))}
-              </div>
+        <div class="mt-8 grid gap-3">
+          <details class="group rounded-2xl border border-brand-line bg-brand-surface">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 [&::-webkit-details-marker]:hidden">
+              <span><strong class="block text-base font-extrabold">Other Republic universities</strong><small class="mt-1 block text-sm text-brand-muted">Explore public and private universities beyond our representative list.</small></span>
+              <span class="flex shrink-0 items-center gap-3 text-xs font-bold text-brand-blue">{republicOtherUniversities.length} institutions <b class="grid h-7 w-7 place-items-center rounded-full border border-brand-line bg-white text-base transition-transform group-open:rotate-45" aria-hidden="true">＋</b></span>
+            </summary>
+            <div class="border-t border-brand-line p-5">
+              <h3 class="text-sm font-extrabold uppercase tracking-[.12em] text-brand-muted">Public universities</h3>
+              <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{republicPublic.map((institution) => <CyprusInstitutionCard institution={institution} whatsapp={whatsappFor(institution.name)} />)}</div>
+              <h3 class="mt-8 text-sm font-extrabold uppercase tracking-[.12em] text-brand-muted">Other private universities</h3>
+              <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{republicOtherUniversities.filter((institution) => institution.type === 'Private university').map((institution) => <CyprusInstitutionCard institution={institution} whatsapp={whatsappFor(institution.name)} />)}</div>
             </div>
           </details>
-          <details class="cy-other-group">
-            <summary><span><strong>Other Republic colleges</strong><small>Browse the wider Republic directory, including specialist tertiary institutions.</small></span><span class="cy-other-count">{republicOtherColleges.length} institutions <b aria-hidden="true">＋</b></span></summary>
-            <div class="cy-institution-grid cy-other-college-grid">
-              {republicOtherColleges.map((institution) => (
-                <details class="cy-institution-card cy-directory-card">
-                  <summary><span class="cy-type-label">{institution.type}</span><strong>{institution.name}</strong><span class="cy-card-meta">{institution.city}</span><span class="cy-card-expand">View details <span aria-hidden="true">＋</span></span></summary>
-                  <div class="cy-card-details"><a class="cy-card-secondary" href={institution.website} target="_blank" rel="noopener noreferrer">Official website ↗</a><a class="cy-whatsapp-cta" href={whatsappFor(institution.name)} target="_blank" rel="noopener noreferrer">Talk with our consultant ↗</a></div>
-                </details>
+          <details class="group rounded-2xl border border-brand-line bg-brand-surface">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 [&::-webkit-details-marker]:hidden">
+              <span><strong class="block text-base font-extrabold">Other Republic colleges</strong><small class="mt-1 block text-sm text-brand-muted">Browse the wider Republic directory, including specialist tertiary institutions.</small></span>
+              <span class="flex shrink-0 items-center gap-3 text-xs font-bold text-brand-blue">{republicOtherColleges.length} institutions <b class="grid h-7 w-7 place-items-center rounded-full border border-brand-line bg-white text-base transition-transform group-open:rotate-45" aria-hidden="true">＋</b></span>
+            </summary>
+            <div class="grid gap-3 border-t border-brand-line p-5 sm:grid-cols-2 lg:grid-cols-3">{republicOtherColleges.map((institution) => <CyprusInstitutionCard institution={institution} whatsapp={whatsappFor(institution.name)} />)}</div>
+          </details>
+        </div>
+        <p class="mt-6 rounded-2xl bg-brand-surface p-5 text-xs leading-6 text-brand-muted">Official references: <a class="font-bold text-brand-blue underline underline-offset-4" href={sources.republicRegister} target="_blank" rel="noopener noreferrer">Department of Higher Education register</a> and <a class="font-bold text-brand-blue underline underline-offset-4" href={sources.republicAccreditation} target="_blank" rel="noopener noreferrer">DI.P.A.E. programme accreditation records</a>. The Department reports 41 registered private tertiary institutions, while its public English directory currently displays 37 entries. Multi-campus providers are grouped in these cards. Confirm current registration and the accreditation of your exact programme with the authorities before applying.</p>
+      </div>
+    </section>
+
+    <section id="northern" class="scroll-mt-28 px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10" aria-labelledby="northern-title">
+      <div class="mx-auto max-w-7xl rounded-[2rem] border border-brand-line bg-white p-7 sm:p-10 lg:p-12">
+        <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-success-text">Northern Cyprus</p>
+        <h2 id="northern-title" class="mt-3 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">Our Northern Cyprus representative universities</h2>
+        <p class="mt-4 max-w-3xl text-sm leading-7 text-brand-muted sm:text-base">These three institutions are shown first in SIGNUP’s confirmed order. Open a card to discuss your study plan directly with our consultant.</p>
+        <div class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {northernFeatured.map((institution, index) => <CyprusRepCard institution={institution} whatsapp={whatsappFor(institution.name)} index={index} tone="northern" />)}
+        </div>
+        <details class="group mt-8 rounded-2xl border border-brand-line bg-brand-surface">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 [&::-webkit-details-marker]:hidden">
+            <span><strong class="block text-base font-extrabold">Explore other Northern Cyprus universities</strong><small class="mt-1 block text-sm text-brand-muted">All remaining directory entries are kept here to make the page easier to scan.</small></span>
+            <span class="flex shrink-0 items-center gap-3 text-xs font-bold text-brand-blue">{northernOther.length} institutions <b class="grid h-7 w-7 place-items-center rounded-full border border-brand-line bg-white text-base transition-transform group-open:rotate-45" aria-hidden="true">＋</b></span>
+          </summary>
+          <div class="grid gap-3 border-t border-brand-line p-5 sm:grid-cols-2 lg:grid-cols-3">{northernOther.map((institution) => <CyprusInstitutionCard institution={institution} whatsapp={whatsappFor(institution.name)} />)}</div>
+        </details>
+        <p class="mt-6 rounded-2xl bg-brand-surface p-5 text-xs leading-6 text-brand-muted">Register reference: <a class="font-bold text-brand-blue underline underline-offset-4" href={sources.northernRegister} target="_blank" rel="noopener noreferrer">YÖDAK official website</a>.</p>
+        <p class="mt-3 rounded-2xl bg-brand-warning-bg p-5 text-sm leading-6 text-brand-warning-text">Register listing is not a guarantee of every programme’s accreditation or recognition in another country. Verify the exact programme and intended recognition destination, including recognition in Bangladesh and in any country you may move to later.</p>
+      </div>
+    </section>
+
+    <section id="eligibility" class="mx-auto max-w-7xl scroll-mt-28 px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10" aria-labelledby="eligibility-title">
+      <div class="max-w-3xl">
+        <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">For Bangladeshi applicants</p>
+        <h2 id="eligibility-title" class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Which study route may fit your profile?</h2>
+        <p class="mt-4 text-sm leading-7 text-brand-muted sm:text-base">These are starting points for assessment—not admission guarantees. The institution makes the final academic decision.</p>
+      </div>
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          ['01', 'HSC / A levels', 'Review your grades, subject background and the programme’s specific school-leaving requirements.'],
+          ['02', 'Diploma', 'Check whether your diploma is accepted for direct entry, foundation entry or possible credit assessment.'],
+          ['03', 'Bachelor’s degree', 'Compare relevant postgraduate programmes, degree classification and subject prerequisites.'],
+          ['04', 'Study gap / previous refusal', 'Prepare a clear, evidence-based explanation and have the full profile reviewed before choosing a route.'],
+        ].map(([number, heading, text]) => (
+          <article class="rounded-2xl border border-brand-line bg-white p-6">
+            <span class="text-xs font-bold uppercase tracking-[.15em] text-brand-accent-text">{number}</span>
+            <h3 class="mt-3 text-xl font-extrabold">{heading}</h3>
+            <p class="mt-2 text-sm leading-6 text-brand-muted">{text}</p>
+          </article>
+        ))}
+      </div>
+      <div class="mt-5 grid gap-6 rounded-[2rem] bg-brand-ink p-8 text-white sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
+        <div>
+          <h3 class="text-2xl font-extrabold tracking-tight">English language requirements</h3>
+          <p class="mt-3 max-w-3xl text-sm leading-7 text-white/70">IELTS, PTE, TOEFL, internal tests and medium-of-instruction evidence are accepted differently by institutions and courses. Ask for written confirmation of the exact test, score and validity requirement for your selected programme.</p>
+        </div>
+        <a href={assessment} class="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Check my English route</a>
+      </div>
+    </section>
+
+    <section id="budget" class="scroll-mt-28 px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10" aria-labelledby="budget-title">
+      <div class="mx-auto max-w-7xl rounded-[2rem] bg-brand-surface p-7 ring-1 ring-brand-line sm:p-10 lg:p-12">
+        <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Plan before you apply</p>
+        <h2 id="budget-title" class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Estimate your study budget</h2>
+        <p class="mt-4 max-w-3xl text-sm leading-7 text-brand-muted sm:text-base">Enter the figures from your latest university offer and your own living-cost estimate. This tool does not calculate official proof-of-funds requirements.</p>
+        <div class="mt-8 rounded-3xl border border-brand-line bg-white p-6 sm:p-8" data-budget-calculator>
+          <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <label for="cy-region" class="grid gap-2 text-sm font-bold">Study region<select id="cy-region" name="region" class="w-full rounded-xl border border-brand-line bg-white px-4 py-3 text-sm font-medium focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/25"><option value="Republic of Cyprus">Republic of Cyprus</option><option value="Northern Cyprus">Northern Cyprus</option></select></label>
+            <label for="cy-tuition" class="grid gap-2 text-sm font-bold">Annual tuition (€)<input id="cy-tuition" name="tuition" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="Enter your written fee quote" class="w-full rounded-xl border border-brand-line bg-white px-4 py-3 text-sm font-medium focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/25" /></label>
+            <label for="cy-deposit" class="grid gap-2 text-sm font-bold">Initial deposit / advance (€)<input id="cy-deposit" name="deposit" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="For upfront cash planning" class="w-full rounded-xl border border-brand-line bg-white px-4 py-3 text-sm font-medium focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/25" /></label>
+            <label for="cy-living-months" class="grid gap-2 text-sm font-bold">Living-cost months<input id="cy-living-months" name="months" type="number" min="1" max="36" step="1" value="12" class="w-full rounded-xl border border-brand-line bg-white px-4 py-3 text-sm font-medium focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/25" /></label>
+            <label for="cy-living" class="grid gap-2 text-sm font-bold">Monthly living costs (€)<input id="cy-living" name="living" type="number" min="0" max="100000" step="0.01" inputmode="decimal" placeholder="Rent + food + transport" class="w-full rounded-xl border border-brand-line bg-white px-4 py-3 text-sm font-medium focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/25" /></label>
+            <label for="cy-other" class="grid gap-2 text-sm font-bold">Other costs (€)<input id="cy-other" name="other" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="Documents, travel, insurance etc." class="w-full rounded-xl border border-brand-line bg-white px-4 py-3 text-sm font-medium focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/25" /></label>
+            <label for="cy-rate" class="grid gap-2 text-sm font-bold sm:col-span-2 lg:col-span-1">BDT per €1 <span class="font-medium text-brand-muted">(optional)</span><input id="cy-rate" name="rate" type="number" min="0.01" max="10000" step="0.01" inputmode="decimal" placeholder="Your bank's rate" class="w-full rounded-xl border border-brand-line bg-white px-4 py-3 text-sm font-medium focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/25" /></label>
+          </div>
+          <div class="mt-6 grid gap-3 sm:grid-cols-3" role="status" aria-live="polite" aria-atomic="true">
+            <div class="rounded-2xl bg-brand-ink p-5 text-white"><span class="block text-xs font-bold uppercase tracking-[.14em] text-white/55">Estimated overall budget</span><strong class="mt-2 block text-xl font-extrabold" data-total-eur>Enter your estimates</strong></div>
+            <div class="rounded-2xl bg-brand-surface p-5"><span class="block text-xs font-bold uppercase tracking-[.14em] text-brand-muted">Estimated BDT equivalent</span><strong class="mt-2 block text-xl font-extrabold" data-total-bdt>Enter an exchange rate</strong></div>
+            <div class="rounded-2xl bg-brand-surface p-5"><span class="block text-xs font-bold uppercase tracking-[.14em] text-brand-muted">Initial deposit / advance (not added again)</span><strong class="mt-2 block text-xl font-extrabold" data-deposit>—</strong></div>
+          </div>
+          <p class="mt-5 text-xs leading-6 text-brand-muted">Estimated total = annual tuition + monthly living costs × selected months + other costs. The deposit is shown separately because it may already form part of tuition; adding it again could double-count. Excludes any costs you have not entered. Not a university quotation or immigration funds assessment.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="admissions" class="mx-auto max-w-7xl scroll-mt-28 px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10" aria-labelledby="admissions-title">
+      <div class="max-w-3xl">
+        <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Two distinct processes</p>
+        <h2 id="admissions-title" class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Admission and student-entry pathways</h2>
+        <p class="mt-4 text-sm leading-7 text-brand-muted sm:text-base">Choose the region first. Each has a different institutional and immigration process.</p>
+      </div>
+      <div class="mt-10 grid gap-5 lg:grid-cols-2">
+        {[
+          { tag: 'Republic of Cyprus', heading: 'Republic pathway', tint: 'bg-brand-accent-bg text-brand-accent-text', link: sources.republicMigration, linkLabel: 'Official Republic guidance ↗', steps: [
+            ['Profile review', 'Academic history, English, course fit and budget.'],
+            ['Apply to institution', 'Submit documents and receive an official decision.'],
+            ['Offer and payment', 'Check tuition, deposit, refund terms and documents.'],
+            ['Entry permit', 'Your institution coordinates the relevant process with authorities.'],
+            ['Arrival formalities', 'Travel when authorised; complete registration and residence steps.'],
+          ] },
+          { tag: 'Northern Cyprus', heading: 'Northern Cyprus pathway', tint: 'bg-brand-success-bg text-brand-success-text', link: sources.northernResidence, linkLabel: 'Northern Cyprus permissions ↗', steps: [
+            ['Profile and course check', 'Confirm university, programme, entry criteria and recognition.'],
+            ['Apply and receive offer', 'Submit university documents and review the written offer.'],
+            ['Payment and travel', 'Confirm current nationality-specific entry rules before booking.'],
+            ['University registration', 'Follow the institution’s current registration instructions.'],
+            ['Student residence', 'Complete the applicable residence procedure and keep evidence.'],
+          ] },
+        ].map((card) => (
+          <article class="rounded-[2rem] border border-brand-line bg-white p-7 sm:p-9">
+            <span class={`inline-flex rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${card.tint}`}>{card.tag}</span>
+            <h3 class="mt-4 text-2xl font-extrabold tracking-tight">{card.heading}</h3>
+            <ol class="mt-6 divide-y divide-brand-line">
+              {card.steps.map(([step, text], i) => (
+                <li class="grid gap-4 py-4 sm:grid-cols-[44px_1fr]">
+                  <span class="font-mono text-xs font-semibold text-brand-accent-text">0{i + 1}</span>
+                  <div><strong class="block text-base font-extrabold">{step}</strong><span class="mt-1 block text-sm leading-6 text-brand-muted">{text}</span></div>
+                </li>
               ))}
-            </div>
-          </details>
+            </ol>
+            <a href={card.link} target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex text-sm font-bold text-brand-blue underline underline-offset-4">{card.linkLabel}</a>
+          </article>
+        ))}
+      </div>
+      <p class="mt-5 rounded-2xl bg-brand-warning-bg p-5 text-sm leading-6 text-brand-warning-text">Rules and entry decisions can change. Admission does not guarantee entry or residence approval.</p>
+      <div class="mt-5 flex flex-col gap-5 rounded-[2rem] border border-brand-line bg-white p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Not sure which institution fits?</p>
+          <strong class="mt-2 block text-xl font-extrabold">Get your profile assessed before you apply.</strong>
+          <p class="mt-2 max-w-xl text-sm leading-6 text-brand-muted">Share your education, grades and study preferences. Our team will review suitable options.</p>
         </div>
-        <p class="cy-source-note">Official references: <a href={sources.republicRegister} target="_blank" rel="noopener noreferrer">Department of Higher Education register</a> and <a href={sources.republicAccreditation} target="_blank" rel="noopener noreferrer">DI.P.A.E. programme accreditation records</a>. The Department reports 41 registered private tertiary institutions, while its public English directory currently displays 37 entries. Multi-campus providers are grouped in these cards. Confirm current registration and the accreditation of your exact programme with the authorities before applying.</p>
-      </section>
+        <a href={assessment} target="_blank" rel="noopener noreferrer" class="inline-flex shrink-0 items-center justify-center rounded-full bg-brand-ink px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Free Profile Assessment <span class="ml-2" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
 
-      <section id="northern" class="cy-directory-section" aria-labelledby="northern-title">
-        <div class="cy-section-head">
-          <p class="cy-eyebrow">Northern Cyprus</p>
-          <h2 id="northern-title">Our Northern Cyprus representative universities</h2>
-          <p>These three institutions are shown first in SIGNUP's confirmed order. Open a card to discuss your study plan directly with our consultant.</p>
+    <section class="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10" aria-labelledby="support-title">
+      <div class="mx-auto max-w-7xl rounded-[2rem] bg-brand-surface p-8 text-center ring-1 ring-brand-line sm:p-12">
+        <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">SIGNUP Visa &amp; Migration</p>
+        <h2 id="support-title" class="mx-auto mt-3 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">Get guidance before choosing your university</h2>
+        <p class="mx-auto mt-4 max-w-2xl text-sm leading-7 text-brand-muted sm:text-base">We can help you review your academic profile, compare suitable institutions, understand the application steps and prepare your documents.</p>
+        <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+          <a href={assessment} class="inline-flex items-center justify-center rounded-full bg-brand-ink px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5">Request a free profile assessment ↗</a>
+          <a href="https://wa.me/8801604194086?text=I%20want%20to%20discuss%20studying%20in%20Cyprus" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-full border border-brand-line bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">WhatsApp SIGNUP ↗</a>
+          <a href="/destinations/" class="inline-flex items-center justify-center rounded-full border border-brand-line bg-white px-7 py-3.5 text-sm font-bold text-brand-ink transition hover:-translate-y-0.5">Compare destinations</a>
         </div>
-        <div class="cy-representative-grid">
-          {northernFeatured.map((institution, index) => (
-            <details class="cy-institution-card cy-representative-card">
-              <summary>
-                <span class="cy-card-index">0{index + 1}</span>
-                <span class="cy-rep-label">Official SIGNUP representative</span>
-                <strong>{institution.name}</strong>
-                <span class="cy-card-meta">{institution.type} <span aria-hidden="true">·</span> {institution.city}</span>
-                <span class="cy-card-expand">View institution details <span aria-hidden="true">＋</span></span>
-              </summary>
-              <div class="cy-card-details">
-                <p>Speak with SIGNUP about programme options, your academic eligibility, current tuition and the application process for {institution.name}.</p>
-                <a class="cy-card-secondary" href={institution.website} target="_blank" rel="noopener noreferrer">Visit official website ↗</a>
-                <a class="cy-whatsapp-cta" href={whatsappFor(institution.name)} target="_blank" rel="noopener noreferrer">Talk with our consultant on WhatsApp <span aria-hidden="true">↗</span></a>
-              </div>
+      </div>
+    </section>
+
+    <section id="faqs" class="mx-auto max-w-7xl scroll-mt-28 px-5 pb-24 sm:px-8 sm:pb-28 lg:px-10" aria-labelledby="faqs-title">
+      <div class="grid gap-10 lg:grid-cols-[.7fr_1.3fr]">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[.18em] text-brand-accent-text">Frequently asked questions</p>
+          <h2 id="faqs-title" class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Cyprus study questions from Bangladesh</h2>
+        </div>
+        <div class="grid gap-3">
+          {faqItems.map((item) => (
+            <details class="group rounded-2xl border border-brand-line bg-white">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-base font-extrabold [&::-webkit-details-marker]:hidden">{item.q}<span class="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-brand-line text-base transition-transform group-open:rotate-45" aria-hidden="true">＋</span></summary>
+              <p class="border-t border-brand-line p-5 text-sm leading-7 text-brand-muted">{item.a}</p>
             </details>
           ))}
         </div>
-        <details class="cy-other-group cy-northern-others">
-          <summary><span><strong>Explore other Northern Cyprus universities</strong><small>All remaining directory entries are kept here to make the page easier to scan.</small></span><span class="cy-other-count">{northernOther.length} institutions <b aria-hidden="true">＋</b></span></summary>
-          <div class="cy-institution-grid">
-            {northernOther.map((institution) => (
-              <details class="cy-institution-card cy-directory-card">
-                <summary><span class="cy-type-label">{institution.type}</span><strong>{institution.name}</strong><span class="cy-card-meta">{institution.city}</span><span class="cy-card-expand">View details <span aria-hidden="true">＋</span></span></summary>
-                <div class="cy-card-details"><a class="cy-card-secondary" href={institution.website} target="_blank" rel="noopener noreferrer">Official website ↗</a><a class="cy-whatsapp-cta" href={whatsappFor(institution.name)} target="_blank" rel="noopener noreferrer">Talk with our consultant ↗</a></div>
-              </details>
-            ))}
-          </div>
-        </details>
-        <p class="cy-source-note">Register reference: <a href={sources.northernRegister} target="_blank" rel="noopener noreferrer">YÖDAK official website</a>. Register listing is not a guarantee of every programme's accreditation or recognition in another country. Verify the exact programme and intended recognition destination.</p>
-      </section>
-
-      <section id="eligibility" class="cy-eligibility" aria-labelledby="eligibility-title">
-        <div class="cy-section-head">
-          <p class="cy-eyebrow">For Bangladeshi applicants</p>
-          <h2 id="eligibility-title">Which study route may fit your profile?</h2>
-          <p>These are starting points for assessment—not admission guarantees. The institution makes the final academic decision.</p>
-        </div>
-        <div class="cy-eligibility-grid">
-          <details class="cy-profile-card"><summary><span>01</span><h3>HSC / A levels</h3><b>View entry guidance <i aria-hidden="true">＋</i></b></summary><p>Review your grades, subject background and the programme's specific school-leaving requirements.</p></details>
-          <details class="cy-profile-card"><summary><span>02</span><h3>Diploma</h3><b>View entry guidance <i aria-hidden="true">＋</i></b></summary><p>Check whether your diploma is accepted for direct entry, foundation entry or possible credit assessment.</p></details>
-          <details class="cy-profile-card"><summary><span>03</span><h3>Bachelor's degree</h3><b>View entry guidance <i aria-hidden="true">＋</i></b></summary><p>Compare relevant postgraduate programmes, degree classification and subject prerequisites.</p></details>
-          <details class="cy-profile-card"><summary><span>04</span><h3>Study gap / previous refusal</h3><b>View entry guidance <i aria-hidden="true">＋</i></b></summary><p>Prepare a clear, evidence-based explanation and have the full profile reviewed before choosing a route.</p></details>
-        </div>
-        <details class="cy-english-note cy-info-accordion">
-          <summary><h3>English language requirements</h3><span>Check accepted tests and evidence <b aria-hidden="true">＋</b></span></summary>
-          <p>IELTS, PTE, TOEFL, internal tests and medium-of-instruction evidence are accepted differently by institutions and courses. Ask for written confirmation of the exact test, score and validity requirement for your selected programme.</p>
-          <a class="cy-button cy-outline" href={assessment}>Check my English route</a>
-        </details>
-      </section>
-
-      <section id="budget" class="cy-budget-section" aria-labelledby="budget-title">
-        <div class="cy-section-head">
-          <p class="cy-eyebrow">Plan before you apply</p>
-          <h2 id="budget-title">Estimate your study budget</h2>
-          <p>Enter the figures from your latest university offer and your own living-cost estimate. This tool does not calculate official proof-of-funds requirements.</p>
-        </div>
-        <details class="cy-calculator-toggle"><summary><span><strong>Open the Cyprus budget planner</strong><small>Enter your tuition offer and living-cost estimates to calculate a personal estimate.</small></span><b aria-hidden="true">＋</b></summary><div class="cy-card cy-calculator" data-budget-calculator>
-          <div class="cy-fields">
-            <label for="cy-region">Study region<select id="cy-region" name="region"><option value="Republic of Cyprus">Republic of Cyprus</option><option value="Northern Cyprus">Northern Cyprus</option></select></label>
-            <label for="cy-tuition">Annual tuition (€)<input id="cy-tuition" name="tuition" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="Enter your written fee quote" /></label>
-            <label for="cy-deposit">Initial deposit / advance (€)<input id="cy-deposit" name="deposit" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="For upfront cash planning" /></label>
-            <label for="cy-living-months">Living-cost months<input id="cy-living-months" name="months" type="number" min="1" max="36" step="1" value="12" /></label>
-            <label for="cy-living">Monthly living costs (€)<input id="cy-living" name="living" type="number" min="0" max="100000" step="0.01" inputmode="decimal" placeholder="Rent + food + transport" /></label>
-            <label for="cy-other">Other costs (€)<input id="cy-other" name="other" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="Documents, travel, insurance etc." /></label>
-            <label for="cy-rate">BDT per €1 <span class="cy-optional">(optional)</span><input id="cy-rate" name="rate" type="number" min="0.01" max="10000" step="0.01" inputmode="decimal" placeholder="Your bank's rate" /></label>
-          </div>
-          <div class="cy-budget-result" role="status" aria-live="polite" aria-atomic="true">
-            <div><span>Estimated overall budget</span><strong data-total-eur>Enter your estimates</strong></div>
-            <div><span>Estimated BDT equivalent</span><strong data-total-bdt>Enter an exchange rate</strong></div>
-            <div><span>Initial deposit / advance (not added again)</span><strong data-deposit>—</strong></div>
-          </div>
-          <p class="cy-fine">Estimated total = annual tuition + monthly living costs × selected months + other costs. The deposit is shown separately because it may already form part of tuition; adding it again could double-count. Excludes any costs you have not entered. Not a university quotation or immigration funds assessment.</p>
-        </div></details>
-      </section>
-
-      <section id="admissions" class="cy-admissions-section" aria-labelledby="admissions-title">
-        <div class="cy-section-head cy-admissions-head">
-          <p class="cy-eyebrow">Two distinct processes</p>
-          <h2 id="admissions-title">Admission and student-entry pathways</h2>
-          <p>Choose the region first. Each has a different institutional and immigration process.</p>
-        </div>
-        <div class="cy-process-grid">
-          <details class="cy-process-card">
-            <summary><span class="cy-process-tag">Republic of Cyprus</span><h3>Republic pathway</h3><b>View 5 steps <i aria-hidden="true">＋</i></b></summary>
-            <ol>
-              <li><strong>Profile review</strong><span>Academic history, English, course fit and budget.</span></li>
-              <li><strong>Apply to institution</strong><span>Submit documents and receive an official decision.</span></li>
-              <li><strong>Offer and payment</strong><span>Check tuition, deposit, refund terms and documents.</span></li>
-              <li><strong>Entry permit</strong><span>Your institution coordinates the relevant process with authorities.</span></li>
-              <li><strong>Arrival formalities</strong><span>Travel when authorised; complete registration and residence steps.</span></li>
-            </ol>
-            <a href={sources.republicMigration} target="_blank" rel="noopener noreferrer">Official Republic guidance ↗</a>
-          </details>
-          <details class="cy-process-card">
-            <summary><span class="cy-process-tag">Northern Cyprus</span><h3>Northern Cyprus pathway</h3><b>View 5 steps <i aria-hidden="true">＋</i></b></summary>
-            <ol>
-              <li><strong>Profile and course check</strong><span>Confirm university, programme, entry criteria and recognition.</span></li>
-              <li><strong>Apply and receive offer</strong><span>Submit university documents and review the written offer.</span></li>
-              <li><strong>Payment and travel</strong><span>Confirm current nationality-specific entry rules before booking.</span></li>
-              <li><strong>University registration</strong><span>Follow the institution's current registration instructions.</span></li>
-              <li><strong>Student residence</strong><span>Complete the applicable residence procedure and keep evidence.</span></li>
-            </ol>
-            <a href={sources.northernResidence} target="_blank" rel="noopener noreferrer">Northern Cyprus permissions ↗</a>
-          </details>
-        </div>
-        <p class="cy-disclaimer">Rules and entry decisions can change. Admission does not guarantee entry or residence approval.</p>
-        <div class="cy-assessment-strip">
-          <div><span class="cy-assessment-kicker">Not sure which institution fits?</span><strong>Get your profile assessed before you apply.</strong><small>Share your education, grades and study preferences. Our team will review suitable options.</small></div>
-          <a href={assessment} class="cy-assessment-link" target="_blank" rel="noopener noreferrer">Free Profile Assessment <span aria-hidden="true">↗</span></a>
-        </div>
-      </section>
-
-      <section class="cy-support" aria-labelledby="support-title">
-        <div><p class="cy-eyebrow">SIGNUP Visa & Migration</p><h2 id="support-title">Get guidance before choosing your university</h2><p>We can help you review your academic profile, compare suitable institutions, understand the application steps and prepare your documents.</p></div>
-        <div class="cy-actions">
-          <a class="cy-button cy-primary" href={assessment}>Request a free profile assessment ↗</a>
-          <a class="cy-button cy-outline" href="https://wa.me/8801604194086?text=I%20want%20to%20discuss%20studying%20in%20Cyprus" target="_blank" rel="noopener noreferrer">WhatsApp SIGNUP ↗</a>
-        </div>
-      </section>
-
-      <section id="faqs" class="cy-faq-section" aria-labelledby="faqs-title">
-        <div class="cy-section-head"><p class="cy-eyebrow">Frequently asked questions</p><h2 id="faqs-title">Cyprus study questions from Bangladesh</h2></div>
-        <div class="cy-faq-list">
-          {faqItems.map((item) => <details><summary>{item.q}</summary><p>{item.a}</p></details>)}
-        </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 </SiteLayout>
 
@@ -380,3 +373,4 @@ const description = 'Explore universities and colleges in the Republic of Cyprus
     }
   }
 </script>
+
