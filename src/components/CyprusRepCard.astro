@@ -1,0 +1,29 @@
+---
+import type { CyprusInstitution } from '../data/cyprus-directory';
+interface Props { institution: CyprusInstitution; whatsapp: string; index: number; tone?: 'republic' | 'northern'; }
+const { institution, whatsapp, index, tone = 'republic' } = Astro.props;
+const chip = tone === 'northern'
+  ? 'bg-brand-success-bg text-brand-success-text'
+  : 'bg-brand-accent-bg text-brand-accent-text';
+---
+<details class="group rounded-3xl border border-brand-line bg-white transition duration-300 hover:shadow-xl open:shadow-xl">
+  <summary class="flex cursor-pointer list-none flex-col gap-1 p-6 [&::-webkit-details-marker]:hidden">
+    <span class="flex items-center justify-between gap-3">
+      <span class={`rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${chip}`}>Official SIGNUP representative</span>
+      <span class="font-mono text-xs font-semibold text-brand-muted">0{index + 1}</span>
+    </span>
+    <strong class="mt-4 text-xl font-extrabold leading-snug tracking-tight">{institution.name}</strong>
+    <span class="text-sm text-brand-muted">{institution.type} <span aria-hidden="true">·</span> {institution.city}</span>
+    <span class="mt-5 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-brand-blue">
+      View institution details
+      <span class="grid h-7 w-7 place-items-center rounded-full border border-brand-line text-base transition-transform group-open:rotate-45" aria-hidden="true">＋</span>
+    </span>
+  </summary>
+  <div class="grid gap-4 border-t border-brand-line p-6">
+    <p class="text-sm leading-6 text-brand-muted">Speak with SIGNUP about programme options, your academic eligibility, current tuition and the application process for {institution.name}.</p>
+    <div class="flex flex-wrap gap-2">
+      <a href={institution.website} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-full border border-brand-line bg-white px-5 py-2.5 text-xs font-bold text-brand-ink transition hover:bg-brand-surface">Visit official website ↗</a>
+      <a href={whatsapp} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-full bg-brand-ink px-5 py-2.5 text-xs font-bold text-white transition hover:-translate-y-0.5">Talk with our consultant on WhatsApp ↗</a>
+    </div>
+  </div>
+</details>
