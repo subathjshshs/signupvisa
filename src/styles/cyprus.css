@@ -437,3 +437,13 @@
     animation: none !important;
   }
 }
+
+
+/* Approved Cyprus reference: wide hero, narrower representative directories. */
+.cy-page > section:first-of-type > .mx-auto {
+  max-width: min(1080px, calc(100vw - 48px)) !important;
+}
+.cy-page #republic > .mx-auto,
+.cy-page #northern > .mx-auto {
+  max-width: min(880px, calc(100vw - 32px)) !important;
+}
